@@ -1,5 +1,6 @@
 export const ADMIN_TEMPLATES = [
   { id: "eligibility_check", label: "Eligibility Check", dot: "#4338ca" },
+  { id: "idfc_utm", label: "IDFC UTM", dot: "#be185d" },
   { id: "car_loan_150", label: "Used Car Loan 150%", dot: "#f97316" },
   { id: "fd_credit_card_request", label: "Credit Card Request", dot: "#1d4ed8" },
   { id: "vehicle_refinance_kyc", label: "Used vehicle (purchase) / Existing vehicle (refinanace)", dot: "#2563eb" },
