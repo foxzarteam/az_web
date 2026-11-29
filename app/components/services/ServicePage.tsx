@@ -890,26 +890,6 @@ export default function ServicePage({
                           />
                         </div>
                       ) : null}
-                      {fdCardLite ? (
-                        <div className="min-w-0 sm:col-span-2">
-                          <label
-                            htmlFor="service-credit-card-kind"
-                            className="mb-1.5 block text-sm font-medium text-midnight_text dark:text-gray-300"
-                          >
-                            Card type <span className="text-red-500">*</span>
-                          </label>
-                          <VehicleCategorySelect
-                            id="service-credit-card-kind"
-                            value={CREDIT_CARD_KIND_LOCKED || "fd"}
-                            disabled
-                            onChange={() => undefined}
-                            options={CREDIT_CARD_KIND_OPTIONS.filter((option) => option.value === "fd")}
-                            className={inputClass}
-                            placeholder="Select card type"
-                            requiredMessage="Select Fixed Deposit Credit Card or Normal Credit Card"
-                          />
-                        </div>
-                      ) : null}
                       {vehicleLoan ? (
                         <div className="min-w-0 sm:col-span-2">
                           <label htmlFor="service-vehicle-category" className="mb-1.5 block text-sm font-medium text-midnight_text dark:text-gray-300">
