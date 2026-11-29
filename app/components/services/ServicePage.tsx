@@ -55,7 +55,13 @@ import {
   reportTermsIfUnchecked,
   serviceApplyHasFieldError,
 } from "@/app/lib/leads/serviceApplyValidate";
-import { getVehicleCategoryPick, setVehicleCategoryPick, subscribeVehicleCategoryPick } from "@/app/lib/leads/vehicleCategoryPick";
+import {
+  getVehicleCategoryPick,
+  isUsedCarCategory,
+  publicVehicleCategory,
+  setVehicleCategoryPick,
+  subscribeVehicleCategoryPick,
+} from "@/app/lib/leads/vehicleCategoryPick";
 import {
   getUsedCarEligibility,
   subscribeUsedCarEligibility,
@@ -233,7 +239,10 @@ export default function ServicePage({
     setCibilError("");
   }, [creditCardKindLocked]);
   const insuranceTypeOptions = useInsuranceTypeOptions();
-  const vehicleCategoryOptions = useVehicleCategoryOptions();
+  const catalogVehicleCategoryOptions = useVehicleCategoryOptions();
+  const vehicleCategoryOptions = lockVehicleCategory
+    ? catalogVehicleCategoryOptions
+    : catalogVehicleCategoryOptions.filter((item) => !isUsedCarCategory(item.value));
   const defaultInsType = initialInsType ?? "health_insurance";
 
   useEffect(() => {
@@ -283,7 +292,7 @@ export default function ServicePage({
       isVehicleLoanCategory(selectedCategory)
         ? lockVehicleCategory
           ? initialVehicleCategory || "used_car"
-          : getVehicleCategoryPick() || initialVehicleCategory || "new_car"
+          : publicVehicleCategory(getVehicleCategoryPick() || initialVehicleCategory || "new_car")
         : "",
     );
     setVehicleCategoryError("");
@@ -332,10 +341,16 @@ export default function ServicePage({
   useEffect(() => {
     if (lockVehicleCategory) return;
     return subscribeVehicleCategoryPick((value) => {
+      if (isUsedCarCategory(value)) return;
       if (loanTabs) setLoanSlug("vehicle-loan");
-      setVehicleCategory(value);
+      setVehicleCategory(publicVehicleCategory(value));
     });
   }, [loanTabs, lockVehicleCategory, setLoanSlug]);
+
+  useEffect(() => {
+    if (lockVehicleCategory) return;
+    if (isUsedCarCategory(vehicleCategory)) setVehicleCategory("new_car");
+  }, [lockVehicleCategory, vehicleCategory]);
 
   const monthlyEmiAmount = Number(String(totalMonthlyEmi).replace(/\D/g, "") || "0");
   const hasExistingEmi: "" | "yes" | "no" = vehicleLoan ? "no" : emiChoice;
@@ -599,7 +614,9 @@ export default function ServicePage({
               ...(lockVehicleCategory ? {} : { cibilBand: pl.cibilBand }),
               ...(vehicleLoan
                 ? {
-                    vehicleCategory,
+                    vehicleCategory: lockVehicleCategory
+                      ? vehicleCategory
+                      : publicVehicleCategory(vehicleCategory),
                     employmentType,
                     hasExistingEmi: false,
                     totalMonthlyEmi: 0,
@@ -1032,7 +1049,7 @@ export default function ServicePage({
                             <>
                               <div className="min-w-0">
                                 <label htmlFor="service-car-details" className="mb-1.5 block text-sm font-medium text-midnight_text dark:text-gray-300">
-                                  Car details <span className="text-red-500">*</span>
+                                  Car model <span className="text-red-500">*</span>
                                 </label>
                                 <input
                                   id="service-car-details"

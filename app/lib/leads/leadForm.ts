@@ -300,7 +300,7 @@ export function validateUsedCarExtras(input: {
   existingCarLoan?: string;
 }): Pick<LeadFieldErrors, "carDetails" | "vehicleRc" | "existingCarLoan"> {
   const errors: Pick<LeadFieldErrors, "carDetails" | "vehicleRc" | "existingCarLoan"> = {};
-  if (!String(input.carDetails ?? "").trim()) errors.carDetails = "Enter car details";
+  if (!String(input.carDetails ?? "").trim()) errors.carDetails = "Enter car model";
   if (!isValidVehicleRc(input.vehicleRc ?? "")) errors.vehicleRc = "Enter a valid vehicle RC number";
   if (input.existingCarLoan !== "yes" && input.existingCarLoan !== "no") {
     errors.existingCarLoan = "Select yes or no";

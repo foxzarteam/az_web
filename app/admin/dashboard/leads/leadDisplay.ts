@@ -116,7 +116,7 @@ export const FIELD_LABELS: Record<string, string> = {
   credit_card_kind: "Card type",
   fd_amount: "FD amount",
   vehicle_category: "Vehicle category",
-  car_details: "Car details",
+  car_details: "Car model",
   vehicle_rc: "Vehicle RC",
   existing_car_loan: "Existing car loan",
   has_existing_emi: "Existing loan EMI",

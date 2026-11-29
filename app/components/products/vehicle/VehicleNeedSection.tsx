@@ -2,8 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { FALLBACK_VEHICLE_CATEGORIES, vehicleCategoryImageSrc } from "@/app/lib/leads/leadForm";
-import { getVehicleCategoryPick, setVehicleCategoryPick, subscribeVehicleCategoryPick } from "@/app/lib/leads/vehicleCategoryPick";
+import {
+  getVehicleCategoryPick,
+  isUsedCarCategory,
+  setVehicleCategoryPick,
+  subscribeVehicleCategoryPick,
+} from "@/app/lib/leads/vehicleCategoryPick";
 
 function scrollToApplyForm() {
   window.setTimeout(() => {
@@ -12,6 +18,7 @@ function scrollToApplyForm() {
 }
 
 export default function VehicleNeedSection({ lockCategory }: { lockCategory?: string }) {
+  const router = useRouter();
   const [selected, setSelected] = useState(() => lockCategory || getVehicleCategoryPick());
 
   useEffect(() => {
@@ -44,6 +51,10 @@ export default function VehicleNeedSection({ lockCategory }: { lockCategory?: st
                 onClick={() => {
                   if (lockCategory) {
                     scrollToApplyForm();
+                    return;
+                  }
+                  if (isUsedCarCategory(item.value)) {
+                    router.push("/used-car-loan");
                     return;
                   }
                   setVehicleCategoryPick(item.value);
