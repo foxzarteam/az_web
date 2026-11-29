@@ -12,9 +12,13 @@ import {
 
 const KEY = "az_apply_thanks";
 
+export const IDFC_FD_APPLY_URL =
+  "https://my.idfcfirst.bank.in/apply/cc?utm_source=partner&utm_medium=Squarefin&utm_campaign=Squarefin_AZI";
+
 export type ApplyThanksPayload = {
   name: string;
   product: string;
+  variant?: "idfc_fd";
 };
 
 function firstName(name: string): string {
@@ -27,7 +31,14 @@ export function stashApplyThanks(payload: ApplyThanksPayload & { leadId: string 
   const product = payload.product.trim();
   const leadId = payload.leadId.trim();
   if (!product || !leadId) return;
-  sessionStorage.setItem(KEY, JSON.stringify({ name, product }));
+  sessionStorage.setItem(
+    KEY,
+    JSON.stringify({
+      name,
+      product,
+      ...(payload.variant ? { variant: payload.variant } : {}),
+    }),
+  );
   trackApplyConversion(product);
 }
 
@@ -72,7 +83,8 @@ export function takeApplyThanks(): ApplyThanksPayload | null {
     const name = String(parsed.name ?? "").trim();
     const product = String(parsed.product ?? "").trim();
     if (!product) return null;
-    return { name, product };
+    const variant = parsed.variant === "idfc_fd" ? "idfc_fd" : undefined;
+    return { name, product, ...(variant ? { variant } : {}) };
   } catch {
     return null;
   }

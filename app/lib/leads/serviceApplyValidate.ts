@@ -62,10 +62,12 @@ export function collectServiceApplyErrors(input: {
   creditCardKind?: string;
   fdAmount?: string;
 }): LeadFieldErrors {
+  const fdLite = input.selectedCategory === "credit_card" && input.creditCardKind === "fd";
   const errors: LeadFieldErrors = validateLeadPanNameMobile({
     pan: input.pan,
     mobileDigits: input.mobile.replace(/\D/g, ""),
     fullName: input.fullName,
+    skipPan: fdLite,
   });
   if (!input.service.trim()) errors.service = "Product could not be detected for this page";
   const pinDigits = input.pincode.replace(/\D/g, "");
@@ -110,7 +112,7 @@ export function collectServiceApplyErrors(input: {
     }
   }
   if (input.showInsuranceType && !input.insType.trim()) errors.insType = "Please select insurance type";
-  if (input.selectedCategory === "credit_card") {
+  if (input.selectedCategory === "credit_card" && !fdLite) {
     const emailErr = validateLeadEmail(input.email);
     if (emailErr) errors.email = emailErr;
     Object.assign(

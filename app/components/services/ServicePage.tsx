@@ -206,7 +206,6 @@ export default function ServicePage({
   const selectedCategory = mapServiceToCategory(service);
   const isCreditCard = selectedCategory === "credit_card";
   const showLoanAmount = loanTabs || selectedCategory === "personal_loan";
-  const multiStep = showLoanAmount || isCreditCard;
   const cards = useServiceCards();
   const selectedLoanTitle =
     loanTabs
@@ -227,10 +226,12 @@ export default function ServicePage({
     return { min, max };
   }, [cards, loanProducts, loanSlug, loanTabs]);
   const showInsuranceType = selectedCategory === "insurance";
-  const stackNamePan = selectedCategory === "credit_card";
   const vehicleLoan = isVehicleLoanCategory(selectedCategory);
   const creditCardKindLocked = Boolean(isCreditCard && CREDIT_CARD_KIND_LOCKED);
   const appliedCreditCardKind = creditCardKindLocked ? CREDIT_CARD_KIND_LOCKED : creditCardKind;
+  const fdCardLite = isCreditCard && appliedCreditCardKind === "fd";
+  const multiStep = (showLoanAmount || isCreditCard) && !fdCardLite;
+  const stackNamePan = isCreditCard && !fdCardLite;
 
   useEffect(() => {
     if (!creditCardKindLocked) return;
@@ -396,6 +397,7 @@ export default function ServicePage({
       pan,
       mobileDigits: mobile.replace(/\D/g, ""),
       fullName,
+      skipPan: fdCardLite,
     });
     const pinDigits = pincode.replace(/\D/g, "");
     const pinErr = pinDigits ? validateLeadPincode(pincode) : undefined;
@@ -565,7 +567,7 @@ export default function ServicePage({
     }
     // Eligibility must pass before any DB write (server also rejects LOAN_NOT_ELIGIBLE).
     // Credit card uses the same CIBIL/EMI popup so junk leads never hit Meta.
-    if (showLoanAmount || isCreditCard) {
+    if ((showLoanAmount || isCreditCard) && !fdCardLite) {
       const blocked = loanNotEligibleMessage({
         category: selectedCategory,
         netMonthlyIncome: Number(String(netMonthlyIncome).replace(/\D/g, "")),
@@ -602,10 +604,10 @@ export default function ServicePage({
             })
           : null;
       const payload = {
-        pan: pan.trim().toUpperCase(),
+        ...(fdCardLite ? {} : { pan: pan.trim().toUpperCase() }),
         mobileNumber: digits,
         fullName: fullName.trim(),
-        pincode: pin,
+        ...(fdCardLite ? {} : { pincode: pin }),
         category,
         ...(pl
           ? {
@@ -637,17 +639,19 @@ export default function ServicePage({
           : {}),
         ...(category === "insurance" ? { insType } : {}),
         ...(category === "credit_card" && (appliedCreditCardKind === "fd" || appliedCreditCardKind === "normal")
-          ? {
-              email: email.trim(),
-              creditCardKind: appliedCreditCardKind,
-              employmentType,
-              netMonthlyIncome: Number(String(netMonthlyIncome).replace(/\D/g, "")),
-              hasExistingEmi: emiChoice === "yes",
-              totalMonthlyEmi: emiChoice === "no" ? 0 : monthlyEmiAmount,
-              ...(appliedCreditCardKind === "fd"
-                ? { fdAmount: Number(fdAmount.replace(/\D/g, "")) }
-                : { cibilBand }),
-            }
+          ? fdCardLite
+            ? { creditCardKind: appliedCreditCardKind }
+            : {
+                email: email.trim(),
+                creditCardKind: appliedCreditCardKind,
+                employmentType,
+                netMonthlyIncome: Number(String(netMonthlyIncome).replace(/\D/g, "")),
+                hasExistingEmi: emiChoice === "yes",
+                totalMonthlyEmi: emiChoice === "no" ? 0 : monthlyEmiAmount,
+                ...(appliedCreditCardKind === "fd"
+                  ? { fdAmount: Number(fdAmount.replace(/\D/g, "")) }
+                  : { cibilBand }),
+              }
           : {}),
         consentAccepted: termsAccepted,
       };
@@ -673,6 +677,7 @@ export default function ServicePage({
         name: fullName.trim(),
         product: selectedLoanTitle.trim() || "application",
         leadId: savedId,
+        ...(fdCardLite ? { variant: "idfc_fd" as const } : {}),
       });
       const login = await customerLogin(digits);
       if (!login.ok) {
@@ -883,6 +888,26 @@ export default function ServicePage({
                           />
                         </div>
                       ) : null}
+                      {fdCardLite ? (
+                        <div className="min-w-0 sm:col-span-2">
+                          <label
+                            htmlFor="service-credit-card-kind"
+                            className="mb-1.5 block text-sm font-medium text-midnight_text dark:text-gray-300"
+                          >
+                            Card type <span className="text-red-500">*</span>
+                          </label>
+                          <VehicleCategorySelect
+                            id="service-credit-card-kind"
+                            value={CREDIT_CARD_KIND_LOCKED || "fd"}
+                            disabled
+                            onChange={() => undefined}
+                            options={CREDIT_CARD_KIND_OPTIONS.filter((option) => option.value === "fd")}
+                            className={inputClass}
+                            placeholder="Select card type"
+                            requiredMessage="Select Fixed Deposit Credit Card or Normal Credit Card"
+                          />
+                        </div>
+                      ) : null}
                       {vehicleLoan ? (
                         <div className="min-w-0 sm:col-span-2">
                           <label htmlFor="service-vehicle-category" className="mb-1.5 block text-sm font-medium text-midnight_text dark:text-gray-300">
@@ -924,6 +949,7 @@ export default function ServicePage({
                         />
                         {fullNameError ? <p className="mt-1 text-xs text-red-600">{fullNameError}</p> : null}
                       </div>
+                      {fdCardLite ? null : (
                       <div className="min-w-0">
                         <label htmlFor="service-pan" className="block text-sm font-medium text-midnight_text dark:text-gray-300 mb-1.5">
                           PAN Card number <span className="text-red-500">*</span>
@@ -943,6 +969,7 @@ export default function ServicePage({
                         />
                         {panError ? <p className="mt-1 text-xs text-red-600">{panError}</p> : null}
                       </div>
+                      )}
                       {stackNamePan ? (
                         <div className="min-w-0">
                           <label htmlFor="service-email" className="block text-sm font-medium text-midnight_text dark:text-gray-300 mb-1.5">
@@ -995,6 +1022,7 @@ export default function ServicePage({
                         </div>
                         {mobileError ? <p className="mt-1 text-xs text-red-600">{mobileError}</p> : null}
                       </div>
+                      {fdCardLite ? null : (
                       <div className="min-w-0">
                         <label
                           htmlFor="service-pincode"
@@ -1037,6 +1065,7 @@ export default function ServicePage({
                         </div>
                         {pincodeError ? <p className="mt-1 text-xs text-red-600">{pincodeError}</p> : null}
                       </div>
+                      )}
                     </div>
                   ) : null}
 

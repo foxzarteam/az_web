@@ -1,16 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useBodyScrollLock } from "@/app/lib/useBodyScrollLock";
 import {
   applyThanksCopy,
+  IDFC_FD_APPLY_URL,
   takeApplyThanks,
   type ApplyThanksPayload,
 } from "@/app/lib/customer/applyThanks";
 
+function firstName(name: string): string {
+  return name.trim().split(/\s+/)[0] || "Ji";
+}
+
+function openIdfcApply(): void {
+  window.open(IDFC_FD_APPLY_URL, "_blank", "noopener,noreferrer");
+}
+
 export default function ApplyThanksPopup() {
   const [payload, setPayload] = useState<ApplyThanksPayload | null>(null);
+  const opened = useRef(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setPayload(takeApplyThanks()), 0);
@@ -26,11 +36,28 @@ export default function ApplyThanksPopup() {
     return () => document.removeEventListener("keydown", onKey);
   }, [payload]);
 
+  useEffect(() => {
+    if (payload?.variant !== "idfc_fd") return;
+    const timer = window.setTimeout(() => {
+      if (opened.current) return;
+      opened.current = true;
+      openIdfcApply();
+    }, 8000);
+    return () => window.clearTimeout(timer);
+  }, [payload]);
+
   useBodyScrollLock(Boolean(payload));
 
   if (!payload || typeof document === "undefined") return null;
 
+  const idfc = payload.variant === "idfc_fd";
+  const who = firstName(payload.name);
   const copy = applyThanksCopy(payload);
+
+  const goBank = () => {
+    opened.current = true;
+    openIdfcApply();
+  };
 
   return createPortal(
     <div
@@ -58,16 +85,47 @@ export default function ApplyThanksPopup() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M22 4 12 14.01l-3-3" />
             </svg>
           </div>
-          <h2 id="apply-thanks-title" className="mt-5 text-2xl font-bold text-midnight_text">
-            {copy.title}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-gray sm:text-base">{copy.body}</p>
+          {idfc ? (
+            <div className="mt-5 text-left text-sm leading-relaxed text-midnight_text sm:text-base">
+              <h2 id="apply-thanks-title" className="text-center text-xl font-bold sm:text-2xl">
+                Hello{" "}
+                <button type="button" onClick={goBank} className="text-primary underline decoration-primary/40 underline-offset-2">
+                  {who}
+                </button>{" "}
+                Ji 👋
+              </h2>
+              <p className="mt-3 text-center font-semibold">
+                Congratulation Aap IDFC FD Credit Card ke liye eligible ho. ✅
+              </p>
+              <p className="mt-3 text-center">Apply karne ke liye link par click karein 👇</p>
+              <p className="mt-2 break-all text-center">
+                <button type="button" onClick={goBank} className="font-medium text-primary underline underline-offset-2">
+                  {IDFC_FD_APPLY_URL}
+                </button>
+              </p>
+              <p className="mt-4 text-gray">
+                Basic details fill karke FD amount select karein. FD create hone ke baad Credit Card issue ho
+                jayega. 💳
+              </p>
+              <p className="mt-3 text-gray">Kisi step par dikkat ho to screenshot bhej dena. 👍</p>
+            </div>
+          ) : (
+            <>
+              <h2 id="apply-thanks-title" className="mt-5 text-2xl font-bold text-midnight_text">
+                {copy.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-gray sm:text-base">{copy.body}</p>
+            </>
+          )}
           <button
             type="button"
-            onClick={() => setPayload(null)}
+            onClick={() => {
+              if (idfc) goBank();
+              setPayload(null);
+            }}
             className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-gradient-to-r from-primary to-accent px-5 text-sm font-semibold text-white transition hover:opacity-95"
           >
-            Got it
+            {idfc ? "Apply now" : "Got it"}
           </button>
         </div>
       </div>

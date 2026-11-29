@@ -1,5 +1,5 @@
 export interface CreateLeadRequest {
-  pan: string;
+  pan?: string;
   mobileNumber: string;
   fullName: string;
   /** Service slug with underscores (personal-loan → personal_loan). */

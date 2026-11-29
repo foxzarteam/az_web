@@ -363,12 +363,15 @@ export function validateLeadPanNameMobile(params: {
   pan: string;
   mobileDigits: string;
   fullName: string;
+  skipPan?: boolean;
 }): LeadFieldErrors {
   const errors: LeadFieldErrors = {};
-  const panTrim = params.pan.trim().toUpperCase();
-  if (!panTrim) errors.pan = "PAN is required";
-  else if (!LEAD_PAN_PATTERN.test(panTrim)) {
-    errors.pan = "Invalid PAN (e.g. ABCDE1234F – 5 letters, 4 digits, 1 letter)";
+  if (!params.skipPan) {
+    const panTrim = params.pan.trim().toUpperCase();
+    if (!panTrim) errors.pan = "PAN is required";
+    else if (!LEAD_PAN_PATTERN.test(panTrim)) {
+      errors.pan = "Invalid PAN (e.g. ABCDE1234F – 5 letters, 4 digits, 1 letter)";
+    }
   }
 
   const m = params.mobileDigits.replace(/\D/g, "");
