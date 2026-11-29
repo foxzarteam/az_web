@@ -866,7 +866,9 @@ export default function ServicePage({
 
                   {/* Loan step 1 / non-loan full form: basics */}
                   {(!multiStep || loanStep === 1) ? (
-                    <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:gap-4">
+                    <div
+                      className={`grid grid-cols-1 items-start gap-3 sm:gap-4 ${fdCardLite ? "" : "sm:grid-cols-2"}`}
+                    >
                       {showLoanAmount && !vehicleLoan ? (
                         <div className="min-w-0 sm:col-span-2">
                           <LoanAmountSlider
