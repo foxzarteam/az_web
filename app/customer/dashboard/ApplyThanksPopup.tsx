@@ -42,7 +42,7 @@ export default function ApplyThanksPopup() {
       if (opened.current) return;
       opened.current = true;
       openIdfcApply();
-    }, 8000);
+    }, 10000);
     return () => window.clearTimeout(timer);
   }, [payload]);
 
@@ -66,7 +66,9 @@ export default function ApplyThanksPopup() {
       aria-modal="true"
       aria-labelledby="apply-thanks-title"
     >
-      <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-xl">
+      <div
+        className={`relative w-full overflow-hidden rounded-3xl bg-white shadow-xl ${idfc ? "max-w-2xl" : "max-w-md"}`}
+      >
         <div className="h-1.5 w-full bg-gradient-to-r from-primary to-accent" />
         <button
           type="button"

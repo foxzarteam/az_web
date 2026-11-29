@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { CustomerLead } from "@/app/lib/customer/leadsByMobile";
+import { IDFC_FD_APPLY_URL } from "@/app/lib/customer/applyThanks";
 import { cibilBandLabel, employmentTypeLabel, insuranceTypeLabel } from "@/app/lib/leads/leadForm";
 import CrmDataTable, {
   CrmActionButton,
@@ -39,6 +40,14 @@ function categoryLabel(category: string): string {
     vehicle_loan: "Vehicle Loan",
   };
   return map[category] || category.replace(/_/g, " ");
+}
+
+function isCreditCardLead(lead: { category?: string | null }): boolean {
+  return String(lead.category ?? "").trim().toLowerCase() === "credit_card";
+}
+
+function openIdfcKyc(): void {
+  window.open(IDFC_FD_APPLY_URL, "_blank", "noopener,noreferrer");
 }
 
 function isKycPendingStatus(status: string): boolean {
@@ -180,6 +189,7 @@ export default function CustomerApplicationsTable({
   const kycPending = rows.filter((a) => isKycPendingStatus(a.status)).length;
   const underReview = rows.filter((a) => a.status === "in_process").length;
 
+  const showAmountType = rows.some((row) => !isCreditCardLead(row));
   const columns = useMemo<CrmColumn<CustomerLead>[]>(
     () => [
       {
@@ -202,29 +212,38 @@ export default function CustomerApplicationsTable({
         searchValue: (row) => categoryLabel(row.category),
         cell: (row) => categoryLabel(row.category),
       },
-      {
-        id: "amount",
-        header: "Amount / Type",
-        sortable: true,
-        sortValue: (row) => {
-          if (row.category === "insurance") {
-            return row.ins_type ? insuranceTypeLabel(row.ins_type) : "";
-          }
-          return row.required_amount ?? 0;
-        },
-        searchValue: (row) =>
-          row.category === "insurance"
-            ? row.ins_type
-              ? insuranceTypeLabel(row.ins_type)
-              : ""
-            : formatInr(row.required_amount),
-        cell: (row) =>
-          row.category === "insurance"
-            ? row.ins_type
-              ? insuranceTypeLabel(row.ins_type)
-              : "—"
-            : formatInr(row.required_amount),
-      },
+      ...(showAmountType
+        ? [
+            {
+              id: "amount",
+              header: "Amount / Type",
+              sortable: true,
+              sortValue: (row) => {
+                if (isCreditCardLead(row)) return "";
+                if (row.category === "insurance") {
+                  return row.ins_type ? insuranceTypeLabel(row.ins_type) : "";
+                }
+                return row.required_amount ?? 0;
+              },
+              searchValue: (row) =>
+                isCreditCardLead(row)
+                  ? ""
+                  : row.category === "insurance"
+                    ? row.ins_type
+                      ? insuranceTypeLabel(row.ins_type)
+                      : ""
+                    : formatInr(row.required_amount),
+              cell: (row) =>
+                isCreditCardLead(row)
+                  ? "—"
+                  : row.category === "insurance"
+                    ? row.ins_type
+                      ? insuranceTypeLabel(row.ins_type)
+                      : "—"
+                    : formatInr(row.required_amount),
+            } satisfies CrmColumn<CustomerLead>,
+          ]
+        : []),
       {
         id: "created_at",
         header: "Submitted",
@@ -253,16 +272,27 @@ export default function CustomerApplicationsTable({
         header: "Action",
         searchable: false,
         cell: (row) => (
-          <CrmActionButton label="View" variant="view" onClick={() => setViewLead(row)}>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </CrmActionButton>
+          <div className="flex flex-wrap items-center gap-2">
+            <CrmActionButton label="View" variant="view" onClick={() => setViewLead(row)}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </CrmActionButton>
+            {isCreditCardLead(row) ? (
+              <button
+                type="button"
+                onClick={openIdfcKyc}
+                className="inline-flex h-8 items-center justify-center whitespace-nowrap rounded-lg border border-primary/20 bg-primary/10 px-2.5 text-xs font-semibold text-primary transition hover:border-primary/40 hover:bg-primary/15"
+              >
+                Complete KYC
+              </button>
+            ) : null}
+          </div>
         ),
       },
     ],
-    [],
+    [showAmountType],
   );
 
   return (
@@ -349,6 +379,7 @@ export default function CustomerApplicationsTable({
                   <span className="text-gray-500">Product</span>
                   <span className="text-right font-medium">{categoryLabel(viewLead.category)}</span>
                 </div>
+                {isCreditCardLead(viewLead) ? null : (
                 <div className="flex justify-between gap-4 border-b border-gray-100 pb-2">
                   <span className="text-gray-500">
                     {viewLead.category === "insurance" ? "Insurance type" : "Requested amount"}
@@ -361,6 +392,7 @@ export default function CustomerApplicationsTable({
                       : formatInr(viewLead.required_amount)}
                   </span>
                 </div>
+                )}
                 {String(viewLead.category ?? "").endsWith("_loan") ? (
                   <>
                     <div className="flex justify-between gap-4 border-b border-gray-100 pb-2">
