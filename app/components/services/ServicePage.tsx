@@ -933,7 +933,7 @@ export default function ServicePage({
                           ) : null}
                         </div>
                       ) : null}
-                      <div className={["min-w-0", stackNamePan ? "sm:col-span-2" : ""].filter(Boolean).join(" ")}>
+                      <div className={["min-w-0", stackNamePan || fdCardLite ? "sm:col-span-2" : ""].filter(Boolean).join(" ")}>
                         <label htmlFor="service-fullname" className="block text-sm font-medium text-midnight_text dark:text-gray-300 mb-1.5">
                           Full Name <span className="text-red-500">*</span>
                         </label>
@@ -994,7 +994,7 @@ export default function ServicePage({
                           {emailError ? <p className="mt-1 text-xs text-red-600">{emailError}</p> : null}
                         </div>
                       ) : null}
-                      <div className="min-w-0">
+                      <div className={["min-w-0", fdCardLite ? "sm:col-span-2" : ""].filter(Boolean).join(" ")}>
                         <label className="mb-1.5 block text-sm font-medium text-midnight_text dark:text-gray-300">
                           Mobile Number <span className="text-red-500">*</span>
                         </label>
