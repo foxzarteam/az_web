@@ -894,7 +894,7 @@ export default function ServicePage({
                         </div>
                       ) : null}
                       {fdCardLite ? (
-                        <div className="grid grid-cols-2 items-start gap-3 sm:gap-4">
+                        <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:gap-4">
                           <div className="min-w-0">
                             <label
                               htmlFor="service-credit-card-kind"
