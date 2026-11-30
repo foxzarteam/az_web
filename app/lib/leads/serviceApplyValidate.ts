@@ -112,7 +112,16 @@ export function collectServiceApplyErrors(input: {
     }
   }
   if (input.showInsuranceType && !input.insType.trim()) errors.insType = "Please select insurance type";
-  if (input.selectedCategory === "credit_card" && !fdLite) {
+  if (fdLite) {
+    Object.assign(
+      errors,
+      validateCreditCardExtras({
+        creditCardKind: input.creditCardKind,
+        fdAmount: input.fdAmount,
+        cibilBand: "",
+      }),
+    );
+  } else if (input.selectedCategory === "credit_card") {
     const emailErr = validateLeadEmail(input.email);
     if (emailErr) errors.email = emailErr;
     Object.assign(

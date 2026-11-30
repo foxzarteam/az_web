@@ -543,7 +543,7 @@ export default function ServicePage({
       selectedCategory === "credit_card" && appliedCreditCardKind ? errors.creditCardKind ?? "" : "",
     );
     setFdAmountError(
-      selectedCategory === "credit_card" && appliedCreditCardKind === "fd" && fdAmount.trim()
+      selectedCategory === "credit_card" && appliedCreditCardKind === "fd"
         ? errors.fdAmount ?? ""
         : "",
     );
@@ -640,7 +640,10 @@ export default function ServicePage({
         ...(category === "insurance" ? { insType } : {}),
         ...(category === "credit_card" && (appliedCreditCardKind === "fd" || appliedCreditCardKind === "normal")
           ? fdCardLite
-            ? { creditCardKind: appliedCreditCardKind }
+            ? {
+                creditCardKind: appliedCreditCardKind,
+                fdAmount: Number(fdAmount.replace(/\D/g, "")),
+              }
             : {
                 email: email.trim(),
                 creditCardKind: appliedCreditCardKind,
@@ -888,6 +891,64 @@ export default function ServicePage({
                             required
                             error={loanAmountError}
                           />
+                        </div>
+                      ) : null}
+                      {fdCardLite ? (
+                        <div className="grid grid-cols-2 items-start gap-3 sm:gap-4">
+                          <div className="min-w-0">
+                            <label
+                              htmlFor="service-credit-card-kind"
+                              className="mb-1.5 block text-sm font-medium text-midnight_text dark:text-gray-300"
+                            >
+                              Card type <span className="text-red-500">*</span>
+                            </label>
+                            <VehicleCategorySelect
+                              id="service-credit-card-kind"
+                              value={CREDIT_CARD_KIND_LOCKED || "fd"}
+                              disabled
+                              onChange={() => undefined}
+                              options={CREDIT_CARD_KIND_OPTIONS.filter((option) => option.value === "fd")}
+                              className={inputClass}
+                              placeholder="Select card type"
+                              requiredMessage="Select Fixed Deposit Credit Card or Normal Credit Card"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <label
+                              htmlFor="service-fd-amount"
+                              className="mb-1.5 block text-sm font-medium text-midnight_text dark:text-gray-300"
+                            >
+                              Fixed deposit amount <span className="text-red-500">*</span>
+                            </label>
+                            <div className="relative flex min-h-10 items-center overflow-hidden rounded-xl border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-primary/70 dark:border-dark_border dark:bg-darkmode/80">
+                              <span
+                                className="theme-gradient-text pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base font-bold leading-none"
+                                aria-hidden
+                              >
+                                ₹
+                              </span>
+                              <input
+                                id="service-fd-amount"
+                                type="text"
+                                inputMode="numeric"
+                                value={fdAmount}
+                                onChange={(e) => {
+                                  setFdAmount(e.target.value.replace(/\D/g, "").slice(0, 10));
+                                  setFdAmountError("");
+                                }}
+                                onBlur={() => {
+                                  const amount = Number(fdAmount.replace(/\D/g, ""));
+                                  if (fdAmount.trim() && (!Number.isFinite(amount) || amount < 5000)) {
+                                    setFdAmountError("FD amount must be at least ₹5,000");
+                                  }
+                                }}
+                                placeholder="Minimum 5000"
+                                className="min-h-10 min-w-0 flex-1 bg-transparent py-2 pl-9 pr-3 text-base text-midnight_text placeholder:text-gray-400 focus:outline-none dark:text-white"
+                                required
+                              />
+                            </div>
+                            {fdAmountError ? <p className="mt-1 text-xs text-red-600">{fdAmountError}</p> : null}
+                          </div>
                         </div>
                       ) : null}
                       {vehicleLoan ? (
