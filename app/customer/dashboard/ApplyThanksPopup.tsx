@@ -109,7 +109,13 @@ export default function ApplyThanksPopup() {
                 Basic details fill karke FD amount select karein. FD create hone ke baad Credit Card issue ho
                 jayega. 💳
               </p>
-              <p className="mt-3 text-gray">Kisi step par dikkat ho to screenshot bhej dena. 👍</p>
+              <p className="mt-3 text-gray">
+                Kisi step par dikkat ho to Whatsapp No :{" "}
+                <a href="https://wa.me/919351175469" className="font-semibold text-primary underline underline-offset-2">
+                  9351175469
+                </a>{" "}
+                pe screenshot bhej dena. 👍
+              </p>
             </div>
           ) : (
             <>
