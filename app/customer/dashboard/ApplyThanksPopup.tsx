@@ -21,7 +21,6 @@ export default function ApplyThanksPopup() {
   const [payload, setPayload] = useState<ApplyThanksPayload | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(10);
   const opened = useRef(false);
-  const idfcLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setPayload(takeApplyThanks()), 0);
@@ -42,15 +41,17 @@ export default function ApplyThanksPopup() {
     const started = Date.now();
     setSecondsLeft(10);
     const tick = window.setInterval(() => {
-      const left = Math.max(0, Math.ceil((IDFC_REDIRECT_MS - (Date.now() - started)) / 1000));
-      setSecondsLeft(left);
-      if (left > 0) return;
-      window.clearInterval(tick);
+      setSecondsLeft(Math.max(0, Math.ceil((IDFC_REDIRECT_MS - (Date.now() - started)) / 1000)));
+    }, 250);
+    const openTimer = window.setTimeout(() => {
       if (opened.current) return;
       opened.current = true;
-      if (!openIdfcApply()) idfcLinkRef.current?.click();
-    }, 250);
-    return () => window.clearInterval(tick);
+      openIdfcApply();
+    }, IDFC_REDIRECT_MS);
+    return () => {
+      window.clearInterval(tick);
+      window.clearTimeout(openTimer);
+    };
   }, [payload]);
 
   useBodyScrollLock(Boolean(payload));
@@ -143,24 +144,11 @@ export default function ApplyThanksPopup() {
             {idfc ? "Apply now" : "Got it"}
           </button>
           {idfc ? (
-            <>
-              <a
-                ref={idfcLinkRef}
-                href={IDFC_FD_APPLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sr-only"
-                tabIndex={-1}
-                aria-hidden
-              >
-                IDFC apply
-              </a>
-              <p className="mt-3 text-center text-[11px] leading-snug text-gray-400">
-                {secondsLeft > 0
-                  ? `Opening IDFC in a new tab in ${secondsLeft} sec`
-                  : "IDFC page has opened in a new tab"}
-              </p>
-            </>
+            <p className="mt-3 text-center text-[11px] leading-snug text-gray-400">
+              {secondsLeft > 0
+                ? `Opening IDFC in a new tab in ${secondsLeft} sec`
+                : "IDFC page has opened in a new tab"}
+            </p>
           ) : null}
         </div>
       </div>
