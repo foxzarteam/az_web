@@ -19,15 +19,15 @@ function scrollToApplyForm() {
 
 export default function VehicleNeedSection({ lockCategory }: { lockCategory?: string }) {
   const router = useRouter();
-  const [selected, setSelected] = useState(() => lockCategory || getVehicleCategoryPick());
+  const [picked, setPicked] = useState(getVehicleCategoryPick);
+  const selected = lockCategory || picked;
 
   useEffect(() => {
     if (lockCategory) {
-      setSelected(lockCategory);
       setVehicleCategoryPick(lockCategory);
       return;
     }
-    return subscribeVehicleCategoryPick(setSelected);
+    return subscribeVehicleCategoryPick(setPicked);
   }, [lockCategory]);
 
   return (

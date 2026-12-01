@@ -29,13 +29,10 @@ export default function VehicleCategorySelect({
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const selected = options.find((option) => option.value === value);
+  const menuOpen = open && !disabled;
 
   useEffect(() => {
-    if (disabled) setOpen(false);
-  }, [disabled]);
-
-  useEffect(() => {
-    if (!open) return;
+    if (!menuOpen) return;
     const close = (event: MouseEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
@@ -48,15 +45,15 @@ export default function VehicleCategorySelect({
       document.removeEventListener("mousedown", close);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [menuOpen]);
 
   return (
-    <div ref={rootRef} className={`relative ${open ? "z-50" : ""}`}>
+    <div ref={rootRef} className={`relative ${menuOpen ? "z-50" : ""}`}>
       <button
         id={id}
         type="button"
         aria-haspopup="listbox"
-        aria-expanded={open}
+        aria-expanded={menuOpen}
         aria-controls={listId}
         aria-disabled={disabled}
         disabled={disabled}
@@ -100,7 +97,7 @@ export default function VehicleCategorySelect({
         }}
         className="pointer-events-none absolute inset-x-0 bottom-0 h-10 opacity-0"
       />
-      {open && !disabled ? (
+      {menuOpen ? (
         <ul
           id={listId}
           role="listbox"

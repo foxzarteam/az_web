@@ -70,6 +70,12 @@ import {
 import { formatRupee } from "@/app/lib/format";
 import { sanitizeMobileInput } from "@/app/lib/validation";
 import { stashApplyThanks } from "@/app/lib/customer/applyThanks";
+import {
+  SERVICE_INPUT_CLASS,
+  SERVICE_MOBILE_INPUT_CLASS,
+  SERVICE_MOBILE_SHELL_CLASS,
+  slugFromPathname,
+} from "@/app/components/services/servicePageChrome";
 
 type ServicePageProps = {
   title: string;
@@ -96,19 +102,9 @@ type ServicePageProps = {
   formHeading?: ReactNode;
 };
 
-function slugFromPathname(pathname: string): string {
-  const m = pathname.match(/\/products\/([^/]+)/);
-  return m?.[1]?.trim() ?? "";
-}
-
-const inputClass =
-  "w-full min-h-10 shrink-0 px-3.5 py-2 rounded-xl border border-gray-300 dark:border-dark_border bg-white dark:bg-darkmode/80 text-base text-midnight_text dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/70";
-
-const mobileShellClass =
-  "flex min-h-10 shrink-0 items-center overflow-hidden rounded-xl border border-gray-300 bg-white dark:border-dark_border dark:bg-darkmode/80";
-
-const mobileInputClass =
-  "min-h-10 min-w-0 flex-1 bg-transparent px-3 py-2 text-base text-midnight_text dark:text-white placeholder:text-gray-400 focus:outline-none";
+const inputClass = SERVICE_INPUT_CLASS;
+const mobileShellClass = SERVICE_MOBILE_SHELL_CLASS;
+const mobileInputClass = SERVICE_MOBILE_INPUT_CLASS;
 
 export default function ServicePage({
   title,

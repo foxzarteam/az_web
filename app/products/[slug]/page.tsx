@@ -14,7 +14,7 @@ import {
   pageSeoGlue,
 } from "@/app/lib/seo";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 const DEDICATED_SLUGS = new Set(["personal-loan", "insurance", "credit-card", "loans", "vehicle"]);
 

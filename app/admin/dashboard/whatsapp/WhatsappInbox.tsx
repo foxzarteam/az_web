@@ -210,24 +210,11 @@ export default function WhatsappInbox({
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      void (async () => {
-        try {
-          await loadList(pageRef.current, searchRef.current);
-        } catch {
-          /* keep current list */
-        }
-        const open = openIdRef.current;
-        if (!open) return;
-        try {
-          const chatRes = await fetch(`/api/admin/whatsapp/enquiries/${encodeURIComponent(open)}`);
-          const chatData = (await chatRes.json().catch(() => ({}))) as { data?: WhatsappEnquiryDetail };
-          if (openIdRef.current === open && chatRes.ok && chatData.data) setDetail(chatData.data);
-        } catch {
-          /* keep current chat */
-        }
-      })();
-    }, 8_000);
+      if (document.visibilityState !== "visible") return;
+      void loadList(pageRef.current, searchRef.current).catch(() => undefined);
+    }, 20_000);
     const chatTimer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
       const open = openIdRef.current;
       if (!open) return;
       void fetch(`/api/admin/whatsapp/enquiries/${encodeURIComponent(open)}`)
@@ -237,7 +224,7 @@ export default function WhatsappInbox({
           if (openIdRef.current === open && chatRes.ok && data.data) setDetail(data.data);
         })
         .catch(() => undefined);
-    }, 1_000);
+    }, 6_000);
     return () => {
       window.clearInterval(timer);
       window.clearInterval(chatTimer);

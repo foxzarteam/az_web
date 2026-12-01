@@ -95,6 +95,8 @@ function BubbleMedia({ enquiryId, message }: { enquiryId: string; message: Whats
   if (src && isImage(message)) {
     return (
       <a href={src} target="_blank" rel="noreferrer" className="mb-1 block">
+        {/* Dynamic WhatsApp blob URL — not a static public asset. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={message.filename || "Photo"} className="max-h-72 max-w-full rounded-md object-contain" />
       </a>
     );

@@ -86,9 +86,9 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * All paths except Next internals / static hashes.
+     * Skip Next internals, static files, and /api (BFF polls must not pay middleware CPU).
      * Still redirects page + sitemap + robots under www.
      */
-    "/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
+    "/((?!_next/static|_next/image|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
   ],
 };

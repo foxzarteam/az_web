@@ -294,7 +294,7 @@ export default function UsersTable({
     }
   }
 
-  async function handleKycChange(row: AdminUserRow, kycStatus: AdminKycStatus) {
+  const handleKycChange = useCallback(async (row: AdminUserRow, kycStatus: AdminKycStatus) => {
     const id = String(row.id ?? "").trim();
     if (!id || adminKycStatus(row.kyc_status) === kycStatus) return;
 
@@ -322,7 +322,7 @@ export default function UsersTable({
     } finally {
       setUpdatingKycId(null);
     }
-  }
+  }, [router]);
 
   function openEdit(user: AdminUserRow) {
     setEditUser(user);
@@ -489,7 +489,7 @@ export default function UsersTable({
         ),
       },
     ],
-    [canDelete, updatingKycId],
+    [canDelete, updatingKycId, handleKycChange],
   );
 
   if (!hydrated) {

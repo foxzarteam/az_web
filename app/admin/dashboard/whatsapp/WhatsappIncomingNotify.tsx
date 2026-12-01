@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { WhatsappEnquiryRow } from "@/app/lib/admin/fetchWhatsapp";
 import { getOpenWhatsappChat, requestOpenWhatsappChat } from "./whatsappNotifyBus";
@@ -19,7 +19,8 @@ type Toast = {
   preview: string;
 };
 
-const POLL_MS = 4_000;
+/** Admin toast poll. Hidden tabs skip work so Vercel Fluid CPU is not billed idle. */
+const POLL_MS = 15_000;
 const TOAST_MS = 8_000;
 
 function tenDigitMobile(raw: string): string {
@@ -47,18 +48,20 @@ export default function WhatsappIncomingNotify() {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const seen = useRef<Map<string, Snapshot> | null>(null);
   const pathnameRef = useRef(pathname);
-  pathnameRef.current = pathname;
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
 
-  function openChat(toast: Pick<Toast, "id" | "phone" | "name">) {
+  const openChat = useCallback((toast: Pick<Toast, "id" | "phone" | "name">) => {
     const ten = tenDigitMobile(toast.phone);
     requestOpenWhatsappChat({ id: toast.id, phone: ten || toast.phone, name: toast.name });
     const qs = new URLSearchParams();
     if (ten) qs.set("phone", ten);
     if (toast.name) qs.set("name", toast.name);
     router.push(qs.size ? `/admin/dashboard/whatsapp?${qs.toString()}` : "/admin/dashboard/whatsapp");
-  }
+  }, [router]);
 
-  function pushToast(row: WhatsappEnquiryRow) {
+  const pushToast = useCallback((row: WhatsappEnquiryRow) => {
     const viewingThisChat =
       document.visibilityState === "visible" &&
       getOpenWhatsappChat() === row.id &&
@@ -93,7 +96,7 @@ export default function WhatsappIncomingNotify() {
     } catch {
       /* ignore blocked notifications */
     }
-  }
+  }, [openChat]);
 
   useEffect(() => {
     askDesktopPermission();
@@ -143,13 +146,19 @@ export default function WhatsappIncomingNotify() {
       }
     }
 
-    void poll();
-    const timer = window.setInterval(() => void poll(), POLL_MS);
+    function tick() {
+      if (document.visibilityState !== "visible") return;
+      void poll();
+    }
+    tick();
+    const timer = window.setInterval(tick, POLL_MS);
+    document.addEventListener("visibilitychange", tick);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", tick);
     };
-  }, []);
+  }, [pushToast]);
 
   if (toasts.length === 0) return null;
 

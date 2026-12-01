@@ -157,7 +157,7 @@ export default function LeadsTable({
     setViewPanFull(null);
   }
 
-  async function changeStatus(row: AdminLeadRow, status: string) {
+  const changeStatus = useCallback(async (row: AdminLeadRow, status: string) => {
     const id = String(row.id ?? "");
     if (!id || statusSavingId) return;
     const previous = row.status;
@@ -187,7 +187,7 @@ export default function LeadsTable({
     } finally {
       setStatusSavingId(null);
     }
-  }
+  }, [statusSavingId]);
 
   async function revealPan(leadId: string): Promise<string | null> {
     setRevealingPan(true);
@@ -477,7 +477,7 @@ export default function LeadsTable({
           setError(null);
         },
       }),
-    [readOnly, canDelete, canApprove, statusSavingId, router],
+    [readOnly, canDelete, canApprove, statusSavingId, router, changeStatus],
   );
 
   return (

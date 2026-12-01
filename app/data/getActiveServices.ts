@@ -7,7 +7,7 @@ import { catalogFetchError, servicesResultFromHttp } from "@/app/lib/services/se
 import type { FetchActiveServicesResult, ServiceSliderCard } from "@/app/lib/services/types";
 
 /** Reuse a good catalog across page loads so every route does not wait on the API. */
-const CATALOG_TTL_MS = 60_000;
+const CATALOG_TTL_MS = 300_000;
 
 let okCache: { at: number; value: FetchActiveServicesResult } | null = null;
 let inflight: Promise<FetchActiveServicesResult> | null = null;
@@ -30,7 +30,7 @@ async function fetchCatalog(url: string): Promise<FetchActiveServicesResult> {
   try {
     const res = await fetch(url, {
       headers: { Accept: "application/json" },
-      next: { revalidate: 60 },
+      next: { revalidate: 300 },
       signal: AbortSignal.timeout(timeoutFor(url)),
     });
     return servicesResultFromHttp(res.ok, await res.text());
@@ -52,7 +52,7 @@ async function loadCatalog(): Promise<FetchActiveServicesResult> {
   return first.status === "ok" ? first : catalogFetchError();
 }
 
-/** One fetch per request, then reused for a minute. Local API down still falls back to the public catalog. */
+/** One fetch per request, then reused for five minutes. Local API down still falls back to the public catalog. */
 export const getActiveCatalog = cache(async (): Promise<FetchActiveServicesResult> => {
   if (okCache && Date.now() - okCache.at < CATALOG_TTL_MS) return okCache.value;
   if (!inflight) {
