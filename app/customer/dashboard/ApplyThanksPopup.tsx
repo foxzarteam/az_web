@@ -21,6 +21,7 @@ export default function ApplyThanksPopup() {
   const [payload, setPayload] = useState<ApplyThanksPayload | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(10);
   const opened = useRef(false);
+  const idfcLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setPayload(takeApplyThanks()), 0);
@@ -47,7 +48,7 @@ export default function ApplyThanksPopup() {
       window.clearInterval(tick);
       if (opened.current) return;
       opened.current = true;
-      openIdfcApply();
+      if (!openIdfcApply()) idfcLinkRef.current?.click();
     }, 250);
     return () => window.clearInterval(tick);
   }, [payload]);
@@ -142,11 +143,24 @@ export default function ApplyThanksPopup() {
             {idfc ? "Apply now" : "Got it"}
           </button>
           {idfc ? (
-            <p className="mt-3 text-center text-[11px] leading-snug text-gray-400">
-              {secondsLeft > 0
-                ? `IDFC page ${secondsLeft} sec baad nayi tab mein khulega`
-                : "IDFC page nayi tab mein khul chuka hai"}
-            </p>
+            <>
+              <a
+                ref={idfcLinkRef}
+                href={IDFC_FD_APPLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sr-only"
+                tabIndex={-1}
+                aria-hidden
+              >
+                IDFC apply
+              </a>
+              <p className="mt-3 text-center text-[11px] leading-snug text-gray-400">
+                {secondsLeft > 0
+                  ? `Opening IDFC in a new tab in ${secondsLeft} sec`
+                  : "IDFC page has opened in a new tab"}
+              </p>
+            </>
           ) : null}
         </div>
       </div>

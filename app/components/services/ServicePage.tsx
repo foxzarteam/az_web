@@ -69,7 +69,7 @@ import {
 } from "@/app/lib/leads/usedCarEligibilityPick";
 import { formatRupee } from "@/app/lib/format";
 import { sanitizeMobileInput } from "@/app/lib/validation";
-import { primeIdfcApplyTab, stashApplyThanks } from "@/app/lib/customer/applyThanks";
+import { stashApplyThanks } from "@/app/lib/customer/applyThanks";
 import {
   SERVICE_INPUT_CLASS,
   SERVICE_MOBILE_INPUT_CLASS,
@@ -580,7 +580,6 @@ export default function ServicePage({
     }
     setFormError("");
     setIsSubmittingForm(true);
-    const idfcTab = fdCardLite ? primeIdfcApplyTab() : null;
 
     try {
       const category = mapServiceToCategory(service);
@@ -657,7 +656,6 @@ export default function ServicePage({
       };
       const res = await applyLead(payload);
       if (!res.success) {
-        idfcTab?.close();
         if (res.code === "LOAN_NOT_ELIGIBLE") {
           setIneligibleMessage(res.message || "Sorry, you are not eligible for this loan.");
         } else if (isExistingApplicationError(res)) {
@@ -671,7 +669,6 @@ export default function ServicePage({
       }
       const savedId = leadIdFromResponse(res.data);
       if (!savedId) {
-        idfcTab?.close();
         setFormError("Could not submit application.");
         return;
       }
@@ -683,13 +680,11 @@ export default function ServicePage({
       });
       const login = await customerLogin(digits);
       if (!login.ok) {
-        idfcTab?.close();
         setFormError(login.message || "Application saved. Open Check Status to continue.");
         return;
       }
       router.replace("/customer/dashboard");
     } catch {
-      idfcTab?.close();
       setFormError("Network error. Please try again.");
     } finally {
       setIsSubmittingForm(false);
