@@ -15,6 +15,29 @@ const KEY = "az_apply_thanks";
 export const IDFC_FD_APPLY_URL =
   "https://my.idfcfirst.bank.in/apply/cc?utm_source=partner&utm_medium=Squarefin&utm_campaign=Squarefin_AZI";
 
+/** Named tab opened during the apply click so the 10s redirect is not treated as a popup. */
+const IDFC_FD_TAB = "az_idfc_fd_apply";
+
+export function primeIdfcApplyTab(): Window | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.open("about:blank", IDFC_FD_TAB);
+  } catch {
+    return null;
+  }
+}
+
+export function openIdfcApply(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const tab = window.open(IDFC_FD_APPLY_URL, IDFC_FD_TAB);
+    tab?.focus();
+    return Boolean(tab);
+  } catch {
+    return false;
+  }
+}
+
 export type ApplyThanksPayload = {
   name: string;
   product: string;

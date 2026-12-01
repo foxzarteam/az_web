@@ -6,6 +6,7 @@ import { useBodyScrollLock } from "@/app/lib/useBodyScrollLock";
 import {
   applyThanksCopy,
   IDFC_FD_APPLY_URL,
+  openIdfcApply,
   takeApplyThanks,
   type ApplyThanksPayload,
 } from "@/app/lib/customer/applyThanks";
@@ -14,12 +15,11 @@ function firstName(name: string): string {
   return name.trim().split(/\s+/)[0] || "Ji";
 }
 
-function openIdfcApply(): void {
-  window.open(IDFC_FD_APPLY_URL, "_blank", "noopener,noreferrer");
-}
+const IDFC_REDIRECT_MS = 10_000;
 
 export default function ApplyThanksPopup() {
   const [payload, setPayload] = useState<ApplyThanksPayload | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState(10);
   const opened = useRef(false);
 
   useEffect(() => {
@@ -38,12 +38,18 @@ export default function ApplyThanksPopup() {
 
   useEffect(() => {
     if (payload?.variant !== "idfc_fd") return;
-    const timer = window.setTimeout(() => {
+    const started = Date.now();
+    setSecondsLeft(10);
+    const tick = window.setInterval(() => {
+      const left = Math.max(0, Math.ceil((IDFC_REDIRECT_MS - (Date.now() - started)) / 1000));
+      setSecondsLeft(left);
+      if (left > 0) return;
+      window.clearInterval(tick);
       if (opened.current) return;
       opened.current = true;
       openIdfcApply();
-    }, 10000);
-    return () => window.clearTimeout(timer);
+    }, 250);
+    return () => window.clearInterval(tick);
   }, [payload]);
 
   useBodyScrollLock(Boolean(payload));
@@ -135,6 +141,13 @@ export default function ApplyThanksPopup() {
           >
             {idfc ? "Apply now" : "Got it"}
           </button>
+          {idfc ? (
+            <p className="mt-3 text-center text-[11px] leading-snug text-gray-400">
+              {secondsLeft > 0
+                ? `IDFC page ${secondsLeft} sec baad nayi tab mein khulega`
+                : "IDFC page nayi tab mein khul chuka hai"}
+            </p>
+          ) : null}
         </div>
       </div>
     </div>,
