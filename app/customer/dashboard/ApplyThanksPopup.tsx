@@ -107,10 +107,6 @@ export default function ApplyThanksPopup() {
                 Congratulation Aap IDFC FD Credit Card ke liye eligible ho. ✅
               </p>
               <p className="mt-3 text-center">Apply karne ke liye Apply now par click karein 👇</p>
-              <p className="mt-4 text-gray">
-                Basic details fill karke FD amount select karein. FD create hone ke baad Credit Card issue ho
-                jayega. 💳
-              </p>
             </div>
           ) : (
             <>
@@ -132,9 +128,9 @@ export default function ApplyThanksPopup() {
           </button>
           {idfc ? (
             <p className="mt-3 text-center text-[11px] leading-snug text-gray-400">
-              {secondsLeft > 0
-                ? `Opening IDFC in a new tab in ${secondsLeft} sec`
-                : "IDFC page has opened in a new tab"}
+                {secondsLeft > 0
+                  ? `Opening IDFC in ${secondsLeft} sec`
+                  : "Opening IDFC…"}
             </p>
           ) : null}
         </div>
