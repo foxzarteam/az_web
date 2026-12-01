@@ -5,7 +5,6 @@ import { createPortal } from "react-dom";
 import { useBodyScrollLock } from "@/app/lib/useBodyScrollLock";
 import {
   applyThanksCopy,
-  IDFC_FD_APPLY_URL,
   openIdfcApply,
   takeApplyThanks,
   type ApplyThanksPayload,
@@ -107,22 +106,10 @@ export default function ApplyThanksPopup() {
               <p className="mt-3 text-center font-semibold">
                 Congratulation Aap IDFC FD Credit Card ke liye eligible ho. ✅
               </p>
-              <p className="mt-3 text-center">Apply karne ke liye link par click karein 👇</p>
-              <p className="mt-2 break-all text-center">
-                <button type="button" onClick={goBank} className="font-medium text-primary underline underline-offset-2">
-                  {IDFC_FD_APPLY_URL}
-                </button>
-              </p>
+              <p className="mt-3 text-center">Apply karne ke liye Apply now par click karein 👇</p>
               <p className="mt-4 text-gray">
                 Basic details fill karke FD amount select karein. FD create hone ke baad Credit Card issue ho
                 jayega. 💳
-              </p>
-              <p className="mt-3 text-gray">
-                Kisi step par dikkat ho to Whatsapp No :{" "}
-                <a href="https://wa.me/919351175469" className="font-semibold text-primary underline underline-offset-2">
-                  9351175469
-                </a>{" "}
-                pe screenshot bhej dena. 👍
               </p>
             </div>
           ) : (
