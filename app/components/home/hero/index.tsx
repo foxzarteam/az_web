@@ -30,15 +30,22 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 xl:gap-14 lg:items-center min-h-0">
           <div className="hero-copy order-1 flex w-full min-w-0 flex-col items-start justify-center">
             <h1 className="hero-headline font-bold text-midnight_text dark:text-white">
-              <span className="block whitespace-nowrap">Everything You Need in</span>
-              <span className="flex flex-nowrap items-baseline gap-x-[0.35em] whitespace-nowrap">
-                <span>One Place</span>
-                <span className="inline-grid h-[1.15em] overflow-hidden align-baseline leading-[1.12]" aria-live="polite">
-                  <span className="invisible col-start-1 row-start-1 select-none" aria-hidden>
-                    Business Loan
-                  </span>
-                  <span key={needIndex} className="hero-need-in theme-gradient-text col-start-1 row-start-1">
-                    {ROTATING_NEEDS[needIndex]}
+              <span className="mb-3 block text-base font-semibold tracking-wide text-primary sm:text-lg md:text-xl">
+                Apni Zaroorat
+              </span>
+              <span className="sr-only">
+                Apply online for personal loan, home loan, vehicle loan, business loan, credit card and insurance in
+                India.
+              </span>
+              <span aria-hidden="true">
+                <span className="block whitespace-nowrap">Everything You Need in</span>
+                <span className="flex flex-nowrap items-baseline gap-x-[0.35em] whitespace-nowrap">
+                  <span>One Place</span>
+                  <span className="inline-grid h-[1.15em] overflow-hidden align-baseline leading-[1.12]">
+                    <span className="invisible col-start-1 row-start-1 select-none">Business Loan</span>
+                    <span key={needIndex} className="hero-need-in theme-gradient-text col-start-1 row-start-1">
+                      {ROTATING_NEEDS[needIndex]}
+                    </span>
                   </span>
                 </span>
               </span>
@@ -84,7 +91,7 @@ export default function Hero() {
             <div className="relative w-full max-w-[390px] sm:max-w-[430px] md:max-w-[490px] lg:max-w-[560px] xl:max-w-[620px] 2xl:max-w-[670px] mx-auto lg:mx-0 lg:ml-auto">
               <Image
                 src={DEFAULT_IMAGES.HERO}
-                alt="Personal loan for your every need - quick approval and minimal documents"
+                alt="Apni Zaroorat — apply for personal loan and insurance online in India"
                 width={1324}
                 height={1188}
                 className="w-full h-auto object-contain object-bottom block"

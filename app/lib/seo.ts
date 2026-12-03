@@ -10,7 +10,7 @@ export { INDEXABLE_ROUTES, SITE_TREE, SITELINK_PAGES } from "@/app/lib/seo-site-
  * Bump this date (YYYY-MM-DD) whenever public titles/meta/content ship.
  * Sitemap lastmod uses it so crawlers re-prioritize after deploy.
  */
-export const SEO_CONTENT_VERSION = "2026-11-26";
+export const SEO_CONTENT_VERSION = "2026-12-03";
 
 /** Official social profiles — wired to Organization sameAs + footer + AEO/GEO docs. */
 export const SOCIAL_PROFILES = [
@@ -23,12 +23,12 @@ export const SOCIAL_PROFILES = [
 export const SOCIAL_SAME_AS = SOCIAL_PROFILES.map((p) => p.url);
 
 export const SITE_NAME = "Apni Zaroorat";
-export const SITE_TAGLINE = "Apply for Personal Loans & Insurance Online";
+export const SITE_TAGLINE = "Apply for Personal Loans, Insurance & Credit Card Online";
 export const SITE_DEFAULT_DESCRIPTION =
-  "Apni Zaroorat offers A to Z finance solutions in India. Apply online for personal loans & insurance with minimal documentation, fast approval, and secure processing.";
+  "Apni Zaroorat is an A to Z finance platform in India. Apply online for personal loan, home loan, vehicle loan, business loan, FD credit card and insurance — Jaipur-based, quick process, minimal documents.";
 export const DEFAULT_OG_IMAGE = "/images/og-default.jpg";
 export const DEFAULT_OG_IMAGE_ALT =
-  "Apni Zaroorat — A to Z finance solutions for personal loans and insurance";
+  "Apni Zaroorat — apply for personal loans, insurance and credit cards online in India";
 export const SEO_INDEXING_ENABLED = true;
 
 /** Trailing-slash path for sitemap / canonical (matches next.config trailingSlash). */
@@ -278,6 +278,7 @@ export function websiteJsonLd() {
     alternateName: [
       SITE_TAGLINE,
       "apnizaroorat.com",
+      "ApniZaroorat",
       "A to Z finance",
       "A to Z finance solutions",
     ],

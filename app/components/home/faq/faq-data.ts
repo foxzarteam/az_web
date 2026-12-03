@@ -6,6 +6,12 @@ export type FaqItem = {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
+    id: "what-is-apni-zaroorat",
+    question: "What is Apni Zaroorat?",
+    answer:
+      "Apni Zaroorat (apnizaroorat.com) is an A to Z finance platform in India. You can apply online for a personal loan, home loan, vehicle loan, business loan, FD credit card, and insurance with a short form, eligibility check, and EMI calculator — from a Jaipur-based team.",
+  },
+  {
     id: "what-is-personal-loan",
     question: "What is a Personal Loan?",
     answer:

@@ -14,9 +14,9 @@ import { FAQ_ITEMS } from "./components/home/faq/faq-data";
 
 const Calculator = dynamic(() => import("./components/home/calculator"));
 
-const PAGE_TITLE = "Apply for Loans & Insurance Online in India | Apni Zaroorat";
+const PAGE_TITLE = "Apni Zaroorat | Apply for Personal Loan, Insurance & Credit Card Online in India";
 const PAGE_DESC =
-  "Find personal, home, vehicle and business loan options, along with insurance solutions, on Apni Zaroorat. Check eligibility and find suitable financial products for your needs.";
+  "Apni Zaroorat (apnizaroorat.com) — apply online in India for personal loan, home loan, vehicle loan, business loan, FD credit card and insurance. Check eligibility, calculate EMI, and submit a short form from Jaipur-based A to Z finance.";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
@@ -24,6 +24,21 @@ export const metadata: Metadata = {
     description: PAGE_DESC,
     path: "/",
     absoluteTitle: true,
+    keywords: [
+      "Apni Zaroorat",
+      "apnizaroorat",
+      "apnizaroorat.com",
+      "personal loan online India",
+      "apply personal loan Jaipur",
+      "home loan online",
+      "vehicle loan online",
+      "used car loan",
+      "business loan online",
+      "FD credit card India",
+      "insurance online India",
+      "EMI calculator",
+      "loan eligibility check",
+    ],
   }),
 };
 
