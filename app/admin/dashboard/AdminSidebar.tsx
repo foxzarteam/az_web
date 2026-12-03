@@ -36,7 +36,7 @@ const adminNavItems: NavItem[] = [
     ),
   },
   {
-    label: "All Products",
+    label: "Product",
     path: "/dashboard/all-products",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -60,7 +60,7 @@ const adminNavItems: NavItem[] = [
     ),
   },
   {
-    label: "Products",
+    label: "Category",
     path: "/dashboard/products",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

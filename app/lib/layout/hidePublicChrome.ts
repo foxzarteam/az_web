@@ -1,7 +1,14 @@
 export function hidePublicChrome(pathname: string | null | undefined): boolean {
   if (!pathname) return false;
   const path = pathname.replace(/\/+$/, "") || "/";
-  // Login pages keep main site header/footer
-  if (path === "/admin/login" || path === "/partner/login") return false;
+  // Login + partner onboarding keep the public header, footer, and WhatsApp number
+  if (
+    path === "/admin/login" ||
+    path === "/partner/login" ||
+    path === "/partner/kyc" ||
+    path === "/partner/waiting"
+  ) {
+    return false;
+  }
   return path.startsWith("/admin") || path.startsWith("/partner") || path.startsWith("/customer");
 }

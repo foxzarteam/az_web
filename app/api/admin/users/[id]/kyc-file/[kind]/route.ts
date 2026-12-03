@@ -3,7 +3,7 @@ import { adminInternalHeaders } from "@/app/lib/admin/adminInternalKey";
 import { requireCrmAdminSession } from "@/app/lib/admin/requireAdminRole";
 import { nestApiBase } from "@/app/lib/server/nestBase";
 
-const KINDS = new Set(["aadhaarFront", "aadhaarBack", "panCard", "selfie"]);
+const KINDS = new Set(["aadhaar", "panCard", "selfie"]);
 
 export async function GET(
   _request: Request,

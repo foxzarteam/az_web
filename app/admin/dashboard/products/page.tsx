@@ -11,8 +11,8 @@ export default async function AdminServicesPage() {
     <main className="p-4 sm:p-5 lg:p-6">
       <p className="mb-1 text-sm text-gray dark:text-gray-400">
         {services.length === 0
-          ? "No products yet."
-          : `${services.length} product${services.length === 1 ? "" : "s"} found.`}
+          ? "No categories yet."
+          : `${services.length} categor${services.length === 1 ? "y" : "ies"} found.`}
       </p>
       <ServicesTable initialServices={services} canDelete={isAdminRole(session.role)} />
     </main>

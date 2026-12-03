@@ -4,11 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toPublicClientError } from "@/app/lib/publicClientError";
 
-type FileSlot = "aadhaarFront" | "aadhaarBack" | "panCard" | "selfie";
+type FileSlot = "panCard" | "selfie";
 
 const SLOTS: { id: FileSlot; label: string }[] = [
-  { id: "aadhaarFront", label: "Aadhaar — Front, JPG, PNG or PDF" },
-  { id: "aadhaarBack", label: "Aadhaar — Back, JPG, PNG or PDF" },
   { id: "panCard", label: "PAN Card, JPG, PNG or PDF" },
   { id: "selfie", label: "Selfie / photo, JPG or PNG" },
 ];
@@ -39,16 +37,26 @@ function FieldError({ message }: { message?: string }) {
 function FilePick({
   label,
   file,
+  files,
   accept,
   error,
+  multiple = false,
+  hint,
   onChange,
+  onFiles,
 }: {
   label: string;
-  file: File | null;
+  file?: File | null;
+  files?: File[];
   accept: string;
   error?: string;
-  onChange: (file: File | null) => void;
+  multiple?: boolean;
+  hint?: string;
+  onChange?: (file: File | null) => void;
+  onFiles?: (files: File[]) => void;
 }) {
+  const chosen = files ?? (file ? [file] : []);
+  const names = chosen.length ? chosen.map((item) => item.name).join(", ") : "Choose a clear, visible document";
   return (
     <div>
     <label className={`flex cursor-pointer items-center gap-3 rounded-xl border border-dashed bg-slate-50 px-4 py-3 text-sm text-slate-600 hover:border-blue-400 hover:bg-blue-50/40 ${error ? "border-rose-400" : "border-slate-300"}`}>
@@ -61,17 +69,21 @@ function FilePick({
       </span>
       <span className="min-w-0">
         <span className="block font-medium text-slate-800">{label}</span>
-        <span className="block truncate text-xs text-slate-500">
-          {file ? file.name : "Choose a clear, visible document"}
-        </span>
+        <span className="block truncate text-xs text-slate-500">{names}</span>
       </span>
       <input
         type="file"
         accept={accept}
+        multiple={multiple}
         className="sr-only"
-        onChange={(e) => onChange(e.target.files?.[0] ?? null)}
+        onChange={(e) => {
+          const picked = Array.from(e.target.files ?? []).slice(0, multiple ? 2 : 1);
+          if (multiple) onFiles?.(picked);
+          else onChange?.(picked[0] ?? null);
+        }}
       />
     </label>
+    {hint ? <p className="mt-1.5 text-xs font-bold text-green-600">{hint}</p> : null}
     <FieldError message={error} />
     </div>
   );
@@ -85,6 +97,7 @@ type FieldKey =
   | "accountNumber"
   | "ifsc"
   | FileSlot
+  | "aadhaar"
   | "files";
 
 type FieldErrors = Partial<Record<FieldKey, string>>;
@@ -97,9 +110,8 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
   const [accountHolder, setAccountHolder] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [ifsc, setIfsc] = useState("");
+  const [aadhaarFiles, setAadhaarFiles] = useState<File[]>([]);
   const [files, setFiles] = useState<Record<FileSlot, File | null>>({
-    aadhaarFront: null,
-    aadhaarBack: null,
     panCard: null,
     selfie: null,
   });
@@ -124,6 +136,11 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
     if (accountHolder.trim().length < 2) next.accountHolder = "Enter account holder name.";
     if (!/^\d{9,18}$/.test(accountNumber)) next.accountNumber = "Enter a valid account number.";
     if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc.toUpperCase())) next.ifsc = "Enter a valid IFSC.";
+    if (!aadhaarFiles.length) {
+      next.aadhaar = "Upload Aadhaar (front and back).";
+    } else if (aadhaarFiles.some((item) => item.size > 2 * 1024 * 1024)) {
+      next.aadhaar = "File must be 2 MB or smaller.";
+    }
     for (const slot of SLOTS) {
       if (!files[slot.id]) {
         next[slot.id] = `Upload ${slot.label.split(",")[0]}.`;
@@ -131,7 +148,9 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
         next[slot.id] = "File must be 2 MB or smaller.";
       }
     }
-    const totalBytes = SLOTS.reduce((sum, slot) => sum + (files[slot.id]?.size ?? 0), 0);
+    const totalBytes =
+      aadhaarFiles.reduce((sum, item) => sum + item.size, 0) +
+      SLOTS.reduce((sum, slot) => sum + (files[slot.id]?.size ?? 0), 0);
     if (totalBytes > 3.5 * 1024 * 1024) {
       next.files = "Total upload must be under 3.5 MB. Compress the images and try again.";
     }
@@ -147,9 +166,8 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
 
     setSaving(true);
     try {
-      const [aadhaarFront, aadhaarBack, panCard, selfie] = await Promise.all([
-        filePayload(files.aadhaarFront!),
-        filePayload(files.aadhaarBack!),
+      const [aadhaar, panCard, selfie] = await Promise.all([
+        filePayload(aadhaarFiles[0]!),
         filePayload(files.panCard!),
         filePayload(files.selfie!),
       ]);
@@ -163,8 +181,7 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
           accountHolder: accountHolder.trim(),
           accountNumber,
           ifsc: ifsc.toUpperCase(),
-          aadhaarFront,
-          aadhaarBack,
+          aadhaar,
           panCard,
           selfie,
         }),
@@ -231,25 +248,16 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
           </label>
           <FieldError message={errors.aadhaarNumber} />
           <p className="mt-1.5 text-xs text-slate-400">We store a masked version in admin review screens.</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4">
             <FilePick
-              label={SLOTS[0]!.label}
-              file={files.aadhaarFront}
-              error={errors.aadhaarFront}
+              label="Aadhaar, JPG, PNG or PDF"
+              files={aadhaarFiles.slice(0, 1)}
+              error={errors.aadhaar}
+              hint="Upload Aadhaar's front and back image"
               accept="image/jpeg,image/png,image/webp,application/pdf"
               onChange={(file) => {
-                setFiles((prev) => ({ ...prev, aadhaarFront: file }));
-                clearError("aadhaarFront");
-              }}
-            />
-            <FilePick
-              label={SLOTS[1]!.label}
-              file={files.aadhaarBack}
-              error={errors.aadhaarBack}
-              accept="image/jpeg,image/png,image/webp,application/pdf"
-              onChange={(file) => {
-                setFiles((prev) => ({ ...prev, aadhaarBack: file }));
-                clearError("aadhaarBack");
+                setAadhaarFiles(file ? [file] : []);
+                clearError("aadhaar");
               }}
             />
           </div>
@@ -281,7 +289,7 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
           <FieldError message={errors.pan} />
           <div className="mt-4">
             <FilePick
-              label={SLOTS[2]!.label}
+              label={SLOTS[0]!.label}
               file={files.panCard}
               error={errors.panCard}
               accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -368,7 +376,7 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
             </div>
           </div>
           <FilePick
-            label={SLOTS[3]!.label}
+            label={SLOTS[1]!.label}
             file={files.selfie}
             error={errors.selfie}
             accept="image/jpeg,image/png,image/webp"

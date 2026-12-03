@@ -11,7 +11,7 @@ export default async function PartnerKycPage() {
   if (status === "approved") redirect("/partner/dashboard");
   if (status === "submitted") redirect("/partner/waiting");
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-slate-50 pt-24 sm:pt-28 md:pt-32">
       <KycForm rejected={status === "rejected"} />
     </main>
   );

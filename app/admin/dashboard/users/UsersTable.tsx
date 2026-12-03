@@ -119,7 +119,7 @@ function userToEditForm(user: AdminUserRow): EditForm {
   };
 }
 
-type KycFileKind = "aadhaarFront" | "aadhaarBack" | "panCard" | "selfie";
+type KycFileKind = "aadhaar" | "panCard" | "selfie";
 
 type AdminKycDetail = {
   aadhaar_number?: string;
@@ -629,26 +629,15 @@ export default function UsersTable({
                         {kycDetail?.aadhaar_number || "—"}
                       </span>
                     </span>
-                    <span className="flex flex-wrap gap-2">
-                      {kycDetail?.files?.aadhaarFront ? (
-                        <KycDownloadBtn
-                          userId={String(viewUser.id)}
-                          kind="aadhaarFront"
-                          label="Download front"
-                        />
-                      ) : (
-                        <span className="text-xs text-slate-400">Front not uploaded</span>
-                      )}
-                      {kycDetail?.files?.aadhaarBack ? (
-                        <KycDownloadBtn
-                          userId={String(viewUser.id)}
-                          kind="aadhaarBack"
-                          label="Download back"
-                        />
-                      ) : (
-                        <span className="text-xs text-slate-400">Back not uploaded</span>
-                      )}
-                    </span>
+                    {kycDetail?.files?.aadhaar ? (
+                      <KycDownloadBtn
+                        userId={String(viewUser.id)}
+                        kind="aadhaar"
+                        label="Download Aadhaar"
+                      />
+                    ) : (
+                      <span className="text-xs text-slate-400">Aadhaar not uploaded</span>
+                    )}
                   </li>
                   <li className="flex flex-col gap-1.5">
                     <span>

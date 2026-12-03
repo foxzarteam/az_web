@@ -77,7 +77,7 @@ function ServiceMultiSelect({
   }, [open]);
 
   if (options.length === 0) {
-    return <p className="text-sm text-gray dark:text-gray-400">No active products found.</p>;
+    return <p className="text-sm text-gray dark:text-gray-400">No active categories found.</p>;
   }
 
   const selectedTitles = options.filter((o) => selected.includes(o.sortOrder)).map((o) => o.title);
@@ -198,7 +198,7 @@ export default function CatalogProductForm({
       </label>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="block min-w-0">
-          <span className={ADMIN_LABEL}>Products</span>
+          <span className={ADMIN_LABEL}>Category</span>
           <ServiceMultiSelect
             options={serviceOptions}
             selected={form.selectedSortOrders}
