@@ -10,9 +10,9 @@ import CtaBanner from "./components/cta-banner";
 
 const Features = dynamic(() => import("../components/shared/features"));
 
-const PAGE_TITLE = "About Us | Apni Zaroorat";
+const PAGE_TITLE = "About Apni Zaroorat | A to Z Finance in India";
 const PAGE_DESC =
-  "About Apni Zaroorat — A to Z finance solutions for personal loans and insurance across India, with a secure and transparent digital process.";
+  "About Apni Zaroorat (apnizaroorat.com) — Jaipur-based A to Z finance for personal loan, home loan, vehicle loan, business loan, credit card and insurance across India.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,

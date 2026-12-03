@@ -13,9 +13,9 @@ import {
   pageSeoGlue,
 } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Secure Insurance Plans & Coverage Options | Apni Zaroorat";
+const PAGE_TITLE = "Life, Health & Motor Insurance Online | Apni Zaroorat";
 const PAGE_DESC =
-  "Find life, health and motor insurance options with Apni Zaroorat. Review available coverage options and get started with a guided online application.";
+  "Apply life, health and motor insurance online with Apni Zaroorat. Compare coverage options and complete a short digital form with partner insurers in India.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,

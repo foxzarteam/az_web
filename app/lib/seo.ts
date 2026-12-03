@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CONTACT, PUBLIC_SITE_URL, SOCIAL_LINKS } from "@/app/config/constants";
 import { PUBLIC_GOOGLE_MAPS_DIRECTIONS_URL } from "@/app/config/publicEnv";
+import { keywordsForPath } from "@/app/lib/seo-keywords";
 import { SITELINK_PAGES } from "@/app/lib/seo-site-tree";
 
 export type { SiteTreeNode } from "@/app/lib/seo-site-tree";
@@ -75,11 +76,12 @@ export function buildPageMetadata({
   const url = absoluteSeoUrl(path);
   const shouldIndex = SEO_INDEXING_ENABLED && !noIndex;
   const displayTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  const keywordList = noIndex ? undefined : keywordsForPath(path, keywords);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    ...(keywords ? { keywords } : {}),
+    ...(keywordList?.length ? { keywords: keywordList } : {}),
     applicationName: SITE_NAME,
     category: "finance",
     referrer: "origin-when-cross-origin",

@@ -9,9 +9,9 @@ import {
   pageSeoGlue,
 } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Loans & Insurance Products | Apni Zaroorat";
+const PAGE_TITLE = "Loans, Insurance & Credit Card Products | Apni Zaroorat";
 const PAGE_DESC =
-  "Discover personal loans, home loans, vehicle loans, business loans and insurance in one place. Compare available options and check eligibility online with Apni Zaroorat.";
+  "Apni Zaroorat products: personal loan, home loan, vehicle loan, used car loan, business loan, FD credit card and insurance. Compare options and apply online in India.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
