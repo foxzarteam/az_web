@@ -35,7 +35,7 @@ async function bounceDeletedPartner(): Promise<never> {
 /** Live KYC. Deleted/inactive partners are signed out. `null` = status API unreachable. */
 export async function fetchPartnerKycStatus(): Promise<PartnerKycStatus | null> {
   const status = await lookupPartnerKycStatus();
-  if (status === "signed_out") await bounceDeletedPartner();
+  if (status === "signed_out") return bounceDeletedPartner();
   return status;
 }
 
