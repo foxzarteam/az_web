@@ -130,24 +130,28 @@ type AdminKycDetail = {
   ifsc?: string;
   submitted_at?: string;
   files?: Partial<Record<KycFileKind, boolean>>;
+  aadhaarCount?: number;
 };
 
-function kycFileHref(userId: string, kind: KycFileKind): string {
-  return `/api/admin/users/${encodeURIComponent(userId)}/kyc-file/${kind}`;
+function kycFileHref(userId: string, kind: KycFileKind, index = 0): string {
+  const base = `/api/admin/users/${encodeURIComponent(userId)}/kyc-file/${kind}`;
+  return index > 0 ? `${base}?i=${index}` : base;
 }
 
 function KycDownloadBtn({
   userId,
   kind,
   label,
+  index = 0,
 }: {
   userId: string;
   kind: KycFileKind;
   label: string;
+  index?: number;
 }) {
   return (
     <a
-      href={kycFileHref(userId, kind)}
+      href={kycFileHref(userId, kind, index)}
       download
       className="inline-flex h-8 items-center rounded-lg bg-[#4236FB] px-2.5 text-xs font-semibold text-white hover:bg-[#3528E8]"
     >
@@ -630,11 +634,23 @@ export default function UsersTable({
                       </span>
                     </span>
                     {kycDetail?.files?.aadhaar ? (
-                      <KycDownloadBtn
-                        userId={String(viewUser.id)}
-                        kind="aadhaar"
-                        label="Download Aadhaar"
-                      />
+                      <span className="flex flex-wrap gap-2">
+                        {Array.from({ length: Math.min(Math.max(kycDetail.aadhaarCount ?? 1, 1), 2) }).map(
+                          (_, index) => (
+                            <KycDownloadBtn
+                              key={index}
+                              userId={String(viewUser.id)}
+                              kind="aadhaar"
+                              index={index}
+                              label={
+                                (kycDetail.aadhaarCount ?? 1) > 1
+                                  ? `Download Aadhaar ${index + 1}`
+                                  : "Download Aadhaar"
+                              }
+                            />
+                          ),
+                        )}
+                      </span>
                     ) : (
                       <span className="text-xs text-slate-400">Aadhaar not uploaded</span>
                     )}

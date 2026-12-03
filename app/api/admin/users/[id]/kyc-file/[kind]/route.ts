@@ -6,7 +6,7 @@ import { nestApiBase } from "@/app/lib/server/nestBase";
 const KINDS = new Set(["aadhaar", "panCard", "selfie"]);
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string; kind: string }> },
 ) {
   const session = await requireCrmAdminSession();
@@ -21,9 +21,10 @@ export async function GET(
   if (!base) {
     return NextResponse.json({ error: "API not configured" }, { status: 503 });
   }
+  const index = new URL(request.url).searchParams.get("i") ?? "0";
   try {
     const res = await fetch(
-      `${base}/api/users/admin/${encodeURIComponent(id)}/kyc-file/${encodeURIComponent(kind)}`,
+      `${base}/api/users/admin/${encodeURIComponent(id)}/kyc-file/${encodeURIComponent(kind)}?i=${encodeURIComponent(index)}`,
       {
         headers: adminInternalHeaders(false, {
           sub: session.sub,

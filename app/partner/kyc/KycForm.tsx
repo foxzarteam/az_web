@@ -78,6 +78,7 @@ function FilePick({
         className="sr-only"
         onChange={(e) => {
           const picked = Array.from(e.target.files ?? []).slice(0, multiple ? 2 : 1);
+          e.target.value = "";
           if (multiple) onFiles?.(picked);
           else onChange?.(picked[0] ?? null);
         }}
@@ -137,9 +138,11 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
     if (!/^\d{9,18}$/.test(accountNumber)) next.accountNumber = "Enter a valid account number.";
     if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc.toUpperCase())) next.ifsc = "Enter a valid IFSC.";
     if (!aadhaarFiles.length) {
-      next.aadhaar = "Upload Aadhaar (front and back).";
+      next.aadhaar = "Upload Aadhaar (front and back, max 2 images).";
+    } else if (aadhaarFiles.length > 2) {
+      next.aadhaar = "Maximum 2 Aadhaar images.";
     } else if (aadhaarFiles.some((item) => item.size > 2 * 1024 * 1024)) {
-      next.aadhaar = "File must be 2 MB or smaller.";
+      next.aadhaar = "Each file must be 2 MB or smaller.";
     }
     for (const slot of SLOTS) {
       if (!files[slot.id]) {
@@ -151,8 +154,8 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
     const totalBytes =
       aadhaarFiles.reduce((sum, item) => sum + item.size, 0) +
       SLOTS.reduce((sum, slot) => sum + (files[slot.id]?.size ?? 0), 0);
-    if (totalBytes > 3.5 * 1024 * 1024) {
-      next.files = "Total upload must be under 3.5 MB. Compress the images and try again.";
+    if (totalBytes > 6 * 1024 * 1024) {
+      next.files = "Total upload must be under 6 MB. Compress the images and try again.";
     }
     return next;
   }
@@ -167,7 +170,7 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
     setSaving(true);
     try {
       const [aadhaar, panCard, selfie] = await Promise.all([
-        filePayload(aadhaarFiles[0]!),
+        Promise.all(aadhaarFiles.slice(0, 2).map((item) => filePayload(item))),
         filePayload(files.panCard!),
         filePayload(files.selfie!),
       ]);
@@ -250,13 +253,14 @@ export default function KycForm({ rejected = false }: { rejected?: boolean }) {
           <p className="mt-1.5 text-xs text-slate-400">We store a masked version in admin review screens.</p>
           <div className="mt-4">
             <FilePick
-              label="Aadhaar, JPG, PNG or PDF"
-              files={aadhaarFiles.slice(0, 1)}
+              label="Aadhaar, JPG, PNG or PDF (max 2)"
+              files={aadhaarFiles}
               error={errors.aadhaar}
-              hint="Upload Aadhaar's front and back image"
+              hint="Upload Aadhaar front and back — maximum 2 images"
               accept="image/jpeg,image/png,image/webp,application/pdf"
-              onChange={(file) => {
-                setAadhaarFiles(file ? [file] : []);
+              multiple
+              onFiles={(picked) => {
+                setAadhaarFiles(picked.slice(0, 2));
                 clearError("aadhaar");
               }}
             />
