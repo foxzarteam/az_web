@@ -48,7 +48,8 @@ export default function BecomePartnerPage() {
       <IndiaMapClient>
         <PartnerAudience />
       </IndiaMapClient>
-      <ThreeSteps />
+      {/* Temporarily hidden — do not delete ThreeSteps */}
+      {false ? <ThreeSteps /> : null}
       <PartnerBenefits />
       <FaqSection items={DSA_FAQ_ITEMS} />
     </>

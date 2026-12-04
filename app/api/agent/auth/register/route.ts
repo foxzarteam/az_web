@@ -3,6 +3,7 @@ import { PUBLIC_API_BASE_URL } from "@/app/config/publicEnv";
 import { setAdminSessionCookie } from "@/app/lib/admin/session";
 import { allowRateLimitedAction, clientIpFromRequest } from "@/app/lib/security/rateLimit";
 import { toPublicClientError } from "@/app/lib/publicClientError";
+import { isPartnerCategory } from "@/app/lib/partner/partnerCategories";
 
 function normalizeMobile(raw: unknown): string {
   const d = String(raw ?? "").replace(/\D/g, "");
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
   const email = String(obj.email ?? "").trim();
   const mobile = normalizeMobile(obj.mobileNumber);
   const mpin = String(obj.mpin ?? "").replace(/\D/g, "").slice(0, 4);
+  const partnerCategory = String(obj.partnerCategory ?? "").trim();
 
   const ip = clientIpFromRequest(request);
   if (!allowRateLimitedAction(`agent-register:${ip}:${mobile || "unknown"}`, 3, 60_000)) {
@@ -47,6 +49,9 @@ export async function POST(request: Request) {
   if (!/^\d{4}$/.test(mpin)) {
     return NextResponse.json({ error: "Password must be a 4-digit PIN." }, { status: 400 });
   }
+  if (!isPartnerCategory(partnerCategory)) {
+    return NextResponse.json({ error: "Select a partner category." }, { status: 400 });
+  }
 
   try {
     const res = await fetch(`${base}/api/users/agent/register`, {
@@ -56,6 +61,7 @@ export async function POST(request: Request) {
         userName,
         mobileNumber: mobile,
         mpin,
+        partnerCategory,
         ...(email ? { email } : {}),
       }),
       cache: "no-store",

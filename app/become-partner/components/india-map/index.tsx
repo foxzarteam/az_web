@@ -13,6 +13,7 @@ import {
 } from "@/app/config/constants";
 import { sanitizeMobileInput, validateMobileNumber } from "@/app/lib/validation";
 import { toPublicClientError } from "@/app/lib/publicClientError";
+import { PARTNER_CATEGORIES } from "@/app/lib/partner/partnerCategories";
 
 interface Pin {
   id: number;
@@ -49,6 +50,7 @@ type MapInset = { left: number; top: number; w: number; h: number };
 
 type HeroFieldErrors = {
   fullName?: string;
+  partnerCategory?: string;
   phone?: string;
   password?: string;
   submit?: string;
@@ -83,6 +85,7 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
   const [visiblePins, setVisiblePins] = useState<Set<number>>(new Set());
   const [fieldErrors, setFieldErrors] = useState<HeroFieldErrors>({});
   const [fullName, setFullName] = useState("");
+  const [partnerCategory, setPartnerCategory] = useState("");
   const [mobile, setMobile] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -189,6 +192,9 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
     if (!trimmedName) {
       errors.fullName = "Please enter your full name.";
     }
+    if (!PARTNER_CATEGORIES.includes(partnerCategory as (typeof PARTNER_CATEGORIES)[number])) {
+      errors.partnerCategory = "Please select a partner category.";
+    }
     const mobileCheck = validateMobileNumber(mobile);
     if (!mobileCheck.isValid) {
       errors.phone = mobileCheck.error ?? "Please enter a valid mobile number.";
@@ -197,7 +203,7 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
       errors.password = "Password must be a 4-digit PIN.";
     }
 
-    if (errors.fullName || errors.phone || errors.password) {
+    if (errors.fullName || errors.partnerCategory || errors.phone || errors.password) {
       setFieldErrors(errors);
       return;
     }
@@ -209,6 +215,7 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           userName: trimmedName,
+          partnerCategory,
           mobileNumber: mobile,
           mpin: password,
         }),
@@ -221,6 +228,7 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
         return;
       }
       setFullName("");
+      setPartnerCategory("");
       setMobile("");
       setPassword("");
       setTermsAccepted(false);
@@ -309,6 +317,40 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
                     {fieldErrors.fullName ? (
                       <p id="hero-full-name-error" className="mt-1.5 text-sm text-red-600" role="alert">
                         {fieldErrors.fullName}
+                      </p>
+                    ) : null}
+                </div>
+                <div className="min-w-0">
+                    <label htmlFor="hero-partner-category" className="sr-only">
+                      Partner Category
+                    </label>
+                    <select
+                      id="hero-partner-category"
+                      name="partnerCategory"
+                      required
+                      value={partnerCategory}
+                      onChange={(e) => {
+                        clearFieldError("partnerCategory");
+                        setPartnerCategory(e.target.value);
+                      }}
+                      aria-invalid={!!fieldErrors.partnerCategory}
+                      aria-describedby={fieldErrors.partnerCategory ? "hero-partner-category-error" : undefined}
+                      className={`${fieldErrors.partnerCategory ? inputErrClass : inputOkClass} ${
+                        partnerCategory ? "text-midnight_text" : "text-gray-400"
+                      }`}
+                    >
+                      <option value="" disabled>
+                        Partner Category
+                      </option>
+                      {PARTNER_CATEGORIES.map((option) => (
+                        <option key={option} value={option} className="text-midnight_text">
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    {fieldErrors.partnerCategory ? (
+                      <p id="hero-partner-category-error" className="mt-1.5 text-sm text-red-600" role="alert">
+                        {fieldErrors.partnerCategory}
                       </p>
                     ) : null}
                 </div>

@@ -22,6 +22,7 @@ import {
   adminKycStatus,
   type AdminKycStatus,
 } from "@/app/lib/partner/kyc";
+import { PARTNER_CATEGORIES, isPartnerCategory } from "@/app/lib/partner/partnerCategories";
 
 type AdminUserRow = Record<string, unknown>;
 
@@ -29,6 +30,7 @@ const VIEW_FIELDS = [
   "user_name",
   "email",
   "mobile_number",
+  "partner_category",
   "referral_code",
   "kyc_status",
   "is_active",
@@ -39,6 +41,7 @@ const FIELD_LABELS: Record<string, string> = {
   user_name: "Name",
   email: "Email",
   mobile_number: "Phone",
+  partner_category: "Partner category",
   referral_code: "Affiliate code",
   kyc_status: "KYC",
   is_active: "Active",
@@ -90,6 +93,7 @@ type CreateForm = {
   email: string;
   mobileNumber: string;
   password: string;
+  partnerCategory: string;
 };
 
 const emptyCreateForm = (): CreateForm => ({
@@ -97,6 +101,7 @@ const emptyCreateForm = (): CreateForm => ({
   email: "",
   mobileNumber: "",
   password: "",
+  partnerCategory: "",
 });
 
 type EditForm = {
@@ -106,6 +111,7 @@ type EditForm = {
   isActive: boolean;
   isLoggedIn: boolean;
   kycStatus: AdminKycStatus;
+  partnerCategory: string;
 };
 
 function userToEditForm(user: AdminUserRow): EditForm {
@@ -116,6 +122,7 @@ function userToEditForm(user: AdminUserRow): EditForm {
     isActive: user.is_active !== false,
     isLoggedIn: user.is_logged_in === true,
     kycStatus: adminKycStatus(user.kyc_status),
+    partnerCategory: isPartnerCategory(user.partner_category) ? user.partner_category : "",
   };
 }
 
@@ -262,6 +269,10 @@ export default function UsersTable({
       setError("Password must be a 4-digit PIN.");
       return;
     }
+    if (!isPartnerCategory(createForm.partnerCategory)) {
+      setError("Select a partner category.");
+      return;
+    }
 
     setSaving(true);
     setError(null);
@@ -270,6 +281,7 @@ export default function UsersTable({
       userName,
       mobileNumber,
       mpin: password,
+      partnerCategory: createForm.partnerCategory,
       kycStatus: "approved",
     };
     if (email) payload.email = email;
@@ -341,6 +353,11 @@ export default function UsersTable({
     setSaving(true);
     setError(null);
 
+    if (!isPartnerCategory(editForm.partnerCategory)) {
+      setError("Select a partner category.");
+      return;
+    }
+
     const payload = {
       userName: editForm.userName.trim(),
       email: editForm.email.trim(),
@@ -348,6 +365,7 @@ export default function UsersTable({
       isActive: editForm.isActive,
       isLoggedIn: editForm.isLoggedIn,
       kycStatus: editForm.kycStatus,
+      partnerCategory: editForm.partnerCategory,
     };
 
     try {
@@ -410,6 +428,14 @@ export default function UsersTable({
         sortValue: (row) => String(row.user_name ?? ""),
         searchValue: (row) => cellText(row, "user_name"),
         cell: (row) => cellText(row, "user_name"),
+      },
+      {
+        id: "partner_category",
+        header: "Category",
+        sortable: true,
+        sortValue: (row) => String(row.partner_category ?? ""),
+        searchValue: (row) => String(row.partner_category ?? ""),
+        cell: (row) => String(row.partner_category ?? "").trim() || "—",
       },
       {
         id: "mobile_number",
@@ -550,6 +576,22 @@ export default function UsersTable({
                   autoComplete="name"
                   placeholder="Partner full name"
                 />
+              </label>
+              <label className="block">
+                <span className={ADMIN_LABEL}>Partner category</span>
+                <select
+                  className={inputClass}
+                  value={createForm.partnerCategory}
+                  onChange={(e) => setCreateForm({ ...createForm, partnerCategory: e.target.value })}
+                  required
+                >
+                  <option value="">Select category</option>
+                  {PARTNER_CATEGORIES.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
               </label>
               <div className="grid grid-cols-2 gap-5">
                 <label className="block">
@@ -722,6 +764,22 @@ export default function UsersTable({
                   onChange={(e) => setEditForm({ ...editForm, userName: e.target.value })}
                   required
                 />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className={ADMIN_LABEL}>Partner category</span>
+                <select
+                  className={inputClass}
+                  value={editForm.partnerCategory}
+                  onChange={(e) => setEditForm({ ...editForm, partnerCategory: e.target.value })}
+                  required
+                >
+                  <option value="">Select category</option>
+                  {PARTNER_CATEGORIES.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
               </label>
               <label className="block">
                 <span className={ADMIN_LABEL}>Email</span>

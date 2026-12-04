@@ -7,6 +7,7 @@ const HEADERS = [
   "Name",
   "Phone",
   "Email",
+  "Partner category",
   "Affiliate code",
   "Active",
   "Logged in",
@@ -17,7 +18,7 @@ const HEADERS = [
   "Partner ID",
 ];
 
-const WIDTHS = [24, 14, 28, 16, 12, 12, 12, 20, 20, 20, 38];
+const WIDTHS = [24, 14, 28, 22, 16, 12, 12, 12, 20, 20, 20, 38];
 
 function text(value: unknown): string {
   if (value == null) return "";
@@ -38,6 +39,7 @@ function partnerRow(row: PartnerRow): SheetCell[] {
     { kind: "s", value: text(row.user_name) },
     { kind: "s", value: text(row.mobile_number) },
     { kind: "s", value: text(row.email) },
+    { kind: "s", value: text(row.partner_category) },
     { kind: "s", value: text(row.referral_code) },
     { kind: "s", value: yesNo(row.is_active !== false) },
     { kind: "s", value: yesNo(row.is_logged_in === true) },
