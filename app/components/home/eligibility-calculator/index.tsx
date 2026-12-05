@@ -62,7 +62,7 @@ function computeEligibility(monthlyIncome: number, employment: Profession, exist
   let incomePts = 0;
   if (monthlyIncome >= 75_000) incomePts = 40;
   else if (monthlyIncome >= 40_000) incomePts = 32;
-  else if (monthlyIncome >= 25_000) incomePts = 24;
+  else if (monthlyIncome >= 50_000) incomePts = 24;
   else if (monthlyIncome >= 15_000) incomePts = 14;
 
   // EMI manageable (0–35)
@@ -83,7 +83,7 @@ function computeEligibility(monthlyIncome: number, employment: Profession, exist
   // Small boost for salaried profiles
   const employmentPts = employment === "salaried" ? 0 : -3;
 
-  const incomeOk = monthlyIncome >= 25_000;
+  const incomeOk = monthlyIncome >= 50_000;
   const emiOk = existingEmi <= 0 || existingEmi <= maxAffordableEmi;
   const capacityOk = remaining > 0;
 

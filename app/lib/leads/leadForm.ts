@@ -53,7 +53,7 @@ export function vehicleCategoryLabel(value: unknown): string {
 }
 
 export const LOAN_AMOUNT_OPTIONS = [
-  { value: "25000_100000", label: "₹25,000 - ₹1,00,000" },
+  { value: "50000_100000", label: "₹50,000 - ₹1,00,000" },
   { value: "100000_200000", label: "₹1,00,000 - ₹2,00,000" },
   { value: "200000_300000", label: "₹2,00,000 - ₹3,00,000" },
   { value: "300000_400000", label: "₹3,00,000 - ₹4,00,000" },
@@ -95,6 +95,7 @@ export function insuranceTypeImageSrc(image?: string | null): string {
 }
 
 export function loanAmountLabel(value: string): string {
+  if (value === "25000_100000") return "₹50,000 - ₹1,00,000";
   return LOAN_AMOUNT_OPTIONS.find((o) => o.value === value)?.label ?? value;
 }
 
