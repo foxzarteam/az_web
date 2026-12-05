@@ -11,7 +11,7 @@ export { INDEXABLE_ROUTES, SITE_TREE, SITELINK_PAGES } from "@/app/lib/seo-site-
  * Bump this date (YYYY-MM-DD) whenever public titles/meta/content ship.
  * Sitemap lastmod uses it so crawlers re-prioritize after deploy.
  */
-export const SEO_CONTENT_VERSION = "2026-12-03";
+export const SEO_CONTENT_VERSION = "2026-12-05";
 
 /** Official social profiles — wired to Organization sameAs + footer + AEO/GEO docs. */
 export const SOCIAL_PROFILES = [
@@ -288,6 +288,10 @@ export function websiteJsonLd() {
     publisher: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     inLanguage: "en-IN",
     copyrightHolder: { "@id": `${PUBLIC_SITE_URL}/#organization` },
+    potentialAction: {
+      "@type": "ReadAction",
+      target: SITELINK_PAGES.map((page) => absoluteSeoUrl(page.path)),
+    },
     about: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     mainEntity: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     hasPart: SITELINK_PAGES.map((page) => ({
