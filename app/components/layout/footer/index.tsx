@@ -10,13 +10,10 @@ const linkClass =
   "flex min-h-[36px] items-center py-1 text-sm text-white/90 hover:text-white sm:text-base";
 
 const PRODUCT_LINKS = [
-  { href: "/products/personal-loan/", label: "Personal Loan" },
-  { href: "/products/home-loan/", label: "Home Loan" },
-  { href: "/products/vehicle-loan/", label: "Vehicle Loan" },
-  { href: "/used-car-loan/", label: "Used Car Loan" },
-  { href: "/products/business-loan/", label: "Business Loan" },
+  { href: "/products/", label: "Loan" },
   { href: "/products/insurance/", label: "Insurance" },
   { href: "/products/credit-card/", label: "Credit Card" },
+  { href: "/used-car-loan/", label: "Used Car Loan" },
 ] as const;
 
 const TOOL_LINKS = [
