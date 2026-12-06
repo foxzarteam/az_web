@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { buildPageMetadata, faqPageJsonLd, pageSeoGlue } from "@/app/lib/seo";
+import { buildPageMetadata, faqPageJsonLd, pageSeoGlue, personalLoanProductJsonLd } from "@/app/lib/seo";
 import Hero from "./components/home/hero";
 import LoanCategories from "./components/products/loans/LoanCategories";
 import HomeDisclaimerBanner from "./components/home/HomeDisclaimerBanner";
@@ -16,7 +16,7 @@ const Calculator = dynamic(() => import("./components/home/calculator"));
 
 const PAGE_TITLE = "Apni Zaroorat | Apply for Personal Loan, Insurance & Credit Card Online in India";
 const PAGE_DESC =
-  "Apni Zaroorat (apnizaroorat.com) — apply online in India for personal loan, home loan, vehicle loan, business loan, FD credit card and insurance. Check eligibility, calculate EMI, and submit a short form from Jaipur-based A to Z finance.";
+  "Apni Zaroorat (apnizaroorat.com) — apply online in India for a personal loan from ₹50,000 to ₹50 lakh, plus home loan, vehicle loan, business loan, FD credit card and insurance. Check eligibility, calculate EMI, and submit a short form from Jaipur-based A to Z finance.";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
@@ -48,7 +48,7 @@ const structuredData = pageSeoGlue({
   path: "/",
   includeServiceCatalog: true,
   includeLocalBusiness: true,
-  extra: [faqPageJsonLd(FAQ_ITEMS, "/")],
+  extra: [faqPageJsonLd(FAQ_ITEMS, "/"), personalLoanProductJsonLd("/products/personal-loan")],
 });
 
 export default function Home() {

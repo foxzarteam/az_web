@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT, PUBLIC_SITE_URL, SOCIAL_LINKS } from "@/app/config/constants";
+import { CONTACT, PERSONAL_LOAN_EMI_LIMITS, PUBLIC_SITE_URL, SOCIAL_LINKS } from "@/app/config/constants";
 import { PUBLIC_GOOGLE_MAPS_DIRECTIONS_URL } from "@/app/config/publicEnv";
 import { keywordsForPath } from "@/app/lib/seo-keywords";
 import { SITELINK_PAGES } from "@/app/lib/seo-site-tree";
@@ -11,7 +11,7 @@ export { INDEXABLE_ROUTES, SITE_TREE, SITELINK_PAGES } from "@/app/lib/seo-site-
  * Bump this date (YYYY-MM-DD) whenever public titles/meta/content ship.
  * Sitemap lastmod uses it so crawlers re-prioritize after deploy.
  */
-export const SEO_CONTENT_VERSION = "2026-12-05";
+export const SEO_CONTENT_VERSION = "2026-12-06";
 
 /** Official social profiles — wired to Organization sameAs + footer + AEO/GEO docs. */
 export const SOCIAL_PROFILES = [
@@ -26,7 +26,7 @@ export const SOCIAL_SAME_AS = SOCIAL_PROFILES.map((p) => p.url);
 export const SITE_NAME = "Apni Zaroorat";
 export const SITE_TAGLINE = "Apply for Personal Loans, Insurance & Credit Card Online";
 export const SITE_DEFAULT_DESCRIPTION =
-  "Apni Zaroorat is an A to Z finance platform in India. Apply online for personal loan, home loan, vehicle loan, business loan, FD credit card and insurance — Jaipur-based, quick process, minimal documents.";
+  "Apni Zaroorat is an A to Z finance platform in India. Apply online for a personal loan from ₹50,000 to ₹50 lakh, plus home loan, vehicle loan, business loan, FD credit card and insurance — Jaipur-based, quick process, minimal documents.";
 export const DEFAULT_OG_IMAGE = "/images/og-default.jpg";
 export const DEFAULT_OG_IMAGE_ALT =
   "Apni Zaroorat — apply for personal loans, insurance and credit cards online in India";
@@ -335,12 +335,14 @@ export function serviceCatalogJsonLd() {
     itemListElement: [
       {
         "@type": "Offer",
+        priceCurrency: "INR",
+        price: String(PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT),
         itemOffered: {
           "@type": "Service",
           name: "Personal Loan",
           description:
-            "Personal loans from Rs 50,000 to Rs 50 lakh with online application.",
-          url: absoluteSeoUrl("/products/loans"),
+            "Personal loans from Rs 50,000 to Rs 50 lakh. Minimum personal loan amount is Rs 50,000.",
+          url: absoluteSeoUrl("/products/personal-loan"),
           provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
         },
       },
@@ -469,22 +471,23 @@ export function financialServiceJsonLd(input: {
   };
 }
 
-export function personalLoanProductJsonLd() {
+export function personalLoanProductJsonLd(path = "/products/personal-loan") {
+  const min = PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT;
+  const max = PERSONAL_LOAN_EMI_LIMITS.MAX_AMOUNT;
   return {
     "@type": "LoanOrCredit",
-    "@id": `${absoluteSeoUrl("/products/loans")}#loan`,
+    "@id": `${absoluteSeoUrl(path)}#loan`,
     name: "Personal Loan",
-    description:
-      "Unsecured personal loan online from Rs 50,000 to Rs 50 lakh via Apni Zaroorat partner lenders.",
-    url: absoluteSeoUrl("/products/loans"),
+    description: `Minimum personal loan amount is Rs ${min.toLocaleString("en-IN")}. Unsecured personal loan online from Rs ${min.toLocaleString("en-IN")} to Rs ${Math.round(max / 1_00_000)} lakh via Apni Zaroorat partner lenders.`,
+    url: absoluteSeoUrl(path),
     provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     areaServed: { "@type": "Country", name: "India" },
     currency: "INR",
     amount: {
       "@type": "MonetaryAmount",
       currency: "INR",
-      minValue: 50000,
-      maxValue: 5000000,
+      minValue: min,
+      maxValue: max,
     },
   };
 }
@@ -601,7 +604,7 @@ export function pageSeoGlue(input: {
       name: input.name,
       description: input.description,
       path: input.path,
-      type: input.pageType ?? (isHome ? "WebPage" : "WebPage"),
+      type: input.pageType ?? "WebPage",
       image: input.image,
     }),
     breadcrumbJsonLd(crumbs, input.path),

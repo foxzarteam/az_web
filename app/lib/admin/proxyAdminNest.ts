@@ -1,5 +1,6 @@
 import "server-only";
 import { NextResponse } from "next/server";
+import { readJsonBody } from "@/app/lib/httpJson";
 import { toPublicClientError } from "@/app/lib/publicClientError";
 import { adminInternalHeaders } from "./adminInternalKey";
 import { nestApiBase } from "@/app/lib/server/nestBase";
@@ -43,7 +44,7 @@ export async function proxyAdminToNest(opts: {
       cache: "no-store",
     });
 
-    const data = (await res.json().catch(() => ({}))) as NestErrorBody;
+    const data = await readJsonBody<NestErrorBody>(res);
 
     if (!res.ok || data.success === false) {
       const raw = data.message ?? data.error;

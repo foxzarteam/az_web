@@ -23,3 +23,11 @@ export function validateMobileNumber(mobile: string): { isValid: boolean; error?
 export function sanitizeMobileInput(input: string): string {
   return input.replace(/\D/g, "").slice(0, MOBILE_VALIDATION.MAX_LENGTH);
 }
+
+/** Last 10 digits; strips a leading 91 country code when present. */
+export function tenDigitMobile(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length >= 10) return digits.slice(-10);
+  return "";
+}

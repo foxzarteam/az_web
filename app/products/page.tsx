@@ -11,7 +11,7 @@ import {
 
 const PAGE_TITLE = "Loans, Insurance & Credit Card Products | Apni Zaroorat";
 const PAGE_DESC =
-  "Apni Zaroorat products: personal loan, home loan, vehicle loan, used car loan, business loan, FD credit card and insurance. Compare options and apply online in India.";
+  "Apni Zaroorat products: personal loan from ₹50,000 to ₹50 lakh, home loan, vehicle loan, used car loan, business loan, FD credit card and insurance. Compare options and apply online in India.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,

@@ -1,14 +1,8 @@
-/**
- * Lightweight JSON-LD injector for App Router pages.
- */
+import { jsonLdScript } from "@/app/lib/seo";
+
+/** JSON-LD for App Router pages. Payload comes from sealed schema helpers only. */
 export default function JsonLd({ data }: { data: unknown }) {
   return (
-    <script
-      type="application/ld+json"
-      // Content is built only from our sealed schema helpers (no user HTML).
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
-      }}
-    />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(data) }} />
   );
 }

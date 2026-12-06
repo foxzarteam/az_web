@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { WhatsappEnquiryDetail, WhatsappEnquiryRow } from "@/app/lib/admin/fetchWhatsapp";
+import { ignoreBackgroundError, readJsonBody } from "@/app/lib/httpJson";
 import { toPublicClientError } from "@/app/lib/publicClientError";
+import { tenDigitMobile } from "@/app/lib/validation";
 import { downloadCustomerDocuments } from "./customerDocuments";
 import { ADMIN_TEMPLATES } from "./adminTemplates";
 import StartWhatsappChat from "./StartWhatsappChat";
@@ -16,13 +18,6 @@ const EMOJIS = [
   "🔥", "💯", "🤝", "👋", "💪", "✨", "📌", "📞", "🏠", "💰",
   "🛡️", "📄",
 ];
-
-function tenDigitMobile(raw: string): string {
-  const digits = raw.replace(/\D/g, "");
-  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
-  if (digits.length >= 10) return digits.slice(-10);
-  return "";
-}
 
 function sameWhatsappMobile(a: string, b: string): boolean {
   const left = tenDigitMobile(a);
@@ -117,9 +112,9 @@ export default function WhatsappInbox({
     const params = new URLSearchParams({ page: String(nextPage) });
     if (q.trim()) params.set("q", q.trim());
     const res = await fetch(`/api/admin/whatsapp/enquiries?${params.toString()}`);
-    const body = (await res.json().catch(() => ({}))) as {
+    const body = await readJsonBody<{
       data?: { rows?: WhatsappEnquiryRow[]; total?: number; page?: number };
-    };
+    }>(res);
     const packet = body.data;
     if (!res.ok || !packet || !Array.isArray(packet.rows)) return;
     const open = openIdRef.current;
@@ -149,9 +144,9 @@ export default function WhatsappInbox({
     pageRef.current = 1;
     void (async () => {
       const res = await fetch(`/api/admin/whatsapp/enquiries?page=1&q=${encodeURIComponent(ten)}`);
-      const body = (await res.json().catch(() => ({}))) as {
+      const body = await readJsonBody<{
         data?: { rows?: WhatsappEnquiryRow[]; total?: number; page?: number };
-      };
+      }>(res);
       const packet = body.data;
       if (!res.ok || !packet || !Array.isArray(packet.rows)) {
         setStartPrefill({ phone: ten, name });
@@ -211,7 +206,7 @@ export default function WhatsappInbox({
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
-      void loadList(pageRef.current, searchRef.current).catch(() => undefined);
+      void loadList(pageRef.current, searchRef.current).catch(ignoreBackgroundError("whatsapp list poll"));
     }, 20_000);
     const chatTimer = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
@@ -223,7 +218,7 @@ export default function WhatsappInbox({
           const data = chatData as { data?: WhatsappEnquiryDetail };
           if (openIdRef.current === open && chatRes.ok && data.data) setDetail(data.data);
         })
-        .catch(() => undefined);
+        .catch(ignoreBackgroundError("whatsapp chat poll"));
     }, 6_000);
     return () => {
       window.clearInterval(timer);
@@ -241,7 +236,7 @@ export default function WhatsappInbox({
     }
     try {
       const res = await fetch(`/api/admin/whatsapp/enquiries/${encodeURIComponent(id)}`, { signal: ac.signal });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; data?: WhatsappEnquiryDetail };
+      const data = await readJsonBody<{ error?: string; data?: WhatsappEnquiryDetail }>(res);
       if (openIdRef.current !== id) return;
       if (!res.ok || !data.data) {
         if (!silent) setError(toPublicClientError(data.error, "Could not load this chat."));
@@ -277,9 +272,9 @@ export default function WhatsappInbox({
       searchRef.current = ten;
       void (async () => {
         const res = await fetch(`/api/admin/whatsapp/enquiries?page=1&q=${encodeURIComponent(ten)}`);
-        const body = (await res.json().catch(() => ({}))) as {
+        const body = await readJsonBody<{
           data?: { rows?: WhatsappEnquiryRow[]; total?: number; page?: number };
-        };
+        }>(res);
         const packet = body.data;
         if (!res.ok || !packet || !Array.isArray(packet.rows)) return;
         setRows(packet.rows);
@@ -336,7 +331,7 @@ export default function WhatsappInbox({
         method: "POST",
         body,
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; data?: WhatsappEnquiryDetail };
+      const data = await readJsonBody<{ error?: string; data?: WhatsappEnquiryDetail }>(res);
       if (!res.ok || !data.data) {
         setSendError(toPublicClientError(data.error, "Could not send this message."));
         void loadChat(openId);
@@ -390,7 +385,7 @@ export default function WhatsappInbox({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ template: templateId, name: customerName }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; data?: WhatsappEnquiryDetail };
+      const data = await readJsonBody<{ error?: string; data?: WhatsappEnquiryDetail }>(res);
       if (!res.ok || !data.data) {
         setSendError(toPublicClientError(data.error, "Could not send this template."));
         void loadChat(openId);
@@ -455,7 +450,7 @@ export default function WhatsappInbox({
     try {
       const res = await fetch(`/api/admin/whatsapp/enquiries/${encodeURIComponent(openId)}`, { method: "DELETE" });
       if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        const data = await readJsonBody<{ error?: string }>(res);
         setError(toPublicClientError(data.error, "Could not delete this chat."));
         return;
       }

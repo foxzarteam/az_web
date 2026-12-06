@@ -21,7 +21,7 @@ export const SITE_TREE: SiteTreeNode[] = [
         name: "Personal Loan",
         path: "/products/personal-loan",
         description:
-          "Apply for a personal loan online up to ₹50 lakh — quick digital process with Apni Zaroorat.",
+          "Apply for a personal loan online from ₹50,000 to ₹50 lakh — quick digital process with Apni Zaroorat.",
       },
       {
         name: "Home Loan",

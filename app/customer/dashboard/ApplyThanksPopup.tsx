@@ -1,24 +1,43 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useBodyScrollLock } from "@/app/lib/useBodyScrollLock";
 import {
   applyThanksCopy,
+  applyThanksFirstName,
   openIdfcApply,
   takeApplyThanks,
   type ApplyThanksPayload,
 } from "@/app/lib/customer/applyThanks";
 
-function firstName(name: string): string {
-  return name.trim().split(/\s+/)[0] || "Ji";
-}
-
 const IDFC_REDIRECT_MS = 10_000;
+const IDFC_COUNTDOWN_SEC = Math.ceil(IDFC_REDIRECT_MS / 1000);
+
+function IdfcRedirectTimer({ onOpen }: { onOpen: () => void }) {
+  const [secondsLeft, setSecondsLeft] = useState(IDFC_COUNTDOWN_SEC);
+
+  useEffect(() => {
+    const started = Date.now();
+    const tick = window.setInterval(() => {
+      setSecondsLeft(Math.max(0, Math.ceil((IDFC_REDIRECT_MS - (Date.now() - started)) / 1000)));
+    }, 250);
+    const openTimer = window.setTimeout(onOpen, IDFC_REDIRECT_MS);
+    return () => {
+      window.clearInterval(tick);
+      window.clearTimeout(openTimer);
+    };
+  }, [onOpen]);
+
+  return (
+    <p className="mt-3 text-center text-[11px] leading-snug text-gray-400">
+      {secondsLeft > 0 ? `Opening IDFC in ${secondsLeft} sec` : "Opening IDFC…"}
+    </p>
+  );
+}
 
 export default function ApplyThanksPopup() {
   const [payload, setPayload] = useState<ApplyThanksPayload | null>(null);
-  const [secondsLeft, setSecondsLeft] = useState(10);
   const opened = useRef(false);
 
   useEffect(() => {
@@ -35,36 +54,19 @@ export default function ApplyThanksPopup() {
     return () => document.removeEventListener("keydown", onKey);
   }, [payload]);
 
-  useEffect(() => {
-    if (payload?.variant !== "idfc_fd") return;
-    const started = Date.now();
-    setSecondsLeft(10);
-    const tick = window.setInterval(() => {
-      setSecondsLeft(Math.max(0, Math.ceil((IDFC_REDIRECT_MS - (Date.now() - started)) / 1000)));
-    }, 250);
-    const openTimer = window.setTimeout(() => {
-      if (opened.current) return;
-      opened.current = true;
-      openIdfcApply();
-    }, IDFC_REDIRECT_MS);
-    return () => {
-      window.clearInterval(tick);
-      window.clearTimeout(openTimer);
-    };
-  }, [payload]);
+  const goBank = useCallback(() => {
+    if (opened.current) return;
+    opened.current = true;
+    openIdfcApply();
+  }, []);
 
   useBodyScrollLock(Boolean(payload));
 
   if (!payload || typeof document === "undefined") return null;
 
   const idfc = payload.variant === "idfc_fd";
-  const who = firstName(payload.name);
+  const who = applyThanksFirstName(payload.name);
   const copy = applyThanksCopy(payload);
-
-  const goBank = () => {
-    opened.current = true;
-    openIdfcApply();
-  };
 
   return createPortal(
     <div
@@ -126,13 +128,7 @@ export default function ApplyThanksPopup() {
           >
             {idfc ? "Apply now" : "Got it"}
           </button>
-          {idfc ? (
-            <p className="mt-3 text-center text-[11px] leading-snug text-gray-400">
-                {secondsLeft > 0
-                  ? `Opening IDFC in ${secondsLeft} sec`
-                  : "Opening IDFC…"}
-            </p>
-          ) : null}
+          {idfc ? <IdfcRedirectTimer onOpen={goBank} /> : null}
         </div>
       </div>
     </div>,

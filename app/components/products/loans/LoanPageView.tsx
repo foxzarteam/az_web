@@ -15,6 +15,7 @@ import {
   faqPageJsonLd,
   financialServiceJsonLd,
   pageSeoGlue,
+  personalLoanProductJsonLd,
 } from "@/app/lib/seo";
 
 export type LoanPageKey = "loans" | "personal-loan" | "home-loan" | "vehicle-loan" | "business-loan";
@@ -49,7 +50,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     path: "/products/personal-loan",
     title: "Personal Loan Online up to ₹50 Lakh | Apni Zaroorat",
     description:
-      "Apply for a personal loan online up to ₹50 lakh with Apni Zaroorat. Check eligibility, review available options and complete your application digitally.",
+      "Apply for a personal loan online from ₹50,000 to ₹50 lakh with Apni Zaroorat. Check eligibility, review available options and complete your application digitally.",
     crumb: "Personal Loan",
     h1: "Personal Loan",
     serviceName: "Personal Loan",
@@ -124,6 +125,9 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
         path: page.path,
         serviceType: page.serviceName,
       }),
+      ...(pageKey === "personal-loan" || pageKey === "loans"
+        ? [personalLoanProductJsonLd(page.path)]
+        : []),
       faqPageJsonLd(PERSONAL_LOAN_FAQ_ITEMS, page.path),
     ],
   });
@@ -131,11 +135,15 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
   return (
     <>
       <JsonLd data={structuredData} />
-      <h1 className="sr-only">{page.h1}</h1>
+      <h1 className="sr-only">
+        {pageKey === "personal-loan" || pageKey === "loans"
+          ? `${page.h1} from ₹50,000 to ₹50 lakh`
+          : page.h1}
+      </h1>
       <LoanSelectionProvider initialSlug={page.slug}>
         <ServicePage
           title="Loan"
-          subtitle="Get a quick personal loan with competitive rates from partner lenders."
+          subtitle="Personal loan from ₹50,000 to ₹50 lakh with competitive rates from partner lenders."
           imageSrc="/images/service/personal.webp"
           badge="Instant personal loan assistance"
           hideHeader

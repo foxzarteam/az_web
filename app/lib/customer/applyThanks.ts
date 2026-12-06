@@ -27,8 +27,8 @@ export type ApplyThanksPayload = {
   variant?: "idfc_fd";
 };
 
-function firstName(name: string): string {
-  return name.trim().split(/\s+/)[0] || "ji";
+export function applyThanksFirstName(name: string): string {
+  return name.trim().split(/\s+/)[0] || "Ji";
 }
 
 export function stashApplyThanks(payload: ApplyThanksPayload & { leadId: string }): void {
@@ -97,7 +97,7 @@ export function takeApplyThanks(): ApplyThanksPayload | null {
 }
 
 export function applyThanksCopy(payload: ApplyThanksPayload): { title: string; body: string } {
-  const who = firstName(payload.name);
+  const who = applyThanksFirstName(payload.name);
   return {
     title: `Thank you, ${who}!`,
     body: `Your ${payload.product} application has been submitted successfully. You can check your application status on your dashboard.`,

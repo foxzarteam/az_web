@@ -23,17 +23,17 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/llms.txt", "/sitemap.xml"],
         disallow,
       },
       {
         userAgent: "Googlebot",
-        allow: "/",
+        allow: ["/", "/llms.txt", "/sitemap.xml"],
         disallow,
       },
       {
         userAgent: "Googlebot-Image",
-        allow: "/",
+        allow: ["/", "/llms.txt", "/sitemap.xml"],
         disallow,
       },
     ],

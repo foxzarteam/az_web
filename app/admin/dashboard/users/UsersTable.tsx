@@ -1,12 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { formatAdminDateTime } from "@/app/lib/format";
 import CrmDataTable, { CrmActionButton, type CrmColumn } from "@/app/components/shared/crm/DataTable";
 import AdminModal from "@/app/components/shared/crm/AppModal";
 import AffiliateShareKit from "@/app/components/affiliate/AffiliateShareKit";
 import SuccessPopup from "@/app/components/shared/SuccessPopup";
+import { readJsonBody } from "@/app/lib/httpJson";
 import { toPublicClientError } from "@/app/lib/publicClientError";
 import {
   ADMIN_BTN_DANGER,
@@ -82,10 +83,6 @@ function cellText(row: AdminUserRow, key: "user_name" | "email" | "mobile_number
   const v = row[key];
   if (v == null || v === "") return "—";
   return String(v);
-}
-
-function createdDateText(row: AdminUserRow): string {
-  return formatValue("created_at", row.created_at);
 }
 
 type CreateForm = {
@@ -186,14 +183,14 @@ export default function UsersTable({
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const [kycDetail, setKycDetail] = useState<AdminKycDetail | null>(null);
   const [kycLoading, setKycLoading] = useState(false);
   const [updatingKycId, setUpdatingKycId] = useState<string | null>(null);
-
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
 
   useEffect(() => {
     setUsers(initialUsers);
@@ -210,10 +207,11 @@ export default function UsersTable({
     setKycLoading(true);
     fetch(`/api/admin/users/${encodeURIComponent(id)}/kyc`)
       .then(async (res) => {
-        const data = (await res.json().catch(() => ({}))) as { data?: AdminKycDetail | null };
+        const data = await readJsonBody<{ data?: AdminKycDetail | null }>(res);
         if (!cancelled) setKycDetail(data.data ?? null);
       })
-      .catch(() => {
+      .catch((error: unknown) => {
+        if (process.env.NODE_ENV !== "production") console.warn("partner kyc fetch", error);
         if (!cancelled) setKycDetail(null);
       })
       .finally(() => {
@@ -471,14 +469,6 @@ export default function UsersTable({
             </select>
           );
         },
-      },
-      {
-        id: "created_at",
-        header: "Created date",
-        sortable: true,
-        sortValue: (row) => String(row.created_at ?? ""),
-        searchValue: (row) => createdDateText(row),
-        cell: (row) => createdDateText(row),
       },
       {
         id: "actions",

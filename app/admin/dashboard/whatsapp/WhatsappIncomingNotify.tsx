@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { WhatsappEnquiryRow } from "@/app/lib/admin/fetchWhatsapp";
+import { tenDigitMobile } from "@/app/lib/validation";
 import { getOpenWhatsappChat, requestOpenWhatsappChat } from "./whatsappNotifyBus";
 
 type Snapshot = {
@@ -22,13 +23,6 @@ type Toast = {
 /** Admin toast poll. Hidden tabs skip work so Vercel Fluid CPU is not billed idle. */
 const POLL_MS = 15_000;
 const TOAST_MS = 8_000;
-
-function tenDigitMobile(raw: string): string {
-  const digits = raw.replace(/\D/g, "");
-  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
-  if (digits.length >= 10) return digits.slice(-10);
-  return "";
-}
 
 function previewText(value: string): string {
   const text = value.replace(/\s+/g, " ").trim();
