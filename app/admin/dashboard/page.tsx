@@ -65,9 +65,6 @@ export default async function AdminDashboardPage() {
               <h2 className="mt-0.5 text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
                 Welcome{session.name ? `, ${session.name}` : ""}
               </h2>
-              <p className="mt-0.5 max-w-xl text-sm text-slate-500 dark:text-gray-400">
-                Your leads and share link.
-              </p>
             </div>
             <Link href="/partner/dashboard/leads" className={ADMIN_BTN_PRIMARY}>
               Open Leads

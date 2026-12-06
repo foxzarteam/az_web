@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AdminServiceRow } from "@/app/lib/admin/fetchServices";
-import CrmDataTable, { CrmActionButton, type CrmColumn } from "@/app/components/shared/crm/DataTable";
 import AdminModal from "@/app/components/shared/crm/AppModal";
 import SuccessPopup from "@/app/components/shared/SuccessPopup";
 import { toPublicClientError } from "@/app/lib/publicClientError";
@@ -109,25 +108,106 @@ function serviceToEditForm(row: AdminServiceRow): EditForm {
   };
 }
 
-const DELETE_ICON = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M3 6h18" />
-    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-    <line x1="10" y1="11" x2="10" y2="17" />
-    <line x1="14" y1="11" x2="14" y2="17" />
-  </svg>
-);
+const FLOAT_BTN =
+  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-white shadow-[0_8px_18px_rgba(15,23,42,0.14)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(15,23,42,0.22)]";
+
+const ICON_WRAP: Record<string, string> = {
+  home: "bg-violet-100 text-violet-600",
+  personal: "bg-sky-100 text-sky-600",
+  business: "bg-emerald-100 text-emerald-600",
+  card: "bg-amber-100 text-amber-600",
+  insurance: "bg-indigo-100 text-indigo-600",
+  vehicle: "bg-orange-100 text-orange-600",
+  default: "bg-[#EEF0FF] text-[#4236FB]",
+};
+
+function categoryKind(row: AdminServiceRow): keyof typeof ICON_WRAP {
+  const t = `${row.slug ?? ""} ${row.title ?? ""}`.toLowerCase();
+  if (t.includes("home")) return "home";
+  if (t.includes("personal")) return "personal";
+  if (t.includes("business")) return "business";
+  if (t.includes("credit") || t.includes("card")) return "card";
+  if (t.includes("insurance")) return "insurance";
+  if (t.includes("vehicle") || t.includes("car")) return "vehicle";
+  return "default";
+}
+
+function CategoryGlyph({ kind }: { kind: keyof typeof ICON_WRAP }) {
+  const props = {
+    width: 26,
+    height: 26,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  if (kind === "home") {
+    return (
+      <svg {...props}>
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9.5V21h14V9.5" />
+        <path d="M9 21v-7h6v7" />
+      </svg>
+    );
+  }
+  if (kind === "personal") {
+    return (
+      <svg {...props}>
+        <rect x="3" y="7" width="18" height="12" rx="2" />
+        <path d="M3 11h18" />
+        <path d="M7 15h4" />
+      </svg>
+    );
+  }
+  if (kind === "business") {
+    return (
+      <svg {...props}>
+        <path d="M4 20V10l8-6 8 6v10" />
+        <path d="M9 20v-6h6v6" />
+      </svg>
+    );
+  }
+  if (kind === "card") {
+    return (
+      <svg {...props}>
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="M2 10h20" />
+        <path d="M6 15h4" />
+      </svg>
+    );
+  }
+  if (kind === "insurance") {
+    return (
+      <svg {...props}>
+        <path d="M12 3 5 6.5v5.2c0 4.2 2.8 7.9 7 8.8 4.2-.9 7-4.6 7-8.8V6.5L12 3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    );
+  }
+  if (kind === "vehicle") {
+    return (
+      <svg {...props}>
+        <path d="M5 16V9.5L8 6h8l3 3.5V16" />
+        <path d="M5 16h14" />
+        <circle cx="7.5" cy="16" r="1.6" />
+        <circle cx="16.5" cy="16" r="1.6" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...props}>
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+    </svg>
+  );
+}
+
+function limitLine(row: AdminServiceRow): string {
+  if (row.limit_start == null || row.limit_end == null) return "";
+  return `${rupeeText(row.limit_start)} – ${rupeeText(row.limit_end)}`;
+}
 
 function parseLimitField(raw: string): number | null | "invalid" {
   const text = raw.trim();
@@ -155,6 +235,7 @@ export default function ServicesTable({
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     setServices(initialServices);
@@ -265,102 +346,126 @@ export default function ServicesTable({
 
   const inputClass = ADMIN_INPUT;
 
-  const columns = useMemo<CrmColumn<AdminServiceRow>[]>(
-    () => [
-      {
-        id: "title",
-        header: "Title",
-        sortable: true,
-        sortValue: (row) => String(row.title ?? ""),
-        searchValue: (row) => cellText(row, "title"),
-        className: "max-w-[240px] truncate whitespace-nowrap",
-        cell: (row) => cellText(row, "title"),
-      },
-      {
-        id: "is_active",
-        header: "Active",
-        sortable: true,
-        sortValue: (row) => (row.is_active === false ? 0 : 1),
-        searchValue: (row) => activeText(row),
-        cell: (row) => (
-          <span
-            className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
-              row.is_active === false
-                ? "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-gray-300"
-                : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-            }`}
-          >
-            {activeText(row)}
-          </span>
-        ),
-      },
-      {
-        id: "limit",
-        header: "Limit",
-        sortable: true,
-        sortValue: (row) => Number(row.limit_start ?? 0),
-        searchValue: (row) => `${rupeeText(row.limit_start)} ${rupeeText(row.limit_end)}`,
-        cell: (row) =>
-          row.limit_start == null || row.limit_end == null
-            ? "—"
-            : `${rupeeText(row.limit_start)} – ${rupeeText(row.limit_end)}`,
-      },
-      {
-        id: "created_at",
-        header: "Created date",
-        sortable: true,
-        sortValue: (row) => String(row.created_at ?? ""),
-        searchValue: (row) => createdDateText(row),
-        cell: (row) => createdDateText(row),
-      },
-      {
-        id: "actions",
-        header: "Action",
-        searchable: false,
-        cell: (row) => (
-          <div className="flex items-center gap-1.5">
-            <CrmActionButton label="View" variant="view" onClick={() => setViewRow(row)}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            </CrmActionButton>
-            <CrmActionButton label="Edit" onClick={() => openEdit(row)}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-              </svg>
-            </CrmActionButton>
-            {canDelete ? (
-            <CrmActionButton
-              label="Delete"
-              variant="danger"
-              onClick={() => {
-                setDeleteRow(row);
-                setError(null);
-              }}
-            >
-              {DELETE_ICON}
-            </CrmActionButton>
-            ) : null}
-          </div>
-        ),
-      },
-    ],
-    [canDelete, openEdit],
-  );
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = [...services].sort((a, b) => {
+      const order = Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0);
+      if (order !== 0) return order;
+      return cellText(a, "title").localeCompare(cellText(b, "title"), "en", { sensitivity: "base" });
+    });
+    if (!q) return list;
+    return list.filter((row) => {
+      const hay = [
+        cellText(row, "title"),
+        shownProductValue(row, "slug"),
+        shownProductValue(row, "description"),
+        activeText(row),
+        limitLine(row),
+        createdDateText(row),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [services, query]);
 
   return (
     <>
       {successMsg && (
         <SuccessPopup message={successMsg} onClose={() => setSuccessMsg(null)} />
       )}
-      <CrmDataTable
-        rows={services}
-        columns={columns}
-        getRowId={(row, i) => String(row.id ?? i)}
-        searchPlaceholder="Search categories…"
-        emptyMessage="No categories to display."
-      />
+      <div className="mb-4">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search categories…"
+          className={`${ADMIN_INPUT} max-w-md`}
+        />
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-10 text-center text-sm text-slate-500">
+          No categories to display.
+        </p>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((row, index) => {
+            const kind = categoryKind(row);
+            const title = cellText(row, "title");
+            const description =
+              shownProductValue(row, "description").trim() || "No description added yet.";
+            const limit = limitLine(row);
+            const active = row.is_active !== false;
+            return (
+              <article
+                key={String(row.id ?? index)}
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
+              >
+                <div className={`mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full ${ICON_WRAP[kind]}`}>
+                  <CategoryGlyph kind={kind} />
+                </div>
+                <h2 className="text-base font-semibold text-slate-900">{title}</h2>
+                <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-slate-500">{description}</p>
+                <p className="mt-2 text-sm font-medium text-slate-700">{limit || "—"}</p>
+                <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                  <span
+                    className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+                      active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
+                    }`}
+                  >
+                    {active ? "Ready" : "Inactive"}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      title="View"
+                      aria-label="View"
+                      onClick={() => setViewRow(row)}
+                      className={`${FLOAT_BTN} border-emerald-400 bg-emerald-500 hover:bg-emerald-600`}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      title="Edit"
+                      aria-label="Edit"
+                      onClick={() => openEdit(row)}
+                      className={`${FLOAT_BTN} border-[#FF7E29] bg-[#FF7E29] hover:bg-[#e56e1f]`}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                      </svg>
+                    </button>
+                    {canDelete ? (
+                      <button
+                        type="button"
+                        title="Delete"
+                        aria-label="Delete"
+                        onClick={() => {
+                          setDeleteRow(row);
+                          setError(null);
+                        }}
+                        className={`${FLOAT_BTN} border-rose-500 bg-rose-500 hover:bg-rose-600`}
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                          <path d="M3 6h18" />
+                          <path d="M8 6V4h8v2" />
+                          <path d="M19 6l-1 14H6L5 6" />
+                        </svg>
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
 
       {viewRow && (
         <AdminModal title="Category details" wide onClose={() => setViewRow(null)}>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ADMIN_BTN_PRIMARY, ADMIN_BTN_SECONDARY } from "@/app/components/shared/crm/ui";
+import { ADMIN_BTN_PRIMARY } from "@/app/components/shared/crm/ui";
 import { PUBLIC_SITE_URL } from "@/app/config/constants";
 import { affiliateQrSrc, affiliateShareUrl } from "@/app/lib/affiliate/refCookie";
 
@@ -336,41 +336,47 @@ export default function AffiliateShareKit({
 
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
-      <div className="shrink-0 rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={qrSrc}
-          alt="Your share QR code"
-          width={qrSize}
-          height={qrSize}
-          className="block"
-          style={{ width: qrSize, height: qrSize }}
-          decoding="async"
-          loading="lazy"
-        />
+      <div className="flex w-full shrink-0 flex-col items-center gap-2 sm:w-auto">
+        <div className="rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={qrSrc}
+            alt="Your share QR code"
+            width={qrSize}
+            height={qrSize}
+            className="block"
+            style={{ width: qrSize, height: qrSize }}
+            decoding="async"
+            loading="lazy"
+          />
+        </div>
+        <button
+          type="button"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          onClick={() => void downloadPng()}
+          disabled={downloading}
+        >
+          <DownloadIcon />
+          {downloading ? "Downloading…" : "Download QR"}
+        </button>
       </div>
       <div className="min-w-0 w-full flex-1 space-y-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Your UTM link</p>
-          <p className="mt-1 break-all rounded-xl bg-slate-50 px-3 py-2 font-mono text-sm text-slate-800">
-            {shareUrl}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className={ADMIN_BTN_PRIMARY} onClick={() => void copyLink()}>
-            <CopyIcon />
-            {copied ? "Copied" : "Copy link"}
-          </button>
-          <button
-            type="button"
-            className={ADMIN_BTN_SECONDARY}
-            onClick={() => void downloadPng()}
-            disabled={downloading}
-          >
-            <DownloadIcon />
-            {downloading ? "Downloading…" : "Download QR"}
-          </button>
+          <div className="mt-1 flex min-w-0 items-center gap-2">
+            <p className="min-w-0 flex-1 truncate rounded-xl bg-slate-50 px-3 py-2 font-mono text-sm text-slate-800">
+              {shareUrl}
+            </p>
+            <button
+              type="button"
+              className={`${ADMIN_BTN_PRIMARY} h-10 shrink-0 px-4`}
+              onClick={() => void copyLink()}
+              aria-label={copied ? "Copied" : "Copy link"}
+            >
+              <CopyIcon />
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
         </div>
 
         <div className="w-full border-t border-slate-100 pt-3">
