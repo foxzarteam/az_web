@@ -395,7 +395,6 @@ export default function ServicesTable({
             const title = cellText(row, "title");
             const description =
               shownProductValue(row, "description").trim() || "No description added yet.";
-            const limit = limitLine(row);
             const active = row.is_active !== false;
             return (
               <article
@@ -407,7 +406,6 @@ export default function ServicesTable({
                 </div>
                 <h2 className="text-base font-semibold text-slate-900">{title}</h2>
                 <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-slate-500">{description}</p>
-                <p className="mt-2 text-sm font-medium text-slate-700">{limit || "—"}</p>
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">
                   <span
                     className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
