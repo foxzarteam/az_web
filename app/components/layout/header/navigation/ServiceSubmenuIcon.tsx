@@ -5,7 +5,7 @@ const MENU_GIFS: Record<string, string> = {
   "home-loan": "/images/loans/home-loan-white.gif",
   "car-loan": "/images/loans/car-loan-white.gif?v=12",
   "vehicle-loan": "/images/loans/car-loan-white.gif?v=12",
-  "loan-against-car": "/images/loans/loan-against-car-white.gif",
+  "loan-against-car": "/images/loans/loan-against-car-white.gif?v=2",
   "business-loan": "/images/loans/business-loan-white.gif",
   insurance: "/images/loans/insurance-white.gif",
   "credit-card": "/images/loans/credit-card-white.gif",
