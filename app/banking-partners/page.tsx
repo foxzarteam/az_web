@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBanner from "@/app/about/components/cta-banner";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { buildPageMetadata, pageSeoGlue } from "@/app/lib/seo";
+import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Banking & Lending Partners | Apni Zaroorat";
-const PAGE_DESC =
-  "View Apni Zaroorat's banking and lending partners and learn about the loan products available through our partner network.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/banking-partners");
 
 function PartnerIcon({ kind }: { kind: "bank" | "company" }) {
   if (kind === "bank") {
@@ -129,11 +127,7 @@ const GROUPS: { title: string; icon: "bank" | "company"; names: string[] }[] = [
   },
 ];
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/banking-partners",
-  absoluteTitle: true,
+export const metadata: Metadata = indexedPageMetadata("/banking-partners", {
   image: "/images/og-default.jpg",
   imageAlt: "Apni Zaroorat banking partners",
 });

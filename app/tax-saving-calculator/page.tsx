@@ -3,24 +3,18 @@ import JsonLd from "@/app/components/seo/JsonLd";
 import { TAX_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import {
   absoluteSeoUrl,
-  buildPageMetadata,
   faqPageJsonLd,
+  indexedPageMetadata,
+  pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
 import TaxSavingCalculatorView from "./components/TaxSavingCalculatorView";
 import { TAX_CALC_PATH } from "./lib/cities";
 
 const PATH = TAX_CALC_PATH;
-const PAGE_TITLE = "Free Tax Saving Calculator | New vs Old Regime | Apni Zaroorat";
-const PAGE_DESC =
-  "Free tax saving calculator for India — compare New vs Old tax regime for FY 2025-26. Estimate tax with 80C, 80D, home loan & standard deduction. Instant online result.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy(PATH);
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: PATH,
-  absoluteTitle: true,
-});
+export const metadata: Metadata = indexedPageMetadata(PATH);
 
 const howToJsonLd = {
   "@type": "HowTo",
@@ -63,7 +57,7 @@ const structuredData = pageSeoGlue({
   path: PATH,
   crumbs: [
     { name: "Home", path: "/" },
-    { name: "Tax Saving Calculator", path: PATH },
+    { name: pageSeoCopy(PATH).sitelink, path: PATH },
   ],
   extra: [
     {

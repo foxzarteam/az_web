@@ -5,22 +5,16 @@ import FaqSection from "@/app/components/home/faq";
 import { ELIGIBILITY_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import {
-  buildPageMetadata,
   faqPageJsonLd,
+  indexedPageMetadata,
+  pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
 
 const PATH = "/check-eligibility";
-const PAGE_TITLE = "Check Personal Loan Eligibility | Apni Zaroorat";
-const PAGE_DESC =
-  "Check your personal loan eligibility in under a minute. Enter income and any existing EMI for a free indicative score — no impact on your credit score.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy(PATH);
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: PATH,
-  absoluteTitle: true,
-});
+export const metadata: Metadata = indexedPageMetadata(PATH);
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,

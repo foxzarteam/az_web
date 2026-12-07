@@ -11,9 +11,10 @@ import CtaBanner from "@/app/about/components/cta-banner";
 import BankPartners from "@/app/components/home/bank-partners";
 import JsonLd from "@/app/components/seo/JsonLd";
 import {
-  buildPageMetadata,
   faqPageJsonLd,
   financialServiceJsonLd,
+  indexedPageMetadata,
+  pageSeoCopy,
   pageSeoGlue,
   personalLoanProductJsonLd,
 } from "@/app/lib/seo";
@@ -36,11 +37,9 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
   loans: {
     slug: "personal-loan",
     path: "/products/loans",
-    title: "Personal, Home, Vehicle & Business Loans | Apni Zaroorat",
-    description:
-      "Find loan options for personal expenses, buying a home or vehicle, and growing your business. Check eligibility and review available loan options with Apni Zaroorat.",
-    crumb: "Loan",
-    h1: "Loan",
+    ...pageSeoCopy("/products/loans"),
+    crumb: "Loans",
+    h1: "Loans",
     serviceName: "Loan",
     serviceDescription:
       "Quick loans from Rs 50,000 to Rs 50 lakh with digital application and competitive rates.",
@@ -48,9 +47,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
   "personal-loan": {
     slug: "personal-loan",
     path: "/products/personal-loan",
-    title: "Personal Loan Online up to ₹50 Lakh | Apni Zaroorat",
-    description:
-      "Apply for a personal loan online from ₹50,000 to ₹50 lakh with Apni Zaroorat. Check eligibility, review available options and complete your application digitally.",
+    ...pageSeoCopy("/products/personal-loan"),
     crumb: "Personal Loan",
     h1: "Personal Loan",
     serviceName: "Personal Loan",
@@ -60,9 +57,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
   "home-loan": {
     slug: "home-loan",
     path: "/products/home-loan",
-    title: "Home Loan Options & Eligibility in India | Apni Zaroorat",
-    description:
-      "Planning to buy or build a home? Check home loan eligibility, review available lender options and get started with Apni Zaroorat.",
+    ...pageSeoCopy("/products/home-loan"),
     crumb: "Home Loan",
     h1: "Home Loan",
     serviceName: "Home Loan",
@@ -71,9 +66,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
   "vehicle-loan": {
     slug: "vehicle-loan",
     path: "/products/vehicle-loan",
-    title: "Apply for a Vehicle Loan Online in India | Apni Zaroorat",
-    description:
-      "Apply for a vehicle loan for a new or used car, taxi, tractor, commercial vehicle, or construction equipment. Check eligibility with Apni Zaroorat.",
+    ...pageSeoCopy("/products/vehicle-loan"),
     image: "/images/og-default.jpg",
     crumb: "Vehicle Loan",
     h1: "Vehicle Loan",
@@ -83,9 +76,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
   "business-loan": {
     slug: "business-loan",
     path: "/products/business-loan",
-    title: "Business Loan Options & Eligibility | Apni Zaroorat",
-    description:
-      "Need funds for your business? Check eligibility, review available business financing options and find a suitable lender through Apni Zaroorat.",
+    ...pageSeoCopy("/products/business-loan"),
     crumb: "Business Loan",
     h1: "Business Loan",
     serviceName: "Business Loan",
@@ -95,11 +86,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
 
 export function loanPageMetadata(pageKey: LoanPageKey): Metadata {
   const page = LOAN_PAGES[pageKey];
-  return buildPageMetadata({
-    title: page.title,
-    description: page.description,
-    path: page.path,
-    absoluteTitle: true,
+  return indexedPageMetadata(page.path, {
     image: page.image ?? "/images/service/personal.webp",
     imageAlt: `${page.h1} with Apni Zaroorat`,
   });

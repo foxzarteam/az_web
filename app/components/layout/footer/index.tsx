@@ -5,29 +5,33 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CONTACT, SOCIAL_LINKS } from "@/app/config/constants";
 import { hidePublicChrome } from "@/app/lib/layout/hidePublicChrome";
+import { seoSitelink } from "@/app/lib/seo-page-copy";
 
 const linkClass =
   "flex min-h-[36px] items-center py-1 text-sm text-white/90 hover:text-white sm:text-base";
 
 const PRODUCT_LINKS = [
-  { href: "/products/", label: "Loan" },
-  { href: "/products/insurance/", label: "Insurance" },
-  { href: "/products/credit-card/", label: "Credit Card" },
-  { href: "/used-car-loan/", label: "Used Car Loan" },
+  { href: "/products/personal-loan/", label: seoSitelink("/products/personal-loan", "Personal Loan") },
+  { href: "/products/home-loan/", label: seoSitelink("/products/home-loan", "Home Loan") },
+  { href: "/products/vehicle-loan/", label: seoSitelink("/products/vehicle-loan", "Vehicle Loan") },
+  { href: "/used-car-loan/", label: seoSitelink("/used-car-loan", "Used Car Loan") },
+  { href: "/products/business-loan/", label: seoSitelink("/products/business-loan", "Business Loan") },
+  { href: "/products/insurance/", label: seoSitelink("/products/insurance", "Insurance") },
+  { href: "/products/credit-card/", label: seoSitelink("/products/credit-card", "Credit Card") },
 ] as const;
 
 const TOOL_LINKS = [
-  { href: "/emi-calculator/", label: "EMI Calculator" },
-  { href: "/check-eligibility/", label: "Check Eligibility" },
-  { href: "/tax-saving-calculator/", label: "Tax Saving Calculator" },
+  { href: "/emi-calculator/", label: seoSitelink("/emi-calculator", "EMI Calculator") },
+  { href: "/check-eligibility/", label: seoSitelink("/check-eligibility", "Check Eligibility") },
+  { href: "/tax-saving-calculator/", label: seoSitelink("/tax-saving-calculator", "Tax Calculator") },
   { href: "/customer/login/", label: "Check Application Status" },
 ] as const;
 
 const LEGAL_LINKS = [
-  { href: "/terms-and-conditions/", label: "Terms & Conditions" },
-  { href: "/privacy-policy/", label: "Privacy Policy" },
-  { href: "/refund-policy/", label: "Refund Policy" },
-  { href: "/disclaimer/", label: "Disclaimer" },
+  { href: "/terms-and-conditions/", label: seoSitelink("/terms-and-conditions", "Terms & Conditions") },
+  { href: "/privacy-policy/", label: seoSitelink("/privacy-policy", "Privacy Policy") },
+  { href: "/refund-policy/", label: seoSitelink("/refund-policy", "Refund Policy") },
+  { href: "/disclaimer/", label: seoSitelink("/disclaimer", "Disclaimer") },
 ] as const;
 
 export default function Footer() {
@@ -164,18 +168,28 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/products/loans/" className={linkClass}>
+                  Loans
+                </Link>
+              </li>
+              <li>
+                <Link href="/banking-partners/" className={linkClass}>
+                  Banking Partners
+                </Link>
+              </li>
+              <li>
+                <Link href="/about/" className={linkClass}>
+                  About Us
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact/" className={linkClass}>
                   Contact Us
                 </Link>
               </li>
               <li>
                 <Link href="/become-partner/" className={linkClass}>
-                  Partner
-                </Link>
-              </li>
-              <li>
-                <Link href="/about/" className={linkClass}>
-                  About Us
+                  Become a Partner
                 </Link>
               </li>
             </ul>

@@ -29,7 +29,11 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   },
   "/admin/dashboard/products": {
     title: "Category",
-    subtitle: "Configure loan and insurance categories",
+    subtitle: "Loan and insurance categories",
+  },
+  "/admin/dashboard/apply": {
+    title: "Apply",
+    subtitle: "Customer application",
   },
   "/admin/dashboard/partners": {
     title: "Product",

@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { buildPageMetadata, pageSeoGlue } from "@/app/lib/seo";
+import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Privacy Policy & Data Protection | Apni Zaroorat";
-const PAGE_DESC =
-  "Privacy policy for Apni Zaroorat — how we collect, use, store, and protect your data when you apply for loans, insurance, or use our platform.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/privacy-policy");
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/privacy-policy",
-  absoluteTitle: true,
-});
+export const metadata: Metadata = indexedPageMetadata("/privacy-policy");
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,

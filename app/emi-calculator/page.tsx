@@ -5,22 +5,16 @@ import FaqSection from "@/app/components/home/faq";
 import { EMI_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import {
-  buildPageMetadata,
   faqPageJsonLd,
+  indexedPageMetadata,
+  pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
 
 const PATH = "/emi-calculator";
-const PAGE_TITLE = "Personal Loan EMI Calculator | Apni Zaroorat";
-const PAGE_DESC =
-  "Calculate your personal loan EMI online for free. Adjust loan amount, interest rate, and tenure to see monthly EMI, total interest, and repayment before you apply.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy(PATH);
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: PATH,
-  absoluteTitle: true,
-});
+export const metadata: Metadata = indexedPageMetadata(PATH);
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,

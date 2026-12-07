@@ -105,6 +105,7 @@ const partnerNavItems: NavItem[] = [
   adminNavItems[0],
   adminNavItems[1],
   adminNavItems[2],
+  adminNavItems[4],
   {
     label: "Earning",
     path: "/dashboard/earnings",
@@ -152,9 +153,12 @@ export default function AdminSidebar({
       path === "/partner/dashboard" ||
       path === "/partner/dashboard/leads" ||
       path === "/partner/dashboard/all-products" ||
+      path === "/partner/dashboard/products" ||
       path === "/partner/dashboard/earnings" ||
       path.startsWith("/partner/dashboard/leads/") ||
       path.startsWith("/partner/dashboard/all-products/") ||
+      path.startsWith("/partner/dashboard/products/") ||
+      path.startsWith("/partner/dashboard/apply/") ||
       path.startsWith("/partner/dashboard/earnings/");
     if (!ok) router.replace("/partner/dashboard");
   }, [isPartner, basePath, pathname, router]);

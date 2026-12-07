@@ -1,42 +1,20 @@
 import type { Metadata } from "next";
 import JsonLd from "@/app/components/seo/JsonLd";
 import {
-  buildPageMetadata,
   faqPageJsonLd,
   financialServiceJsonLd,
+  indexedPageMetadata,
+  pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
 import VehicleLanding from "@/app/products/vehicle/VehicleLanding";
 import { USED_CAR_FAQ } from "@/app/products/vehicle/copy";
 
-const PAGE_TITLE = "Used Car Loan Apply Online India | Up to 150% | Apni Zaroorat";
-const PAGE_DESC =
-  "Apply used car loan online in India. Check eligibility in minutes, keep your car, and get up to 150% of vehicle value on old / pre-owned cars from Apni Zaroorat partner lenders.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/used-car-loan");
 
-const PAGE_KEYWORDS = [
-  "used car loan apply online",
-  "used car loan India",
-  "second hand car loan",
-  "pre owned car loan",
-  "old car loan",
-  "used car loan eligibility",
-  "used car loan interest rate",
-  "loan against used car",
-  "used car refinance",
-  "car loan on existing car",
-  "used car loan up to 150%",
-  "apply used car loan online India",
-  "Apni Zaroorat used car loan",
-];
-
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/used-car-loan",
-  absoluteTitle: true,
+export const metadata: Metadata = indexedPageMetadata("/used-car-loan", {
   image: "/images/features/old.webp",
   imageAlt: "Apply used car loan online in India — up to 150% of old car value | Apni Zaroorat",
-  keywords: PAGE_KEYWORDS,
 });
 
 const structuredData = pageSeoGlue({

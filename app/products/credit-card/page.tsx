@@ -7,41 +7,18 @@ import FaqSection from "@/app/components/home/faq";
 import { CREDIT_CARD_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import {
-  buildPageMetadata,
   faqPageJsonLd,
   financialServiceJsonLd,
+  indexedPageMetadata,
+  pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Apply FD Credit Card Online in India | Lifetime Free | Apni Zaroorat";
-const PAGE_DESC =
-  "Apply FD credit card online in India — no eligibility stress, improve CIBIL with regular use, shopping & payment offers, and earn interest on your FD. Also apply lifetime-free cards from HDFC, SBI, Axis & more with Apni Zaroorat.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/products/credit-card");
 
-const PAGE_KEYWORDS = [
-  "apply FD credit card online",
-  "FD credit card India",
-  "credit card against FD",
-  "secured credit card India",
-  "credit card for low CIBIL",
-  "apply credit card online India",
-  "lifetime free credit card",
-  "zero joining fee credit card",
-  "HDFC credit card apply online",
-  "SBI credit card apply",
-  "Axis credit card apply",
-  "IDFC credit card apply",
-  "best credit card India 2026",
-  "Apni Zaroorat credit card",
-];
-
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/products/credit-card",
-  absoluteTitle: true,
+export const metadata: Metadata = indexedPageMetadata("/products/credit-card", {
   image: "/images/service/card.webp",
   imageAlt: "Apply FD credit card and lifetime-free credit cards online in India — Apni Zaroorat",
-  keywords: PAGE_KEYWORDS,
 });
 
 const structuredData = pageSeoGlue({

@@ -1,11 +1,13 @@
 import { fetchAdminServices } from "@/app/lib/admin/fetchServices";
-import { assertCrmAdminPage } from "@/app/lib/admin/assertCrmAdminPage";
-import { isAdminRole } from "@/app/lib/admin/session";
+import { getAdminSession, isAdminRole, isCrmAdminRole } from "@/app/lib/admin/session";
+import { redirect } from "next/navigation";
 import ServicesTable from "./ServicesTable";
 
 export default async function AdminServicesPage() {
-  const session = await assertCrmAdminPage();
+  const session = await getAdminSession();
+  if (!session) redirect("/admin/login");
   const services = await fetchAdminServices();
+  const canEdit = isCrmAdminRole(session.role);
 
   return (
     <main className="p-4 sm:p-5 lg:p-6">
@@ -14,7 +16,11 @@ export default async function AdminServicesPage() {
           ? "No categories yet."
           : `${services.length} categor${services.length === 1 ? "y" : "ies"} found.`}
       </p>
-      <ServicesTable initialServices={services} canDelete={isAdminRole(session.role)} />
+      <ServicesTable
+        initialServices={services}
+        canEdit={canEdit}
+        canDelete={canEdit && isAdminRole(session.role)}
+      />
     </main>
   );
 }

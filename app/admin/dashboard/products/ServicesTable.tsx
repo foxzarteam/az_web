@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AdminServiceRow } from "@/app/lib/admin/fetchServices";
@@ -220,9 +221,11 @@ function parseLimitField(raw: string): number | null | "invalid" {
 
 export default function ServicesTable({
   initialServices,
+  canEdit = false,
   canDelete = false,
 }: {
   initialServices: AdminServiceRow[];
+  canEdit?: boolean;
   canDelete?: boolean;
 }) {
   const router = useRouter();
@@ -267,7 +270,7 @@ export default function ServicesTable({
 
   async function handleSaveEdit(e: React.FormEvent) {
     e.preventDefault();
-    if (!editRow?.id || !editForm) return;
+    if (!canEdit || !editRow?.id || !editForm) return;
 
     setSaving(true);
     setError(null);
@@ -320,7 +323,7 @@ export default function ServicesTable({
   }
 
   async function handleConfirmDelete() {
-    if (!deleteRow?.id) return;
+    if (!canDelete || !deleteRow?.id) return;
     setDeleting(true);
     setError(null);
 
@@ -407,13 +410,22 @@ export default function ServicesTable({
                 <h2 className="text-base font-semibold text-slate-900">{title}</h2>
                 <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-slate-500">{description}</p>
                 <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                  <span
-                    className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
-                      active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
-                    }`}
-                  >
-                    {active ? "Ready" : "Inactive"}
-                  </span>
+                  {!canEdit && active ? (
+                    <Link
+                      href={`/partner/dashboard/apply/${encodeURIComponent(shownProductValue(row, "slug") || String(row.id ?? ""))}`}
+                      className="text-sm font-bold text-emerald-700 transition hover:text-emerald-800"
+                    >
+                      Start
+                    </Link>
+                  ) : (
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
+                      }`}
+                    >
+                      {active ? "Ready" : "Inactive"}
+                    </span>
+                  )}
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
@@ -427,6 +439,7 @@ export default function ServicesTable({
                         <circle cx="12" cy="12" r="3" />
                       </svg>
                     </button>
+                    {canEdit ? (
                     <button
                       type="button"
                       title="Edit"
@@ -439,6 +452,7 @@ export default function ServicesTable({
                         <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
                       </svg>
                     </button>
+                    ) : null}
                     {canDelete ? (
                       <button
                         type="button"
@@ -484,7 +498,7 @@ export default function ServicesTable({
         </AdminModal>
       )}
 
-      {editRow && editForm && (
+      {canEdit && editRow && editForm && (
         <AdminModal title="Edit category" wide onClose={closeModals}>
           <form onSubmit={handleSaveEdit} className="space-y-6 p-6 sm:p-8">
             {error && <p className={ADMIN_ERROR}>{error}</p>}
@@ -547,7 +561,7 @@ export default function ServicesTable({
         </AdminModal>
       )}
 
-      {deleteRow && (
+      {canDelete && deleteRow && (
         <AdminModal title="Delete category" onClose={closeModals}>
           <div className="p-6 sm:p-8">
             <p className="text-sm text-midnight_text dark:text-gray-200">

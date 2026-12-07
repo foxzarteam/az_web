@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import JsonLd from "@/app/components/seo/JsonLd";
-import { buildPageMetadata, faqPageJsonLd } from "@/app/lib/seo";
+import { buildPageMetadata } from "@/app/lib/seo";
 import VehicleLanding from "./VehicleLanding";
-import { VEHICLE_FAQ } from "./copy";
 
 const PAGE_TITLE = "Vehicle Loan & Vehicle Insurance | Apni Zaroorat";
 const PAGE_DESC =
@@ -19,15 +17,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function VehicleAdsPage() {
-  return (
-    <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          ...faqPageJsonLd(VEHICLE_FAQ, "/products/vehicle"),
-        }}
-      />
-      <VehicleLanding />
-    </>
-  );
+  return <VehicleLanding />;
 }

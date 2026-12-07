@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { buildPageMetadata, faqPageJsonLd, pageSeoGlue, personalLoanProductJsonLd } from "@/app/lib/seo";
+import {
+  faqPageJsonLd,
+  indexedPageMetadata,
+  pageSeoCopy,
+  pageSeoGlue,
+  personalLoanProductJsonLd,
+} from "@/app/lib/seo";
 import Hero from "./components/home/hero";
 import LoanCategories from "./components/products/loans/LoanCategories";
 import HomeDisclaimerBanner from "./components/home/HomeDisclaimerBanner";
@@ -14,33 +20,9 @@ import { FAQ_ITEMS } from "./components/home/faq/faq-data";
 
 const Calculator = dynamic(() => import("./components/home/calculator"));
 
-const PAGE_TITLE = "Apni Zaroorat | Apply for Personal Loan, Insurance & Credit Card Online in India";
-const PAGE_DESC =
-  "Apni Zaroorat (apnizaroorat.com) — apply online in India for a personal loan from ₹50,000 to ₹50 lakh, plus home loan, vehicle loan, business loan, FD credit card and insurance. Check eligibility, calculate EMI, and submit a short form from Jaipur-based A to Z finance.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/");
 
-export const metadata: Metadata = {
-  ...buildPageMetadata({
-    title: PAGE_TITLE,
-    description: PAGE_DESC,
-    path: "/",
-    absoluteTitle: true,
-    keywords: [
-      "Apni Zaroorat",
-      "apnizaroorat",
-      "apnizaroorat.com",
-      "personal loan online India",
-      "apply personal loan Jaipur",
-      "home loan online",
-      "vehicle loan online",
-      "used car loan",
-      "business loan online",
-      "FD credit card India",
-      "insurance online India",
-      "EMI calculator",
-      "loan eligibility check",
-    ],
-  }),
-};
+export const metadata: Metadata = indexedPageMetadata("/");
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,

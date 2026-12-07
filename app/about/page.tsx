@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { buildPageMetadata, pageSeoGlue } from "@/app/lib/seo";
+import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
 import CityLoansSlider from "./components/city-loans-slider";
 import AboutIntro from "./components/about-intro";
@@ -10,15 +10,9 @@ import CtaBanner from "./components/cta-banner";
 
 const Features = dynamic(() => import("../components/shared/features"));
 
-const PAGE_TITLE = "About Apni Zaroorat | A to Z Finance in India";
-const PAGE_DESC =
-  "About Apni Zaroorat (apnizaroorat.com) — Jaipur-based A to Z finance for personal loan, home loan, vehicle loan, business loan, credit card and insurance across India.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/about");
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/about",
-  absoluteTitle: true,
+export const metadata: Metadata = indexedPageMetadata("/about", {
   image: "/images/hero/about.webp",
   imageAlt: "About Apni Zaroorat — simplifying your loan journey",
 });

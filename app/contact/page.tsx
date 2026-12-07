@@ -4,19 +4,14 @@ import ContactInfo from "./components/contact-info";
 import ContactForm from "./components/form";
 import Location from "./components/office-location";
 import {
-  buildPageMetadata,
+  indexedPageMetadata,
+  pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Contact Apni Zaroorat | Loan & Insurance Support";
-const PAGE_DESC =
-  "Contact Apni Zaroorat for personal loan and insurance support across India. Call, email, or write to us for applications, partners, and customer queries.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/contact");
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/contact",
-  absoluteTitle: true,
+export const metadata: Metadata = indexedPageMetadata("/contact", {
   image: "/images/contact-page/contact.webp",
   imageAlt: "Contact Apni Zaroorat",
 });

@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { buildPageMetadata, pageSeoGlue } from "@/app/lib/seo";
+import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Refund & Cancellation Policy | Apni Zaroorat";
-const PAGE_DESC =
-  "Refund and cancellation policy for Apni Zaroorat personal loan and insurance applications submitted through our platform.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/refund-policy");
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/refund-policy",
-  absoluteTitle: true,
-});
+export const metadata: Metadata = indexedPageMetadata("/refund-policy");
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,

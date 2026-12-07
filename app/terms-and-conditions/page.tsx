@@ -2,18 +2,11 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { buildPageMetadata, pageSeoGlue } from "@/app/lib/seo";
+import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Terms & Conditions | Apni Zaroorat";
-const PAGE_DESC =
-  "Terms and conditions for using Apni Zaroorat personal loan and insurance services, online tools, and partner platform.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/terms-and-conditions");
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/terms-and-conditions",
-  absoluteTitle: true,
-});
+export const metadata: Metadata = indexedPageMetadata("/terms-and-conditions");
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,

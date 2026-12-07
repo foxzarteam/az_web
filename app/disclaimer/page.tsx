@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import JsonLd from "@/app/components/seo/JsonLd";
-import { buildPageMetadata, pageSeoGlue } from "@/app/lib/seo";
+import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Disclaimer | Apni Zaroorat Loan & Insurance Platform";
-const PAGE_DESC =
-  "Disclaimer for Apni Zaroorat loan and insurance platform — platform role, no approval guarantee, illustrative tools, and liability limits.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/disclaimer");
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/disclaimer",
-  absoluteTitle: true,
-});
+export const metadata: Metadata = indexedPageMetadata("/disclaimer");
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,

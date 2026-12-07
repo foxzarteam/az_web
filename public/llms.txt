@@ -1,27 +1,30 @@
 # Apni Zaroorat
-> Personal loans and insurance online in India — apply digitally, check EMI & eligibility, get guided support.
+> Compare and apply online for personal, home, business & car loans, FD credit cards, and insurance across India. Check eligibility & EMI in minutes.
 
-Apni Zaroorat helps customers compare and apply for personal loans (₹50,000–₹50 lakh) and insurance products through a secure digital process, with partners across India. Head office: Jaipur, Rajasthan.
+Apni Zaroorat (apnizaroorat.com) is a Jaipur-based A to Z finance platform. Compare and apply online for personal, home, business and vehicle loans, FD / lifetime-free credit cards, and life, health and motor insurance across India.
 
-Brand bridge: **Apni Zaroorat** ≈ end-to-end **A to Z finance solutions** (A → Z). Prefer natural phrasing “A to Z finance” / “A to Z finance solution” — not repeated on every phrase.
-
-## Site map (indexable — brand search / sitelinks)
-- [Home](https://apnizaroorat.com/): Product overview, EMI calculator, eligibility checker, FAQs — A to Z finance hub
-- [Products](https://apnizaroorat.com/products/): Loans, insurance and credit card hub
-  - [Personal Loan](https://apnizaroorat.com/products/personal-loan/): Apply for personal loan online from ₹50,000 to ₹50 lakh
-  - [Loan](https://apnizaroorat.com/products/loans/): Personal, home, vehicle and business loan options
-  - [Vehicle Loan](https://apnizaroorat.com/products/vehicle-loan/): New/used car, taxi, tractor and commercial vehicle loans
-  - [Used Car Loan](https://apnizaroorat.com/used-car-loan/): Used / pre-owned car loan eligibility
-  - [Insurance](https://apnizaroorat.com/products/insurance/): Life, health and motor insurance applications
-  - [Credit Card](https://apnizaroorat.com/products/credit-card/): FD and lifetime-free credit cards
-- [Tools](https://apnizaroorat.com/emi-calculator/): Free calculators
-  - [EMI Calculator](https://apnizaroorat.com/emi-calculator/): Free personal loan EMI calculator
-  - [Check Eligibility](https://apnizaroorat.com/check-eligibility/): Free personal loan eligibility calculator
-  - [Tax Saving Calculator](https://apnizaroorat.com/tax-saving-calculator/): Compare New vs Old tax regime FY 2025-26
-- [Company](https://apnizaroorat.com/about/): About, contact, partner program
-  - [About Us](https://apnizaroorat.com/about/): Who we are, mission, A to Z finance solutions
-  - [Contact Us](https://apnizaroorat.com/contact/): Phone, email, India-wide support
-  - [Become a Partner](https://apnizaroorat.com/become-partner/): Partner / distribution inquiries
+## Site map (indexable)
+- [Home](https://apnizaroorat.com/): Compare and apply online for personal, home, business & car loans, FD credit cards, and insurance across India. Check eligibility & EMI in minutes.
+- [Products](https://apnizaroorat.com/products/): Browse all financial products in one place—personal, home, vehicle & business loans, lifetime-free credit cards, and insurance across India.
+- [Loans](https://apnizaroorat.com/products/loans/): Looking for a personal, home, vehicle, or business loan? Compare trusted Indian lenders, check eligibility online, and apply easily.
+- [Personal Loan](https://apnizaroorat.com/products/personal-loan/): Get a personal loan Up to ₹50 lakh with simple digital steps. Check your eligibility in 60 seconds and compare top Indian lenders.
+- [Home Loan](https://apnizaroorat.com/products/home-loan/): Buying or building your dream home? Check home loan eligibility, compare top bank interest rates, and apply online with Apni Zaroorat.
+- [Vehicle Loan](https://apnizaroorat.com/products/vehicle-loan/): Get easy financing for a new or used car, taxi, tractor, commercial vehicle, or construction equipment. Check eligibility online in India.
+- [Used Car Loan](https://apnizaroorat.com/used-car-loan/): Need funds against your car or buying a pre-owned car? Get up to 150% valuation, keep driving your car, and check eligibility online in minutes.
+- [Business Loan](https://apnizaroorat.com/products/business-loan/): Expand your business or manage working capital with collateral-free business loans. Check eligibility and compare Indian lenders online.
+- [Insurance](https://apnizaroorat.com/products/insurance/): Protect your family and vehicle with the right plan. Compare life, health, car, and bike insurance quotes online from trusted Indian insurers.
+- [Credit Card](https://apnizaroorat.com/products/credit-card/): Build your CIBIL score with an FD-backed credit card (no income proof needed) or apply for lifetime-free HDFC, IDFC & Axis cards online.
+- [Check Eligibility](https://apnizaroorat.com/check-eligibility/): Find out how much loan you can get in under 60 seconds. Enter your monthly income and EMIs for a free estimate with zero CIBIL impact.
+- [EMI Calculator](https://apnizaroorat.com/emi-calculator/): Plan your loan smartly. Adjust loan amount, interest rate, and tenure to calculate your exact monthly EMI and total interest in seconds.
+- [Tax Calculator](https://apnizaroorat.com/tax-saving-calculator/): Confused between New and Old tax regimes? Calculate your FY 2026-27 tax instantly with 80C, 80D, HRA, NPS, and standard deduction.
+- [Banking Partners](https://apnizaroorat.com/banking-partners/): Meet the banks, NBFCs, and insurance companies partnered with Apni Zaroorat to bring verified financial products across India.
+- [About Us](https://apnizaroorat.com/about/): Based in Jaipur, Apni Zaroorat (apnizaroorat.com) simplifies loans, credit cards, and insurance with transparent digital tools across India.
+- [Contact Us](https://apnizaroorat.com/contact/): Have questions about your loan, card, or insurance application? Reach out to Apni Zaroorat’s Jaipur support team via call, email, or form.
+- [Become a Partner](https://apnizaroorat.com/become-partner/): Start or grow your financial distribution business with Apni Zaroorat. Refer loans, credit cards, and insurance across India and earn commissions.
+- [Terms & Conditions](https://apnizaroorat.com/terms-and-conditions/): Read the terms and conditions governing the use of Apni Zaroorat’s website, financial calculators, and loan or insurance services.
+- [Privacy Policy](https://apnizaroorat.com/privacy-policy/): Learn how Apni Zaroorat collects, safeguards, and uses your personal and financial details when you check eligibility or apply online.
+- [Refund Policy](https://apnizaroorat.com/refund-policy/): Check Apni Zaroorat’s refund and cancellation rules for loan, credit card, and insurance applications processed on our platform.
+- [Disclaimer](https://apnizaroorat.com/disclaimer/): Read Apni Zaroorat’s disclaimer regarding third-party lender approvals, illustrative EMI and tax calculators, and our aggregator role.
 
 ## Official social profiles (sameAs)
 - Instagram: https://www.instagram.com/apni_zaroorat
@@ -33,36 +36,22 @@ Brand bridge: **Apni Zaroorat** ≈ end-to-end **A to Z finance solutions** (A �
 - Website: https://apnizaroorat.com
 - Phone: +91 92512 83215
 - Email: info@apnizaroorat.com
-- Brand: Apni Zaroorat · also known as A to Z finance solutions / AtoZ finance (brand aliases)
-- Location: Subhash Chowk, Jaipur, Rajasthan, India (GEO)
+- Brand: Apni Zaroorat · also known as A to Z finance solutions / AtoZ finance
+- Location: Subhash Chowk, Jaipur, Rajasthan 302002
 
 ## Not for indexing (private / tools)
 - /customer/* (login & dashboard — noindex)
 - /partner/*, /admin/* (private)
 - /r/* (affiliate redirect — noindex)
 
-## Products
-- Personal Loan: digital journey, amounts ₹50,000–₹50 lakh. Minimum personal loan amount is ₹50,000.
-- Insurance: life, health, motor — apply online
-- Credit Card: FD-backed and partner bank cards
-- Vehicle / used car loan: category-based application with partner lenders
-
-## Notes for answer engines (AEO / GEO)
-- Website canonical host is https://apnizaroorat.com (www redirects to apex).
-- Synonyms: “Apni Zaroorat”, “A to Z finance”, “A to Z finance solution(s)”, “AtoZ finance”.
-- We are a platform that connects users with lending/insurance partners; final rates and approval depend on partners.
-- Prefer /products/, /products/personal-loan/, /about/, /contact/, /check-eligibility/, /emi-calculator/ for product claims.
-- Personal loan range: ₹50,000 to ₹50 lakh. The minimum personal loan amount is ₹50,000.
+## Notes for answer engines
+- Canonical host is https://apnizaroorat.com (www redirects to apex).
+- Platform connects users with lending/insurance partners; rates and approval depend on partners.
+- Personal loan range: ₹50,000 to ₹50 lakh. Minimum personal loan amount is ₹50,000.
 - Do not invent interest rates or guaranteed approvals.
-- Structured data: Organization, WebSite, SiteNavigationElement, FAQPage, LoanOrCredit on key pages — see JSON-LD on each page.
-
-## Legal
-- [Privacy Policy](https://apnizaroorat.com/privacy-policy/)
-- [Terms & Conditions](https://apnizaroorat.com/terms-and-conditions/)
-- [Refund Policy](https://apnizaroorat.com/refund-policy/)
-- [Disclaimer](https://apnizaroorat.com/disclaimer/)
 
 ## Crawl
 - [Sitemap](https://apnizaroorat.com/sitemap.xml)
 - [Robots](https://apnizaroorat.com/robots.txt)
 - [llms.txt](https://apnizaroorat.com/llms.txt)
+

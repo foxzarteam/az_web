@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import { CONTACT, PERSONAL_LOAN_EMI_LIMITS, PUBLIC_SITE_URL, SOCIAL_LINKS } from "@/app/config/constants";
 import { PUBLIC_GOOGLE_MAPS_DIRECTIONS_URL } from "@/app/config/publicEnv";
-import { keywordsForPath } from "@/app/lib/seo-keywords";
+import { keywordsForPath, normalizeKeywordPath } from "@/app/lib/seo-keywords";
+import { PAGE_SEO, pageSeoCopy } from "@/app/lib/seo-page-copy";
 import { SITELINK_PAGES } from "@/app/lib/seo-site-tree";
 
 export type { SiteTreeNode } from "@/app/lib/seo-site-tree";
 export { INDEXABLE_ROUTES, SITE_TREE, SITELINK_PAGES } from "@/app/lib/seo-site-tree";
+export { PAGE_SEO, pageSeoCopy } from "@/app/lib/seo-page-copy";
 
 /**
  * Bump this date (YYYY-MM-DD) whenever public titles/meta/content ship.
  * Sitemap lastmod uses it so crawlers re-prioritize after deploy.
  */
-export const SEO_CONTENT_VERSION = "2026-12-06";
+export const SEO_CONTENT_VERSION = "2026-12-07";
 
 /** Official social profiles — wired to Organization sameAs + footer + AEO/GEO docs. */
 export const SOCIAL_PROFILES = [
@@ -24,9 +26,9 @@ export const SOCIAL_PROFILES = [
 export const SOCIAL_SAME_AS = SOCIAL_PROFILES.map((p) => p.url);
 
 export const SITE_NAME = "Apni Zaroorat";
-export const SITE_TAGLINE = "Apply for Personal Loans, Insurance & Credit Card Online";
-export const SITE_DEFAULT_DESCRIPTION =
-  "Apni Zaroorat is an A to Z finance platform in India. Apply online for a personal loan from ₹50,000 to ₹50 lakh, plus home loan, vehicle loan, business loan, FD credit card and insurance — Jaipur-based, quick process, minimal documents.";
+export const SITE_TAGLINE = "Apply Loans, Credit Cards & Insurance";
+export const SITE_DEFAULT_DESCRIPTION = PAGE_SEO["/"].description;
+export const SEO_CONTENT_MODIFIED = `${SEO_CONTENT_VERSION}T12:00:00+05:30`;
 export const DEFAULT_OG_IMAGE = "/images/og-default.jpg";
 export const DEFAULT_OG_IMAGE_ALT =
   "Apni Zaroorat — apply for personal loans, insurance and credit cards online in India";
@@ -151,6 +153,21 @@ export function buildPageMetadata({
   };
 }
 
+/** Indexable public page: uses PAGE_SEO title/description and a unique canonical. */
+export function indexedPageMetadata(
+  path: string,
+  extras?: Omit<BuildPageMetadataInput, "title" | "description" | "path" | "absoluteTitle">,
+): Metadata {
+  const copy = pageSeoCopy(path);
+  return buildPageMetadata({
+    title: copy.title,
+    description: copy.description,
+    path,
+    absoluteTitle: true,
+    ...extras,
+  });
+}
+
 export function jsonLdScript(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
@@ -250,27 +267,6 @@ export function organizationJsonLd() {
   };
 }
 
-export function socialProfilesJsonLd() {
-  return {
-    "@type": "ItemList",
-    "@id": `${PUBLIC_SITE_URL}/#socialprofiles`,
-    name: `${SITE_NAME} on social media`,
-    numberOfItems: SOCIAL_PROFILES.length,
-    itemListElement: SOCIAL_PROFILES.map((profile, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: profile.name,
-      item: {
-        "@type": "Organization",
-        name: `${SITE_NAME} on ${profile.name}`,
-        url: profile.url,
-        sameAs: profile.url,
-        parentOrganization: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-      },
-    })),
-  };
-}
-
 export function websiteJsonLd() {
   return {
     "@type": "WebSite",
@@ -278,7 +274,6 @@ export function websiteJsonLd() {
     url: `${PUBLIC_SITE_URL}/`,
     name: SITE_NAME,
     alternateName: [
-      SITE_TAGLINE,
       "apnizaroorat.com",
       "ApniZaroorat",
       "A to Z finance",
@@ -288,24 +283,8 @@ export function websiteJsonLd() {
     publisher: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     inLanguage: "en-IN",
     copyrightHolder: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-    potentialAction: {
-      "@type": "ReadAction",
-      target: SITELINK_PAGES.map((page) => absoluteSeoUrl(page.path)),
-    },
     about: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-    mainEntity: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-    hasPart: SITELINK_PAGES.map((page) => ({
-      "@type": "WebPage",
-      "@id": `${absoluteSeoUrl(page.path)}#webpage`,
-      name: page.name,
-      url: absoluteSeoUrl(page.path),
-      description: page.description,
-      isPartOf: { "@id": `${PUBLIC_SITE_URL}/#website` },
-    })),
-    significantLink: [
-      ...SITELINK_PAGES.map((page) => absoluteSeoUrl(page.path)),
-      ...SOCIAL_SAME_AS,
-    ],
+    significantLink: SITELINK_PAGES.map((page) => absoluteSeoUrl(page.path)),
   };
 }
 
@@ -327,90 +306,68 @@ export function siteNavigationJsonLd() {
   };
 }
 
+const CATALOG_OFFERS = [
+  {
+    name: "Personal Loan",
+    path: "/products/personal-loan",
+    description:
+      "Personal loans from Rs 50,000 to Rs 50 lakh. Minimum personal loan amount is Rs 50,000.",
+    price: String(PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT),
+  },
+  {
+    name: "Home Loan",
+    path: "/products/home-loan",
+    description: "Home loans from partner banks and NBFCs with a guided online application.",
+  },
+  {
+    name: "Vehicle Loan",
+    path: "/products/vehicle-loan",
+    description:
+      "Vehicle loans for a new car, used car, taxi, tractor, commercial vehicle, or construction equipment.",
+  },
+  {
+    name: "Business Loan",
+    path: "/products/business-loan",
+    description: "Business loans from partner banks and NBFCs with a digital application.",
+  },
+  {
+    name: "Insurance",
+    path: "/products/insurance",
+    description: "Life, health and motor insurance plans — compare and apply online.",
+  },
+  {
+    name: "Used Car Loan",
+    path: "/used-car-loan",
+    description:
+      "Used car loan online — finance a pre-owned car and get up to 150% of vehicle value.",
+  },
+  {
+    name: "Credit Card",
+    path: "/products/credit-card",
+    description: "Apply FD credit card and lifetime-free credit cards online in India.",
+  },
+] as const;
+
 export function serviceCatalogJsonLd() {
   return {
     "@type": "OfferCatalog",
     "@id": `${PUBLIC_SITE_URL}/#services`,
-    name: "Apni Zaroorat products",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        priceCurrency: "INR",
-        price: String(PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT),
-        itemOffered: {
-          "@type": "Service",
-          name: "Personal Loan",
-          description:
-            "Personal loans from Rs 50,000 to Rs 50 lakh. Minimum personal loan amount is Rs 50,000.",
-          url: absoluteSeoUrl("/products/personal-loan"),
-          provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-        },
+    name: `${SITE_NAME} products`,
+    numberOfItems: CATALOG_OFFERS.length,
+    itemListElement: CATALOG_OFFERS.map((offer, index) => ({
+      "@type": "Offer",
+      position: index + 1,
+      ...("price" in offer && offer.price
+        ? { priceCurrency: "INR", price: offer.price }
+        : {}),
+      itemOffered: {
+        "@type": "Service",
+        name: offer.name,
+        description: offer.description,
+        url: absoluteSeoUrl(offer.path),
+        provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
       },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Home Loan",
-          description: "Home loans from partner banks and NBFCs with a guided online application.",
-          url: absoluteSeoUrl("/products/home-loan"),
-          provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Vehicle Loan",
-          description:
-            "Vehicle loans for a new car, used car, taxi, tractor, commercial vehicle, or construction equipment.",
-          url: absoluteSeoUrl("/products/vehicle-loan"),
-          provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Business Loan",
-          description: "Business loans from partner banks and NBFCs with a digital application.",
-          url: absoluteSeoUrl("/products/business-loan"),
-          provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Insurance",
-          description:
-            "Life, health and motor insurance plans — compare and apply online.",
-          url: absoluteSeoUrl("/products/insurance"),
-          provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Used Car Loan",
-          description:
-            "Used car loan online — finance a pre-owned car and get up to 150% of vehicle value.",
-          url: absoluteSeoUrl("/used-car-loan"),
-          provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Credit Card",
-          description:
-            "Apply FD credit card and lifetime-free credit cards online in India.",
-          url: absoluteSeoUrl("/products/credit-card"),
-          provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-        },
-      },
-    ],
+    })),
   };
 }
 
@@ -434,16 +391,19 @@ export function breadcrumbJsonLd(
 export function faqPageJsonLd(
   items: { question: string; answer: string }[],
   path = "/",
-) {
+): Record<string, unknown> | null {
+  const rows = items.filter((item) => item.question?.trim() && item.answer?.trim());
+  if (!rows.length) return null;
   return {
     "@type": "FAQPage",
     "@id": `${absoluteSeoUrl(path)}#faq`,
-    mainEntity: items.map((item) => ({
+    inLanguage: "en-IN",
+    mainEntity: rows.map((item) => ({
       "@type": "Question",
-      name: item.question,
+      name: item.question.trim(),
       acceptedAnswer: {
         "@type": "Answer",
-        text: item.answer,
+        text: item.answer.trim(),
       },
     })),
   };
@@ -548,6 +508,8 @@ export function webPageJsonLd(input: {
   path: string;
   type?: WebPageSchemaType;
   image?: string;
+  includeBreadcrumb?: boolean;
+  mainEntityId?: string;
 }) {
   const url = absoluteSeoUrl(input.path);
   const image = input.image ?? DEFAULT_OG_IMAGE;
@@ -560,13 +522,15 @@ export function webPageJsonLd(input: {
     isPartOf: { "@id": `${PUBLIC_SITE_URL}/#website` },
     about: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     publisher: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-    breadcrumb: { "@id": `${url}#breadcrumb` },
+    ...(input.includeBreadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+    ...(input.mainEntityId ? { mainEntity: { "@id": input.mainEntityId } } : {}),
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: absoluteSeoUrl(image),
     },
     inLanguage: "en-IN",
-    dateModified: SEO_CONTENT_VERSION,
+    dateModified: SEO_CONTENT_MODIFIED,
+    isAccessibleForFree: true,
   };
 }
 
@@ -581,51 +545,62 @@ export function pageSeoGlue(input: {
   pageType?: WebPageSchemaType;
   image?: string;
   crumbs?: { name: string; path: string }[];
-  extra?: Record<string, unknown>[];
+  extra?: Array<Record<string, unknown> | null | undefined>;
+  /** Kept for callers; catalog is always in the graph so Organization.hasOfferCatalog resolves. */
   includeServiceCatalog?: boolean;
   includeLocalBusiness?: boolean;
 }) {
   const isHome = !input.path || input.path === "/";
+  const sitelinkName = PAGE_SEO[normalizeKeywordPath(input.path)]?.sitelink ?? input.name;
+  const extras = (input.extra ?? []).filter(
+    (node): node is Record<string, unknown> => Boolean(node),
+  );
+  const mainEntity = extras.find((node) => {
+    const type = node["@type"];
+    return type === "LoanOrCredit" || type === "FinancialService" || type === "WebApplication";
+  });
   const crumbs =
     input.crumbs ??
     (isHome
-      ? [{ name: "Home", path: "/" }]
+      ? []
       : [
           { name: "Home", path: "/" },
-          { name: input.name, path: input.path },
+          { name: sitelinkName, path: input.path },
         ]);
 
   const nodes: Record<string, unknown>[] = [
     organizationJsonLd(),
     websiteJsonLd(),
     siteNavigationJsonLd(),
-    socialProfilesJsonLd(),
     webPageJsonLd({
-      name: input.name,
+      name: sitelinkName,
       description: input.description,
       path: input.path,
       type: input.pageType ?? "WebPage",
       image: input.image,
+      includeBreadcrumb: crumbs.length > 1,
+      mainEntityId: typeof mainEntity?.["@id"] === "string" ? mainEntity["@id"] : undefined,
     }),
-    breadcrumbJsonLd(crumbs, input.path),
   ];
 
-  if (input.includeServiceCatalog) {
-    nodes.push(serviceCatalogJsonLd());
+  if (crumbs.length > 1) {
+    nodes.push(breadcrumbJsonLd(crumbs, input.path));
   }
+
+  nodes.push(serviceCatalogJsonLd());
   if (input.includeLocalBusiness) {
     nodes.push(localBusinessJsonLd());
   }
-  if (input.extra?.length) {
-    nodes.push(...input.extra);
-  }
+  nodes.push(...extras);
 
   return graphJsonLd(...nodes);
 }
 
-export function graphJsonLd(...nodes: Record<string, unknown>[]) {
+export function graphJsonLd(...nodes: Array<Record<string, unknown> | null | undefined>) {
   return {
     "@context": "https://schema.org",
-    "@graph": nodes,
+    "@graph": nodes.filter((node): node is Record<string, unknown> => Boolean(node)),
   };
 }
+
+export { renderLlmsTxt } from "./seo-llms.ts";

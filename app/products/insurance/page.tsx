@@ -7,21 +7,16 @@ import FaqSection from "@/app/components/home/faq";
 import { INSURANCE_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import {
-  buildPageMetadata,
   faqPageJsonLd,
   financialServiceJsonLd,
+  indexedPageMetadata,
+  pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Life, Health & Motor Insurance Online | Apni Zaroorat";
-const PAGE_DESC =
-  "Apply life, health and motor insurance online with Apni Zaroorat. Compare coverage options and complete a short digital form with partner insurers in India.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/products/insurance");
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/products/insurance",
-  absoluteTitle: true,
+export const metadata: Metadata = indexedPageMetadata("/products/insurance", {
   image: "/images/service/insurance.webp",
   imageAlt: "Insurance plans with Apni Zaroorat",
 });

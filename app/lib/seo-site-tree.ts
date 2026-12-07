@@ -1,3 +1,5 @@
+import { PAGE_SEO } from "./seo-page-copy.ts";
+
 export type SiteTreeNode = {
   name: string;
   path: string;
@@ -5,126 +7,57 @@ export type SiteTreeNode = {
   children?: SiteTreeNode[];
 };
 
+function node(path: string, children?: SiteTreeNode[]): SiteTreeNode {
+  const copy = PAGE_SEO[path];
+  return {
+    name: copy.sitelink,
+    path,
+    description: copy.description,
+    ...(children?.length ? { children } : {}),
+  };
+}
+
 /** Canonical site tree for sitelinks, JSON-LD, footer map. */
 export const SITE_TREE: SiteTreeNode[] = [
-  {
-    name: "Home",
-    path: "/",
-    description: "Apni Zaroorat — apply for personal loans and insurance online in India.",
-  },
-  {
-    name: "Products",
-    path: "/products",
-    description: "Personal loans and insurance — compare and apply online with Apni Zaroorat.",
-    children: [
-      {
-        name: "Personal Loan",
-        path: "/products/personal-loan",
-        description:
-          "Apply for a personal loan online from ₹50,000 to ₹50 lakh — quick digital process with Apni Zaroorat.",
-      },
-      {
-        name: "Home Loan",
-        path: "/products/home-loan",
-        description: "Apply for a home loan online with Apni Zaroorat and partner lenders.",
-      },
-      {
-        name: "Vehicle Loan",
-        path: "/products/vehicle-loan",
-        description: "Apply for a vehicle loan online with Apni Zaroorat and partner lenders.",
-      },
-      {
-        name: "Used Car Loan",
-        path: "/used-car-loan",
-        description:
-          "Apply used car loan online in India — check eligibility and get up to 150% of old / pre-owned car value.",
-      },
-      {
-        name: "Business Loan",
-        path: "/products/business-loan",
-        description: "Apply for a business loan online with Apni Zaroorat and partner lenders.",
-      },
-      {
-        name: "Loan",
-        path: "/products/loans",
-        description: "Apply for a loan online up to ₹50 lakh — quick digital process with Apni Zaroorat.",
-      },
-      {
-        name: "Insurance",
-        path: "/products/insurance",
-        description:
-          "Compare life, health and motor insurance online with guided digital applications.",
-      },
-      {
-        name: "Credit Card",
-        path: "/products/credit-card",
-        description:
-          "Apply FD credit card and lifetime-free cards online in India — improve CIBIL, shopping offers, interest on FD. HDFC, SBI, Axis and more.",
-      },
-    ],
-  },
-  {
-    name: "Banking Partners",
-    path: "/banking-partners",
-    description: "Banks and lenders partnered with Apni Zaroorat for personal loans.",
-  },
+  node("/"),
+  node("/products", [
+    node("/products/personal-loan"),
+    node("/products/home-loan"),
+    node("/products/vehicle-loan"),
+    node("/used-car-loan"),
+    node("/products/business-loan"),
+    node("/products/loans"),
+    node("/products/insurance"),
+    node("/products/credit-card"),
+  ]),
+  node("/banking-partners"),
   {
     name: "Tools",
     path: "/emi-calculator",
-    description: "Free financial tools — EMI, eligibility and tax saving calculators.",
+    description: PAGE_SEO["/emi-calculator"].description,
     children: [
-      {
-        name: "EMI Calculator",
-        path: "/emi-calculator",
-        description: "Free personal loan EMI calculator — monthly EMI, interest, and total repayment.",
-      },
-      {
-        name: "Check Eligibility",
-        path: "/check-eligibility",
-        description: "Free personal loan eligibility check online — no credit score impact.",
-      },
-      {
-        name: "Tax Saving Calculator",
-        path: "/tax-saving-calculator",
-        description:
-          "Free tax saving calculator — compare New vs Old regime for FY 2025-26 with 80C, 80D and more.",
-      },
+      node("/emi-calculator"),
+      node("/check-eligibility"),
+      node("/tax-saving-calculator"),
     ],
   },
   {
-    name: "About Us",
+    name: PAGE_SEO["/about"].sitelink,
     path: "/about",
-    description: "About Us — Apni Zaroorat’s mission, team, and finance services across India.",
-    children: [
-      {
-        name: "About Us",
-        path: "/about",
-        description: "Know Apni Zaroorat — mission, team, and A to Z finance solutions across India.",
-      },
-      {
-        name: "Contact Us",
-        path: "/contact",
-        description:
-          "Get support for loans, insurance and applications across India. Call, email, or visit our Jaipur office.",
-      },
-      {
-        name: "Become a Partner",
-        path: "/become-partner",
-        description: "Join Apni Zaroorat as a partner — earn by referring personal loan and insurance leads.",
-      },
-    ],
+    description: PAGE_SEO["/about"].description,
+    children: [node("/about"), node("/contact"), node("/become-partner")],
   },
 ];
 
 function flattenSiteTree(nodes: SiteTreeNode[]): SiteTreeNode[] {
   const out: SiteTreeNode[] = [];
-  for (const node of nodes) {
-    const samePathAsChild = node.children?.some((child) => child.path === node.path);
-    if (!samePathAsChild && (node.path !== "/" || node.name !== "Home")) {
-      out.push(node);
+  for (const nodeItem of nodes) {
+    const samePathAsChild = nodeItem.children?.some((child) => child.path === nodeItem.path);
+    if (!samePathAsChild && (nodeItem.path !== "/" || nodeItem.name !== "Home")) {
+      out.push(nodeItem);
     }
-    if (node.children?.length) {
-      out.push(...flattenSiteTree(node.children));
+    if (nodeItem.children?.length) {
+      out.push(...flattenSiteTree(nodeItem.children));
     }
   }
   return out;

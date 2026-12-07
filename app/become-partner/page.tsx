@@ -7,21 +7,15 @@ import PartnerBenefits from "./components/partner-benefits";
 import ThreeSteps from "./components/three-steps";
 import IndiaMapClient from "./components/IndiaMapClient";
 import {
-  buildPageMetadata,
   faqPageJsonLd,
+  indexedPageMetadata,
+  pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
 
-const PAGE_TITLE = "Become a Partner | Loan & Insurance Partner Program | Apni Zaroorat";
-const PAGE_DESC =
-  "Join the Apni Zaroorat partner program. Distribute personal loans and insurance, earn commission, and grow your business with digital tools and India-wide support.";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/become-partner");
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  path: "/become-partner",
-  absoluteTitle: true,
-});
+export const metadata: Metadata = indexedPageMetadata("/become-partner");
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,

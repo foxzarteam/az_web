@@ -1,6 +1,5 @@
 import { getAdminSession, isAgentRole } from "@/app/lib/admin/session";
 import { fetchDashboardStats } from "@/app/lib/admin/fetchDashboardStats";
-import { fetchLeadsByAgent } from "@/app/lib/admin/fetchLeads";
 import Link from "next/link";
 import DashboardStatCard from "./DashboardStatCard";
 import AffiliateShareKit from "@/app/components/affiliate/AffiliateShareKit";
@@ -49,10 +48,6 @@ export default async function AdminDashboardPage() {
   const agent = session && isAgentRole(session.role);
 
   if (agent && session) {
-    const leads = await fetchLeadsByAgent(session.sub);
-    const loans = leads.filter((l) => String(l.category ?? "") === "personal_loan").length;
-    const insurance = leads.filter((l) => String(l.category ?? "") === "insurance").length;
-
     return (
       <main className="px-4 pb-4 pt-3 sm:px-5 sm:pb-5 sm:pt-3 lg:px-6 lg:pb-6 lg:pt-4">
         <div className="space-y-3">
@@ -84,30 +79,6 @@ export default async function AdminDashboardPage() {
               </div>
             </div>
           ) : null}
-
-          <div className="grid gap-3 sm:grid-cols-3">
-            <DashboardStatCard
-              label="Your leads"
-              value={leads.length}
-              description="Applications from your link"
-              href="/partner/dashboard/leads"
-              icon={<LeadsIcon />}
-            />
-            <DashboardStatCard
-              label="Personal loan"
-              value={loans}
-              description="Loan applications"
-              href="/partner/dashboard/leads"
-              icon={<LeadsIcon />}
-            />
-            <DashboardStatCard
-              label="Insurance"
-              value={insurance}
-              description="Insurance applications"
-              href="/partner/dashboard/leads"
-              icon={<LeadsIcon />}
-            />
-          </div>
         </div>
       </main>
     );
