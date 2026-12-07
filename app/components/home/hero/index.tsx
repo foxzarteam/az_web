@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DEFAULT_IMAGES } from "@/app/config/constants";
+import { PAGE_SEO } from "@/app/lib/seo-page-copy";
 import HeroFeatureIcons from "./HeroFeatureIcons";
 
 const ROTATING_NEEDS = ["Personal Loan", "Home Loan", "Vehicle Loan", "Business Loan", "Insurance"];
@@ -51,7 +52,7 @@ export default function Hero() {
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-gray sm:mt-6 sm:text-lg">
-              Apply in minutes for a personal loan from ₹50,000 to ₹50 lakh, or insurance that fits your needs.
+              {PAGE_SEO["/"].description}
             </p>
 
             <HeroFeatureIcons />
