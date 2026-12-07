@@ -122,12 +122,7 @@ export default function LeadsTable({
   }, [viewLead, editLead, deleteLead, createOpen, closeModals]);
 
   function openCreate() {
-    setCreateOpen(true);
-    setCreateStep("pick");
-    setEditForm(null);
-    setError(null);
-    setFieldErrors({});
-    setViewPanFull(null);
+    router.push(readOnly ? "/partner/dashboard/products" : "/admin/dashboard/products");
   }
 
   function chooseCreateProduct(product: AddLeadProduct) {
