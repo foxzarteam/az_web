@@ -16,7 +16,14 @@ import {
 
 export const revalidate = 300;
 
-const DEDICATED_SLUGS = new Set(["personal-loan", "insurance", "credit-card", "loans", "vehicle"]);
+const DEDICATED_SLUGS = new Set([
+  "personal-loan",
+  "insurance",
+  "credit-card",
+  "loans",
+  "vehicle",
+  "loan-against-car",
+]);
 
 function cardForSlug(
   slug: string,

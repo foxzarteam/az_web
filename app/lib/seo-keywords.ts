@@ -49,11 +49,11 @@ const BY_PATH: Record<string, string[]> = {
     "tractor loan",
     "commercial vehicle loan",
   ],
-  "/used-car-loan": [
-    "used car loan online",
-    "loan against car",
-    "pre owned car loan",
-    "used car loan 150 percent",
+  "/products/loan-against-car": [
+    "loan against car online",
+    "loan against existing car",
+    "car loan against vehicle",
+    "loan against car 150 percent",
   ],
   "/products/business-loan": [
     "business loan online India",

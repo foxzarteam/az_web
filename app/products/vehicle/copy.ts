@@ -25,6 +25,33 @@ export const USED_CAR_FAQ = [
   },
 ];
 
+export const LOAN_AGAINST_CAR_FAQ = [
+  {
+    id: "what-is-loan-against-car",
+    question: "What is a loan against car?",
+    answer:
+      "A loan against car lets you raise money on a car you already own. You keep driving the vehicle while partner lenders review your application. Offers can go up to 150% of the car’s valuation, subject to eligibility.",
+  },
+  {
+    id: "loan-against-car-keep-driving",
+    question: "Can I keep driving my car?",
+    answer:
+      "Yes. This is not a sale of the car. You continue using it while the loan is active, as per the partner lender’s terms.",
+  },
+  {
+    id: "loan-against-car-how-much",
+    question: "How much can I borrow against my car?",
+    answer:
+      "Depending on valuation and lender criteria, you may get up to 150% of the car’s value. The exact amount is confirmed after eligibility checks.",
+  },
+  {
+    id: "loan-against-car-eligibility",
+    question: "How do I check eligibility?",
+    answer:
+      "Fill the short form on this page with basic details. Checking eligibility on Apni Zaroorat is an indicative step and does not by itself create a hard CIBIL enquiry.",
+  },
+];
+
 export const VEHICLE_FAQ = [
   {
     id: "what-is-vehicle-loan",

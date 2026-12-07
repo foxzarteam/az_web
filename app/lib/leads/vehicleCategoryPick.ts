@@ -9,7 +9,7 @@ export function isUsedCarCategory(value: string): boolean {
   return value.trim().toLowerCase() === USED_CAR_CATEGORY;
 }
 
-/** General vehicle-loan form never uses used-car extras — those live on /used-car-loan. */
+/** General vehicle-loan form never uses used-car extras — those live on /products/loan-against-car. */
 export function publicVehicleCategory(value: string): string {
   const next = value.trim();
   if (!next || isUsedCarCategory(next)) return "new_car";

@@ -14,7 +14,7 @@ const PRODUCT_LINKS = [
   { href: "/products/personal-loan/", label: seoSitelink("/products/personal-loan", "Personal Loan") },
   { href: "/products/home-loan/", label: seoSitelink("/products/home-loan", "Home Loan") },
   { href: "/products/vehicle-loan/", label: seoSitelink("/products/vehicle-loan", "Vehicle Loan") },
-  { href: "/used-car-loan/", label: seoSitelink("/used-car-loan", "Used Car Loan") },
+  { href: "/products/loan-against-car/", label: seoSitelink("/products/loan-against-car", "Loan Against Car") },
   { href: "/products/business-loan/", label: seoSitelink("/products/business-loan", "Business Loan") },
   { href: "/products/insurance/", label: seoSitelink("/products/insurance", "Insurance") },
   { href: "/products/credit-card/", label: seoSitelink("/products/credit-card", "Credit Card") },

@@ -5,6 +5,7 @@ const MENU_GIFS: Record<string, string> = {
   "home-loan": "/images/loans/home-loan-white.gif",
   "car-loan": "/images/loans/car-loan-white.gif?v=12",
   "vehicle-loan": "/images/loans/car-loan-white.gif?v=12",
+  "loan-against-car": "/images/loans/car-loan-white.gif?v=12",
   "business-loan": "/images/loans/business-loan-white.gif",
   insurance: "/images/loans/insurance-white.gif",
   "credit-card": "/images/loans/credit-card-white.gif",
@@ -16,7 +17,8 @@ export function submenuGifSrc(item: SubmenuItem): string {
   const label = item.label.toLowerCase();
   if (label.includes("personal")) return MENU_GIFS["personal-loan"];
   if (label.includes("home")) return MENU_GIFS["home-loan"];
-  if (label.includes("vehicle loan") || label.includes("car loan")) return MENU_GIFS["vehicle-loan"];
+  if (label.includes("vehicle loan") || label.includes("car loan") || label.includes("against car"))
+    return MENU_GIFS["vehicle-loan"];
   if (label.includes("business")) return MENU_GIFS["business-loan"];
   if (label.includes("insurance")) return MENU_GIFS.insurance;
   if (label.includes("credit")) return MENU_GIFS["credit-card"];

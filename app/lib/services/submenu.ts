@@ -7,6 +7,7 @@ const LOAN_ALIAS_MENU: SubmenuItem[] = [
   { label: "Personal Loan", href: "/products/personal-loan/", slug: "personal-loan" },
   { label: "Home Loan", href: "/products/home-loan/", slug: "home-loan" },
   { label: "Vehicle Loan", href: "/products/vehicle-loan/", slug: "vehicle-loan" },
+  { label: "Loan Against Car", href: "/products/loan-against-car/", slug: "loan-against-car" },
   { label: "Business Loan", href: "/products/business-loan/", slug: "business-loan" },
 ];
 
@@ -34,7 +35,9 @@ export function serviceCardsToSubmenu(cards: ServiceSliderCard[], includeLoanHub
       (isIndividualLoanSlug(slug) ||
         slug === "loans" ||
         slug === "insurance" ||
-        slug === "credit-card")
+        slug === "credit-card" ||
+        slug === "loan-against-car" ||
+        slug === "used-car-loan")
     ) {
       return [];
     }

@@ -45,11 +45,11 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
     description:
       "Get easy financing for a new or used car, taxi, tractor, commercial vehicle, or construction equipment. Check eligibility online in India.",
   },
-  "/used-car-loan": {
-    sitelink: "Used Car Loan",
-    title: "Used Car Loan Online - Get up to 150% of Car Value",
+  "/products/loan-against-car": {
+    sitelink: "Loan Against Car",
+    title: "Loan Against Car Online - Get up to 150% Car Value",
     description:
-      "Need funds against your car or buying a pre-owned car? Get up to 150% valuation, keep driving your car, and check eligibility online in minutes.",
+      "Need urgent funds? Get a loan against your existing car up to 150% valuation. Keep driving your car, enjoy quick approval, and check eligibility online.",
   },
   "/products/business-loan": {
     sitelink: "Business Loan",

@@ -85,6 +85,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/used-car-loan",
+        destination: "/products/loan-against-car/",
+        permanent: true,
+      },
+      {
+        source: "/used-car-loan/",
+        destination: "/products/loan-against-car/",
+        permanent: true,
+      },
+      {
         source: "/products/car-loan",
         destination: "/products/vehicle-loan/",
         permanent: true,

@@ -336,10 +336,10 @@ const CATALOG_OFFERS = [
     description: "Life, health and motor insurance plans — compare and apply online.",
   },
   {
-    name: "Used Car Loan",
-    path: "/used-car-loan",
+    name: "Loan Against Car",
+    path: "/products/loan-against-car",
     description:
-      "Used car loan online — finance a pre-owned car and get up to 150% of vehicle value.",
+      "Loan against your existing car — keep driving and get up to 150% of vehicle value.",
   },
   {
     name: "Credit Card",

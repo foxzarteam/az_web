@@ -54,7 +54,7 @@ export default function VehicleNeedSection({ lockCategory }: { lockCategory?: st
                     return;
                   }
                   if (isUsedCarCategory(item.value)) {
-                    router.push("/used-car-loan");
+                    router.push("/products/loan-against-car/");
                     return;
                   }
                   setVehicleCategoryPick(item.value);
