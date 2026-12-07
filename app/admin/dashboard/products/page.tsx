@@ -11,11 +11,6 @@ export default async function AdminServicesPage() {
 
   return (
     <main className="p-4 sm:p-5 lg:p-6">
-      <p className="mb-1 text-sm text-gray dark:text-gray-400">
-        {services.length === 0
-          ? "No categories yet."
-          : `${services.length} categor${services.length === 1 ? "y" : "ies"} found.`}
-      </p>
       <ServicesTable
         initialServices={services}
         canEdit={canEdit}

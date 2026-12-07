@@ -210,6 +210,26 @@ function limitLine(row: AdminServiceRow): string {
   return `${rupeeText(row.limit_start)} – ${rupeeText(row.limit_end)}`;
 }
 
+function slugFromTitle(title: string): string {
+  return title
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function emptyCategoryForm(sortOrder: string): EditForm {
+  return {
+    title: "",
+    slug: "",
+    description: "",
+    sortOrder,
+    isActive: true,
+    limitStart: "",
+    limitEnd: "",
+  };
+}
+
 function parseLimitField(raw: string): number | null | "invalid" {
   const text = raw.trim();
   if (!text) return null;
@@ -234,6 +254,9 @@ export default function ServicesTable({
   const [editRow, setEditRow] = useState<AdminServiceRow | null>(null);
   const [deleteRow, setDeleteRow] = useState<AdminServiceRow | null>(null);
   const [editForm, setEditForm] = useState<EditForm | null>(null);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createForm, setCreateForm] = useState<EditForm | null>(null);
+  const [slugTouched, setSlugTouched] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -249,6 +272,9 @@ export default function ServicesTable({
     setEditRow(null);
     setDeleteRow(null);
     setEditForm(null);
+    setCreateOpen(false);
+    setCreateForm(null);
+    setSlugTouched(false);
     setError(null);
   }, []);
 
@@ -256,17 +282,93 @@ export default function ServicesTable({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModals();
     };
-    if (viewRow || editRow || deleteRow) {
+    if (viewRow || editRow || deleteRow || createOpen) {
       document.addEventListener("keydown", onKey);
       return () => document.removeEventListener("keydown", onKey);
     }
-  }, [viewRow, editRow, deleteRow, closeModals]);
+  }, [viewRow, editRow, deleteRow, createOpen, closeModals]);
 
   const openEdit = useCallback((row: AdminServiceRow) => {
+    setCreateOpen(false);
+    setCreateForm(null);
     setEditRow(row);
     setEditForm(serviceToEditForm(row));
     setError(null);
   }, []);
+
+  function openCreate() {
+    const next =
+      services.reduce((max, row) => Math.max(max, Number(row.sort_order) || 0), 0) + 1;
+    setViewRow(null);
+    setEditRow(null);
+    setDeleteRow(null);
+    setEditForm(null);
+    setSlugTouched(false);
+    setCreateForm(emptyCategoryForm(String(next)));
+    setCreateOpen(true);
+    setError(null);
+  }
+
+  async function handleCreate(e: React.FormEvent) {
+    e.preventDefault();
+    if (!canEdit || !createForm) return;
+
+    setSaving(true);
+    setError(null);
+
+    const limitStart = parseLimitField(createForm.limitStart);
+    const limitEnd = parseLimitField(createForm.limitEnd);
+    if (limitStart === "invalid" || limitEnd === "invalid") {
+      setError("Limit start and end must be whole rupee amounts.");
+      setSaving(false);
+      return;
+    }
+    if ((limitStart == null) !== (limitEnd == null) || (limitStart != null && limitEnd != null && limitEnd < limitStart)) {
+      setError("Set both limit start and limit end, and keep end at or above start.");
+      setSaving(false);
+      return;
+    }
+
+    const slug = slugFromTitle(createForm.slug);
+    if (!slug) {
+      setError("Slug can only use letters, numbers, and hyphens.");
+      setSaving(false);
+      return;
+    }
+
+    const payload = {
+      title: createForm.title.trim(),
+      slug,
+      description: createForm.description.trim(),
+      sortOrder: Number(createForm.sortOrder) || 0,
+      isActive: createForm.isActive,
+      limitStart,
+      limitEnd,
+    };
+
+    try {
+      const res = await fetch("/api/admin/services", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as { success?: boolean; data?: AdminServiceRow; error?: string; message?: string };
+      if (!res.ok) {
+        setError(toPublicClientError(data.error ?? data.message, "Could not create category."));
+        return;
+      }
+      if (data.data) {
+        setServices((prev) => [...prev, data.data!]);
+      }
+      closeModals();
+      setSuccessMsg("Category added.");
+      router.refresh();
+    } catch {
+      setError("Network error. Try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function handleSaveEdit(e: React.FormEvent) {
     e.preventDefault();
@@ -377,6 +479,18 @@ export default function ServicesTable({
       {successMsg && (
         <SuccessPopup message={successMsg} onClose={() => setSuccessMsg(null)} />
       )}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-gray dark:text-gray-400">
+          {services.length === 0
+            ? "No categories yet."
+            : `${services.length} categor${services.length === 1 ? "y" : "ies"} found.`}
+        </p>
+        {canEdit ? (
+          <button type="button" onClick={openCreate} className={ADMIN_BTN_PRIMARY}>
+            Add new
+          </button>
+        ) : null}
+      </div>
       <div className="mb-4">
         <input
           type="search"
@@ -501,6 +615,101 @@ export default function ServicesTable({
               </li>
             ))}
           </ul>
+        </AdminModal>
+      )}
+
+      {canEdit && createOpen && createForm && (
+        <AdminModal title="Add category" wide onClose={closeModals}>
+          <form onSubmit={handleCreate} className="space-y-6 p-6 sm:p-8">
+            {error && <p className={ADMIN_ERROR}>{error}</p>}
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="block sm:col-span-2">
+                <span className={ADMIN_LABEL}>Title</span>
+                <input
+                  className={inputClass}
+                  value={createForm.title}
+                  onChange={(e) => {
+                    const title = e.target.value;
+                    setCreateForm({
+                      ...createForm,
+                      title,
+                      slug: slugTouched ? createForm.slug : slugFromTitle(title),
+                    });
+                  }}
+                  required
+                />
+              </label>
+              <label className="block">
+                <span className={ADMIN_LABEL}>Slug</span>
+                <input
+                  className={inputClass}
+                  value={createForm.slug}
+                  onChange={(e) => {
+                    setSlugTouched(true);
+                    setCreateForm({ ...createForm, slug: e.target.value });
+                  }}
+                  required
+                />
+              </label>
+              <label className="block">
+                <span className={ADMIN_LABEL}>Sort order</span>
+                <input
+                  type="number"
+                  min={0}
+                  className={inputClass}
+                  value={createForm.sortOrder}
+                  onChange={(e) => setCreateForm({ ...createForm, sortOrder: e.target.value })}
+                />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className={ADMIN_LABEL}>Description</span>
+                <textarea
+                  className={inputClass}
+                  rows={4}
+                  value={createForm.description}
+                  onChange={(e) => setCreateForm({ ...createForm, description: e.target.value })}
+                  required
+                />
+              </label>
+              <label className="block">
+                <span className={ADMIN_LABEL}>Limit start (₹)</span>
+                <input
+                  inputMode="numeric"
+                  className={inputClass}
+                  value={createForm.limitStart}
+                  placeholder="50000"
+                  onChange={(e) => setCreateForm({ ...createForm, limitStart: e.target.value.replace(/\D/g, "") })}
+                />
+              </label>
+              <label className="block">
+                <span className={ADMIN_LABEL}>Limit end (₹)</span>
+                <input
+                  inputMode="numeric"
+                  className={inputClass}
+                  value={createForm.limitEnd}
+                  placeholder="5000000"
+                  onChange={(e) => setCreateForm({ ...createForm, limitEnd: e.target.value.replace(/\D/g, "") })}
+                />
+              </label>
+              <label className="flex items-center gap-2 sm:col-span-2">
+                <input
+                  type="checkbox"
+                  checked={createForm.isActive}
+                  onChange={(e) => setCreateForm({ ...createForm, isActive: e.target.checked })}
+                  className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                />
+                <span className="text-sm font-medium text-midnight_text dark:text-white">Active</span>
+              </label>
+            </div>
+            <div className="flex justify-end gap-3 border-t border-slate-200 pt-5 dark:border-dark_border">
+              <button type="button" onClick={closeModals} className={ADMIN_BTN_SECONDARY}>
+                Cancel
+              </button>
+              <button type="submit" disabled={saving} className={ADMIN_BTN_PRIMARY}>
+                {saving ? "Saving…" : "Create"}
+              </button>
+            </div>
+          </form>
         </AdminModal>
       )}
 
