@@ -5,6 +5,7 @@ export function hidePublicChrome(pathname: string | null | undefined): boolean {
   if (
     path === "/admin/login" ||
     path === "/partner/login" ||
+    path === "/customer/login" ||
     path === "/partner/kyc" ||
     path === "/partner/waiting"
   ) {

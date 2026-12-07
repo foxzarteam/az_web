@@ -18,12 +18,6 @@ export const FAQ_ITEMS: FaqItem[] = [
       "A Personal Loan is money you can borrow to manage personal expenses such as medical emergencies, weddings, education, home renovation, travel, or any other financial need — without providing property or security as collateral. On Apni Zaroorat you can apply from ₹50,000 to ₹50 lakh, subject to eligibility.",
   },
   {
-    id: "personal-loan-min-amount",
-    question: "What is the minimum personal loan amount?",
-    answer:
-      "The minimum personal loan amount on Apni Zaroorat is ₹50,000. You can apply up to ₹50 lakh. Approval and the final amount depend on partner lenders, income, and credit profile.",
-  },
-  {
     id: "what-is-insurance",
     question: "What is Insurance?",
     answer:
