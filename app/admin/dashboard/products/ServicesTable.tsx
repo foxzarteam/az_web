@@ -409,15 +409,23 @@ export default function ServicesTable({
                 </div>
                 <h2 className="text-base font-semibold text-slate-900">{title}</h2>
                 <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-slate-500">{description}</p>
-                <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                  {!canEdit && active ? (
-                    <Link
-                      href={`/partner/dashboard/apply/${encodeURIComponent(shownProductValue(row, "slug") || String(row.id ?? ""))}`}
-                      className="text-sm font-bold text-emerald-700 transition hover:text-emerald-800"
-                    >
-                      Start
-                    </Link>
-                  ) : (
+                {!canEdit ? (
+                  <div className="mt-auto pt-4">
+                    {active ? (
+                      <Link
+                        href={`/partner/dashboard/apply/${encodeURIComponent(shownProductValue(row, "slug") || String(row.id ?? ""))}`}
+                        className="flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600"
+                      >
+                        Start Application
+                      </Link>
+                    ) : (
+                      <span className="flex w-full items-center justify-center rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-500">
+                        Inactive
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-4">
                     <span
                       className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
                         active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
@@ -425,54 +433,52 @@ export default function ServicesTable({
                     >
                       {active ? "Ready" : "Inactive"}
                     </span>
-                  )}
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      title="View"
-                      aria-label="View"
-                      onClick={() => setViewRow(row)}
-                      className={`${FLOAT_BTN} border-emerald-400 bg-emerald-500 hover:bg-emerald-600`}
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                        <circle cx="12" cy="12" r="3" />
-                      </svg>
-                    </button>
-                    {canEdit ? (
-                    <button
-                      type="button"
-                      title="Edit"
-                      aria-label="Edit"
-                      onClick={() => openEdit(row)}
-                      className={`${FLOAT_BTN} border-[#FF7E29] bg-[#FF7E29] hover:bg-[#e56e1f]`}
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                        <path d="M12 20h9" />
-                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                      </svg>
-                    </button>
-                    ) : null}
-                    {canDelete ? (
+                    <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        title="Delete"
-                        aria-label="Delete"
-                        onClick={() => {
-                          setDeleteRow(row);
-                          setError(null);
-                        }}
-                        className={`${FLOAT_BTN} border-rose-500 bg-rose-500 hover:bg-rose-600`}
+                        title="View"
+                        aria-label="View"
+                        onClick={() => setViewRow(row)}
+                        className={`${FLOAT_BTN} border-emerald-400 bg-emerald-500 hover:bg-emerald-600`}
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                          <path d="M3 6h18" />
-                          <path d="M8 6V4h8v2" />
-                          <path d="M19 6l-1 14H6L5 6" />
+                          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
                         </svg>
                       </button>
-                    ) : null}
+                      <button
+                        type="button"
+                        title="Edit"
+                        aria-label="Edit"
+                        onClick={() => openEdit(row)}
+                        className={`${FLOAT_BTN} border-[#FF7E29] bg-[#FF7E29] hover:bg-[#e56e1f]`}
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                          <path d="M12 20h9" />
+                          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg>
+                      </button>
+                      {canDelete ? (
+                        <button
+                          type="button"
+                          title="Delete"
+                          aria-label="Delete"
+                          onClick={() => {
+                            setDeleteRow(row);
+                            setError(null);
+                          }}
+                          className={`${FLOAT_BTN} border-rose-500 bg-rose-500 hover:bg-rose-600`}
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4h8v2" />
+                            <path d="M19 6l-1 14H6L5 6" />
+                          </svg>
+                        </button>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
+                )}
               </article>
             );
           })}
