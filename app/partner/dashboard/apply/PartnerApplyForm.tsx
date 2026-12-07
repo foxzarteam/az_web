@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import {
   ADMIN_BTN_PRIMARY,
   ADMIN_BTN_SECONDARY,
@@ -31,6 +31,39 @@ const STEPS = [
 
 type TransferMode = "cash" | "cheque" | "account" | "";
 type HouseType = "owned" | "rented" | "";
+type BusinessRegistration = "gst" | "msme" | "other_licence" | "none" | "";
+
+const BUSINESS_REGISTRATION: { value: Exclude<BusinessRegistration, "">; label: string }[] = [
+  { value: "gst", label: "GST" },
+  { value: "msme", label: "MSME" },
+  { value: "other_licence", label: "Any Other Licence" },
+  { value: "none", label: "No Registration" },
+];
+
+const YEARLY_TURNOVER = [
+  "Below 20 lakh",
+  "20-30 lakh",
+  "30-50 lakh",
+  "50 lakh se 1 crore",
+  "1 crore+",
+] as const;
+
+const BUSINESS_VINTAGE = [
+  "Less than 1 year",
+  "1 year+",
+  "2 year+",
+  "3 year+",
+] as const;
+
+type BusinessType = "proprietor" | "partnership" | "pvt_ltd" | "llp" | "";
+type BusinessPlace = "owned" | "rented" | "";
+
+const BUSINESS_TYPES: { value: Exclude<BusinessType, "">; label: string }[] = [
+  { value: "proprietor", label: "Proprietor" },
+  { value: "partnership", label: "Partnership" },
+  { value: "pvt_ltd", label: "Pvt Ltd" },
+  { value: "llp", label: "LLP" },
+];
 
 const TRANSFER_OPTIONS: { value: Exclude<TransferMode, "">; label: string }[] = [
   { value: "cash", label: "Cash" },
@@ -53,6 +86,9 @@ type FieldKey =
   | "loanAmount"
   | "netSalary"
   | "transferMode"
+  | "businessRegistration"
+  | "yearlyTurnover"
+  | "businessVintage"
   | "fullName"
   | "dob"
   | "phone"
@@ -64,7 +100,9 @@ type FieldKey =
   | "state"
   | "houseType"
   | "companyName"
+  | "businessType"
   | "companyAddress"
+  | "businessPlace"
   | "workCity"
   | "workPincode"
   | "workState"
@@ -74,6 +112,10 @@ type FieldKey =
   | "salarySlip1"
   | "salarySlip2"
   | "salarySlip3"
+  | "itr1"
+  | "itr2"
+  | "itr3"
+  | "gstCert"
   | "bankStatement"
   | "otherDoc";
 
@@ -173,11 +215,22 @@ function fileIssue(files: File[], opts: { min: number; max: number; imagesOnly?:
 export default function PartnerApplyForm() {
   const router = useRouter();
   const pathname = usePathname();
+  const params = useParams<{ slug?: string }>();
+  const productSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase();
+  const isBusinessLoan = productSlug === "business-loan" || productSlug.includes("business");
+  const steps = isBusinessLoan
+    ? (["Loan and business", "Customer", "Home", "Business", "Documents", "Review"] as const)
+    : STEPS;
   const [step, setStep] = useState(0);
   const [maxReached, setMaxReached] = useState(0);
   const [loanAmount, setLoanAmount] = useState("");
   const [netSalary, setNetSalary] = useState("");
   const [transferMode, setTransferMode] = useState<TransferMode>("");
+  const [businessRegistration, setBusinessRegistration] = useState<BusinessRegistration>("gst");
+  const [yearlyTurnover, setYearlyTurnover] = useState("");
+  const [businessVintage, setBusinessVintage] = useState("");
+  const [businessType, setBusinessType] = useState<BusinessType>("");
+  const [businessPlace, setBusinessPlace] = useState<BusinessPlace>("");
   const [fullName, setFullName] = useState("");
   const [dob, setDob] = useState("");
   const [phone, setPhone] = useState("");
@@ -203,13 +256,21 @@ export default function PartnerApplyForm() {
   const [salaryPass1, setSalaryPass1] = useState("");
   const [salaryPass2, setSalaryPass2] = useState("");
   const [salaryPass3, setSalaryPass3] = useState("");
+  const [itr1, setItr1] = useState<File[]>([]);
+  const [itr2, setItr2] = useState<File[]>([]);
+  const [itr3, setItr3] = useState<File[]>([]);
+  const [itrPass1, setItrPass1] = useState("");
+  const [itrPass2, setItrPass2] = useState("");
+  const [itrPass3, setItrPass3] = useState("");
+  const [gstCert, setGstCert] = useState<File[]>([]);
+  const [gstPass, setGstPass] = useState("");
   const [bankStatement, setBankStatement] = useState<File[]>([]);
   const [otherDoc, setOtherDoc] = useState<File[]>([]);
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const homePin = usePincodeLookup(pincode);
   const workPin = usePincodeLookup(workPincode);
-  const current = STEPS[step];
-  const isLast = step === STEPS.length - 1;
+  const current = steps[step];
+  const isLast = step === steps.length - 1;
 
   useEffect(() => {
     if (!homePin.fill) return;
@@ -255,10 +316,22 @@ export default function PartnerApplyForm() {
       if (amount == null) next.loanAmount = "Enter the required loan amount.";
       else if (amount < 50_000) next.loanAmount = "Loan amount must be at least ₹50,000.";
       else if (amount > 10_00_00_000) next.loanAmount = "Loan amount cannot be more than ₹10 crore.";
-      const salary = rupeeAmount(netSalary);
-      if (salary == null) next.netSalary = "Enter net monthly salary in whole rupees.";
-      else if (salary < 1_000) next.netSalary = "Net monthly salary must be at least ₹1,000.";
-      if (!transferMode) next.transferMode = "Select salary transfer mode.";
+      if (isBusinessLoan) {
+        if (!businessRegistration) next.businessRegistration = "Select business registration.";
+        else if (businessRegistration === "none") {
+          next.businessRegistration = "We can't process this loan without a business registration";
+        }
+        if (!yearlyTurnover) next.yearlyTurnover = "Select yearly turnover.";
+        if (!businessVintage) next.businessVintage = "Select business vintage.";
+        else if (businessVintage === "Less than 1 year") {
+          next.businessVintage = "We can't process this loan if the business is less than 1 year old";
+        }
+      } else {
+        const salary = rupeeAmount(netSalary);
+        if (salary == null) next.netSalary = "Enter net monthly salary in whole rupees.";
+        else if (salary < 1_000) next.netSalary = "Net monthly salary must be at least ₹1,000.";
+        if (!transferMode) next.transferMode = "Select salary transfer mode.";
+      }
     }
     if (index === 1) {
       const name = fullName.trim();
@@ -294,11 +367,13 @@ export default function PartnerApplyForm() {
     }
     if (index === 3) {
       const name = companyName.trim();
-      if (!name) next.companyName = "Enter company name.";
-      else if (name.length < 2) next.companyName = "Enter a valid company name.";
+      if (!name) next.companyName = isBusinessLoan ? "Enter business name." : "Enter company name.";
+      else if (name.length < 2) next.companyName = isBusinessLoan ? "Enter a valid business name." : "Enter a valid company name.";
+      if (isBusinessLoan && !businessType) next.businessType = "Select business type.";
       const address = companyAddress.trim();
-      if (!address) next.companyAddress = "Enter company address.";
-      else if (address.length < 8) next.companyAddress = "Enter a complete company address.";
+      if (!address) next.companyAddress = isBusinessLoan ? "Enter business address." : "Enter company address.";
+      else if (address.length < 8) next.companyAddress = isBusinessLoan ? "Enter a complete business address." : "Enter a complete company address.";
+      if (isBusinessLoan && !businessPlace) next.businessPlace = "Select whether the business place is owned or rented.";
       const cityName = workCity.trim();
       if (!cityName) next.workCity = "Enter city.";
       else if (!PLACE_PATTERN.test(cityName)) next.workCity = "Enter a valid city name.";
@@ -315,15 +390,30 @@ export default function PartnerApplyForm() {
       if (aadhaarErr) next.aadhaarDoc = aadhaarErr;
       const photoErr = fileIssue(photoDoc, { min: 1, max: 1, imagesOnly: true, label: "photo" });
       if (photoErr) next.photoDoc = photoErr;
-      const slip1Err = fileIssue(salarySlip1, { min: 1, max: 1, label: "salary slip 1" });
-      if (slip1Err) next.salarySlip1 = slip1Err;
-      if (salarySlip2.length) {
-        const slip2Err = fileIssue(salarySlip2, { min: 0, max: 1, label: "salary slip 2" });
-        if (slip2Err) next.salarySlip2 = slip2Err;
-      }
-      if (salarySlip3.length) {
-        const slip3Err = fileIssue(salarySlip3, { min: 0, max: 1, label: "salary slip 3" });
-        if (slip3Err) next.salarySlip3 = slip3Err;
+      if (isBusinessLoan) {
+        const itr1Err = fileIssue(itr1, { min: 1, max: 1, label: "ITR 1" });
+        if (itr1Err) next.itr1 = itr1Err;
+        if (itr2.length) {
+          const itr2Err = fileIssue(itr2, { min: 0, max: 1, label: "ITR 2" });
+          if (itr2Err) next.itr2 = itr2Err;
+        }
+        if (itr3.length) {
+          const itr3Err = fileIssue(itr3, { min: 0, max: 1, label: "ITR 3" });
+          if (itr3Err) next.itr3 = itr3Err;
+        }
+        const gstErr = fileIssue(gstCert, { min: 1, max: 1, label: "GST/MSME certificate" });
+        if (gstErr) next.gstCert = gstErr;
+      } else {
+        const slip1Err = fileIssue(salarySlip1, { min: 1, max: 1, label: "salary slip 1" });
+        if (slip1Err) next.salarySlip1 = slip1Err;
+        if (salarySlip2.length) {
+          const slip2Err = fileIssue(salarySlip2, { min: 0, max: 1, label: "salary slip 2" });
+          if (slip2Err) next.salarySlip2 = slip2Err;
+        }
+        if (salarySlip3.length) {
+          const slip3Err = fileIssue(salarySlip3, { min: 0, max: 1, label: "salary slip 3" });
+          if (slip3Err) next.salarySlip3 = slip3Err;
+        }
       }
       const bankErr = fileIssue(bankStatement, { min: 1, max: 12, label: "bank statement for 1 year" });
       if (bankErr) next.bankStatement = bankErr;
@@ -356,12 +446,12 @@ export default function PartnerApplyForm() {
   return (
     <div className="px-4 py-5 sm:px-6 lg:px-8">
       <p className="mb-2 text-sm text-slate-500">
-        Step {step + 1} of {STEPS.length}:{" "}
+        Step {step + 1} of {steps.length}:{" "}
         <span className="font-semibold text-slate-900">{current}</span>
       </p>
 
       <div className="mb-6 flex gap-2">
-        {STEPS.map((label, index) => {
+        {steps.map((label, index) => {
           const active = index === step;
           const done = index < step;
           const allowed = index <= maxReached;
@@ -391,7 +481,122 @@ export default function PartnerApplyForm() {
       </div>
 
       <div className={`${ADMIN_CARD} p-5 sm:p-7`}>
-        {step === 0 ? (
+        {step === 0 && isBusinessLoan ? (
+          <div className="grid gap-5">
+            <div>
+              <label htmlFor="az-apply-loan-amount" className={ADMIN_LABEL}>
+                Required Loan Amount
+              </label>
+              <input
+                id="az-apply-loan-amount"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                className={inputClass(Boolean(errors.loanAmount))}
+                value={loanAmount}
+                placeholder="e.g. 500000"
+                onChange={(e) => {
+                  setLoanAmount(e.target.value.replace(/\D/g, ""));
+                  clearError("loanAmount");
+                }}
+              />
+              <FieldError message={errors.loanAmount} />
+              {!errors.loanAmount ? (
+                <p className="mt-1.5 text-xs text-slate-500">The actual amount depends on your eligibility.</p>
+              ) : null}
+            </div>
+
+            <div>
+              <p className={ADMIN_LABEL}>Business registration</p>
+              <div className="flex flex-wrap gap-2">
+                {BUSINESS_REGISTRATION.map((option) => {
+                  const selected = businessRegistration === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => {
+                        setBusinessRegistration(option.value);
+                        clearError("businessRegistration");
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                        selected
+                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
+                          : errors.businessRegistration
+                            ? "border-red-300 bg-white text-slate-700"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
+                          selected ? "border-[#4236FB]" : "border-slate-300"
+                        }`}
+                      >
+                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
+                      </span>
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              {businessRegistration === "none" ? (
+                <p className="mt-1.5 text-xs text-red-600">We can&apos;t process this loan without a business registration</p>
+              ) : (
+                <FieldError message={errors.businessRegistration} />
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="az-apply-turnover" className={ADMIN_LABEL}>
+                Yearly turnover
+              </label>
+              <select
+                id="az-apply-turnover"
+                className={inputClass(Boolean(errors.yearlyTurnover))}
+                value={yearlyTurnover}
+                onChange={(e) => {
+                  setYearlyTurnover(e.target.value);
+                  clearError("yearlyTurnover");
+                }}
+              >
+                <option value="">Choose one</option>
+                {YEARLY_TURNOVER.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              <FieldError message={errors.yearlyTurnover} />
+            </div>
+
+            <div>
+              <label htmlFor="az-apply-vintage" className={ADMIN_LABEL}>
+                Business Vintage ( Business Age )
+              </label>
+              <select
+                id="az-apply-vintage"
+                className={inputClass(Boolean(errors.businessVintage))}
+                value={businessVintage}
+                onChange={(e) => {
+                  setBusinessVintage(e.target.value);
+                  clearError("businessVintage");
+                }}
+              >
+                <option value="">Choose one</option>
+                {BUSINESS_VINTAGE.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              {businessVintage === "Less than 1 year" ? (
+                <p className="mt-1.5 text-xs text-red-600">We can&apos;t process this loan if the business is less than 1 year old</p>
+              ) : (
+                <FieldError message={errors.businessVintage} />
+              )}
+            </div>
+          </div>
+        ) : step === 0 ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="az-apply-loan-amount" className={ADMIN_LABEL}>
@@ -691,6 +896,171 @@ export default function PartnerApplyForm() {
               <FieldError message={errors.houseType} />
             </div>
           </div>
+        ) : step === 3 && isBusinessLoan ? (
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="az-apply-business-name" className={ADMIN_LABEL}>
+                Business name
+              </label>
+              <input
+                id="az-apply-business-name"
+                type="text"
+                autoComplete="organization"
+                className={inputClass(Boolean(errors.companyName))}
+                value={companyName}
+                placeholder="Business name"
+                onChange={(e) => {
+                  setCompanyName(e.target.value);
+                  clearError("companyName");
+                }}
+              />
+              <FieldError message={errors.companyName} />
+            </div>
+            <div>
+              <label htmlFor="az-apply-business-type" className={ADMIN_LABEL}>
+                Business type
+              </label>
+              <select
+                id="az-apply-business-type"
+                className={inputClass(Boolean(errors.businessType))}
+                value={businessType}
+                onChange={(e) => {
+                  setBusinessType(e.target.value as BusinessType);
+                  clearError("businessType");
+                }}
+              >
+                <option value="">Choose one</option>
+                {BUSINESS_TYPES.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              <FieldError message={errors.businessType} />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="az-apply-business-address" className={ADMIN_LABEL}>
+                Address
+              </label>
+              <input
+                id="az-apply-business-address"
+                type="text"
+                autoComplete="street-address"
+                className={inputClass(Boolean(errors.companyAddress))}
+                value={companyAddress}
+                placeholder="Shop / street / area"
+                onChange={(e) => {
+                  setCompanyAddress(e.target.value);
+                  clearError("companyAddress");
+                }}
+              />
+              <FieldError message={errors.companyAddress} />
+            </div>
+            <div>
+              <label htmlFor="az-apply-work-city" className={ADMIN_LABEL}>
+                City
+              </label>
+              <input
+                id="az-apply-work-city"
+                type="text"
+                className={inputClass(Boolean(errors.workCity))}
+                value={workCity}
+                placeholder="City"
+                onChange={(e) => {
+                  setWorkCity(e.target.value);
+                  clearError("workCity");
+                }}
+              />
+              <FieldError message={errors.workCity} />
+            </div>
+            <div>
+              <label htmlFor="az-apply-work-pincode" className={ADMIN_LABEL}>
+                Pincode
+              </label>
+              <input
+                id="az-apply-work-pincode"
+                type="text"
+                inputMode="numeric"
+                className={inputClass(Boolean(errors.workPincode))}
+                value={workPincode}
+                maxLength={6}
+                placeholder="6-digit pincode"
+                onChange={(e) => {
+                  setWorkPincode(e.target.value.replace(/\D/g, "").slice(0, 6));
+                  clearError("workPincode");
+                }}
+              />
+              <FieldError message={errors.workPincode} />
+              {!errors.workPincode && workPin.looking ? (
+                <p className="mt-1.5 text-xs text-slate-500">Looking up pincode…</p>
+              ) : null}
+              {!errors.workPincode && !workPin.looking && workPin.hint ? (
+                <p className="mt-1.5 text-xs text-slate-500">{workPin.hint}</p>
+              ) : null}
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="az-apply-work-state" className={ADMIN_LABEL}>
+                State
+              </label>
+              <select
+                id="az-apply-work-state"
+                className={inputClass(Boolean(errors.workState))}
+                value={workState}
+                onChange={(e) => {
+                  setWorkState(e.target.value);
+                  clearError("workState");
+                }}
+              >
+                <option value="">Filled from the pincode</option>
+                {INDIA_STATES.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+              <FieldError message={errors.workState} />
+            </div>
+            <div className="sm:col-span-2">
+              <p className={ADMIN_LABEL}>Business place owned or rented</p>
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    { value: "owned", label: "Owned" },
+                    { value: "rented", label: "Rented" },
+                  ] as const
+                ).map((option) => {
+                  const selected = businessPlace === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => {
+                        setBusinessPlace(option.value);
+                        clearError("businessPlace");
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                        selected
+                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
+                          : errors.businessPlace
+                            ? "border-red-300 bg-white text-slate-700"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
+                          selected ? "border-[#4236FB]" : "border-slate-300"
+                        }`}
+                      >
+                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
+                      </span>
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <FieldError message={errors.businessPlace} />
+            </div>
+          </div>
         ) : step === 3 ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
@@ -810,7 +1180,7 @@ export default function PartnerApplyForm() {
             />
             <DocUploadCard
               title="Aadhaar card (front & back)"
-              hint="PDF, JPEG or PNG, up to 10 MB. Front and back in this one place (max 2)."
+              hint="PDF, JPEG or PNG, up to 10 MB. Front and back (max 2)."
               required
               files={aadhaarDoc}
               multiple
@@ -836,48 +1206,111 @@ export default function PartnerApplyForm() {
                 clearError("photoDoc");
               }}
             />
-            <DocUploadCard
-              title="Salary slip 1"
-              hint="PDF, JPEG or PNG, up to 10 MB."
-              required
-              files={salarySlip1}
-              accept={APPLY_DOC_ACCEPT}
-              error={errors.salarySlip1}
-              password={salaryPass1}
-              onPasswordChange={setSalaryPass1}
-              onChange={(files) => {
-                setSalarySlip1(files.slice(0, 1));
-                clearError("salarySlip1");
-              }}
-            />
-            <DocUploadCard
-              title="Salary slip 2"
-              hint="PDF, JPEG or PNG, up to 10 MB."
-              optional
-              files={salarySlip2}
-              accept={APPLY_DOC_ACCEPT}
-              error={errors.salarySlip2}
-              password={salaryPass2}
-              onPasswordChange={setSalaryPass2}
-              onChange={(files) => {
-                setSalarySlip2(files.slice(0, 1));
-                clearError("salarySlip2");
-              }}
-            />
-            <DocUploadCard
-              title="Salary slip 3"
-              hint="PDF, JPEG or PNG, up to 10 MB."
-              optional
-              files={salarySlip3}
-              accept={APPLY_DOC_ACCEPT}
-              error={errors.salarySlip3}
-              password={salaryPass3}
-              onPasswordChange={setSalaryPass3}
-              onChange={(files) => {
-                setSalarySlip3(files.slice(0, 1));
-                clearError("salarySlip3");
-              }}
-            />
+            {isBusinessLoan ? (
+              <>
+                <DocUploadCard
+                  title="ITR 1"
+                  hint="PDF, JPEG or PNG, up to 10 MB."
+                  required
+                  files={itr1}
+                  accept={APPLY_DOC_ACCEPT}
+                  error={errors.itr1}
+                  password={itrPass1}
+                  onPasswordChange={setItrPass1}
+                  onChange={(files) => {
+                    setItr1(files.slice(0, 1));
+                    clearError("itr1");
+                  }}
+                />
+                <DocUploadCard
+                  title="ITR 2"
+                  hint="PDF, JPEG or PNG, up to 10 MB."
+                  optional
+                  files={itr2}
+                  accept={APPLY_DOC_ACCEPT}
+                  error={errors.itr2}
+                  password={itrPass2}
+                  onPasswordChange={setItrPass2}
+                  onChange={(files) => {
+                    setItr2(files.slice(0, 1));
+                    clearError("itr2");
+                  }}
+                />
+                <DocUploadCard
+                  title="ITR 3"
+                  hint="PDF, JPEG or PNG, up to 10 MB."
+                  optional
+                  files={itr3}
+                  accept={APPLY_DOC_ACCEPT}
+                  error={errors.itr3}
+                  password={itrPass3}
+                  onPasswordChange={setItrPass3}
+                  onChange={(files) => {
+                    setItr3(files.slice(0, 1));
+                    clearError("itr3");
+                  }}
+                />
+                <DocUploadCard
+                  title="GST/MSME certificate"
+                  hint="PDF, JPEG or PNG, up to 10 MB."
+                  required
+                  files={gstCert}
+                  accept={APPLY_DOC_ACCEPT}
+                  error={errors.gstCert}
+                  password={gstPass}
+                  onPasswordChange={setGstPass}
+                  onChange={(files) => {
+                    setGstCert(files.slice(0, 1));
+                    clearError("gstCert");
+                  }}
+                />
+              </>
+            ) : (
+              <>
+                <DocUploadCard
+                  title="Salary slip 1"
+                  hint="PDF, JPEG or PNG, up to 10 MB."
+                  required
+                  files={salarySlip1}
+                  accept={APPLY_DOC_ACCEPT}
+                  error={errors.salarySlip1}
+                  password={salaryPass1}
+                  onPasswordChange={setSalaryPass1}
+                  onChange={(files) => {
+                    setSalarySlip1(files.slice(0, 1));
+                    clearError("salarySlip1");
+                  }}
+                />
+                <DocUploadCard
+                  title="Salary slip 2"
+                  hint="PDF, JPEG or PNG, up to 10 MB."
+                  optional
+                  files={salarySlip2}
+                  accept={APPLY_DOC_ACCEPT}
+                  error={errors.salarySlip2}
+                  password={salaryPass2}
+                  onPasswordChange={setSalaryPass2}
+                  onChange={(files) => {
+                    setSalarySlip2(files.slice(0, 1));
+                    clearError("salarySlip2");
+                  }}
+                />
+                <DocUploadCard
+                  title="Salary slip 3"
+                  hint="PDF, JPEG or PNG, up to 10 MB."
+                  optional
+                  files={salarySlip3}
+                  accept={APPLY_DOC_ACCEPT}
+                  error={errors.salarySlip3}
+                  password={salaryPass3}
+                  onPasswordChange={setSalaryPass3}
+                  onChange={(files) => {
+                    setSalarySlip3(files.slice(0, 1));
+                    clearError("salarySlip3");
+                  }}
+                />
+              </>
+            )}
             <DocUploadCard
               title="Bank statement (1 year)"
               hint="PDF, JPEG or PNG, up to 10 MB. Last 12 months."
@@ -907,17 +1340,29 @@ export default function PartnerApplyForm() {
               }}
             />
           </div>
-        ) : step === STEPS.length - 1 ? (
+        ) : isLast ? (
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
             <div className="space-y-4">
               <ReviewBlock
-                title="Loan and salary"
+                title={isBusinessLoan ? "Loan and business" : "Loan and salary"}
                 onChange={() => goTo(0)}
-                rows={[
-                  { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
-                  { label: "Net monthly salary", value: netSalary ? `₹${Number(netSalary).toLocaleString("en-IN")}` : "—" },
-                  { label: "Salary Transfer Mode", value: transferMode ? TRANSFER_LABEL[transferMode] : "—" },
-                ]}
+                rows={
+                  isBusinessLoan
+                    ? [
+                        { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
+                        {
+                          label: "Business registration",
+                          value: BUSINESS_REGISTRATION.find((option) => option.value === businessRegistration)?.label ?? "—",
+                        },
+                        { label: "Yearly turnover", value: yearlyTurnover || "—" },
+                        { label: "Business Vintage ( Business Age )", value: businessVintage || "—" },
+                      ]
+                    : [
+                        { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
+                        { label: "Net monthly salary", value: netSalary ? `₹${Number(netSalary).toLocaleString("en-IN")}` : "—" },
+                        { label: "Salary Transfer Mode", value: transferMode ? TRANSFER_LABEL[transferMode] : "—" },
+                      ]
+                }
               />
               <ReviewBlock
                 title="Customer"
@@ -942,15 +1387,27 @@ export default function PartnerApplyForm() {
                 ]}
               />
               <ReviewBlock
-                title="Work"
+                title={isBusinessLoan ? "Business" : "Work"}
                 onChange={() => goTo(3)}
-                rows={[
-                  { label: "Company name", value: companyName.trim() || "—" },
-                  { label: "Company address", value: companyAddress.trim() || "—" },
-                  { label: "City", value: workCity.trim() || "—" },
-                  { label: "Pincode", value: workPincode || "—" },
-                  { label: "State", value: workState || "—" },
-                ]}
+                rows={
+                  isBusinessLoan
+                    ? [
+                        { label: "Business name", value: companyName.trim() || "—" },
+                        { label: "Business type", value: BUSINESS_TYPES.find((option) => option.value === businessType)?.label ?? "—" },
+                        { label: "Address", value: companyAddress.trim() || "—" },
+                        { label: "City", value: workCity.trim() || "—" },
+                        { label: "Pincode", value: workPincode || "—" },
+                        { label: "State", value: workState || "—" },
+                        { label: "Business place", value: businessPlace === "owned" ? "Owned" : businessPlace === "rented" ? "Rented" : "—" },
+                      ]
+                    : [
+                        { label: "Company name", value: companyName.trim() || "—" },
+                        { label: "Company address", value: companyAddress.trim() || "—" },
+                        { label: "City", value: workCity.trim() || "—" },
+                        { label: "Pincode", value: workPincode || "—" },
+                        { label: "State", value: workState || "—" },
+                      ]
+                }
               />
               <ReviewBlock title="Documents" onChange={() => goTo(4)}>
                 <div className="flex flex-wrap gap-2">
@@ -958,9 +1415,20 @@ export default function PartnerApplyForm() {
                   <DocChip label="Aadhaar card (front)" file={aadhaarDoc[0]} />
                   <DocChip label="Aadhaar card (back)" file={aadhaarDoc[1]} />
                   <DocChip label="Photo" file={photoDoc[0]} />
-                  <DocChip label="Salary slip 1" file={salarySlip1[0]} />
-                  <DocChip label="Salary slip 2" file={salarySlip2[0]} />
-                  <DocChip label="Salary slip 3" file={salarySlip3[0]} />
+                  {isBusinessLoan ? (
+                    <>
+                      <DocChip label="ITR 1" file={itr1[0]} />
+                      <DocChip label="ITR 2" file={itr2[0]} />
+                      <DocChip label="ITR 3" file={itr3[0]} />
+                      <DocChip label="GST/MSME certificate" file={gstCert[0]} />
+                    </>
+                  ) : (
+                    <>
+                      <DocChip label="Salary slip 1" file={salarySlip1[0]} />
+                      <DocChip label="Salary slip 2" file={salarySlip2[0]} />
+                      <DocChip label="Salary slip 3" file={salarySlip3[0]} />
+                    </>
+                  )}
                   {bankStatement.map((file, i) => (
                     <DocChip key={`bank-${file.name}-${i}`} label={i === 0 ? "Bank statement" : `Bank statement ${i + 1}`} file={file} />
                   ))}
