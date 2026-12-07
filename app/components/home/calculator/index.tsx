@@ -331,7 +331,7 @@ export default function Calculator() {
                 type="button"
                 onClick={() => {
                   captureAffiliateCodeFromLocation();
-                  router.push("/products/loans/");
+                  router.push("/products/");
                 }}
                 className="btn-gradient btn-shine relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(66,54,251,0.3)] transition duration-300 sm:py-3.5 sm:text-base"
               >

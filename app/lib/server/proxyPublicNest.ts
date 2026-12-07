@@ -77,7 +77,7 @@ export async function proxyPublicToNest(
       try {
         const parsed = JSON.parse(body) as Record<string, unknown>;
         if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-          parsed.clientIp = ip;
+          parsed.clientIp = ip.slice(0, 45);
           body = JSON.stringify(parsed);
         }
       } catch {

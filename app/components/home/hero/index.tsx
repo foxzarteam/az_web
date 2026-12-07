@@ -58,7 +58,7 @@ export default function Hero() {
 
             <div className="mt-6 flex w-full flex-col gap-3 sm:mt-7 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
               <Link
-                href="/products/loans/"
+                href="/products/"
                 className="btn-gradient btn-shine relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(66,54,251,0.35)] transition duration-300 sm:w-auto sm:px-8 sm:py-4 sm:text-base"
               >
                 Apply for Loan
