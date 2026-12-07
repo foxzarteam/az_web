@@ -79,14 +79,6 @@ function cellText(row: AdminServiceRow, key: "title"): string {
   return v.trim() ? v : "—";
 }
 
-function activeText(row: AdminServiceRow): string {
-  return row.is_active === false ? "No" : "Yes";
-}
-
-function createdDateText(row: AdminServiceRow): string {
-  return formatValue("created_at", row.created_at);
-}
-
 type EditForm = {
   title: string;
   slug: string;
@@ -205,11 +197,6 @@ function CategoryGlyph({ kind }: { kind: keyof typeof ICON_WRAP }) {
   );
 }
 
-function limitLine(row: AdminServiceRow): string {
-  if (row.limit_start == null || row.limit_end == null) return "";
-  return `${rupeeText(row.limit_start)} – ${rupeeText(row.limit_end)}`;
-}
-
 function slugFromTitle(title: string): string {
   return title
     .trim()
@@ -261,7 +248,6 @@ export default function ServicesTable({
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
 
   useEffect(() => {
     setServices(initialServices);
@@ -452,27 +438,12 @@ export default function ServicesTable({
   const inputClass = ADMIN_INPUT;
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = [...services].sort((a, b) => {
+    return [...services].sort((a, b) => {
       const order = Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0);
       if (order !== 0) return order;
       return cellText(a, "title").localeCompare(cellText(b, "title"), "en", { sensitivity: "base" });
     });
-    if (!q) return list;
-    return list.filter((row) => {
-      const hay = [
-        cellText(row, "title"),
-        shownProductValue(row, "slug"),
-        shownProductValue(row, "description"),
-        activeText(row),
-        limitLine(row),
-        createdDateText(row),
-      ]
-        .join(" ")
-        .toLowerCase();
-      return hay.includes(q);
-    });
-  }, [services, query]);
+  }, [services]);
 
   return (
     <>
@@ -491,15 +462,6 @@ export default function ServicesTable({
           </button>
         ) : null}
       </div>
-      <div className="mb-4">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search categories…"
-          className={`${ADMIN_INPUT} max-w-md`}
-        />
-      </div>
 
       {filtered.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-slate-200 bg-white px-4 py-10 text-center text-sm text-slate-500">
@@ -513,40 +475,17 @@ export default function ServicesTable({
             const description =
               shownProductValue(row, "description").trim() || "No description added yet.";
             const active = row.is_active !== false;
+            const applyHref = `${canEdit ? "/admin" : "/partner"}/dashboard/apply/${encodeURIComponent(shownProductValue(row, "slug") || String(row.id ?? ""))}`;
             return (
               <article
                 key={String(row.id ?? index)}
                 className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
               >
-                <div className={`mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full ${ICON_WRAP[kind]}`}>
-                  <CategoryGlyph kind={kind} />
-                </div>
-                <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-                <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-slate-500">{description}</p>
-                {!canEdit ? (
-                  <div className="mt-auto pt-4">
-                    {active ? (
-                      <Link
-                        href={`/partner/dashboard/apply/${encodeURIComponent(shownProductValue(row, "slug") || String(row.id ?? ""))}`}
-                        className="flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600"
-                      >
-                        Start Application
-                      </Link>
-                    ) : (
-                      <span className="flex w-full items-center justify-center rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-500">
-                        Inactive
-                      </span>
-                    )}
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <div className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full ${ICON_WRAP[kind]}`}>
+                    <CategoryGlyph kind={kind} />
                   </div>
-                ) : (
-                  <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                    <span
-                      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
-                        active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
-                      }`}
-                    >
-                      {active ? "Ready" : "Inactive"}
-                    </span>
+                  {canEdit ? (
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -591,8 +530,24 @@ export default function ServicesTable({
                         </button>
                       ) : null}
                     </div>
-                  </div>
-                )}
+                  ) : null}
+                </div>
+                <h2 className="text-base font-semibold text-slate-900">{title}</h2>
+                <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-slate-500">{description}</p>
+                <div className="mt-auto pt-4">
+                  {active ? (
+                    <Link
+                      href={applyHref}
+                      className="flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600"
+                    >
+                      Start Application
+                    </Link>
+                  ) : (
+                    <span className="flex w-full items-center justify-center rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-500">
+                      Inactive
+                    </span>
+                  )}
+                </div>
               </article>
             );
           })}

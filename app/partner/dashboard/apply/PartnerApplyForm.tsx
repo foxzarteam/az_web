@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ADMIN_BTN_PRIMARY,
   ADMIN_BTN_SECONDARY,
@@ -172,6 +172,7 @@ function fileIssue(files: File[], opts: { min: number; max: number; imagesOnly?:
 
 export default function PartnerApplyForm() {
   const router = useRouter();
+  const pathname = usePathname();
   const [step, setStep] = useState(0);
   const [maxReached, setMaxReached] = useState(0);
   const [loanAmount, setLoanAmount] = useState("");
@@ -344,7 +345,7 @@ export default function PartnerApplyForm() {
   function goNext() {
     if (!validateStep(step)) return;
     if (isLast) {
-      router.push("/partner/dashboard/products");
+      router.push(pathname.startsWith("/admin/") ? "/admin/dashboard/products" : "/partner/dashboard/products");
       return;
     }
     const next = step + 1;
