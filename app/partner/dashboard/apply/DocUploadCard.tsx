@@ -23,6 +23,7 @@ export default function DocUploadCard({
   maxFiles = 1,
   accept,
   error,
+  note,
   onChange,
   password,
   onPasswordChange,
@@ -36,6 +37,7 @@ export default function DocUploadCard({
   maxFiles?: number;
   accept: string;
   error?: string;
+  note?: string;
   onChange: (files: File[]) => void;
   password?: string;
   onPasswordChange?: (value: string) => void;
@@ -45,8 +47,20 @@ export default function DocUploadCard({
   const chosen = files[0]?.name ?? "No file chosen";
 
   function pick(list: FileList | null) {
-    const next = Array.from(list ?? []).slice(0, maxFiles);
-    onChange(next);
+    const incoming = Array.from(list ?? []);
+    if (!multiple) {
+      onChange(incoming.slice(0, maxFiles));
+      return;
+    }
+    const merged = [...files];
+    for (const file of incoming) {
+      if (merged.length >= maxFiles) break;
+      const exists = merged.some(
+        (item) => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified,
+      );
+      if (!exists) merged.push(file);
+    }
+    onChange(merged);
   }
 
   return (
@@ -55,6 +69,7 @@ export default function DocUploadCard({
         <div>
           <p className="text-base font-semibold text-slate-900">{title}</p>
           <p className="mt-0.5 text-xs text-slate-500">{hint}</p>
+          {note ? <p className="mt-1 text-sm font-bold text-red-600">{note}</p> : null}
         </div>
         {required ? (
           <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
@@ -69,7 +84,7 @@ export default function DocUploadCard({
       </div>
 
       <div className={`rounded-xl border border-dashed p-4 ${error ? "border-red-300 bg-red-50/40" : "border-slate-300 bg-slate-50"}`}>
-        <p className="mb-2 text-sm font-medium text-slate-800">Choose a file</p>
+        <p className="mb-2 text-sm font-medium text-slate-800">{multiple ? "Choose files" : "Choose a file"}</p>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -82,11 +97,18 @@ export default function DocUploadCard({
             {files.length > 1 ? `${files.length} files chosen` : chosen}
           </span>
         </div>
-        {files.length > 1 ? (
+        {multiple && files.length > 0 ? (
           <ul className="mt-2 space-y-1 text-xs text-slate-600">
-            {files.map((file) => (
-              <li key={`${file.name}-${file.size}`} className="truncate">
-                {file.name}
+            {files.map((file, index) => (
+              <li key={`${file.name}-${file.size}-${index}`} className="flex items-center justify-between gap-2">
+                <span className="min-w-0 truncate">{file.name}</span>
+                <button
+                  type="button"
+                  className="shrink-0 font-semibold text-red-600 hover:text-red-700"
+                  onClick={() => onChange(files.filter((_, itemIndex) => itemIndex !== index))}
+                >
+                  Remove
+                </button>
               </li>
             ))}
           </ul>

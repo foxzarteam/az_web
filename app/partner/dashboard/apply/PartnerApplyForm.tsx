@@ -19,6 +19,8 @@ import DocUploadCard, {
   APPLY_PHOTO_ACCEPT,
   isAllowedApplyFile,
 } from "./DocUploadCard";
+import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
+import { useVehicleCategoryOptions } from "@/app/lib/services/useVehicleCategoryOptions";
 
 const STEPS = [
   "Loan and salary",
@@ -32,6 +34,19 @@ const STEPS = [
 type TransferMode = "cash" | "cheque" | "account" | "";
 type HouseType = "owned" | "rented" | "";
 type BusinessRegistration = "gst" | "msme" | "other_licence" | "none" | "";
+type LoanPurpose = "home_purchase" | "land_purchase_construction" | "construction";
+type EmploymentType = "salaried" | "self_employed";
+
+const LOAN_PURPOSES: { value: LoanPurpose; label: string }[] = [
+  { value: "home_purchase", label: "Home purchase" },
+  { value: "land_purchase_construction", label: "Land purchase + construction" },
+  { value: "construction", label: "Construction" },
+];
+
+const EMPLOYMENT_TYPES: { value: EmploymentType; label: string }[] = [
+  { value: "salaried", label: "Salaried" },
+  { value: "self_employed", label: "Self-employed" },
+];
 
 const BUSINESS_REGISTRATION: { value: Exclude<BusinessRegistration, "">; label: string }[] = [
   { value: "gst", label: "GST" },
@@ -89,6 +104,9 @@ type FieldKey =
   | "businessRegistration"
   | "yearlyTurnover"
   | "businessVintage"
+  | "loanPurpose"
+  | "employmentType"
+  | "vehicleType"
   | "fullName"
   | "dob"
   | "phone"
@@ -109,13 +127,11 @@ type FieldKey =
   | "panDoc"
   | "aadhaarDoc"
   | "photoDoc"
-  | "salarySlip1"
-  | "salarySlip2"
-  | "salarySlip3"
-  | "itr1"
-  | "itr2"
-  | "itr3"
+  | "salarySlips"
+  | "itrs"
   | "gstCert"
+  | "propertyPaper"
+  | "vehicleRc"
   | "bankStatement"
   | "otherDoc";
 
@@ -158,15 +174,16 @@ function ReviewBlock({
   );
 }
 
-function DocChip({ label, file }: { label: string; file?: File }) {
-  if (!file) return null;
+function DocChip({ label, file, files }: { label: string; file?: File; files?: File[] }) {
+  const list = files?.length ? files : file ? [file] : [];
+  if (!list.length) return null;
   return (
     <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="shrink-0" aria-hidden>
         <path d="M20 6 9 17l-5-5" />
       </svg>
       <span className="truncate">
-        {label}: {file.name}
+        {label}: {list.map((item) => item.name).join(", ")}
       </span>
     </span>
   );
@@ -218,9 +235,9 @@ export default function PartnerApplyForm() {
   const params = useParams<{ slug?: string }>();
   const productSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase();
   const isBusinessLoan = productSlug === "business-loan" || productSlug.includes("business");
-  const steps = isBusinessLoan
-    ? (["Loan and business", "Customer", "Home", "Business", "Documents", "Review"] as const)
-    : STEPS;
+  const isHomeLoan = productSlug === "home-loan" || productSlug.includes("home-loan");
+  const isVehicleLoan = productSlug === "vehicle-loan" || productSlug === "car-loan" || productSlug.includes("vehicle");
+  const vehicleOptions = useVehicleCategoryOptions();
   const [step, setStep] = useState(0);
   const [maxReached, setMaxReached] = useState(0);
   const [loanAmount, setLoanAmount] = useState("");
@@ -229,6 +246,9 @@ export default function PartnerApplyForm() {
   const [businessRegistration, setBusinessRegistration] = useState<BusinessRegistration>("gst");
   const [yearlyTurnover, setYearlyTurnover] = useState("");
   const [businessVintage, setBusinessVintage] = useState("");
+  const [loanPurpose, setLoanPurpose] = useState<LoanPurpose>("home_purchase");
+  const [employmentType, setEmploymentType] = useState<EmploymentType>("salaried");
+  const [vehicleType, setVehicleType] = useState("");
   const [businessType, setBusinessType] = useState<BusinessType>("");
   const [businessPlace, setBusinessPlace] = useState<BusinessPlace>("");
   const [fullName, setFullName] = useState("");
@@ -250,26 +270,38 @@ export default function PartnerApplyForm() {
   const [aadhaarDoc, setAadhaarDoc] = useState<File[]>([]);
   const [aadhaarPass, setAadhaarPass] = useState("");
   const [photoDoc, setPhotoDoc] = useState<File[]>([]);
-  const [salarySlip1, setSalarySlip1] = useState<File[]>([]);
-  const [salarySlip2, setSalarySlip2] = useState<File[]>([]);
-  const [salarySlip3, setSalarySlip3] = useState<File[]>([]);
-  const [salaryPass1, setSalaryPass1] = useState("");
-  const [salaryPass2, setSalaryPass2] = useState("");
-  const [salaryPass3, setSalaryPass3] = useState("");
-  const [itr1, setItr1] = useState<File[]>([]);
-  const [itr2, setItr2] = useState<File[]>([]);
-  const [itr3, setItr3] = useState<File[]>([]);
-  const [itrPass1, setItrPass1] = useState("");
-  const [itrPass2, setItrPass2] = useState("");
-  const [itrPass3, setItrPass3] = useState("");
+  const [salarySlips, setSalarySlips] = useState<File[]>([]);
+  const [salaryPass, setSalaryPass] = useState("");
+  const [itrs, setItrs] = useState<File[]>([]);
+  const [itrPass, setItrPass] = useState("");
   const [gstCert, setGstCert] = useState<File[]>([]);
   const [gstPass, setGstPass] = useState("");
+  const [propertyPaper, setPropertyPaper] = useState<File[]>([]);
+  const [vehicleRc, setVehicleRc] = useState<File[]>([]);
   const [bankStatement, setBankStatement] = useState<File[]>([]);
   const [otherDoc, setOtherDoc] = useState<File[]>([]);
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const homePin = usePincodeLookup(pincode);
   const workPin = usePincodeLookup(workPincode);
-  const current = steps[step];
+  const hasIntro = isHomeLoan || isVehicleLoan;
+  const useBusinessDetails = isBusinessLoan || (hasIntro && employmentType === "self_employed");
+  const steps = isVehicleLoan
+    ? useBusinessDetails
+      ? (["New Vehicle Loan", "Loan and business", "Customer", "Home", "Business", "Documents", "Review"] as const)
+      : (["New Vehicle Loan", "Loan and salary", "Customer", "Home", "Work", "Documents", "Review"] as const)
+    : isHomeLoan
+      ? useBusinessDetails
+        ? (["Start", "Loan and business", "Customer", "Home", "Business", "Documents", "Review"] as const)
+        : (["Start", "Loan and salary", "Customer", "Home", "Work", "Documents", "Review"] as const)
+      : isBusinessLoan
+        ? (["Loan and business", "Customer", "Home", "Business", "Documents", "Review"] as const)
+        : STEPS;
+  const loanStep = hasIntro ? 1 : 0;
+  const customerStep = loanStep + 1;
+  const addressStep = loanStep + 2;
+  const workStep = loanStep + 3;
+  const docsStep = loanStep + 4;
+  const current = steps[step] ?? steps[0];
   const isLast = step === steps.length - 1;
 
   useEffect(() => {
@@ -311,12 +343,17 @@ export default function PartnerApplyForm() {
 
   function validateStep(index: number): boolean {
     const next: Partial<Record<FieldKey, string>> = {};
-    if (index === 0) {
+    if (hasIntro && index === 0) {
+      if (isHomeLoan && !loanPurpose) next.loanPurpose = "Select the purpose of the loan.";
+      if (isVehicleLoan && !vehicleType) next.vehicleType = "Select vehicle type.";
+      if (!employmentType) next.employmentType = "Select employment type.";
+    }
+    if (index === loanStep) {
       const amount = rupeeAmount(loanAmount);
       if (amount == null) next.loanAmount = "Enter the required loan amount.";
       else if (amount < 50_000) next.loanAmount = "Loan amount must be at least ₹50,000.";
       else if (amount > 10_00_00_000) next.loanAmount = "Loan amount cannot be more than ₹10 crore.";
-      if (isBusinessLoan) {
+      if (useBusinessDetails) {
         if (!businessRegistration) next.businessRegistration = "Select business registration.";
         else if (businessRegistration === "none") {
           next.businessRegistration = "We can't process this loan without a business registration";
@@ -333,7 +370,7 @@ export default function PartnerApplyForm() {
         if (!transferMode) next.transferMode = "Select salary transfer mode.";
       }
     }
-    if (index === 1) {
+    if (index === customerStep) {
       const name = fullName.trim();
       if (!name) next.fullName = "Enter the customer's full name.";
       else if (!NAME_PATTERN.test(name)) next.fullName = "Use letters only (spaces and . ' allowed).";
@@ -351,7 +388,7 @@ export default function PartnerApplyForm() {
       if (!pan) next.pan = "Enter PAN card number.";
       else if (!PAN_PATTERN.test(pan)) next.pan = "Enter a valid PAN (e.g. ABCDE1234F).";
     }
-    if (index === 2) {
+    if (index === addressStep) {
       const address = homeAddress.trim();
       if (!address) next.homeAddress = "Enter current home address.";
       else if (address.length < 8) next.homeAddress = "Enter a complete home address.";
@@ -365,15 +402,15 @@ export default function PartnerApplyForm() {
       else if (!(INDIA_STATES as readonly string[]).includes(state)) next.state = "Select a valid state.";
       if (!houseType) next.houseType = "Select whether the house is owned or rented.";
     }
-    if (index === 3) {
+    if (index === workStep) {
       const name = companyName.trim();
-      if (!name) next.companyName = isBusinessLoan ? "Enter business name." : "Enter company name.";
-      else if (name.length < 2) next.companyName = isBusinessLoan ? "Enter a valid business name." : "Enter a valid company name.";
-      if (isBusinessLoan && !businessType) next.businessType = "Select business type.";
+      if (!name) next.companyName = useBusinessDetails ? "Enter business name." : "Enter company name.";
+      else if (name.length < 2) next.companyName = useBusinessDetails ? "Enter a valid business name." : "Enter a valid company name.";
+      if (useBusinessDetails && !businessType) next.businessType = "Select business type.";
       const address = companyAddress.trim();
-      if (!address) next.companyAddress = isBusinessLoan ? "Enter business address." : "Enter company address.";
-      else if (address.length < 8) next.companyAddress = isBusinessLoan ? "Enter a complete business address." : "Enter a complete company address.";
-      if (isBusinessLoan && !businessPlace) next.businessPlace = "Select whether the business place is owned or rented.";
+      if (!address) next.companyAddress = useBusinessDetails ? "Enter business address." : "Enter company address.";
+      else if (address.length < 8) next.companyAddress = useBusinessDetails ? "Enter a complete business address." : "Enter a complete company address.";
+      if (useBusinessDetails && !businessPlace) next.businessPlace = "Select whether the business place is owned or rented.";
       const cityName = workCity.trim();
       if (!cityName) next.workCity = "Enter city.";
       else if (!PLACE_PATTERN.test(cityName)) next.workCity = "Enter a valid city name.";
@@ -383,36 +420,26 @@ export default function PartnerApplyForm() {
       if (!workState) next.workState = "Select state.";
       else if (!(INDIA_STATES as readonly string[]).includes(workState)) next.workState = "Select a valid state.";
     }
-    if (index === 4) {
+    if (index === docsStep) {
       const panErr = fileIssue(panDoc, { min: 1, max: 1, label: "PAN card" });
       if (panErr) next.panDoc = panErr;
       const aadhaarErr = fileIssue(aadhaarDoc, { min: 1, max: 2, label: "Aadhaar images (front and back)" });
       if (aadhaarErr) next.aadhaarDoc = aadhaarErr;
       const photoErr = fileIssue(photoDoc, { min: 1, max: 1, imagesOnly: true, label: "photo" });
       if (photoErr) next.photoDoc = photoErr;
-      if (isBusinessLoan) {
-        const itr1Err = fileIssue(itr1, { min: 1, max: 1, label: "ITR 1" });
-        if (itr1Err) next.itr1 = itr1Err;
-        if (itr2.length) {
-          const itr2Err = fileIssue(itr2, { min: 0, max: 1, label: "ITR 2" });
-          if (itr2Err) next.itr2 = itr2Err;
-        }
-        if (itr3.length) {
-          const itr3Err = fileIssue(itr3, { min: 0, max: 1, label: "ITR 3" });
-          if (itr3Err) next.itr3 = itr3Err;
+      if (useBusinessDetails) {
+        if (itrs.length !== 3) next.itrs = "Upload all 3 ITR files in this card.";
+        else {
+          const itrErr = fileIssue(itrs, { min: 3, max: 3, label: "ITR files" });
+          if (itrErr) next.itrs = itrErr;
         }
         const gstErr = fileIssue(gstCert, { min: 1, max: 1, label: "GST/MSME certificate" });
         if (gstErr) next.gstCert = gstErr;
       } else {
-        const slip1Err = fileIssue(salarySlip1, { min: 1, max: 1, label: "salary slip 1" });
-        if (slip1Err) next.salarySlip1 = slip1Err;
-        if (salarySlip2.length) {
-          const slip2Err = fileIssue(salarySlip2, { min: 0, max: 1, label: "salary slip 2" });
-          if (slip2Err) next.salarySlip2 = slip2Err;
-        }
-        if (salarySlip3.length) {
-          const slip3Err = fileIssue(salarySlip3, { min: 0, max: 1, label: "salary slip 3" });
-          if (slip3Err) next.salarySlip3 = slip3Err;
+        if (salarySlips.length !== 3) next.salarySlips = "Upload all 3 salary slips in this card.";
+        else {
+          const slipErr = fileIssue(salarySlips, { min: 3, max: 3, label: "salary slips" });
+          if (slipErr) next.salarySlips = slipErr;
         }
       }
       const bankErr = fileIssue(bankStatement, { min: 1, max: 12, label: "bank statement for 1 year" });
@@ -420,6 +447,14 @@ export default function PartnerApplyForm() {
       if (otherDoc.length) {
         const otherErr = fileIssue(otherDoc, { min: 0, max: 5, label: "other document" });
         if (otherErr) next.otherDoc = otherErr;
+      }
+      if (isHomeLoan && propertyPaper.length) {
+        const paperErr = fileIssue(propertyPaper, { min: 0, max: 1, label: "property paper" });
+        if (paperErr) next.propertyPaper = paperErr;
+      }
+      if (isVehicleLoan) {
+        const rcErr = fileIssue(vehicleRc, { min: 1, max: 1, label: "vehicle RC" });
+        if (rcErr) next.vehicleRc = rcErr;
       }
     }
     setErrors(next);
@@ -481,7 +516,106 @@ export default function PartnerApplyForm() {
       </div>
 
       <div className={`${ADMIN_CARD} p-5 sm:p-7`}>
-        {step === 0 && isBusinessLoan ? (
+        {hasIntro && step === 0 ? (
+          <div className="grid gap-5">
+            {isVehicleLoan ? (
+              <div>
+                <label htmlFor="az-apply-vehicle-type" className={ADMIN_LABEL}>
+                  Vehicle type
+                </label>
+                <VehicleCategorySelect
+                  id="az-apply-vehicle-type"
+                  value={vehicleType}
+                  options={vehicleOptions}
+                  placeholder="Choose one"
+                  requiredMessage="Select vehicle type."
+                  className={inputClass(Boolean(errors.vehicleType))}
+                  onChange={(value) => {
+                    setVehicleType(value);
+                    clearError("vehicleType");
+                  }}
+                />
+                <FieldError message={errors.vehicleType} />
+              </div>
+            ) : null}
+            {isHomeLoan ? (
+            <div>
+              <p className={ADMIN_LABEL}>Purpose of the loan</p>
+              <div className="flex flex-wrap gap-2">
+                {LOAN_PURPOSES.map((option) => {
+                  const selected = loanPurpose === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => {
+                        setLoanPurpose(option.value);
+                        clearError("loanPurpose");
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                        selected
+                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
+                          : errors.loanPurpose
+                            ? "border-red-300 bg-white text-slate-700"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
+                          selected ? "border-[#4236FB]" : "border-slate-300"
+                        }`}
+                      >
+                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
+                      </span>
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <FieldError message={errors.loanPurpose} />
+            </div>
+            ) : null}
+            <div>
+              <p className={ADMIN_LABEL}>Employment type</p>
+              <div className="flex flex-wrap gap-2">
+                {EMPLOYMENT_TYPES.map((option) => {
+                  const selected = employmentType === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => {
+                        if (option.value !== employmentType) {
+                          setStep(0);
+                          setMaxReached(0);
+                          setErrors({});
+                        }
+                        setEmploymentType(option.value);
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                        selected
+                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
+                          : errors.employmentType
+                            ? "border-red-300 bg-white text-slate-700"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
+                          selected ? "border-[#4236FB]" : "border-slate-300"
+                        }`}
+                      >
+                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
+                      </span>
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <FieldError message={errors.employmentType} />
+            </div>
+          </div>
+        ) : step === loanStep && useBusinessDetails ? (
           <div className="grid gap-5">
             <div>
               <label htmlFor="az-apply-loan-amount" className={ADMIN_LABEL}>
@@ -596,7 +730,7 @@ export default function PartnerApplyForm() {
               )}
             </div>
           </div>
-        ) : step === 0 ? (
+        ) : step === loanStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="az-apply-loan-amount" className={ADMIN_LABEL}>
@@ -678,7 +812,7 @@ export default function PartnerApplyForm() {
               <FieldError message={errors.transferMode} />
             </div>
           </div>
-        ) : step === 1 ? (
+        ) : step === customerStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="az-apply-full-name" className={ADMIN_LABEL}>
@@ -771,7 +905,7 @@ export default function PartnerApplyForm() {
               <FieldError message={errors.pan} />
             </div>
           </div>
-        ) : step === 2 ? (
+        ) : step === addressStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="az-apply-home-address" className={ADMIN_LABEL}>
@@ -896,7 +1030,7 @@ export default function PartnerApplyForm() {
               <FieldError message={errors.houseType} />
             </div>
           </div>
-        ) : step === 3 && isBusinessLoan ? (
+        ) : step === workStep && useBusinessDetails ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="az-apply-business-name" className={ADMIN_LABEL}>
@@ -1061,7 +1195,7 @@ export default function PartnerApplyForm() {
               <FieldError message={errors.businessPlace} />
             </div>
           </div>
-        ) : step === 3 ? (
+        ) : step === workStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="az-apply-company-name" className={ADMIN_LABEL}>
@@ -1164,7 +1298,7 @@ export default function PartnerApplyForm() {
               <FieldError message={errors.workState} />
             </div>
           </div>
-        ) : step === 4 ? (
+        ) : step === docsStep ? (
           <div className="grid gap-4 sm:grid-cols-2">
             <DocUploadCard
               title="PAN card"
@@ -1206,48 +1340,23 @@ export default function PartnerApplyForm() {
                 clearError("photoDoc");
               }}
             />
-            {isBusinessLoan ? (
+            {useBusinessDetails ? (
               <>
                 <DocUploadCard
-                  title="ITR 1"
+                  title="ITR"
                   hint="PDF, JPEG or PNG, up to 10 MB."
+                  note="Teeno ITR isi ek card mein upload karein."
                   required
-                  files={itr1}
+                  files={itrs}
+                  multiple
+                  maxFiles={3}
                   accept={APPLY_DOC_ACCEPT}
-                  error={errors.itr1}
-                  password={itrPass1}
-                  onPasswordChange={setItrPass1}
+                  error={errors.itrs}
+                  password={itrPass}
+                  onPasswordChange={setItrPass}
                   onChange={(files) => {
-                    setItr1(files.slice(0, 1));
-                    clearError("itr1");
-                  }}
-                />
-                <DocUploadCard
-                  title="ITR 2"
-                  hint="PDF, JPEG or PNG, up to 10 MB."
-                  optional
-                  files={itr2}
-                  accept={APPLY_DOC_ACCEPT}
-                  error={errors.itr2}
-                  password={itrPass2}
-                  onPasswordChange={setItrPass2}
-                  onChange={(files) => {
-                    setItr2(files.slice(0, 1));
-                    clearError("itr2");
-                  }}
-                />
-                <DocUploadCard
-                  title="ITR 3"
-                  hint="PDF, JPEG or PNG, up to 10 MB."
-                  optional
-                  files={itr3}
-                  accept={APPLY_DOC_ACCEPT}
-                  error={errors.itr3}
-                  password={itrPass3}
-                  onPasswordChange={setItrPass3}
-                  onChange={(files) => {
-                    setItr3(files.slice(0, 1));
-                    clearError("itr3");
+                    setItrs(files.slice(0, 3));
+                    clearError("itrs");
                   }}
                 />
                 <DocUploadCard
@@ -1268,45 +1377,20 @@ export default function PartnerApplyForm() {
             ) : (
               <>
                 <DocUploadCard
-                  title="Salary slip 1"
+                  title="Salary slips"
                   hint="PDF, JPEG or PNG, up to 10 MB."
+                  note="Upload latest 3 month salary slip here. You can pick multiple files here."
                   required
-                  files={salarySlip1}
+                  files={salarySlips}
+                  multiple
+                  maxFiles={3}
                   accept={APPLY_DOC_ACCEPT}
-                  error={errors.salarySlip1}
-                  password={salaryPass1}
-                  onPasswordChange={setSalaryPass1}
+                  error={errors.salarySlips}
+                  password={salaryPass}
+                  onPasswordChange={setSalaryPass}
                   onChange={(files) => {
-                    setSalarySlip1(files.slice(0, 1));
-                    clearError("salarySlip1");
-                  }}
-                />
-                <DocUploadCard
-                  title="Salary slip 2"
-                  hint="PDF, JPEG or PNG, up to 10 MB."
-                  optional
-                  files={salarySlip2}
-                  accept={APPLY_DOC_ACCEPT}
-                  error={errors.salarySlip2}
-                  password={salaryPass2}
-                  onPasswordChange={setSalaryPass2}
-                  onChange={(files) => {
-                    setSalarySlip2(files.slice(0, 1));
-                    clearError("salarySlip2");
-                  }}
-                />
-                <DocUploadCard
-                  title="Salary slip 3"
-                  hint="PDF, JPEG or PNG, up to 10 MB."
-                  optional
-                  files={salarySlip3}
-                  accept={APPLY_DOC_ACCEPT}
-                  error={errors.salarySlip3}
-                  password={salaryPass3}
-                  onPasswordChange={setSalaryPass3}
-                  onChange={(files) => {
-                    setSalarySlip3(files.slice(0, 1));
-                    clearError("salarySlip3");
+                    setSalarySlips(files.slice(0, 3));
+                    clearError("salarySlips");
                   }}
                 />
               </>
@@ -1325,6 +1409,34 @@ export default function PartnerApplyForm() {
                 clearError("bankStatement");
               }}
             />
+            {isHomeLoan ? (
+              <DocUploadCard
+                title="Property paper"
+                hint="PDF, JPEG or PNG, up to 10 MB."
+                optional
+                files={propertyPaper}
+                accept={APPLY_DOC_ACCEPT}
+                error={errors.propertyPaper}
+                onChange={(files) => {
+                  setPropertyPaper(files.slice(0, 1));
+                  clearError("propertyPaper");
+                }}
+              />
+            ) : null}
+            {isVehicleLoan ? (
+              <DocUploadCard
+                title="Vehicle RC"
+                hint="PDF, JPEG or PNG, up to 10 MB."
+                required
+                files={vehicleRc}
+                accept={APPLY_DOC_ACCEPT}
+                error={errors.vehicleRc}
+                onChange={(files) => {
+                  setVehicleRc(files.slice(0, 1));
+                  clearError("vehicleRc");
+                }}
+              />
+            ) : null}
             <DocUploadCard
               title="Other document"
               hint="PDF, JPEG or PNG, up to 10 MB. Optional extra document."
@@ -1343,11 +1455,26 @@ export default function PartnerApplyForm() {
         ) : isLast ? (
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
             <div className="space-y-4">
+              {hasIntro ? (
+                <ReviewBlock
+                  title={isVehicleLoan ? "New Vehicle Loan" : "Start"}
+                  onChange={() => goTo(0)}
+                  rows={[
+                    ...(isHomeLoan
+                      ? [{ label: "Purpose of the loan", value: LOAN_PURPOSES.find((option) => option.value === loanPurpose)?.label ?? "—" }]
+                      : []),
+                    ...(isVehicleLoan
+                      ? [{ label: "Vehicle type", value: vehicleOptions.find((option) => option.value === vehicleType)?.label ?? "—" }]
+                      : []),
+                    { label: "Employment type", value: EMPLOYMENT_TYPES.find((option) => option.value === employmentType)?.label ?? "—" },
+                  ]}
+                />
+              ) : null}
               <ReviewBlock
-                title={isBusinessLoan ? "Loan and business" : "Loan and salary"}
-                onChange={() => goTo(0)}
+                title={useBusinessDetails ? "Loan and business" : "Loan and salary"}
+                onChange={() => goTo(loanStep)}
                 rows={
-                  isBusinessLoan
+                  useBusinessDetails
                     ? [
                         { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
                         {
@@ -1366,7 +1493,7 @@ export default function PartnerApplyForm() {
               />
               <ReviewBlock
                 title="Customer"
-                onChange={() => goTo(1)}
+                onChange={() => goTo(customerStep)}
                 rows={[
                   { label: "Full name", value: fullName.trim() || "—" },
                   { label: "Date of birth", value: dob || "—" },
@@ -1377,7 +1504,7 @@ export default function PartnerApplyForm() {
               />
               <ReviewBlock
                 title="Home"
-                onChange={() => goTo(2)}
+                onChange={() => goTo(addressStep)}
                 rows={[
                   { label: "Current home address", value: homeAddress.trim() || "—" },
                   { label: "City", value: city.trim() || "—" },
@@ -1387,10 +1514,10 @@ export default function PartnerApplyForm() {
                 ]}
               />
               <ReviewBlock
-                title={isBusinessLoan ? "Business" : "Work"}
-                onChange={() => goTo(3)}
+                title={useBusinessDetails ? "Business" : "Work"}
+                onChange={() => goTo(workStep)}
                 rows={
-                  isBusinessLoan
+                  useBusinessDetails
                     ? [
                         { label: "Business name", value: companyName.trim() || "—" },
                         { label: "Business type", value: BUSINESS_TYPES.find((option) => option.value === businessType)?.label ?? "—" },
@@ -1409,26 +1536,22 @@ export default function PartnerApplyForm() {
                       ]
                 }
               />
-              <ReviewBlock title="Documents" onChange={() => goTo(4)}>
+              <ReviewBlock title="Documents" onChange={() => goTo(docsStep)}>
                 <div className="flex flex-wrap gap-2">
                   <DocChip label="PAN card" file={panDoc[0]} />
                   <DocChip label="Aadhaar card (front)" file={aadhaarDoc[0]} />
                   <DocChip label="Aadhaar card (back)" file={aadhaarDoc[1]} />
                   <DocChip label="Photo" file={photoDoc[0]} />
-                  {isBusinessLoan ? (
+                  {useBusinessDetails ? (
                     <>
-                      <DocChip label="ITR 1" file={itr1[0]} />
-                      <DocChip label="ITR 2" file={itr2[0]} />
-                      <DocChip label="ITR 3" file={itr3[0]} />
+                      <DocChip label="ITR" files={itrs} />
                       <DocChip label="GST/MSME certificate" file={gstCert[0]} />
                     </>
                   ) : (
-                    <>
-                      <DocChip label="Salary slip 1" file={salarySlip1[0]} />
-                      <DocChip label="Salary slip 2" file={salarySlip2[0]} />
-                      <DocChip label="Salary slip 3" file={salarySlip3[0]} />
-                    </>
+                    <DocChip label="Salary slips" files={salarySlips} />
                   )}
+                  {isHomeLoan ? <DocChip label="Property paper" file={propertyPaper[0]} /> : null}
+                  {isVehicleLoan ? <DocChip label="Vehicle RC" file={vehicleRc[0]} /> : null}
                   {bankStatement.map((file, i) => (
                     <DocChip key={`bank-${file.name}-${i}`} label={i === 0 ? "Bank statement" : `Bank statement ${i + 1}`} file={file} />
                   ))}
