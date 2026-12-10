@@ -24,7 +24,7 @@ for (const route of INDEXABLE_ROUTES) {
   assert.ok(copy.description.trim() === copy.description, `description trim ${route.path}`);
   assert.ok(copy.title.length >= 20 && copy.title.length <= 70, `title length ${route.path}: ${copy.title.length}`);
   assert.ok(
-    copy.description.length >= 70 && copy.description.length <= 180,
+    copy.description.length >= 70 && copy.description.length <= 155,
     `description length ${route.path}: ${copy.description.length}`,
   );
   assert.equal(titles.has(copy.title), false, `duplicate title: ${copy.title}`);

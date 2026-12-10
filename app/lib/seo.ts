@@ -26,7 +26,7 @@ export const SOCIAL_PROFILES = [
 export const SOCIAL_SAME_AS = SOCIAL_PROFILES.map((p) => p.url);
 
 export const SITE_NAME = "Apni Zaroorat";
-export const SITE_TAGLINE = "Apply Loans, Credit Cards & Insurance";
+export const SITE_TAGLINE = "Instant Loans, Credit Cards & Insurance";
 export const SITE_DEFAULT_DESCRIPTION = PAGE_SEO["/"].description;
 export const SEO_CONTENT_MODIFIED = `${SEO_CONTENT_VERSION}T12:00:00+05:30`;
 export const DEFAULT_OG_IMAGE = "/images/og-default.jpg";
