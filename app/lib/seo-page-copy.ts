@@ -23,7 +23,7 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
   },
   "/products/loans": {
     sitelink: "Loans",
-    title: "Apply for Loans Online – Personal, Home & Business | Apni Zaroorat",
+    title: "Apply for Loans Online – Personal, Home & Vehicle | Apni Zaroorat",
     description:
       "Compare personal, home, vehicle and business loans from top banks and NBFCs. Check eligibility and apply online easily with Apni Zaroorat.",
   },
