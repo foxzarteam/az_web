@@ -538,9 +538,10 @@ export default function ServicesTable({
                   {active ? (
                     <Link
                       href={applyHref}
-                      className="flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600"
                     >
                       Start Application
+                      <span aria-hidden>→</span>
                     </Link>
                   ) : (
                     <span className="flex w-full items-center justify-center rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-500">
