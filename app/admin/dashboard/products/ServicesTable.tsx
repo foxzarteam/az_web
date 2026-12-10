@@ -475,7 +475,8 @@ export default function ServicesTable({
             const description =
               shownProductValue(row, "description").trim() || "No description added yet.";
             const active = row.is_active !== false;
-            const applyHref = `${canEdit ? "/admin" : "/partner"}/dashboard/apply/${encodeURIComponent(shownProductValue(row, "slug") || String(row.id ?? ""))}`;
+            const applySlug = String(row.slug ?? "").trim() || String(row.id ?? "");
+            const applyHref = `${canEdit ? "/admin" : "/partner"}/dashboard/apply/${encodeURIComponent(applySlug)}`;
             return (
               <article
                 key={String(row.id ?? index)}

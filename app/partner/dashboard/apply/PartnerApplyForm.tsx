@@ -10,7 +10,7 @@ import {
   ADMIN_LABEL,
 } from "@/app/components/shared/crm/ui";
 import { sanitizeMobileInput, validateMobileNumber } from "@/app/lib/validation";
-import { validateLeadPincode } from "@/app/lib/leads/leadForm";
+import { CREDIT_CARD_KIND_OPTIONS, validateLeadPincode } from "@/app/lib/leads/leadForm";
 import { INDIA_STATES } from "@/app/lib/india/states";
 import { usePincodeLookup } from "@/app/lib/india/usePincodeLookup";
 import DocUploadCard, {
@@ -21,7 +21,6 @@ import DocUploadCard, {
 } from "./DocUploadCard";
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
 import CibilBandSelect from "@/app/components/leads/CibilBandSelect";
-import { CREDIT_CARD_KIND_OPTIONS } from "@/app/lib/leads/leadForm";
 import { useVehicleCategoryOptions } from "@/app/lib/services/useVehicleCategoryOptions";
 
 const STEPS = [
@@ -112,6 +111,32 @@ type InsuranceApplyType = (typeof INSURANCE_APPLY_TYPES)[number]["value"] | "";
 
 const CAR_YEAR_START = 1990;
 const CAR_MODEL_MIN_YEAR = 2015;
+
+type ApplyProduct = "credit-card" | "insurance" | "loan-against-car" | "vehicle" | "home" | "business" | "personal";
+
+function applyProduct(rawSlug: string): ApplyProduct {
+  const slug = rawSlug.trim().toLowerCase().replace(/_/g, "-");
+  if (slug === "credit-card" || slug.endsWith("-credit-card")) return "credit-card";
+  if (slug === "insurance" || slug.endsWith("-insurance")) return "insurance";
+  if (slug === "loan-against-car" || slug.includes("against-car")) return "loan-against-car";
+  if (slug === "vehicle-loan" || slug === "car-loan" || slug.includes("vehicle")) return "vehicle";
+  if (slug === "home-loan" || slug.includes("home-loan")) return "home";
+  if (slug === "business-loan" || slug.includes("business")) return "business";
+  return "personal";
+}
+
+function applySteps(product: ApplyProduct, useBusinessDetails: boolean, vehicleStepTitle: string): readonly string[] {
+  if (product === "credit-card") return ["Card", "Basic detail"];
+  if (product === "insurance") return ["Insurance", "Documents", "Review"];
+  const loan = useBusinessDetails ? "Loan and business" : "Loan and salary";
+  const work = useBusinessDetails ? "Business" : "Work";
+  if (product === "vehicle" || product === "loan-against-car") {
+    return [vehicleStepTitle, loan, "Customer", "Home", work, "Documents", "Review"];
+  }
+  if (product === "home") return ["Start", loan, "Customer", "Home", work, "Documents", "Review"];
+  if (product === "business") return ["Loan and business", "Customer", "Home", "Business", "Documents", "Review"];
+  return STEPS;
+}
 
 const PAN_PATTERN = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -243,9 +268,8 @@ function ageYears(iso: string): number | null {
 }
 
 function inputClass(hasError: boolean): string {
-  return hasError
-    ? `${ADMIN_INPUT} border-red-400 focus:border-red-500 focus:ring-red-500/20`
-    : ADMIN_INPUT;
+  const field = `${ADMIN_INPUT} min-h-12`;
+  return hasError ? `${field} border-red-400 focus:border-red-500 focus:ring-red-500/20` : field;
 }
 
 function fileIssue(files: File[], opts: { min: number; max: number; imagesOnly?: boolean; label: string }): string | undefined {
@@ -264,16 +288,14 @@ export default function PartnerApplyForm() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useParams<{ slug?: string }>();
-  const productSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase();
-  const cardSlug = productSlug.replace(/_/g, "-");
-  const isCreditCard = cardSlug === "credit-card" || cardSlug.includes("credit-card");
-  const isInsurance = cardSlug === "insurance" || cardSlug.includes("insurance");
-  const isPersonalLoan = productSlug === "personal-loan" || productSlug.includes("personal");
-  const isBusinessLoan = productSlug === "business-loan" || productSlug.includes("business");
-  const isHomeLoan = productSlug === "home-loan" || productSlug.includes("home-loan");
-  const isLoanAgainstCar = cardSlug === "loan-against-car" || cardSlug.includes("against-car");
-  const isVehicleLoan =
-    productSlug === "vehicle-loan" || productSlug === "car-loan" || productSlug.includes("vehicle") || isLoanAgainstCar;
+  const product = applyProduct(decodeURIComponent(String(params?.slug ?? "")));
+  const isCreditCard = product === "credit-card";
+  const isInsurance = product === "insurance";
+  const isPersonalLoan = product === "personal";
+  const isBusinessLoan = product === "business";
+  const isHomeLoan = product === "home";
+  const isLoanAgainstCar = product === "loan-against-car";
+  const isVehicleLoan = product === "vehicle" || isLoanAgainstCar;
   const vehicleOptions = useVehicleCategoryOptions();
   const [step, setStep] = useState(0);
   const [maxReached, setMaxReached] = useState(0);
@@ -336,28 +358,8 @@ export default function PartnerApplyForm() {
   const carYears = Array.from({ length: new Date().getFullYear() - CAR_YEAR_START + 1 }, (_, index) =>
     String(new Date().getFullYear() - index),
   );
-  const insuranceNeedsRc = isInsurance && insuranceType !== "health";
-  const steps = isCreditCard
-    ? (["Card", "Basic detail"] as const)
-    : isInsurance
-      ? (["Insurance", "Documents", "Review"] as const)
-    : isVehicleLoan
-    ? [
-        vehicleStepTitle,
-        useBusinessDetails ? "Loan and business" : "Loan and salary",
-        "Customer",
-        "Home",
-        useBusinessDetails ? "Business" : "Work",
-        "Documents",
-        "Review",
-      ]
-    : isHomeLoan
-      ? useBusinessDetails
-        ? (["Start", "Loan and business", "Customer", "Home", "Business", "Documents", "Review"] as const)
-        : (["Start", "Loan and salary", "Customer", "Home", "Work", "Documents", "Review"] as const)
-      : isBusinessLoan
-        ? (["Loan and business", "Customer", "Home", "Business", "Documents", "Review"] as const)
-        : STEPS;
+  const insuranceNeedsRc = isInsurance && insuranceType !== "" && insuranceType !== "health";
+  const steps = applySteps(product, useBusinessDetails, vehicleStepTitle);
   const loanStep = hasIntro ? 1 : 0;
   const customerStep = loanStep + 1;
   const addressStep = loanStep + 2;
@@ -1010,12 +1012,12 @@ export default function PartnerApplyForm() {
               />
               <FieldError message={errors.pincode} />
               {!errors.pincode && homePin.looking ? <p className="mt-1.5 text-xs text-slate-500">Looking up pincode…</p> : null}
-              {!errors.pincode && !homePin.looking && city && state ? (
+              {!errors.pincode && !homePin.looking && homePin.fill ? (
                 <p className="mt-1.5 text-xs text-slate-500">
-                  {city}, {state}
+                  {[homePin.fill.city, homePin.fill.state].filter(Boolean).join(", ")}
                 </p>
               ) : null}
-              {!errors.pincode && !homePin.looking && !city && homePin.hint ? (
+              {!errors.pincode && !homePin.looking && !homePin.fill && homePin.hint ? (
                 <p className="mt-1.5 text-xs text-slate-500">{homePin.hint}</p>
               ) : null}
             </div>
@@ -2081,7 +2083,7 @@ export default function PartnerApplyForm() {
                 <DocUploadCard
                   title="ITR"
                   hint="PDF, JPEG or PNG, up to 10 MB."
-                  note="Teeno ITR isi ek card mein upload karein."
+                  note="Upload latest 3 year ITR here. You can pick multiple files here."
                   required
                   files={itrs}
                   multiple
