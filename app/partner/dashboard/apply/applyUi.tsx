@@ -41,7 +41,7 @@ export function ChoicePills<T extends string>({
 }) {
   const message = notice || error;
   return (
-    <div className={className}>
+    <div className={`flex flex-col gap-2 ${className ?? ""}`}>
       <p className={ADMIN_LABEL}>{label}</p>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
@@ -104,7 +104,7 @@ export function TextField({
   ...rest
 }: TextFieldProps) {
   return (
-    <div className={wrapperClassName}>
+    <div className={`flex flex-col gap-2 ${wrapperClassName ?? ""}`}>
       <label htmlFor={id} className={ADMIN_LABEL}>
         {label}
       </label>
@@ -154,7 +154,7 @@ export function SelectField({
 }: SelectFieldProps) {
   const message = notice || error;
   return (
-    <div className={wrapperClassName}>
+    <div className={`flex flex-col gap-2 ${wrapperClassName ?? ""}`}>
       <label htmlFor={id} className={ADMIN_LABEL}>
         {label}
       </label>
@@ -260,7 +260,7 @@ export function CibilScoreField({
 }) {
   const rejected = cibilRejectMessage(value, vehicle);
   return (
-    <div className={className}>
+    <div className={`flex flex-col gap-2 ${className ?? ""}`}>
       <label htmlFor={id} className={ADMIN_LABEL}>
         CIBIL score
       </label>

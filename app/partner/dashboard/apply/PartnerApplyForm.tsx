@@ -24,7 +24,6 @@ import DocUploadCard, {
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
 import { useVehicleCategoryOptions } from "@/app/lib/services/useVehicleCategoryOptions";
 import {
-  ChoicePills,
   CibilScoreField,
   DocChip,
   FieldError,
@@ -59,8 +58,8 @@ const LOAN_PURPOSES: { value: LoanPurpose; label: string }[] = [
 ];
 
 const EMPLOYMENT_TYPES: { value: EmploymentType; label: string }[] = [
-  { value: "salaried", label: "Salaried" },
-  { value: "self_employed", label: "Self-employed" },
+  { value: "salaried", label: "Salaried (Job)" },
+  { value: "self_employed", label: "Self-employed (Business)" },
 ];
 
 const BUSINESS_REGISTRATION: { value: Exclude<BusinessRegistration, "">; label: string }[] = [
@@ -438,10 +437,7 @@ export default function PartnerApplyForm() {
           const amount = rupeeAmount(fdAmount);
           if (amount == null) next.fdAmount = "Enter FD amount.";
           else if (amount < 5_000) next.fdAmount = "FD amount must be at least ₹5,000.";
-        }
-        if (!cibilChoices(false).some((option) => option.value === cibilBand)) {
-          next.cibilBand = "Select CIBIL score.";
-        } else {
+        } else if (cibilBand) {
           const blocked = cibilRejectMessage(cibilBand, false);
           if (blocked) next.cibilBand = blocked;
         }
@@ -715,6 +711,10 @@ export default function PartnerApplyForm() {
                   const next = value === "fd" || value === "normal" ? value : "";
                   setCreditCardKind(next);
                   clearError("creditCardKind");
+                  if (next === "fd") {
+                    setCibilBand("");
+                    clearError("cibilBand");
+                  }
                   if (next === "normal") {
                     setFdAmount("");
                     clearError("fdAmount");
@@ -757,17 +757,6 @@ export default function PartnerApplyForm() {
                 </>
               )}
             </div>
-            {creditCardKind === "normal" ? null : (
-              <CibilScoreField
-                id="az-cc-cibil-score"
-                value={cibilBand}
-                error={errors.cibilBand}
-                onChange={(value) => {
-                  setCibilBand(value);
-                  clearError("cibilBand");
-                }}
-              />
-            )}
           </div>
         ) : isCreditCard && step === 1 ? (
           <div className="grid gap-5 sm:grid-cols-2">
@@ -830,37 +819,41 @@ export default function PartnerApplyForm() {
               digits
               value={netSalary}
               placeholder="e.g. 35000"
-              hint="Minimum ₹10,000. Whole rupees."
               error={errors.netSalary || (netSalary ? salaryError(netSalary, MIN_VEHICLE_NET_MONTHLY_INCOME, "income") : undefined)}
               onValue={(value) => {
                 setNetSalary(value);
                 clearError("netSalary");
               }}
             />
-            <ChoicePills
-              className="sm:col-span-2"
+            <SelectField
+              id="az-cc-salary-paid-by"
+              wrapperClassName="sm:col-span-2"
               label="Salary paid by"
               options={TRANSFER_OPTIONS}
               value={transferMode}
+              placeholder="Select"
               error={errors.transferMode}
-              onChange={(value) => {
-                setTransferMode(value);
+              onValue={(value) => {
+                setTransferMode(value as typeof transferMode);
                 clearError("transferMode");
               }}
             />
           </div>
         ) : isInsurance && step === 0 ? (
           <div className="grid gap-5 sm:grid-cols-2">
-            <ChoicePills
-              className="sm:col-span-2"
+            <SelectField
+              id="az-ins-type"
+              wrapperClassName="sm:col-span-2"
               label="Insurance type"
               options={INSURANCE_APPLY_TYPES}
               value={insuranceType}
+              placeholder="Select insurance type"
               error={errors.insuranceType}
-              onChange={(value) => {
-                setInsuranceType(value);
+              onValue={(value) => {
+                const next = INSURANCE_APPLY_TYPES.some((option) => option.value === value) ? value : "";
+                setInsuranceType(next as typeof insuranceType);
                 clearError("insuranceType");
-                if (value === "health") clearError("vehicleRc");
+                if (next === "health") clearError("vehicleRc");
               }}
             />
             <div>
@@ -936,16 +929,7 @@ export default function PartnerApplyForm() {
                   clearError("pincode");
                 }}
               />
-              <FieldError message={errors.pincode} />
-              {!errors.pincode && homePin.looking ? <p className="mt-1.5 text-xs text-slate-500">Looking up pincode…</p> : null}
-              {!errors.pincode && !homePin.looking && homePin.fill ? (
-                <p className="mt-1.5 text-xs text-slate-500">
-                  {[homePin.fill.city, homePin.fill.state].filter(Boolean).join(", ")}
-                </p>
-              ) : null}
-              {!errors.pincode && !homePin.looking && !homePin.fill && homePin.hint ? (
-                <p className="mt-1.5 text-xs text-slate-500">{homePin.hint}</p>
-              ) : null}
+              <FieldError message={errors.pincode || (!homePin.looking && !homePin.fill ? homePin.hint : undefined)} />
             </div>
           </div>
         ) : isInsurance && step === 1 ? (
@@ -1198,45 +1182,53 @@ export default function PartnerApplyForm() {
                 </div>
               </div>
             ) : null}
-            {isHomeLoan ? (
-              <ChoicePills
-                label="Purpose of the loan"
-                options={LOAN_PURPOSES}
-                value={loanPurpose}
-                error={errors.loanPurpose}
-                onChange={(value) => {
-                  setLoanPurpose(value);
-                  clearError("loanPurpose");
+            <div className="grid gap-5 sm:grid-cols-2">
+              {isHomeLoan ? (
+                <SelectField
+                  id="az-apply-loan-purpose"
+                  wrapperClassName="sm:col-span-2"
+                  label="Purpose of the loan"
+                  options={LOAN_PURPOSES}
+                  value={loanPurpose}
+                  placeholder="Select purpose"
+                  error={errors.loanPurpose}
+                  onValue={(value) => {
+                    if (LOAN_PURPOSES.some((option) => option.value === value)) setLoanPurpose(value as typeof loanPurpose);
+                    clearError("loanPurpose");
+                  }}
+                />
+              ) : null}
+              <SelectField
+                id="az-apply-employment"
+                label="Employment type"
+                options={EMPLOYMENT_TYPES}
+                value={employmentType}
+                placeholder="Select employment type"
+                error={errors.employmentType}
+                onValue={(value) => {
+                  if (value !== "salaried" && value !== "self_employed") return;
+                  if (value !== employmentType) {
+                    setStep(0);
+                    setMaxReached(0);
+                    setErrors({});
+                  }
+                  setEmploymentType(value);
                 }}
               />
-            ) : null}
-            <ChoicePills
-              label="Employment type"
-              options={EMPLOYMENT_TYPES}
-              value={employmentType}
-              error={errors.employmentType}
-              onChange={(value) => {
-                if (value !== employmentType) {
-                  setStep(0);
-                  setMaxReached(0);
-                  setErrors({});
-                }
-                setEmploymentType(value);
-              }}
-            />
-            <CibilScoreField
-              id="az-apply-intro-cibil"
-              value={cibilBand}
-              error={errors.cibilBand}
-              vehicle={isVehicleLoan}
-              onChange={(value) => {
-                setCibilBand(value);
-                clearError("cibilBand");
-              }}
-            />
+              <CibilScoreField
+                id="az-apply-intro-cibil"
+                value={cibilBand}
+                error={errors.cibilBand}
+                vehicle={isVehicleLoan}
+                onChange={(value) => {
+                  setCibilBand(value);
+                  clearError("cibilBand");
+                }}
+              />
+            </div>
           </div>
         ) : step === loanStep && useBusinessDetails ? (
-          <div className="grid gap-5">
+          <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="az-apply-loan-amount" className={ADMIN_LABEL}>
                 Required Loan Amount
@@ -1255,19 +1247,20 @@ export default function PartnerApplyForm() {
                 }}
               />
               <FieldError message={errors.loanAmount} />
-              {!errors.loanAmount ? (
-                <p className="mt-1.5 text-xs text-slate-500">The actual amount depends on your eligibility.</p>
-              ) : null}
             </div>
 
-            <ChoicePills
+            <SelectField
+              id="az-apply-business-registration"
               label="Business registration"
               options={BUSINESS_REGISTRATION}
               value={businessRegistration}
+              placeholder="Select registration"
               error={errors.businessRegistration}
               notice={businessRegistration === "none" ? "We can't process this loan without a business registration" : undefined}
-              onChange={(value) => {
-                setBusinessRegistration(value);
+              onValue={(value) => {
+                if (BUSINESS_REGISTRATION.some((option) => option.value === value)) {
+                  setBusinessRegistration(value as typeof businessRegistration);
+                }
                 clearError("businessRegistration");
               }}
             />
@@ -1333,13 +1326,6 @@ export default function PartnerApplyForm() {
                 }}
               />
               <FieldError message={errors.loanAmount} />
-              {!errors.loanAmount ? (
-                <p className="mt-1.5 text-xs text-slate-500">
-                  {isPersonalLoan
-                    ? "₹5,00,000 to ₹50,00,000. The actual amount depends on your eligibility."
-                    : "The actual amount depends on your eligibility."}
-                </p>
-              ) : null}
             </div>
 
             <TextField
@@ -1350,7 +1336,6 @@ export default function PartnerApplyForm() {
               digits
               value={netSalary}
               placeholder="e.g. 35000"
-              hint={isVehicleLoan ? "Minimum ₹10,000. Whole rupees." : "Minimum ₹18,000. Whole rupees."}
               error={
                 errors.netSalary ||
                 (netSalary
@@ -1362,15 +1347,16 @@ export default function PartnerApplyForm() {
                 clearError("netSalary");
               }}
             />
-            <ChoicePills
-              className="sm:col-span-2"
+            <SelectField
+              id="az-apply-transfer-mode"
               label="Salary Transfer Mode"
               options={TRANSFER_OPTIONS}
               value={transferMode}
+              placeholder="Select"
               error={errors.transferMode}
               notice={transferMode === "cash" || transferMode === "cheque" ? MSG_SALARY_CASH : undefined}
-              onChange={(value) => {
-                setTransferMode(value);
+              onValue={(value) => {
+                setTransferMode(value as typeof transferMode);
                 clearError("transferMode");
               }}
             />
@@ -1514,11 +1500,7 @@ export default function PartnerApplyForm() {
                   clearError("pincode");
                 }}
               />
-              <FieldError message={errors.pincode} />
-              {!errors.pincode && homePin.looking ? <p className="mt-1.5 text-xs text-slate-500">Looking up pincode…</p> : null}
-              {!errors.pincode && !homePin.looking && homePin.hint ? (
-                <p className="mt-1.5 text-xs text-slate-500">{homePin.hint}</p>
-              ) : null}
+              <FieldError message={errors.pincode || (!homePin.looking && !homePin.fill ? homePin.hint : undefined)} />
             </div>
             <div>
               <label htmlFor="az-apply-state" className={ADMIN_LABEL}>
@@ -1542,16 +1524,18 @@ export default function PartnerApplyForm() {
               </select>
               <FieldError message={errors.state} />
             </div>
-            <ChoicePills
+            <SelectField
+              id="az-apply-house-type"
               label="House owned or rented"
               options={[
                 { value: "owned", label: "Owned" },
                 { value: "rented", label: "Rented" },
-              ] as const}
+              ]}
               value={houseType}
+              placeholder="Select"
               error={errors.houseType}
-              onChange={(value) => {
-                setHouseType(value);
+              onValue={(value) => {
+                if (value === "owned" || value === "rented") setHouseType(value);
                 clearError("houseType");
               }}
             />
@@ -1650,13 +1634,7 @@ export default function PartnerApplyForm() {
                   clearError("workPincode");
                 }}
               />
-              <FieldError message={errors.workPincode} />
-              {!errors.workPincode && workPin.looking ? (
-                <p className="mt-1.5 text-xs text-slate-500">Looking up pincode…</p>
-              ) : null}
-              {!errors.workPincode && !workPin.looking && workPin.hint ? (
-                <p className="mt-1.5 text-xs text-slate-500">{workPin.hint}</p>
-              ) : null}
+              <FieldError message={errors.workPincode || (!workPin.looking && !workPin.fill ? workPin.hint : undefined)} />
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="az-apply-work-state" className={ADMIN_LABEL}>
@@ -1680,17 +1658,19 @@ export default function PartnerApplyForm() {
               </select>
               <FieldError message={errors.workState} />
             </div>
-            <ChoicePills
-              className="sm:col-span-2"
+            <SelectField
+              id="az-apply-business-place"
+              wrapperClassName="sm:col-span-2"
               label="Business place owned or rented"
               options={[
                 { value: "owned", label: "Owned" },
                 { value: "rented", label: "Rented" },
-              ] as const}
+              ]}
               value={businessPlace}
+              placeholder="Select"
               error={errors.businessPlace}
-              onChange={(value) => {
-                setBusinessPlace(value);
+              onValue={(value) => {
+                if (value === "owned" || value === "rented") setBusinessPlace(value);
                 clearError("businessPlace");
               }}
             />
@@ -1767,13 +1747,7 @@ export default function PartnerApplyForm() {
                   clearError("workPincode");
                 }}
               />
-              <FieldError message={errors.workPincode} />
-              {!errors.workPincode && workPin.looking ? (
-                <p className="mt-1.5 text-xs text-slate-500">Looking up pincode…</p>
-              ) : null}
-              {!errors.workPincode && !workPin.looking && workPin.hint ? (
-                <p className="mt-1.5 text-xs text-slate-500">{workPin.hint}</p>
-              ) : null}
+              <FieldError message={errors.workPincode || (!workPin.looking && !workPin.fill ? workPin.hint : undefined)} />
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="az-apply-work-state" className={ADMIN_LABEL}>
