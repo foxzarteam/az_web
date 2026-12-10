@@ -79,7 +79,7 @@ export default function MobileHeaderLink({ item, onClose }: { item: HeaderItem; 
                 );
               })}
             </div>
-          )}
+          ) : null}
         </>
       ) : (
         <Link
