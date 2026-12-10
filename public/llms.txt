@@ -1,30 +1,30 @@
 # Apni Zaroorat
-> Compare top banks for personal, home & business loans, lifetime-free credit cards & insurance. Check eligibility in 60 seconds with Apni Zaroorat.
+> Compare personal, home & business loans, credit cards and insurance online. Check eligibility and choose the right financial plan on Apni Zaroorat.
 
 Apni Zaroorat (apnizaroorat.com) is a Jaipur-based A to Z finance platform. Compare and apply online for personal, home, business and vehicle loans, FD / lifetime-free credit cards, and life, health and motor insurance across India.
 
 ## Site map (indexable)
-- [Home](https://apnizaroorat.com/): Compare top banks for personal, home & business loans, lifetime-free credit cards & insurance. Check eligibility in 60 seconds with Apni Zaroorat.
-- [Products](https://apnizaroorat.com/products/): One trusted platform for all your financial needs. Compare low-interest loans, FD credit cards, and family insurance plans across India.
-- [Loans](https://apnizaroorat.com/products/loans/): Need quick funds? Compare personal, home, car, and business loans from 30+ verified banks & NBFCs. Check instant eligibility online.
-- [Personal Loan](https://apnizaroorat.com/products/personal-loan/): Get fast personal loans up to ₹50 lakh with minimal paperwork and low EMIs. Check your offer in 60 seconds with zero CIBIL impact.
-- [Home Loan](https://apnizaroorat.com/products/home-loan/): Buy or build your dream home with top bank rates and fast digital sanction. Check your home loan eligibility online in 60 seconds.
-- [Vehicle Loan](https://apnizaroorat.com/products/vehicle-loan/): Easy financing for new or used cars, taxis, tractors, and commercial vehicles across India. Check vehicle loan eligibility in minutes.
-- [Loan Against Car](https://apnizaroorat.com/products/loan-against-car/): Unlock up to 150% of your car's value for urgent cash needs while keeping your car. Enjoy quick approval and flexible EMIs.
-- [Business Loan](https://apnizaroorat.com/products/business-loan/): Get fast business and MSME loans with simple steps and flexible repayment. Compare top Indian lenders and check eligibility in 60 seconds.
-- [Insurance](https://apnizaroorat.com/products/insurance/): Protect your family and vehicle with affordable plans. Compare instant quotes from trusted Indian insurers and buy online easily.
-- [Credit Card](https://apnizaroorat.com/products/credit-card/): Build your CIBIL score with an FD credit card (no income proof) or apply for lifetime-free HDFC, IDFC & Axis cards in minutes.
-- [Check Eligibility](https://apnizaroorat.com/check-eligibility/): Know your exact loan amount in 60 seconds! Enter your monthly income and EMIs for a free estimate with zero impact on your CIBIL score.
-- [EMI Calculator](https://apnizaroorat.com/emi-calculator/): Plan your loan smartly before applying. Adjust loan amount, interest rate, and tenure to calculate your exact monthly EMI in seconds.
-- [Tax Calculator](https://apnizaroorat.com/tax-saving-calculator/): Save maximum tax this year! Compare New vs Old Tax Regime for FY 2026-27 instantly with 80C, 80D, HRA, NPS & standard deduction.
-- [Banking Partners](https://apnizaroorat.com/banking-partners/): Meet the trusted banks, NBFCs, and insurance companies partnered with Apni Zaroorat to deliver fast financial approvals across India.
-- [About Us](https://apnizaroorat.com/about/): Based in Jaipur, Apni Zaroorat (apnizaroorat.com) simplifies loans, credit cards, and insurance with 100% transparent digital tools.
-- [Contact Us](https://apnizaroorat.com/contact/): Have questions about your loan, credit card, or insurance? Reach Apni Zaroorat's Jaipur support team via call, email, or quick form.
-- [Become a Partner](https://apnizaroorat.com/become-partner/): Start your own financial distribution business with Apni Zaroorat. Refer loans, credit cards & insurance across India and earn high payouts.
-- [Terms & Conditions](https://apnizaroorat.com/terms-and-conditions/): Read the official user agreement and terms governing the use of Apni Zaroorat's website, free calculators, and loan or insurance services.
-- [Privacy Policy](https://apnizaroorat.com/privacy-policy/): Your financial data is safe with us. Learn how Apni Zaroorat collects, encrypts, and protects your details when you check eligibility or apply.
-- [Refund Policy](https://apnizaroorat.com/refund-policy/): Review Apni Zaroorat's clear, transparent refund and cancellation rules for loan, credit card, and insurance applications submitted online.
-- [Disclaimer](https://apnizaroorat.com/disclaimer/): Read Apni Zaroorat's official disclaimer regarding bank and NBFC loan approvals, illustrative EMI/tax calculators, and our digital aggregator role.
+- [Home](https://apnizaroorat.com/): Compare personal, home & business loans, credit cards and insurance online. Check eligibility and choose the right financial plan on Apni Zaroorat.
+- [Products](https://apnizaroorat.com/products/): Explore personal loans, business loans, credit cards and insurance plans in India. Compare features and apply online with Apni Zaroorat.
+- [Loans](https://apnizaroorat.com/products/loans/): Compare personal, home, vehicle and business loans from top banks and NBFCs. Check eligibility and apply online easily with Apni Zaroorat.
+- [Personal Loan](https://apnizaroorat.com/products/personal-loan/): Get instant personal loans up to ₹50 lakh for medical, travel, wedding or urgent needs. Compare interest rates and check eligibility online.
+- [Home Loan](https://apnizaroorat.com/products/home-loan/): Apply for a new home loan, construction loan or home loan balance transfer. Compare interest rates and EMI options across partner banks.
+- [Vehicle Loan](https://apnizaroorat.com/products/vehicle-loan/): Finance new or used cars, taxis, tractors and commercial vehicles with flexible tenures. Compare vehicle loan offers on Apni Zaroorat.
+- [Loan Against Car](https://apnizaroorat.com/products/loan-against-car/): Unlock your car's value for personal or business needs without selling it. Compare loan against car offers and eligibility on Apni Zaroorat.
+- [Business Loan](https://apnizaroorat.com/products/business-loan/): Get unsecured and secured business loans for working capital, machinery or expansion. Compare MSME loan options on Apni Zaroorat.
+- [Insurance](https://apnizaroorat.com/products/insurance/): Compare term life, health, car and commercial vehicle insurance policies. Check coverage benefits and secure your family or vehicle online.
+- [Credit Card](https://apnizaroorat.com/products/credit-card/): Compare lifetime-free, cashback, rewards and FD-backed credit cards from leading banks. Check eligibility and apply online easily.
+- [Check Eligibility](https://apnizaroorat.com/check-eligibility/): Check your loan eligibility in minutes based on monthly income, age and existing EMIs. Find matching loan offers on Apni Zaroorat.
+- [EMI Calculator](https://apnizaroorat.com/emi-calculator/): Calculate monthly EMI, total interest and repayment schedule for personal, home, car and business loans with our free EMI calculator.
+- [Tax Calculator](https://apnizaroorat.com/tax-saving-calculator/): Calculate income tax for FY 2026-27 and compare old vs. new tax regime slabs, deductions and tax savings online on Apni Zaroorat.
+- [Banking Partners](https://apnizaroorat.com/banking-partners/): Explore trusted banks, NBFCs and financial institutions partnered with Apni Zaroorat to offer loans, credit cards and insurance products.
+- [About Us](https://apnizaroorat.com/about/): Learn about Apni Zaroorat, our mission and how we simplify loans, credit cards and insurance comparison for individuals and MSMEs in India.
+- [Contact Us](https://apnizaroorat.com/contact/): Contact Apni Zaroorat for loan assistance, credit card queries, insurance support or DSA partnership inquiries. We are here to help.
+- [Become a Partner](https://apnizaroorat.com/become-partner/): Join Apni Zaroorat as a DSA and financial partner. Refer loans, credit cards and insurance, track leads online and earn attractive payouts.
+- [Terms & Conditions](https://apnizaroorat.com/terms-and-conditions/): Read the terms and conditions governing website access, financial product information, calculators and online services on Apni Zaroorat.
+- [Privacy Policy](https://apnizaroorat.com/privacy-policy/): Read how Apni Zaroorat collects, uses, stores and protects your personal and financial information when you use our platform.
+- [Refund Policy](https://apnizaroorat.com/refund-policy/): Review the refund and cancellation policy, eligibility rules and timelines for applicable services on Apni Zaroorat.
+- [Disclaimer](https://apnizaroorat.com/disclaimer/): Read the official disclaimer regarding lender approvals, interest rates, eligibility estimates and financial calculators on Apni Zaroorat.
 
 ## Official social profiles (sameAs)
 - Instagram: https://www.instagram.com/apni_zaroorat
