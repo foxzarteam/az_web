@@ -311,7 +311,7 @@ const CATALOG_OFFERS = [
     name: "Personal Loan",
     path: "/products/personal-loan",
     description:
-      "Personal loans from Rs 50,000 to Rs 50 lakh. Minimum personal loan amount is Rs 50,000.",
+      "Personal loans from Rs 5 lakh to Rs 50 lakh. Minimum personal loan amount is Rs 5,00,000.",
     price: String(PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT),
   },
   {

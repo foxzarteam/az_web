@@ -29,9 +29,9 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
   },
   "/products/personal-loan": {
     sitelink: "Personal Loan",
-    title: "Apply Personal Loan Online up to ₹50 Lakh - Apni Zaroorat",
+    title: "Personal Loan from ₹5 Lakh to ₹50 Lakh - Apni Zaroorat",
     description:
-      "Get a personal loan Up to ₹50 lakh with simple digital steps. Check your eligibility in 60 seconds and compare top Indian lenders.",
+      "Get a personal loan from ₹5 lakh to ₹50 lakh with simple digital steps. Check your eligibility in 60 seconds and compare top Indian lenders.",
   },
   "/products/home-loan": {
     sitelink: "Home Loan",

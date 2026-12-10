@@ -15,7 +15,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "what-is-personal-loan",
     question: "What is a Personal Loan?",
     answer:
-      "A Personal Loan is money you can borrow to manage personal expenses such as medical emergencies, weddings, education, home renovation, travel, or any other financial need — without providing property or security as collateral. On Apni Zaroorat you can apply from ₹50,000 to ₹50 lakh, subject to eligibility.",
+      "A Personal Loan is money you can borrow to manage personal expenses such as medical emergencies, weddings, education, home renovation, travel, or any other financial need — without providing property or security as collateral. On Apni Zaroorat you can apply from ₹5 lakh to ₹50 lakh, subject to eligibility.",
   },
   {
     id: "what-is-insurance",
@@ -112,7 +112,7 @@ export const PERSONAL_LOAN_FAQ_ITEMS: FaqItem[] = [
     id: "personal-loan-amount-range",
     question: "What is the personal loan amount I can apply for?",
     answer:
-      "You can apply for a personal loan from ₹50,000 to ₹50 lakh. The final amount depends on your income, existing EMI, credit profile, and partner-lender approval.",
+      "You can apply for a personal loan from ₹5 lakh to ₹50 lakh. The final amount depends on your income, existing EMI, credit profile, and partner-lender approval.",
   },
   {
     id: "what-is-personal-loan",

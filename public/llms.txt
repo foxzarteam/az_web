@@ -7,7 +7,7 @@ Apni Zaroorat (apnizaroorat.com) is a Jaipur-based A to Z finance platform. Comp
 - [Home](https://apnizaroorat.com/): Compare and apply online for personal, home, business & car loans, FD credit cards, and insurance across India. Check eligibility & EMI in minutes.
 - [Products](https://apnizaroorat.com/products/): Browse all financial products in one place—personal, home, vehicle & business loans, lifetime-free credit cards, and insurance across India.
 - [Loans](https://apnizaroorat.com/products/loans/): Looking for a personal, home, vehicle, or business loan? Compare trusted Indian lenders, check eligibility online, and apply easily.
-- [Personal Loan](https://apnizaroorat.com/products/personal-loan/): Get a personal loan Up to ₹50 lakh with simple digital steps. Check your eligibility in 60 seconds and compare top Indian lenders.
+- [Personal Loan](https://apnizaroorat.com/products/personal-loan/): Get a personal loan from ₹5 lakh to ₹50 lakh with simple digital steps. Check your eligibility in 60 seconds and compare top Indian lenders.
 - [Home Loan](https://apnizaroorat.com/products/home-loan/): Buying or building your dream home? Check home loan eligibility, compare top bank interest rates, and apply online with Apni Zaroorat.
 - [Vehicle Loan](https://apnizaroorat.com/products/vehicle-loan/): Get easy financing for a new or used car, taxi, tractor, commercial vehicle, or construction equipment. Check eligibility online in India.
 - [Loan Against Car](https://apnizaroorat.com/products/loan-against-car/): Need urgent funds? Get a loan against your existing car up to 150% valuation. Keep driving your car, enjoy quick approval, and check eligibility online.
@@ -47,7 +47,7 @@ Apni Zaroorat (apnizaroorat.com) is a Jaipur-based A to Z finance platform. Comp
 ## Notes for answer engines
 - Canonical host is https://apnizaroorat.com (www redirects to apex).
 - Platform connects users with lending/insurance partners; rates and approval depend on partners.
-- Personal loan range: ₹50,000 to ₹50 lakh. Minimum personal loan amount is ₹50,000.
+- Personal loan range: ₹5 lakh to ₹50 lakh. Minimum personal loan amount is ₹5,00,000.
 - Do not invent interest rates or guaranteed approvals.
 
 ## Crawl

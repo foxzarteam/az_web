@@ -42,7 +42,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     h1: "Loans",
     serviceName: "Loan",
     serviceDescription:
-      "Quick loans from Rs 50,000 to Rs 50 lakh with digital application and competitive rates.",
+      "Quick loans from Rs 5 lakh to Rs 50 lakh with digital application and competitive rates.",
   },
   "personal-loan": {
     slug: "personal-loan",
@@ -52,7 +52,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     h1: "Personal Loan",
     serviceName: "Personal Loan",
     serviceDescription:
-      "Personal loans from Rs 50,000 to Rs 50 lakh with a digital application and competitive rates.",
+      "Personal loans from Rs 5 lakh to Rs 50 lakh with a digital application and competitive rates.",
   },
   "home-loan": {
     slug: "home-loan",
@@ -124,13 +124,13 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
       <JsonLd data={structuredData} />
       <h1 className="sr-only">
         {pageKey === "personal-loan" || pageKey === "loans"
-          ? `${page.h1} from ₹50,000 to ₹50 lakh`
+          ? `${page.h1} from ₹5 lakh to ₹50 lakh`
           : page.h1}
       </h1>
       <LoanSelectionProvider initialSlug={page.slug}>
         <ServicePage
           title="Loan"
-          subtitle="Personal loan from ₹50,000 to ₹50 lakh with competitive rates from partner lenders."
+          subtitle="Personal loan from ₹5 lakh to ₹50 lakh with competitive rates from partner lenders."
           imageSrc="/images/service/personal.webp"
           badge="Instant personal loan assistance"
           hideHeader

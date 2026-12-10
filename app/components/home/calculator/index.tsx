@@ -83,7 +83,7 @@ export default function Calculator() {
               Personal Loan <span className="theme-gradient-text">EMI Calculator</span>
             </h2>
             <p className="text-sm leading-snug text-gray sm:text-base md:text-lg">
-              Personal loan from ₹50,000 to ₹50 lakh. Know your monthly EMI and total repayment before you apply.
+              Personal loan from ₹5 lakh to ₹50 lakh. Know your monthly EMI and total repayment before you apply.
             </p>
           </div>
 

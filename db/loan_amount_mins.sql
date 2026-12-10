@@ -1,13 +1,13 @@
--- Personal loan min ₹50,000 (never ₹25,000). Vehicle loan min ₹1,00,000.
+-- Personal loan min ₹5,00,000, max ₹50,00,000. Vehicle loan min ₹1,00,000.
 -- Run in Supabase SQL editor.
 
 update public.category
 set
-  limit_start = 50000,
-  limit_end = greatest(coalesce(limit_end, 5000000), 50000),
+  limit_start = 500000,
+  limit_end = 5000000,
   updated_at = now()
 where slug = 'personal-loan'
-  and (limit_start is null or limit_start < 50000);
+  and (limit_start is distinct from 500000 or limit_end is distinct from 5000000);
 
 update public.category
 set

@@ -35,7 +35,7 @@ export default function Hero() {
                 Apni Zaroorat
               </span>
               <span className="sr-only">
-                Apply online for a personal loan from ₹50,000 to ₹50 lakh, plus home loan, vehicle loan, business loan,
+                Apply online for a personal loan from ₹5 lakh to ₹50 lakh, plus home loan, vehicle loan, business loan,
                 credit card and insurance in India.
               </span>
               <span aria-hidden="true">
@@ -92,7 +92,7 @@ export default function Hero() {
             <div className="relative w-full max-w-[390px] sm:max-w-[430px] md:max-w-[490px] lg:max-w-[560px] xl:max-w-[620px] 2xl:max-w-[670px] mx-auto lg:mx-0 lg:ml-auto">
               <Image
                 src={DEFAULT_IMAGES.HERO}
-                alt="Apni Zaroorat — personal loan from ₹50,000 to ₹50 lakh and insurance online in India"
+                alt="Apni Zaroorat — personal loan from ₹5 lakh to ₹50 lakh and insurance online in India"
                 width={1324}
                 height={1188}
                 className="w-full h-auto object-contain object-bottom block"

@@ -234,6 +234,7 @@ export default function PartnerApplyForm() {
   const pathname = usePathname();
   const params = useParams<{ slug?: string }>();
   const productSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase();
+  const isPersonalLoan = productSlug === "personal-loan" || productSlug.includes("personal");
   const isBusinessLoan = productSlug === "business-loan" || productSlug.includes("business");
   const isHomeLoan = productSlug === "home-loan" || productSlug.includes("home-loan");
   const isVehicleLoan = productSlug === "vehicle-loan" || productSlug === "car-loan" || productSlug.includes("vehicle");
@@ -350,9 +351,15 @@ export default function PartnerApplyForm() {
     }
     if (index === loanStep) {
       const amount = rupeeAmount(loanAmount);
+      const minAmount = isPersonalLoan ? 5_00_000 : 50_000;
+      const maxAmount = isPersonalLoan ? 50_00_000 : 10_00_00_000;
       if (amount == null) next.loanAmount = "Enter the required loan amount.";
-      else if (amount < 50_000) next.loanAmount = "Loan amount must be at least ₹50,000.";
-      else if (amount > 10_00_00_000) next.loanAmount = "Loan amount cannot be more than ₹10 crore.";
+      else if (amount < minAmount) next.loanAmount = `Loan amount must be at least ₹${minAmount.toLocaleString("en-IN")}.`;
+      else if (amount > maxAmount) {
+        next.loanAmount = isPersonalLoan
+          ? "Loan amount cannot be more than ₹50,00,000."
+          : "Loan amount cannot be more than ₹10 crore.";
+      }
       if (useBusinessDetails) {
         if (!businessRegistration) next.businessRegistration = "Select business registration.";
         else if (businessRegistration === "none") {
@@ -743,7 +750,7 @@ export default function PartnerApplyForm() {
                 autoComplete="off"
                 className={inputClass(Boolean(errors.loanAmount))}
                 value={loanAmount}
-                placeholder="e.g. 50000"
+                placeholder={isPersonalLoan ? "e.g. 500000" : "e.g. 50000"}
                 onChange={(e) => {
                   setLoanAmount(e.target.value.replace(/\D/g, ""));
                   clearError("loanAmount");
@@ -751,7 +758,11 @@ export default function PartnerApplyForm() {
               />
               <FieldError message={errors.loanAmount} />
               {!errors.loanAmount ? (
-                <p className="mt-1.5 text-xs text-slate-500">The actual amount depends on your eligibility.</p>
+                <p className="mt-1.5 text-xs text-slate-500">
+                  {isPersonalLoan
+                    ? "₹5,00,000 to ₹50,00,000. The actual amount depends on your eligibility."
+                    : "The actual amount depends on your eligibility."}
+                </p>
               ) : null}
             </div>
 
