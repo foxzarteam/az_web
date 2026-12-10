@@ -61,7 +61,7 @@ export default function VehicleCategorySelect({
           if (disabled) return;
           setOpen((current) => !current);
         }}
-        className={`${className} !h-10 overflow-hidden !py-0 flex items-center justify-between gap-2 text-left ${
+        className={`${className} flex items-center justify-between gap-2 overflow-hidden text-left ${
           disabled ? "cursor-not-allowed bg-gray-50 opacity-80 dark:bg-darkmode/60" : ""
         }`}
       >
@@ -72,9 +72,9 @@ export default function VehicleCategorySelect({
               <img
                 src={vehicleCategoryImageSrc(selected.image)}
                 alt=""
-                width={28}
-                height={28}
-                className="h-6 w-6 shrink-0 object-contain"
+                width={20}
+                height={20}
+                className="h-5 w-5 shrink-0 object-contain"
               />
               <span className="truncate whitespace-nowrap">{selected.label}</span>
             </>

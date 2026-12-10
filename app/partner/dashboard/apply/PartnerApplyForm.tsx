@@ -20,6 +20,8 @@ import DocUploadCard, {
   isAllowedApplyFile,
 } from "./DocUploadCard";
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
+import CibilBandSelect from "@/app/components/leads/CibilBandSelect";
+import { CREDIT_CARD_KIND_OPTIONS } from "@/app/lib/leads/leadForm";
 import { useVehicleCategoryOptions } from "@/app/lib/services/useVehicleCategoryOptions";
 
 const STEPS = [
@@ -92,6 +94,25 @@ const TRANSFER_LABEL: Record<Exclude<TransferMode, "">, string> = {
   account: "Account Transfer",
 };
 
+const CAR_OWNERSHIP_OPTIONS = [
+  { value: "self", label: "Self" },
+  { value: "family", label: "Family" },
+  { value: "company", label: "Company" },
+  { value: "other", label: "Other" },
+] as const;
+
+const INSURANCE_APPLY_TYPES = [
+  { value: "health", label: "Health" },
+  { value: "bike", label: "Bike" },
+  { value: "car", label: "Car" },
+  { value: "commercial_vehicle", label: "Commercial Vehicle" },
+] as const;
+
+type InsuranceApplyType = (typeof INSURANCE_APPLY_TYPES)[number]["value"] | "";
+
+const CAR_YEAR_START = 1990;
+const CAR_MODEL_MIN_YEAR = 2015;
+
 const PAN_PATTERN = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NAME_PATTERN = /^[A-Za-z][A-Za-z .']{1,78}$/;
@@ -107,6 +128,16 @@ type FieldKey =
   | "loanPurpose"
   | "employmentType"
   | "vehicleType"
+  | "carModel"
+  | "carOwnership"
+  | "carYear"
+  | "existingCarLoan"
+  | "pendingCarLoan"
+  | "insuranceType"
+  | "previousInsurance"
+  | "creditCardKind"
+  | "fdAmount"
+  | "cibilBand"
   | "fullName"
   | "dob"
   | "phone"
@@ -234,10 +265,15 @@ export default function PartnerApplyForm() {
   const pathname = usePathname();
   const params = useParams<{ slug?: string }>();
   const productSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase();
+  const cardSlug = productSlug.replace(/_/g, "-");
+  const isCreditCard = cardSlug === "credit-card" || cardSlug.includes("credit-card");
+  const isInsurance = cardSlug === "insurance" || cardSlug.includes("insurance");
   const isPersonalLoan = productSlug === "personal-loan" || productSlug.includes("personal");
   const isBusinessLoan = productSlug === "business-loan" || productSlug.includes("business");
   const isHomeLoan = productSlug === "home-loan" || productSlug.includes("home-loan");
-  const isVehicleLoan = productSlug === "vehicle-loan" || productSlug === "car-loan" || productSlug.includes("vehicle");
+  const isLoanAgainstCar = cardSlug === "loan-against-car" || cardSlug.includes("against-car");
+  const isVehicleLoan =
+    productSlug === "vehicle-loan" || productSlug === "car-loan" || productSlug.includes("vehicle") || isLoanAgainstCar;
   const vehicleOptions = useVehicleCategoryOptions();
   const [step, setStep] = useState(0);
   const [maxReached, setMaxReached] = useState(0);
@@ -250,6 +286,16 @@ export default function PartnerApplyForm() {
   const [loanPurpose, setLoanPurpose] = useState<LoanPurpose>("home_purchase");
   const [employmentType, setEmploymentType] = useState<EmploymentType>("salaried");
   const [vehicleType, setVehicleType] = useState("");
+  const [carModel, setCarModel] = useState("");
+  const [carOwnership, setCarOwnership] = useState("");
+  const [carYear, setCarYear] = useState("");
+  const [existingCarLoan, setExistingCarLoan] = useState<"" | "yes" | "no">("");
+  const [pendingCarLoan, setPendingCarLoan] = useState("");
+  const [insuranceType, setInsuranceType] = useState<InsuranceApplyType>("");
+  const [previousInsurance, setPreviousInsurance] = useState<File[]>([]);
+  const [creditCardKind, setCreditCardKind] = useState<"" | "fd" | "normal">("");
+  const [fdAmount, setFdAmount] = useState("");
+  const [cibilBand, setCibilBand] = useState("");
   const [businessType, setBusinessType] = useState<BusinessType>("");
   const [businessPlace, setBusinessPlace] = useState<BusinessPlace>("");
   const [fullName, setFullName] = useState("");
@@ -286,10 +332,25 @@ export default function PartnerApplyForm() {
   const workPin = usePincodeLookup(workPincode);
   const hasIntro = isHomeLoan || isVehicleLoan;
   const useBusinessDetails = isBusinessLoan || (hasIntro && employmentType === "self_employed");
-  const steps = isVehicleLoan
-    ? useBusinessDetails
-      ? (["New Vehicle Loan", "Loan and business", "Customer", "Home", "Business", "Documents", "Review"] as const)
-      : (["New Vehicle Loan", "Loan and salary", "Customer", "Home", "Work", "Documents", "Review"] as const)
+  const vehicleStepTitle = isLoanAgainstCar ? "Loan Against Car" : "New Vehicle Loan";
+  const carYears = Array.from({ length: new Date().getFullYear() - CAR_YEAR_START + 1 }, (_, index) =>
+    String(new Date().getFullYear() - index),
+  );
+  const insuranceNeedsRc = isInsurance && insuranceType !== "health";
+  const steps = isCreditCard
+    ? (["Card", "Basic detail"] as const)
+    : isInsurance
+      ? (["Insurance", "Documents", "Review"] as const)
+    : isVehicleLoan
+    ? [
+        vehicleStepTitle,
+        useBusinessDetails ? "Loan and business" : "Loan and salary",
+        "Customer",
+        "Home",
+        useBusinessDetails ? "Business" : "Work",
+        "Documents",
+        "Review",
+      ]
     : isHomeLoan
       ? useBusinessDetails
         ? (["Start", "Loan and business", "Customer", "Home", "Business", "Documents", "Review"] as const)
@@ -344,9 +405,104 @@ export default function PartnerApplyForm() {
 
   function validateStep(index: number): boolean {
     const next: Partial<Record<FieldKey, string>> = {};
+    if (isInsurance) {
+      if (index === 0) {
+        if (!INSURANCE_APPLY_TYPES.some((option) => option.value === insuranceType)) {
+          next.insuranceType = "Select insurance type.";
+        }
+        const name = fullName.trim();
+        if (!name) next.fullName = "Enter the customer's full name.";
+        else if (!NAME_PATTERN.test(name)) next.fullName = "Use letters only (spaces and . ' allowed).";
+        const mobile = validateMobileNumber(phone);
+        if (!mobile.isValid) next.phone = mobile.error ?? "Enter a valid 10-digit mobile number.";
+        if (!email.trim()) next.email = "Enter an email address.";
+        else if (!EMAIL_PATTERN.test(email.trim().toLowerCase())) next.email = "Enter a valid email address.";
+        const pinErr = validateLeadPincode(pincode);
+        if (!pincode.trim()) next.pincode = "Enter pincode.";
+        else if (pinErr) next.pincode = pinErr;
+      }
+      if (index === 1) {
+        const panErr = fileIssue(panDoc, { min: 1, max: 1, label: "PAN card" });
+        if (panErr) next.panDoc = panErr;
+        const aadhaarErr = fileIssue(aadhaarDoc, { min: 1, max: 2, label: "Aadhaar images (front and back)" });
+        if (aadhaarErr) next.aadhaarDoc = aadhaarErr;
+        if (insuranceType !== "health") {
+          const rcErr = fileIssue(vehicleRc, { min: 1, max: 1, label: "vehicle RC" });
+          if (rcErr) next.vehicleRc = rcErr;
+        }
+        if (previousInsurance.length) {
+          const prevErr = fileIssue(previousInsurance, { min: 0, max: 1, label: "previous insurance copy" });
+          if (prevErr) next.previousInsurance = prevErr;
+        }
+        if (otherDoc.length) {
+          const otherErr = fileIssue(otherDoc, { min: 0, max: 5, label: "other document" });
+          if (otherErr) next.otherDoc = otherErr;
+        }
+      }
+      setErrors(next);
+      return Object.keys(next).length === 0;
+    }
+    if (isCreditCard) {
+      if (index === 0) {
+        const name = fullName.trim();
+        if (!name) next.fullName = "Enter the customer's full name.";
+        else if (!NAME_PATTERN.test(name)) next.fullName = "Use letters only (spaces and . ' allowed).";
+        const mobile = validateMobileNumber(phone);
+        if (!mobile.isValid) next.phone = mobile.error ?? "Enter a valid 10-digit mobile number.";
+        if (creditCardKind !== "fd" && creditCardKind !== "normal") {
+          next.creditCardKind = "Select card type.";
+        } else if (creditCardKind === "fd") {
+          const amount = rupeeAmount(fdAmount);
+          if (amount == null) next.fdAmount = "Enter FD amount.";
+          else if (amount < 5_000) next.fdAmount = "FD amount must be at least ₹5,000.";
+        } else if (!cibilBand) {
+          next.cibilBand = "Select CIBIL score.";
+        }
+      }
+      if (index === 1) {
+        if (!email.trim()) next.email = "Enter an email address.";
+        else if (!EMAIL_PATTERN.test(email.trim().toLowerCase())) next.email = "Enter a valid email address.";
+        const pinErr = validateLeadPincode(pincode);
+        if (!pincode.trim()) next.pincode = "Enter pincode.";
+        else if (pinErr) next.pincode = pinErr;
+        if (!dob) next.dob = "Select date of birth.";
+        else {
+          const age = ageYears(dob);
+          if (age == null) next.dob = "Enter a valid date of birth.";
+          else if (age < 18) next.dob = "Customer must be at least 18 years old.";
+          else if (age > 80) next.dob = "Enter a valid date of birth.";
+        }
+        const salary = rupeeAmount(netSalary);
+        if (salary == null) next.netSalary = "Enter net monthly income in whole rupees.";
+        else if (salary < 1_000) next.netSalary = "Net monthly income must be at least ₹1,000.";
+        if (!transferMode) next.transferMode = "Select how salary is paid.";
+      }
+      setErrors(next);
+      return Object.keys(next).length === 0;
+    }
     if (hasIntro && index === 0) {
       if (isHomeLoan && !loanPurpose) next.loanPurpose = "Select the purpose of the loan.";
-      if (isVehicleLoan && !vehicleType) next.vehicleType = "Select vehicle type.";
+      if (isVehicleLoan && !isLoanAgainstCar && !vehicleType) next.vehicleType = "Select vehicle type.";
+      if (isLoanAgainstCar) {
+        const model = carModel.trim();
+        if (model.length < 2) next.carModel = "Enter car detail / model.";
+        if (!CAR_OWNERSHIP_OPTIONS.some((option) => option.value === carOwnership)) {
+          next.carOwnership = "Select car ownership.";
+        }
+        const year = Number(carYear);
+        const thisYear = new Date().getFullYear();
+        if (!Number.isInteger(year) || year < CAR_YEAR_START || year > thisYear) {
+          next.carYear = "Select car manufacturing year.";
+        } else if (year < CAR_MODEL_MIN_YEAR) {
+          next.carYear = "We can't process this loan if the car model is older than 2015.";
+        }
+        if (existingCarLoan !== "yes" && existingCarLoan !== "no") {
+          next.existingCarLoan = "Select yes or no.";
+        } else if (existingCarLoan === "yes") {
+          const pending = rupeeAmount(pendingCarLoan);
+          if (pending == null || pending < 1) next.pendingCarLoan = "Enter how much loan is pending.";
+        }
+      }
       if (!employmentType) next.employmentType = "Select employment type.";
     }
     if (index === loanStep) {
@@ -523,9 +679,463 @@ export default function PartnerApplyForm() {
       </div>
 
       <div className={`${ADMIN_CARD} p-5 sm:p-7`}>
-        {hasIntro && step === 0 ? (
+        {isCreditCard && step === 0 ? (
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="az-cc-full-name" className={ADMIN_LABEL}>
+                Full name
+              </label>
+              <input
+                id="az-cc-full-name"
+                type="text"
+                autoComplete="name"
+                className={inputClass(Boolean(errors.fullName))}
+                value={fullName}
+                placeholder="Customer full name"
+                onChange={(e) => {
+                  setFullName(e.target.value);
+                  clearError("fullName");
+                }}
+              />
+              <FieldError message={errors.fullName} />
+            </div>
+            <div>
+              <label htmlFor="az-cc-phone" className={ADMIN_LABEL}>
+                Mobile number
+              </label>
+              <input
+                id="az-cc-phone"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel"
+                className={inputClass(Boolean(errors.phone))}
+                value={phone}
+                placeholder="10-digit mobile"
+                onChange={(e) => {
+                  setPhone(sanitizeMobileInput(e.target.value));
+                  clearError("phone");
+                }}
+              />
+              <FieldError message={errors.phone} />
+            </div>
+            <div>
+              <label htmlFor="az-cc-kind" className={ADMIN_LABEL}>
+                Card type
+              </label>
+              <VehicleCategorySelect
+                id="az-cc-kind"
+                value={creditCardKind}
+                options={[...CREDIT_CARD_KIND_OPTIONS]}
+                placeholder="Select card type"
+                requiredMessage="Select card type."
+                className={inputClass(Boolean(errors.creditCardKind))}
+                onChange={(value) => {
+                  const next = value === "fd" || value === "normal" ? value : "";
+                  setCreditCardKind(next);
+                  clearError("creditCardKind");
+                  if (next === "fd") {
+                    setCibilBand("");
+                    clearError("cibilBand");
+                  }
+                  if (next === "normal") {
+                    setFdAmount("");
+                    clearError("fdAmount");
+                  }
+                }}
+              />
+              <FieldError message={errors.creditCardKind} />
+            </div>
+            <div>
+              {creditCardKind === "normal" ? (
+                <>
+                  <label htmlFor="az-cc-cibil" className={ADMIN_LABEL}>
+                    CIBIL score
+                  </label>
+                  <CibilBandSelect
+                    id="az-cc-cibil"
+                    value={cibilBand}
+                    className={inputClass(Boolean(errors.cibilBand))}
+                    onChange={(value) => {
+                      setCibilBand(value);
+                      clearError("cibilBand");
+                    }}
+                  />
+                  <FieldError message={errors.cibilBand} />
+                </>
+              ) : (
+                <>
+                  <label htmlFor="az-cc-fd-amount" className={ADMIN_LABEL}>
+                    {creditCardKind === "fd" ? "FD amount" : "FD amount / CIBIL"}
+                  </label>
+                  <input
+                    id="az-cc-fd-amount"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    disabled={!creditCardKind}
+                    className={`${inputClass(Boolean(errors.fdAmount))} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400`}
+                    value={fdAmount}
+                    placeholder={creditCardKind === "fd" ? "Minimum 5000" : "Select card type first"}
+                    onChange={(e) => {
+                      setFdAmount(e.target.value.replace(/\D/g, "").slice(0, 10));
+                      clearError("fdAmount");
+                    }}
+                  />
+                  <FieldError message={errors.fdAmount} />
+                </>
+              )}
+            </div>
+          </div>
+        ) : isCreditCard && step === 1 ? (
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="az-cc-email" className={ADMIN_LABEL}>
+                Email
+              </label>
+              <input
+                id="az-cc-email"
+                type="email"
+                autoComplete="email"
+                className={inputClass(Boolean(errors.email))}
+                value={email}
+                placeholder="name@email.com"
+                onChange={(e) => {
+                  setEmail(e.target.value.trim());
+                  clearError("email");
+                }}
+              />
+              <FieldError message={errors.email} />
+            </div>
+            <div>
+              <label htmlFor="az-cc-pincode" className={ADMIN_LABEL}>
+                Pincode
+              </label>
+              <input
+                id="az-cc-pincode"
+                type="text"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                className={inputClass(Boolean(errors.pincode))}
+                value={pincode}
+                maxLength={6}
+                placeholder="6-digit pincode"
+                onChange={(e) => {
+                  setPincode(e.target.value.replace(/\D/g, "").slice(0, 6));
+                  clearError("pincode");
+                }}
+              />
+              <FieldError message={errors.pincode} />
+            </div>
+            <div>
+              <label htmlFor="az-cc-dob" className={ADMIN_LABEL}>
+                Date of birth
+              </label>
+              <input
+                id="az-cc-dob"
+                type="date"
+                className={inputClass(Boolean(errors.dob))}
+                value={dob}
+                onChange={(e) => {
+                  setDob(e.target.value);
+                  clearError("dob");
+                }}
+              />
+              <FieldError message={errors.dob} />
+            </div>
+            <div>
+              <label htmlFor="az-cc-income" className={ADMIN_LABEL}>
+                Net monthly income
+              </label>
+              <input
+                id="az-cc-income"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                className={inputClass(Boolean(errors.netSalary))}
+                value={netSalary}
+                placeholder="e.g. 35000"
+                onChange={(e) => {
+                  setNetSalary(e.target.value.replace(/\D/g, ""));
+                  clearError("netSalary");
+                }}
+              />
+              <FieldError message={errors.netSalary} />
+            </div>
+            <div className="sm:col-span-2">
+              <p className={ADMIN_LABEL}>Salary paid by</p>
+              <div className="flex flex-wrap gap-2">
+                {TRANSFER_OPTIONS.map((option) => {
+                  const selected = transferMode === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => {
+                        setTransferMode(option.value);
+                        clearError("transferMode");
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                        selected
+                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
+                          : errors.transferMode
+                            ? "border-red-300 bg-white text-slate-700"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
+                          selected ? "border-[#4236FB]" : "border-slate-300"
+                        }`}
+                      >
+                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
+                      </span>
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <FieldError message={errors.transferMode} />
+            </div>
+          </div>
+        ) : isInsurance && step === 0 ? (
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <p className={ADMIN_LABEL}>Insurance type</p>
+              <div className="flex flex-wrap gap-2">
+                {INSURANCE_APPLY_TYPES.map((option) => {
+                  const selected = insuranceType === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => {
+                        setInsuranceType(option.value);
+                        clearError("insuranceType");
+                        if (option.value === "health") clearError("vehicleRc");
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+                        selected
+                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
+                          : errors.insuranceType
+                            ? "border-red-300 bg-white text-slate-700"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
+                          selected ? "border-[#4236FB]" : "border-slate-300"
+                        }`}
+                      >
+                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
+                      </span>
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <FieldError message={errors.insuranceType} />
+            </div>
+            <div>
+              <label htmlFor="az-ins-full-name" className={ADMIN_LABEL}>
+                Full name
+              </label>
+              <input
+                id="az-ins-full-name"
+                type="text"
+                autoComplete="name"
+                className={inputClass(Boolean(errors.fullName))}
+                value={fullName}
+                placeholder="Customer full name"
+                onChange={(e) => {
+                  setFullName(e.target.value);
+                  clearError("fullName");
+                }}
+              />
+              <FieldError message={errors.fullName} />
+            </div>
+            <div>
+              <label htmlFor="az-ins-phone" className={ADMIN_LABEL}>
+                Mobile number
+              </label>
+              <input
+                id="az-ins-phone"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel"
+                className={inputClass(Boolean(errors.phone))}
+                value={phone}
+                placeholder="10-digit mobile"
+                onChange={(e) => {
+                  setPhone(sanitizeMobileInput(e.target.value));
+                  clearError("phone");
+                }}
+              />
+              <FieldError message={errors.phone} />
+            </div>
+            <div>
+              <label htmlFor="az-ins-email" className={ADMIN_LABEL}>
+                Email
+              </label>
+              <input
+                id="az-ins-email"
+                type="email"
+                autoComplete="email"
+                className={inputClass(Boolean(errors.email))}
+                value={email}
+                placeholder="name@email.com"
+                onChange={(e) => {
+                  setEmail(e.target.value.trim());
+                  clearError("email");
+                }}
+              />
+              <FieldError message={errors.email} />
+            </div>
+            <div>
+              <label htmlFor="az-ins-pincode" className={ADMIN_LABEL}>
+                Pincode
+              </label>
+              <input
+                id="az-ins-pincode"
+                type="text"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                className={inputClass(Boolean(errors.pincode))}
+                value={pincode}
+                maxLength={6}
+                placeholder="6-digit pincode"
+                onChange={(e) => {
+                  setPincode(e.target.value.replace(/\D/g, "").slice(0, 6));
+                  clearError("pincode");
+                }}
+              />
+              <FieldError message={errors.pincode} />
+              {!errors.pincode && homePin.looking ? <p className="mt-1.5 text-xs text-slate-500">Looking up pincode…</p> : null}
+              {!errors.pincode && !homePin.looking && city && state ? (
+                <p className="mt-1.5 text-xs text-slate-500">
+                  {city}, {state}
+                </p>
+              ) : null}
+              {!errors.pincode && !homePin.looking && !city && homePin.hint ? (
+                <p className="mt-1.5 text-xs text-slate-500">{homePin.hint}</p>
+              ) : null}
+            </div>
+          </div>
+        ) : isInsurance && step === 1 ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <DocUploadCard
+              title="PAN card"
+              hint="PDF, JPEG or PNG, up to 10 MB. One image."
+              required
+              files={panDoc}
+              accept={APPLY_DOC_ACCEPT}
+              error={errors.panDoc}
+              onChange={(files) => {
+                setPanDoc(files.slice(0, 1));
+                clearError("panDoc");
+              }}
+            />
+            <DocUploadCard
+              title="Aadhaar card (front & back)"
+              hint="PDF, JPEG or PNG, up to 10 MB. Front and back (max 2)."
+              required
+              files={aadhaarDoc}
+              multiple
+              maxFiles={2}
+              accept={APPLY_DOC_ACCEPT}
+              error={errors.aadhaarDoc}
+              onChange={(files) => {
+                setAadhaarDoc(files.slice(0, 2));
+                clearError("aadhaarDoc");
+              }}
+            />
+            {insuranceNeedsRc ? (
+              <DocUploadCard
+                title="Vehicle RC"
+                hint="PDF, JPEG or PNG, up to 10 MB."
+                required
+                files={vehicleRc}
+                accept={APPLY_DOC_ACCEPT}
+                error={errors.vehicleRc}
+                onChange={(files) => {
+                  setVehicleRc(files.slice(0, 1));
+                  clearError("vehicleRc");
+                }}
+              />
+            ) : null}
+            <DocUploadCard
+              title="Previous insurance copy"
+              hint="PDF, JPEG or PNG, up to 10 MB. Optional."
+              optional
+              files={previousInsurance}
+              accept={APPLY_DOC_ACCEPT}
+              error={errors.previousInsurance}
+              onChange={(files) => {
+                setPreviousInsurance(files.slice(0, 1));
+                clearError("previousInsurance");
+              }}
+            />
+            <DocUploadCard
+              title="Other document"
+              hint="PDF, JPEG or PNG, up to 10 MB. Optional extra document."
+              optional
+              files={otherDoc}
+              multiple
+              maxFiles={5}
+              accept={APPLY_DOC_ACCEPT}
+              error={errors.otherDoc}
+              onChange={(files) => {
+                setOtherDoc(files.slice(0, 5));
+                clearError("otherDoc");
+              }}
+            />
+          </div>
+        ) : isInsurance && step === 2 ? (
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
+            <div className="space-y-4">
+              <ReviewBlock
+                title="Insurance"
+                onChange={() => goTo(0)}
+                rows={[
+                  {
+                    label: "Insurance type",
+                    value: INSURANCE_APPLY_TYPES.find((option) => option.value === insuranceType)?.label ?? "—",
+                  },
+                  { label: "Full name", value: fullName.trim() || "—" },
+                  { label: "Mobile number", value: phone || "—" },
+                  { label: "Email", value: email || "—" },
+                  { label: "Pincode", value: pincode || "—" },
+                  { label: "City", value: city && state ? `${city}, ${state}` : city || "—" },
+                ]}
+              />
+              <ReviewBlock title="Documents" onChange={() => goTo(1)}>
+                <div className="flex flex-wrap gap-2">
+                  <DocChip label="PAN card" file={panDoc[0]} />
+                  <DocChip label="Aadhaar card" files={aadhaarDoc} />
+                  {insuranceNeedsRc ? <DocChip label="Vehicle RC" file={vehicleRc[0]} /> : null}
+                  <DocChip label="Previous insurance copy" file={previousInsurance[0]} />
+                  <DocChip label="Other document" files={otherDoc} />
+                </div>
+              </ReviewBlock>
+            </div>
+            <div className="space-y-4 lg:sticky lg:top-4">
+              <div className="rounded-2xl bg-gradient-to-br from-[#4236FB] to-[#6D4CFF] p-6 text-white shadow-lg">
+                <p className="text-xl font-bold">Ready to submit</p>
+                <p className="mt-2 text-sm leading-6 text-indigo-100">
+                  It gets a Lead ID and goes to our team, who choose the insurer. You follow every step in Leads.
+                </p>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50"
+                >
+                  Submit application
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : hasIntro && step === 0 ? (
           <div className="grid gap-5">
-            {isVehicleLoan ? (
+            {isVehicleLoan && !isLoanAgainstCar ? (
               <div>
                 <label htmlFor="az-apply-vehicle-type" className={ADMIN_LABEL}>
                   Vehicle type
@@ -543,6 +1153,121 @@ export default function PartnerApplyForm() {
                   }}
                 />
                 <FieldError message={errors.vehicleType} />
+              </div>
+            ) : null}
+            {isLoanAgainstCar ? (
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <label htmlFor="az-apply-car-model" className={ADMIN_LABEL}>
+                    Car detail / model
+                  </label>
+                  <input
+                    id="az-apply-car-model"
+                    type="text"
+                    autoComplete="off"
+                    className={inputClass(Boolean(errors.carModel))}
+                    value={carModel}
+                    maxLength={120}
+                    placeholder="e.g. Swift VXI"
+                    onChange={(e) => {
+                      setCarModel(e.target.value);
+                      clearError("carModel");
+                    }}
+                  />
+                  <FieldError message={errors.carModel} />
+                </div>
+                <div>
+                  <label htmlFor="az-apply-car-ownership" className={ADMIN_LABEL}>
+                    Car ownership
+                  </label>
+                  <select
+                    id="az-apply-car-ownership"
+                    className={inputClass(Boolean(errors.carOwnership))}
+                    value={carOwnership}
+                    onChange={(e) => {
+                      setCarOwnership(e.target.value);
+                      clearError("carOwnership");
+                    }}
+                  >
+                    <option value="">Select ownership</option>
+                    {CAR_OWNERSHIP_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                  <FieldError message={errors.carOwnership} />
+                </div>
+                <div>
+                  <label htmlFor="az-apply-car-year" className={ADMIN_LABEL}>
+                    Car manufacturing year
+                  </label>
+                  <select
+                    id="az-apply-car-year"
+                    className={inputClass(Boolean(errors.carYear))}
+                    value={carYear}
+                    onChange={(e) => {
+                      setCarYear(e.target.value);
+                      clearError("carYear");
+                    }}
+                  >
+                    <option value="">Select year</option>
+                    {carYears.map((year) => (
+                      <option key={year} value={year}>
+                        {year}
+                      </option>
+                    ))}
+                  </select>
+                  {carYear && Number(carYear) < CAR_MODEL_MIN_YEAR ? (
+                    <p className="mt-1.5 text-xs text-red-600">
+                      We can&apos;t process this loan if the car model is older than 2015.
+                    </p>
+                  ) : (
+                    <FieldError message={errors.carYear} />
+                  )}
+                </div>
+                <div>
+                  <label htmlFor="az-apply-existing-car-loan" className={ADMIN_LABEL}>
+                    Is there any loan running on your car?
+                  </label>
+                  <select
+                    id="az-apply-existing-car-loan"
+                    className={inputClass(Boolean(errors.existingCarLoan))}
+                    value={existingCarLoan}
+                    onChange={(e) => {
+                      const next = e.target.value === "yes" || e.target.value === "no" ? e.target.value : "";
+                      setExistingCarLoan(next);
+                      setPendingCarLoan(next === "no" ? "0" : pendingCarLoan === "0" ? "" : pendingCarLoan);
+                      clearError("existingCarLoan");
+                      clearError("pendingCarLoan");
+                    }}
+                  >
+                    <option value="">Select</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                  <FieldError message={errors.existingCarLoan} />
+                </div>
+                <div>
+                  <label htmlFor="az-apply-pending-car-loan" className={ADMIN_LABEL}>
+                    If Yes, How Much Loan is Pending?
+                  </label>
+                  <input
+                    id="az-apply-pending-car-loan"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    disabled={existingCarLoan !== "yes"}
+                    className={`${inputClass(Boolean(errors.pendingCarLoan))} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400`}
+                    value={existingCarLoan === "no" ? "0" : pendingCarLoan}
+                    placeholder={existingCarLoan === "yes" ? "e.g. 150000" : "0"}
+                    onChange={(e) => {
+                      setPendingCarLoan(e.target.value.replace(/\D/g, "").slice(0, 10));
+                      clearError("pendingCarLoan");
+                    }}
+                  />
+                  <FieldError message={errors.pendingCarLoan} />
+                </div>
               </div>
             ) : null}
             {isHomeLoan ? (
@@ -1468,14 +2193,37 @@ export default function PartnerApplyForm() {
             <div className="space-y-4">
               {hasIntro ? (
                 <ReviewBlock
-                  title={isVehicleLoan ? "New Vehicle Loan" : "Start"}
+                  title={isLoanAgainstCar ? "Loan Against Car" : isVehicleLoan ? "New Vehicle Loan" : "Start"}
                   onChange={() => goTo(0)}
                   rows={[
                     ...(isHomeLoan
                       ? [{ label: "Purpose of the loan", value: LOAN_PURPOSES.find((option) => option.value === loanPurpose)?.label ?? "—" }]
                       : []),
-                    ...(isVehicleLoan
+                    ...(isVehicleLoan && !isLoanAgainstCar
                       ? [{ label: "Vehicle type", value: vehicleOptions.find((option) => option.value === vehicleType)?.label ?? "—" }]
+                      : []),
+                    ...(isLoanAgainstCar
+                      ? [
+                          { label: "Car detail / model", value: carModel.trim() || "—" },
+                          {
+                            label: "Car ownership",
+                            value: CAR_OWNERSHIP_OPTIONS.find((option) => option.value === carOwnership)?.label ?? "—",
+                          },
+                          { label: "Car manufacturing year", value: carYear || "—" },
+                          {
+                            label: "Is there any loan running on your car?",
+                            value: existingCarLoan === "yes" ? "Yes" : existingCarLoan === "no" ? "No" : "—",
+                          },
+                          {
+                            label: "How much loan is pending?",
+                            value:
+                              existingCarLoan === "no"
+                                ? "₹0"
+                                : pendingCarLoan
+                                  ? `₹${Number(pendingCarLoan).toLocaleString("en-IN")}`
+                                  : "—",
+                          },
+                        ]
                       : []),
                     { label: "Employment type", value: EMPLOYMENT_TYPES.find((option) => option.value === employmentType)?.label ?? "—" },
                   ]}
@@ -1602,14 +2350,14 @@ export default function PartnerApplyForm() {
           <p className="text-sm text-slate-500">Fields for this step will be added next.</p>
         )}
 
-        {isLast ? null : (
+        {isLast && !isCreditCard ? null : (
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
           <button type="button" className={ADMIN_BTN_SECONDARY} disabled={step === 0} onClick={() => goTo(step - 1)}>
             Back
           </button>
           <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext}>
-            Save and go on
-            <span aria-hidden>→</span>
+            {isCreditCard && isLast ? "Submit application" : "Save and go on"}
+            {isCreditCard && isLast ? null : <span aria-hidden>→</span>}
           </button>
         </div>
         )}

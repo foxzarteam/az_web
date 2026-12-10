@@ -80,7 +80,7 @@ export default function CibilBandSelect({ id, value, onChange, className, option
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((current) => !current)}
-        className={`${className} !h-10 overflow-hidden !py-0 flex items-center justify-between gap-2 text-left`}
+        className={`${className} flex items-center justify-between gap-2 overflow-hidden text-left`}
       >
         <span className={`min-w-0 flex-1 truncate whitespace-nowrap ${selected ? "" : "text-gray-400"}`}>
           {selected ? <ScoreLabel text={selected.text} mark={selected.mark} /> : "Select CIBIL score"}
