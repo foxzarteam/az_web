@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
 import CityLoansSlider from "./components/city-loans-slider";
@@ -28,7 +29,7 @@ const structuredData = pageSeoGlue({
 
 export default function AboutPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <div className="pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 theme-gradient-bg px-4 sm:px-6">
         <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md">
@@ -37,9 +38,9 @@ export default function AboutPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Your trusted financial partner
             </span>
-            <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+            <p className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
               About Us
-            </h1>
+            </p>
           </div>
         </div>
       </div>
@@ -48,6 +49,6 @@ export default function AboutPage() {
       <Features />
       <CityLoansSlider />
       <CtaBanner />
-    </>
+    </SeoSnippetSource>
   );
 }

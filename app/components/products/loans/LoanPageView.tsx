@@ -10,6 +10,7 @@ import { PERSONAL_LOAN_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import CtaBanner from "@/app/about/components/cta-banner";
 import BankPartners from "@/app/components/home/bank-partners";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import {
   faqPageJsonLd,
   financialServiceJsonLd,
@@ -108,7 +109,7 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
     extra: [
       financialServiceJsonLd({
         name: page.serviceName,
-        description: page.serviceDescription,
+        description: page.description,
         path: page.path,
         serviceType: page.serviceName,
       }),
@@ -120,13 +121,8 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
   });
 
   return (
-    <>
+    <SeoSnippetSource title={page.title} description={page.description}>
       <JsonLd data={structuredData} />
-      <h1 className="sr-only">
-        {pageKey === "personal-loan" || pageKey === "loans"
-          ? `${page.h1} from ₹5 lakh to ₹50 lakh`
-          : page.h1}
-      </h1>
       <LoanSelectionProvider initialSlug={page.slug}>
         <ServicePage
           title="Loan"
@@ -156,6 +152,6 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
         secondaryHref="/check-eligibility/"
         secondaryLabel="Check Eligibility"
       />
-    </>
+    </SeoSnippetSource>
   );
 }

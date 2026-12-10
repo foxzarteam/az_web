@@ -8,6 +8,7 @@ import {
   pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import TaxSavingCalculatorView from "./components/TaxSavingCalculatorView";
 import { TAX_CALC_PATH } from "./lib/cities";
 
@@ -19,9 +20,8 @@ export const metadata: Metadata = indexedPageMetadata(PATH);
 const howToJsonLd = {
   "@type": "HowTo",
   "@id": `${absoluteSeoUrl(PATH)}#howto`,
-  name: "How to use the free tax saving calculator",
-  description:
-    "Compare New vs Old tax regime online for FY 2025-26 using income, deductions and age group.",
+  name: PAGE_TITLE,
+  description: PAGE_DESC,
   totalTime: "PT2M",
   step: [
     {
@@ -63,7 +63,7 @@ const structuredData = pageSeoGlue({
     {
       "@type": "WebApplication",
       "@id": `${absoluteSeoUrl(PATH)}#calculator`,
-      name: "Free Tax Saving Calculator India",
+      name: PAGE_TITLE,
       alternateName: [
         "Income Tax Calculator",
         "New vs Old Tax Regime Calculator",
@@ -96,9 +96,9 @@ const structuredData = pageSeoGlue({
 
 export default function TaxSavingCalculatorPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <TaxSavingCalculatorView title="Free Tax Saving Calculator" />
-    </>
+    </SeoSnippetSource>
   );
 }

@@ -192,7 +192,6 @@ type VehicleLandingProps = {
 };
 
 export default function VehicleLanding({
-  heading = "Vehicle Loan and Vehicle Insurance",
   loanTitle = "Vehicle Loan",
   loanSubtitle = "Check vehicle loan options for a new car, used car, taxi, tractor, or commercial vehicle.",
   imageSrc = "/images/service/personal.webp",
@@ -248,7 +247,6 @@ export default function VehicleLanding({
 
   return (
     <>
-      <h1 className="sr-only">{heading}</h1>
       <div className="h-16 bg-white dark:bg-darkmode sm:h-20" aria-hidden />
 
       {usedCarPage || offer === "loan" ? (

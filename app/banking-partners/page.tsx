@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBanner from "@/app/about/components/cta-banner";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
 const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/banking-partners");
@@ -145,14 +146,14 @@ const structuredData = pageSeoGlue({
 
 export default function BankingPartnersPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <div className="theme-gradient-bg px-4 pb-6 pt-24 sm:px-6 sm:pb-8 sm:pt-28 md:pt-32">
         <div className="container mx-auto md:max-w-screen-md lg:max-w-screen-xl">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
+            <p className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
               Our Banking Partners
-            </h1>
+            </p>
           </div>
         </div>
       </div>
@@ -188,6 +189,6 @@ export default function BankingPartnersPage() {
         secondaryHref="/products/insurance/"
         secondaryLabel="Insurance"
       />
-    </>
+    </SeoSnippetSource>
   );
 }

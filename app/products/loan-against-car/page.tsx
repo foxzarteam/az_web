@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import {
   faqPageJsonLd,
   financialServiceJsonLd,
@@ -32,8 +33,7 @@ const structuredData = pageSeoGlue({
   extra: [
     financialServiceJsonLd({
       name: "Loan Against Car",
-      description:
-        "Loan against your existing car — keep driving, check eligibility online, and get offers up to 150% of vehicle value from partner lenders.",
+      description: PAGE_DESC,
       path: PATH,
       serviceType: "Loan Against Car",
     }),
@@ -43,7 +43,7 @@ const structuredData = pageSeoGlue({
 
 export default function LoanAgainstCarPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <VehicleLanding
         heading="Loan Against Car Online — Get up to 150% of Car Value"
@@ -65,6 +65,6 @@ export default function LoanAgainstCarPage() {
         ctaTitle="Ready to apply for a loan against your car?"
         ctaDescription="Share a few details, check eligibility, and get offers up to 150% of your car’s value. You keep driving while partner lenders review your application."
       />
-    </>
+    </SeoSnippetSource>
   );
 }

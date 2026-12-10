@@ -8,6 +8,7 @@ import {
   pageSeoGlue,
   personalLoanProductJsonLd,
 } from "@/app/lib/seo";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import Hero from "./components/home/hero";
 import LoanCategories from "./components/products/loans/LoanCategories";
 import HomeDisclaimerBanner from "./components/home/HomeDisclaimerBanner";
@@ -22,7 +23,9 @@ const Calculator = dynamic(() => import("./components/home/calculator"));
 
 const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/");
 
-export const metadata: Metadata = indexedPageMetadata("/");
+export const metadata: Metadata = indexedPageMetadata("/", {
+  imageAlt: PAGE_DESC,
+});
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,
@@ -35,6 +38,7 @@ const structuredData = pageSeoGlue({
 
 export default function Home() {
   return (
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
     <main>
       <JsonLd data={structuredData} />
       <Hero />
@@ -54,5 +58,6 @@ export default function Home() {
       <FaqSection />
       <HomeDisclaimerBanner />
     </main>
+    </SeoSnippetSource>
   );
 }

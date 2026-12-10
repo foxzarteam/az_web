@@ -4,6 +4,7 @@ import EligibilityCalculator from "@/app/components/home/eligibility-calculator"
 import FaqSection from "@/app/components/home/faq";
 import { ELIGIBILITY_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import {
   faqPageJsonLd,
   indexedPageMetadata,
@@ -29,7 +30,7 @@ const structuredData = pageSeoGlue({
 
 export default function CheckEligibilityPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
 
       <section className="theme-gradient-bg px-4 pb-6 pt-24 text-white sm:px-6 sm:pb-8 sm:pt-28 md:pt-32">
@@ -39,9 +40,9 @@ export default function CheckEligibilityPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Free · No credit score impact
             </span>
-            <h1 className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
+            <p className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
               Check Eligibility
-            </h1>
+            </p>
           </div>
         </div>
       </section>
@@ -58,6 +59,6 @@ export default function CheckEligibilityPage() {
         secondaryHref="/emi-calculator/"
         secondaryLabel="Calculate EMI"
       />
-    </>
+    </SeoSnippetSource>
   );
 }

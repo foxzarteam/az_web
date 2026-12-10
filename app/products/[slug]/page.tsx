@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import ServicePage from "@/app/components/services/ServicePage";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import { getActiveCatalog } from "@/app/data/getActiveServices";
 import {
   isIndividualLoanSlug,
@@ -92,9 +93,11 @@ export default async function DynamicProductPage({
   if (!card) notFound();
 
   const path = `/products/${key}`;
+  const pageTitle = `${card.title} | Apni Zaroorat`;
+  const pageDescription = card.description || `Apply for ${card.title} online with Apni Zaroorat.`;
   const structuredData = pageSeoGlue({
-    name: card.title,
-    description: card.description,
+    name: pageTitle,
+    description: pageDescription,
     path,
     image: card.image || "/images/og-default.jpg",
     crumbs: [
@@ -105,7 +108,7 @@ export default async function DynamicProductPage({
     extra: [
       financialServiceJsonLd({
         name: card.title,
-        description: card.description || `Apply for ${card.title} online with Apni Zaroorat.`,
+        description: pageDescription,
         path,
         serviceType: card.title,
       }),
@@ -113,7 +116,7 @@ export default async function DynamicProductPage({
   });
 
   return (
-    <>
+    <SeoSnippetSource title={pageTitle} description={pageDescription}>
       <JsonLd data={structuredData} />
       <ServicePage
         title={card.title}
@@ -122,6 +125,6 @@ export default async function DynamicProductPage({
         badge={card.title}
         serviceSlug={key}
       />
-    </>
+    </SeoSnippetSource>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AffiliateLanding from "@/app/components/affiliate/AffiliateLanding";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import { PRODUCTS_HUB_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import {
   faqPageJsonLd,
@@ -48,9 +49,9 @@ const structuredData = pageSeoGlue({
 
 export default function ProductsPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <AffiliateLanding />
-    </>
+    </SeoSnippetSource>
   );
 }

@@ -713,9 +713,9 @@ export default function ServicePage({
                     {badge}
                   </span>
                 )}
-                <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-midnight_text dark:text-white mb-3 sm:mb-4">
+                <p className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-midnight_text dark:text-white mb-3 sm:mb-4">
                   {title}
-                </h1>
+                </p>
                 <p className="text-sm sm:text-base md:text-lg text-gray dark:text-gray-300 mb-6 sm:mb-8 max-w-xl leading-relaxed">
                   {subtitle}
                 </p>

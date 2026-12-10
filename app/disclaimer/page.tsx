@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
 const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/disclaimer");
@@ -30,7 +31,7 @@ function Section({
 
 export default function DisclaimerPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <div className="pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 theme-gradient-bg px-4 sm:px-6">
         <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md">
@@ -39,9 +40,9 @@ export default function DisclaimerPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Please read carefully
             </span>
-            <h1 className="mb-3 text-2xl font-bold text-white xs:text-3xl sm:mb-4 sm:text-4xl md:text-5xl">
+            <p className="mb-3 text-2xl font-bold text-white xs:text-3xl sm:mb-4 sm:text-4xl md:text-5xl">
               Disclaimer
-            </h1>
+            </p>
           </div>
         </div>
       </div>
@@ -146,6 +147,6 @@ export default function DisclaimerPage() {
           </div>
         </div>
       </section>
-    </>
+    </SeoSnippetSource>
   );
 }

@@ -6,6 +6,7 @@ import PartnerAudience from "./components/partner-audience";
 import PartnerBenefits from "./components/partner-benefits";
 import ThreeSteps from "./components/three-steps";
 import IndiaMapClient from "./components/IndiaMapClient";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import {
   faqPageJsonLd,
   indexedPageMetadata,
@@ -27,16 +28,16 @@ const structuredData = pageSeoGlue({
 
 export default function BecomePartnerPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <div className="partner-hero-shine pt-24 sm:pt-28 md:pt-32 pb-8 sm:pb-12 theme-gradient-bg px-4 sm:px-6">
         <div className="relative z-[1] container mx-auto lg:max-w-screen-xl md:max-w-screen-md">
-          <h1
+          <p
             className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white text-center"
             data-aos="fade-up"
           >
             Become a Partner
-          </h1>
+          </p>
         </div>
       </div>
       <IndiaMapClient>
@@ -46,6 +47,6 @@ export default function BecomePartnerPage() {
       {false ? <ThreeSteps /> : null}
       <PartnerBenefits />
       <FaqSection items={DSA_FAQ_ITEMS} />
-    </>
+    </SeoSnippetSource>
   );
 }

@@ -6,6 +6,7 @@ import { InsuranceSelectionProvider } from "@/app/components/products/insurance/
 import FaqSection from "@/app/components/home/faq";
 import { INSURANCE_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import {
   faqPageJsonLd,
   financialServiceJsonLd,
@@ -35,8 +36,7 @@ const structuredData = pageSeoGlue({
   extra: [
     financialServiceJsonLd({
       name: "Insurance",
-      description:
-        "Compare and apply for life, health and other insurance covers with Apni Zaroorat.",
+      description: PAGE_DESC,
       path: "/products/insurance",
       serviceType: "Insurance",
     }),
@@ -46,9 +46,8 @@ const structuredData = pageSeoGlue({
 
 export default function InsurancePage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
-      <h1 className="sr-only">Insurance</h1>
       <InsuranceSelectionProvider>
         <ServicePage
           title="Insurance"
@@ -62,6 +61,6 @@ export default function InsurancePage() {
       </InsuranceSelectionProvider>
       <HowItWorks />
       <FaqSection items={INSURANCE_FAQ_ITEMS} />
-    </>
+    </SeoSnippetSource>
   );
 }

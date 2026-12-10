@@ -31,9 +31,9 @@ export default function TaxSavingCalculatorView({
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               {eyebrow}
             </span>
-            <h1 className="text-3xl font-bold tracking-tight text-white xs:text-4xl sm:text-5xl md:text-[3.25rem] md:leading-[1.1]">
+            <p className="text-3xl font-bold tracking-tight text-white xs:text-4xl sm:text-5xl md:text-[3.25rem] md:leading-[1.1]">
               {title}
-            </h1>
+            </p>
           </div>
         </div>
       </section>

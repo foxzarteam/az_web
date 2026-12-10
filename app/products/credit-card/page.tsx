@@ -6,6 +6,7 @@ import HowItWorks from "@/app/components/products/credit-card/HowItWorks";
 import FaqSection from "@/app/components/home/faq";
 import { CREDIT_CARD_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import {
   faqPageJsonLd,
   financialServiceJsonLd,
@@ -35,8 +36,7 @@ const structuredData = pageSeoGlue({
   extra: [
     financialServiceJsonLd({
       name: "Credit Card Application",
-      description:
-        "Apply for FD credit cards and lifetime-free credit cards online in India through Apni Zaroorat. Improve CIBIL, get shopping offers, and earn interest on your FD. Partner banks include HDFC, IDFC FIRST, SBI, Axis, and more.",
+      description: PAGE_DESC,
       path: "/products/credit-card",
       serviceType: "Credit Card",
     }),
@@ -46,11 +46,8 @@ const structuredData = pageSeoGlue({
 
 export default function CreditCardPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
-      <h1 className="sr-only">
-        Apply FD Credit Card Online in India — Lifetime Free Cards, Improve CIBIL, Earn Interest on FD
-      </h1>
       <ServicePage
         title="Credit Card"
         subtitle="Apply FD credit card or lifetime-free cards online. Improve CIBIL, get shopping offers, and earn interest on your FD."
@@ -64,6 +61,6 @@ export default function CreditCardPage() {
       <CreditCardOffers />
       <HowItWorks />
       <FaqSection items={CREDIT_CARD_FAQ_ITEMS} />
-    </>
+    </SeoSnippetSource>
   );
 }

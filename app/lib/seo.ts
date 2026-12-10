@@ -13,7 +13,7 @@ export { PAGE_SEO, pageSeoCopy } from "@/app/lib/seo-page-copy";
  * Bump this date (YYYY-MM-DD) whenever public titles/meta/content ship.
  * Sitemap lastmod uses it so crawlers re-prioritize after deploy.
  */
-export const SEO_CONTENT_VERSION = "2026-12-07";
+export const SEO_CONTENT_VERSION = "2026-12-10";
 
 /** Official social profiles — wired to Organization sameAs + footer + AEO/GEO docs. */
 export const SOCIAL_PROFILES = [
@@ -30,8 +30,7 @@ export const SITE_TAGLINE = "Apply Loans, Credit Cards & Insurance";
 export const SITE_DEFAULT_DESCRIPTION = PAGE_SEO["/"].description;
 export const SEO_CONTENT_MODIFIED = `${SEO_CONTENT_VERSION}T12:00:00+05:30`;
 export const DEFAULT_OG_IMAGE = "/images/og-default.jpg";
-export const DEFAULT_OG_IMAGE_ALT =
-  "Apni Zaroorat — apply for personal loans, insurance and credit cards online in India";
+export const DEFAULT_OG_IMAGE_ALT = SITE_DEFAULT_DESCRIPTION;
 export const SEO_INDEXING_ENABLED = true;
 
 /** Trailing-slash path for sitemap / canonical (matches next.config trailingSlash). */
@@ -573,7 +572,7 @@ export function pageSeoGlue(input: {
     websiteJsonLd(),
     siteNavigationJsonLd(),
     webPageJsonLd({
-      name: sitelinkName,
+      name: input.name,
       description: input.description,
       path: input.path,
       type: input.pageType ?? "WebPage",

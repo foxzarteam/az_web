@@ -3,6 +3,7 @@ import JsonLd from "@/app/components/seo/JsonLd";
 import ContactInfo from "./components/contact-info";
 import ContactForm from "./components/form";
 import Location from "./components/office-location";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import {
   indexedPageMetadata,
   pageSeoCopy,
@@ -27,7 +28,7 @@ const structuredData = pageSeoGlue({
 
 export default function ContactPage() {
   return (
-    <>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <div className="pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 theme-gradient-bg px-4 sm:px-6">
         <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md">
@@ -36,15 +37,15 @@ export default function ContactPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               We&apos;re here to help
             </span>
-            <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+            <p className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
               Contact Us
-            </h1>
+            </p>
           </div>
         </div>
       </div>
       <ContactForm />
       <ContactInfo />
       <Location />
-    </>
+    </SeoSnippetSource>
   );
 }

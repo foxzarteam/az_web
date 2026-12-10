@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import { buildPageMetadata } from "@/app/lib/seo";
 import VehicleLanding from "./VehicleLanding";
 
@@ -17,5 +18,9 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function VehicleAdsPage() {
-  return <VehicleLanding />;
+  return (
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
+      <VehicleLanding />
+    </SeoSnippetSource>
+  );
 }
