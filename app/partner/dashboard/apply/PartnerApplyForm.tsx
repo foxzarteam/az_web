@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { useParams, usePathname, useRouter } from "next/navigation";
-import {
-  ADMIN_BTN_PRIMARY,
-  ADMIN_BTN_SECONDARY,
-  ADMIN_CARD,
-  ADMIN_INPUT,
-  ADMIN_LABEL,
-} from "@/app/components/shared/crm/ui";
+import { ADMIN_BTN_PRIMARY, ADMIN_BTN_SECONDARY, ADMIN_CARD, ADMIN_LABEL } from "@/app/components/shared/crm/ui";
 import { sanitizeMobileInput, validateMobileNumber } from "@/app/lib/validation";
-import { CREDIT_CARD_KIND_OPTIONS, validateLeadPincode } from "@/app/lib/leads/leadForm";
+import {
+  CREDIT_CARD_KIND_OPTIONS,
+  MIN_NET_MONTHLY_INCOME,
+  MIN_VEHICLE_NET_MONTHLY_INCOME,
+  MSG_NET_INCOME_MIN,
+  MSG_SALARY_CASH,
+  MSG_VEHICLE_NET_INCOME_MIN,
+  validateLeadPincode,
+} from "@/app/lib/leads/leadForm";
 import { INDIA_STATES } from "@/app/lib/india/states";
 import { usePincodeLookup } from "@/app/lib/india/usePincodeLookup";
 import DocUploadCard, {
@@ -20,8 +22,20 @@ import DocUploadCard, {
   isAllowedApplyFile,
 } from "./DocUploadCard";
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
-import CibilBandSelect from "@/app/components/leads/CibilBandSelect";
 import { useVehicleCategoryOptions } from "@/app/lib/services/useVehicleCategoryOptions";
+import {
+  ChoicePills,
+  CibilScoreField,
+  DocChip,
+  FieldError,
+  ReviewBlock,
+  SelectField,
+  TextField,
+  cibilChoices,
+  cibilRejectMessage,
+  cibilScoreLabel,
+  inputClass,
+} from "./applyUi";
 
 const STEPS = [
   "Loan and salary",
@@ -191,66 +205,38 @@ type FieldKey =
   | "bankStatement"
   | "otherDoc";
 
-function FieldError({ message }: { message?: string }) {
-  if (!message) return null;
-  return <p className="mt-1.5 text-xs text-red-600">{message}</p>;
-}
-
-function ReviewBlock({
-  title,
-  onChange,
-  rows,
-  children,
-}: {
-  title: string;
-  onChange: () => void;
-  rows?: { label: string; value: string }[];
-  children?: ReactNode;
-}) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-base font-semibold text-slate-900">{title}</p>
-        <button type="button" onClick={onChange} className="text-sm font-semibold text-[#4236FB] hover:underline">
-          Change
-        </button>
-      </div>
-      {rows?.length ? (
-        <dl className="divide-y divide-slate-100">
-          {rows.map((row) => (
-            <div key={row.label} className="flex justify-between gap-4 py-2.5 text-sm first:pt-0 last:pb-0">
-              <dt className="text-slate-500">{row.label}</dt>
-              <dd className="text-right font-semibold text-slate-900">{row.value}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
-      {children}
-    </div>
-  );
-}
-
-function DocChip({ label, file, files }: { label: string; file?: File; files?: File[] }) {
-  const list = files?.length ? files : file ? [file] : [];
-  if (!list.length) return null;
-  return (
-    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="shrink-0" aria-hidden>
-        <path d="M20 6 9 17l-5-5" />
-      </svg>
-      <span className="truncate">
-        {label}: {list.map((item) => item.name).join(", ")}
-      </span>
-    </span>
-  );
-}
-
 function rupeeAmount(raw: string): number | null {
   if (!raw.trim()) return null;
   if (!/^\d+$/.test(raw)) return null;
   const n = Number(raw);
   if (!Number.isInteger(n)) return null;
   return n;
+}
+
+function isoShiftYears(years: number): string {
+  const today = new Date();
+  const date = new Date(today.getFullYear() + years, today.getMonth(), today.getDate());
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function dobError(value: string): string | undefined {
+  if (!value) return "Select date of birth.";
+  const age = ageYears(value);
+  if (age == null) return "Enter a valid date of birth.";
+  if (age < 18) return "Customer must be at least 18 years old.";
+  if (age > 80) return "Customer must be 80 years or younger.";
+  return undefined;
+}
+
+function salaryError(raw: string, min: number, kind: "salary" | "income"): string | undefined {
+  const noun = kind === "income" ? "income" : "salary";
+  if (!/^\d+$/.test(raw.trim())) return `Enter net monthly ${noun} in whole rupees.`;
+  const amount = Number(raw);
+  if (amount < min) return min === MIN_VEHICLE_NET_MONTHLY_INCOME ? MSG_VEHICLE_NET_INCOME_MIN : MSG_NET_INCOME_MIN;
+  if (amount > 1_00_00_000) return `Enter a realistic net monthly ${noun}.`;
+  return undefined;
 }
 
 function ageYears(iso: string): number | null {
@@ -265,11 +251,6 @@ function ageYears(iso: string): number | null {
   let age = today.getFullYear() - year;
   if (today.getMonth() + 1 < month || (today.getMonth() + 1 === month && today.getDate() < day)) age -= 1;
   return age;
-}
-
-function inputClass(hasError: boolean): string {
-  const field = `${ADMIN_INPUT} min-h-12`;
-  return hasError ? `${field} border-red-400 focus:border-red-500 focus:ring-red-500/20` : field;
 }
 
 function fileIssue(files: File[], opts: { min: number; max: number; imagesOnly?: boolean; label: string }): string | undefined {
@@ -457,8 +438,12 @@ export default function PartnerApplyForm() {
           const amount = rupeeAmount(fdAmount);
           if (amount == null) next.fdAmount = "Enter FD amount.";
           else if (amount < 5_000) next.fdAmount = "FD amount must be at least ₹5,000.";
-        } else if (!cibilBand) {
+        }
+        if (!cibilChoices(false).some((option) => option.value === cibilBand)) {
           next.cibilBand = "Select CIBIL score.";
+        } else {
+          const blocked = cibilRejectMessage(cibilBand, false);
+          if (blocked) next.cibilBand = blocked;
         }
       }
       if (index === 1) {
@@ -467,16 +452,10 @@ export default function PartnerApplyForm() {
         const pinErr = validateLeadPincode(pincode);
         if (!pincode.trim()) next.pincode = "Enter pincode.";
         else if (pinErr) next.pincode = pinErr;
-        if (!dob) next.dob = "Select date of birth.";
-        else {
-          const age = ageYears(dob);
-          if (age == null) next.dob = "Enter a valid date of birth.";
-          else if (age < 18) next.dob = "Customer must be at least 18 years old.";
-          else if (age > 80) next.dob = "Enter a valid date of birth.";
-        }
-        const salary = rupeeAmount(netSalary);
-        if (salary == null) next.netSalary = "Enter net monthly income in whole rupees.";
-        else if (salary < 1_000) next.netSalary = "Net monthly income must be at least ₹1,000.";
+        const birth = dobError(dob);
+        if (birth) next.dob = birth;
+        const income = salaryError(netSalary, MIN_VEHICLE_NET_MONTHLY_INCOME, "income");
+        if (income) next.netSalary = income;
         if (!transferMode) next.transferMode = "Select how salary is paid.";
       }
       setErrors(next);
@@ -506,8 +485,20 @@ export default function PartnerApplyForm() {
         }
       }
       if (!employmentType) next.employmentType = "Select employment type.";
+      if (!cibilChoices(isVehicleLoan).some((option) => option.value === cibilBand)) {
+        next.cibilBand = "Select CIBIL score.";
+      } else {
+        const blocked = cibilRejectMessage(cibilBand, isVehicleLoan);
+        if (blocked) next.cibilBand = blocked;
+      }
     }
     if (index === loanStep) {
+      if (!hasIntro && !cibilChoices(false).some((option) => option.value === cibilBand)) {
+        next.cibilBand = "Select CIBIL score.";
+      } else if (!hasIntro) {
+        const blocked = cibilRejectMessage(cibilBand, false);
+        if (blocked) next.cibilBand = blocked;
+      }
       const amount = rupeeAmount(loanAmount);
       const minAmount = isPersonalLoan ? 5_00_000 : 50_000;
       const maxAmount = isPersonalLoan ? 50_00_000 : 10_00_00_000;
@@ -529,23 +520,22 @@ export default function PartnerApplyForm() {
           next.businessVintage = "We can't process this loan if the business is less than 1 year old";
         }
       } else {
-        const salary = rupeeAmount(netSalary);
-        if (salary == null) next.netSalary = "Enter net monthly salary in whole rupees.";
-        else if (salary < 1_000) next.netSalary = "Net monthly salary must be at least ₹1,000.";
+        const salary = salaryError(
+          netSalary,
+          isVehicleLoan ? MIN_VEHICLE_NET_MONTHLY_INCOME : MIN_NET_MONTHLY_INCOME,
+          "salary",
+        );
+        if (salary) next.netSalary = salary;
         if (!transferMode) next.transferMode = "Select salary transfer mode.";
+        else if (transferMode === "cash" || transferMode === "cheque") next.transferMode = MSG_SALARY_CASH;
       }
     }
     if (index === customerStep) {
       const name = fullName.trim();
       if (!name) next.fullName = "Enter the customer's full name.";
       else if (!NAME_PATTERN.test(name)) next.fullName = "Use letters only (spaces and . ' allowed).";
-      if (!dob) next.dob = "Select date of birth.";
-      else {
-        const age = ageYears(dob);
-        if (age == null) next.dob = "Enter a valid date of birth.";
-        else if (age < 18) next.dob = "Customer must be at least 18 years old.";
-        else if (age > 80) next.dob = "Enter a valid date of birth.";
-      }
+      const birth = dobError(dob);
+      if (birth) next.dob = birth;
       const mobile = validateMobileNumber(phone);
       if (!mobile.isValid) next.phone = mobile.error ?? "Enter a valid 10-digit mobile number.";
       if (!email.trim()) next.email = "Enter an email address.";
@@ -683,43 +673,33 @@ export default function PartnerApplyForm() {
       <div className={`${ADMIN_CARD} p-5 sm:p-7`}>
         {isCreditCard && step === 0 ? (
           <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="az-cc-full-name" className={ADMIN_LABEL}>
-                Full name
-              </label>
-              <input
-                id="az-cc-full-name"
-                type="text"
-                autoComplete="name"
-                className={inputClass(Boolean(errors.fullName))}
-                value={fullName}
-                placeholder="Customer full name"
-                onChange={(e) => {
-                  setFullName(e.target.value);
-                  clearError("fullName");
-                }}
-              />
-              <FieldError message={errors.fullName} />
-            </div>
-            <div>
-              <label htmlFor="az-cc-phone" className={ADMIN_LABEL}>
-                Mobile number
-              </label>
-              <input
-                id="az-cc-phone"
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel"
-                className={inputClass(Boolean(errors.phone))}
-                value={phone}
-                placeholder="10-digit mobile"
-                onChange={(e) => {
-                  setPhone(sanitizeMobileInput(e.target.value));
-                  clearError("phone");
-                }}
-              />
-              <FieldError message={errors.phone} />
-            </div>
+            <TextField
+              id="az-cc-full-name"
+              label="Full name"
+              autoComplete="name"
+              value={fullName}
+              placeholder="Customer full name"
+              error={errors.fullName}
+              onValue={(value) => {
+                setFullName(value);
+                clearError("fullName");
+              }}
+            />
+            <TextField
+              id="az-cc-phone"
+              label="Mobile number"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel"
+              value={phone}
+              placeholder="10-digit mobile"
+              error={errors.phone}
+              sanitize={sanitizeMobileInput}
+              onValue={(value) => {
+                setPhone(value);
+                clearError("phone");
+              }}
+            />
             <div>
               <label htmlFor="az-cc-kind" className={ADMIN_LABEL}>
                 Card type
@@ -735,10 +715,6 @@ export default function PartnerApplyForm() {
                   const next = value === "fd" || value === "normal" ? value : "";
                   setCreditCardKind(next);
                   clearError("creditCardKind");
-                  if (next === "fd") {
-                    setCibilBand("");
-                    clearError("cibilBand");
-                  }
                   if (next === "normal") {
                     setFdAmount("");
                     clearError("fdAmount");
@@ -749,21 +725,15 @@ export default function PartnerApplyForm() {
             </div>
             <div>
               {creditCardKind === "normal" ? (
-                <>
-                  <label htmlFor="az-cc-cibil" className={ADMIN_LABEL}>
-                    CIBIL score
-                  </label>
-                  <CibilBandSelect
-                    id="az-cc-cibil"
-                    value={cibilBand}
-                    className={inputClass(Boolean(errors.cibilBand))}
-                    onChange={(value) => {
-                      setCibilBand(value);
-                      clearError("cibilBand");
-                    }}
-                  />
-                  <FieldError message={errors.cibilBand} />
-                </>
+                <CibilScoreField
+                  id="az-cc-cibil"
+                  value={cibilBand}
+                  error={errors.cibilBand}
+                  onChange={(value) => {
+                    setCibilBand(value);
+                    clearError("cibilBand");
+                  }}
+                />
               ) : (
                 <>
                   <label htmlFor="az-cc-fd-amount" className={ADMIN_LABEL}>
@@ -787,6 +757,17 @@ export default function PartnerApplyForm() {
                 </>
               )}
             </div>
+            {creditCardKind === "normal" ? null : (
+              <CibilScoreField
+                id="az-cc-cibil-score"
+                value={cibilBand}
+                error={errors.cibilBand}
+                onChange={(value) => {
+                  setCibilBand(value);
+                  clearError("cibilBand");
+                }}
+              />
+            )}
           </div>
         ) : isCreditCard && step === 1 ? (
           <div className="grid gap-5 sm:grid-cols-2">
@@ -828,115 +809,60 @@ export default function PartnerApplyForm() {
               />
               <FieldError message={errors.pincode} />
             </div>
-            <div>
-              <label htmlFor="az-cc-dob" className={ADMIN_LABEL}>
-                Date of birth
-              </label>
-              <input
-                id="az-cc-dob"
-                type="date"
-                className={inputClass(Boolean(errors.dob))}
-                value={dob}
-                onChange={(e) => {
-                  setDob(e.target.value);
-                  clearError("dob");
-                }}
-              />
-              <FieldError message={errors.dob} />
-            </div>
-            <div>
-              <label htmlFor="az-cc-income" className={ADMIN_LABEL}>
-                Net monthly income
-              </label>
-              <input
-                id="az-cc-income"
-                type="text"
-                inputMode="numeric"
-                autoComplete="off"
-                className={inputClass(Boolean(errors.netSalary))}
-                value={netSalary}
-                placeholder="e.g. 35000"
-                onChange={(e) => {
-                  setNetSalary(e.target.value.replace(/\D/g, ""));
-                  clearError("netSalary");
-                }}
-              />
-              <FieldError message={errors.netSalary} />
-            </div>
-            <div className="sm:col-span-2">
-              <p className={ADMIN_LABEL}>Salary paid by</p>
-              <div className="flex flex-wrap gap-2">
-                {TRANSFER_OPTIONS.map((option) => {
-                  const selected = transferMode === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => {
-                        setTransferMode(option.value);
-                        clearError("transferMode");
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                        selected
-                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
-                          : errors.transferMode
-                            ? "border-red-300 bg-white text-slate-700"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                          selected ? "border-[#4236FB]" : "border-slate-300"
-                        }`}
-                      >
-                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
-                      </span>
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <FieldError message={errors.transferMode} />
-            </div>
+            <TextField
+              id="az-cc-dob"
+              label="Date of birth"
+              type="date"
+              min={isoShiftYears(-80)}
+              max={isoShiftYears(-18)}
+              value={dob}
+              error={errors.dob || (dob ? dobError(dob) : undefined)}
+              onValue={(value) => {
+                setDob(value);
+                clearError("dob");
+              }}
+            />
+            <TextField
+              id="az-cc-income"
+              label="Net monthly income"
+              inputMode="numeric"
+              autoComplete="off"
+              digits
+              value={netSalary}
+              placeholder="e.g. 35000"
+              hint="Minimum ₹10,000. Whole rupees."
+              error={errors.netSalary || (netSalary ? salaryError(netSalary, MIN_VEHICLE_NET_MONTHLY_INCOME, "income") : undefined)}
+              onValue={(value) => {
+                setNetSalary(value);
+                clearError("netSalary");
+              }}
+            />
+            <ChoicePills
+              className="sm:col-span-2"
+              label="Salary paid by"
+              options={TRANSFER_OPTIONS}
+              value={transferMode}
+              error={errors.transferMode}
+              onChange={(value) => {
+                setTransferMode(value);
+                clearError("transferMode");
+              }}
+            />
           </div>
         ) : isInsurance && step === 0 ? (
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <p className={ADMIN_LABEL}>Insurance type</p>
-              <div className="flex flex-wrap gap-2">
-                {INSURANCE_APPLY_TYPES.map((option) => {
-                  const selected = insuranceType === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => {
-                        setInsuranceType(option.value);
-                        clearError("insuranceType");
-                        if (option.value === "health") clearError("vehicleRc");
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                        selected
-                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
-                          : errors.insuranceType
-                            ? "border-red-300 bg-white text-slate-700"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                          selected ? "border-[#4236FB]" : "border-slate-300"
-                        }`}
-                      >
-                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
-                      </span>
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <FieldError message={errors.insuranceType} />
-            </div>
+            <ChoicePills
+              className="sm:col-span-2"
+              label="Insurance type"
+              options={INSURANCE_APPLY_TYPES}
+              value={insuranceType}
+              error={errors.insuranceType}
+              onChange={(value) => {
+                setInsuranceType(value);
+                clearError("insuranceType");
+                if (value === "health") clearError("vehicleRc");
+              }}
+            />
             <div>
               <label htmlFor="az-ins-full-name" className={ADMIN_LABEL}>
                 Full name
@@ -1273,81 +1199,41 @@ export default function PartnerApplyForm() {
               </div>
             ) : null}
             {isHomeLoan ? (
-            <div>
-              <p className={ADMIN_LABEL}>Purpose of the loan</p>
-              <div className="flex flex-wrap gap-2">
-                {LOAN_PURPOSES.map((option) => {
-                  const selected = loanPurpose === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => {
-                        setLoanPurpose(option.value);
-                        clearError("loanPurpose");
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                        selected
-                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
-                          : errors.loanPurpose
-                            ? "border-red-300 bg-white text-slate-700"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                          selected ? "border-[#4236FB]" : "border-slate-300"
-                        }`}
-                      >
-                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
-                      </span>
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <FieldError message={errors.loanPurpose} />
-            </div>
+              <ChoicePills
+                label="Purpose of the loan"
+                options={LOAN_PURPOSES}
+                value={loanPurpose}
+                error={errors.loanPurpose}
+                onChange={(value) => {
+                  setLoanPurpose(value);
+                  clearError("loanPurpose");
+                }}
+              />
             ) : null}
-            <div>
-              <p className={ADMIN_LABEL}>Employment type</p>
-              <div className="flex flex-wrap gap-2">
-                {EMPLOYMENT_TYPES.map((option) => {
-                  const selected = employmentType === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => {
-                        if (option.value !== employmentType) {
-                          setStep(0);
-                          setMaxReached(0);
-                          setErrors({});
-                        }
-                        setEmploymentType(option.value);
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                        selected
-                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
-                          : errors.employmentType
-                            ? "border-red-300 bg-white text-slate-700"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                          selected ? "border-[#4236FB]" : "border-slate-300"
-                        }`}
-                      >
-                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
-                      </span>
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <FieldError message={errors.employmentType} />
-            </div>
+            <ChoicePills
+              label="Employment type"
+              options={EMPLOYMENT_TYPES}
+              value={employmentType}
+              error={errors.employmentType}
+              onChange={(value) => {
+                if (value !== employmentType) {
+                  setStep(0);
+                  setMaxReached(0);
+                  setErrors({});
+                }
+                setEmploymentType(value);
+              }}
+            />
+            <CibilScoreField
+              id="az-apply-intro-cibil"
+              value={cibilBand}
+              error={errors.cibilBand}
+              vehicle={isVehicleLoan}
+              onChange={(value) => {
+                setCibilBand(value);
+                clearError("cibilBand");
+              }}
+            />
           </div>
         ) : step === loanStep && useBusinessDetails ? (
           <div className="grid gap-5">
@@ -1374,95 +1260,58 @@ export default function PartnerApplyForm() {
               ) : null}
             </div>
 
-            <div>
-              <p className={ADMIN_LABEL}>Business registration</p>
-              <div className="flex flex-wrap gap-2">
-                {BUSINESS_REGISTRATION.map((option) => {
-                  const selected = businessRegistration === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => {
-                        setBusinessRegistration(option.value);
-                        clearError("businessRegistration");
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                        selected
-                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
-                          : errors.businessRegistration
-                            ? "border-red-300 bg-white text-slate-700"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                          selected ? "border-[#4236FB]" : "border-slate-300"
-                        }`}
-                      >
-                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
-                      </span>
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-              {businessRegistration === "none" ? (
-                <p className="mt-1.5 text-xs text-red-600">We can&apos;t process this loan without a business registration</p>
-              ) : (
-                <FieldError message={errors.businessRegistration} />
-              )}
-            </div>
+            <ChoicePills
+              label="Business registration"
+              options={BUSINESS_REGISTRATION}
+              value={businessRegistration}
+              error={errors.businessRegistration}
+              notice={businessRegistration === "none" ? "We can't process this loan without a business registration" : undefined}
+              onChange={(value) => {
+                setBusinessRegistration(value);
+                clearError("businessRegistration");
+              }}
+            />
+            <SelectField
+              id="az-apply-turnover"
+              label="Yearly turnover"
+              value={yearlyTurnover}
+              placeholder="Choose one"
+              options={YEARLY_TURNOVER}
+              error={errors.yearlyTurnover}
+              onValue={(value) => {
+                setYearlyTurnover(value);
+                clearError("yearlyTurnover");
+              }}
+            />
 
-            <div>
-              <label htmlFor="az-apply-turnover" className={ADMIN_LABEL}>
-                Yearly turnover
-              </label>
-              <select
-                id="az-apply-turnover"
-                className={inputClass(Boolean(errors.yearlyTurnover))}
-                value={yearlyTurnover}
-                onChange={(e) => {
-                  setYearlyTurnover(e.target.value);
-                  clearError("yearlyTurnover");
+            <SelectField
+              id="az-apply-vintage"
+              label="Business Vintage ( Business Age )"
+              value={businessVintage}
+              placeholder="Choose one"
+              options={BUSINESS_VINTAGE}
+              error={errors.businessVintage}
+              notice={
+                businessVintage === "Less than 1 year"
+                  ? "We can't process this loan if the business is less than 1 year old"
+                  : undefined
+              }
+              onValue={(value) => {
+                setBusinessVintage(value);
+                clearError("businessVintage");
+              }}
+            />
+            {hasIntro ? null : (
+              <CibilScoreField
+                id="az-apply-business-cibil"
+                value={cibilBand}
+                error={errors.cibilBand}
+                onChange={(value) => {
+                  setCibilBand(value);
+                  clearError("cibilBand");
                 }}
-              >
-                <option value="">Choose one</option>
-                {YEARLY_TURNOVER.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              <FieldError message={errors.yearlyTurnover} />
-            </div>
-
-            <div>
-              <label htmlFor="az-apply-vintage" className={ADMIN_LABEL}>
-                Business Vintage ( Business Age )
-              </label>
-              <select
-                id="az-apply-vintage"
-                className={inputClass(Boolean(errors.businessVintage))}
-                value={businessVintage}
-                onChange={(e) => {
-                  setBusinessVintage(e.target.value);
-                  clearError("businessVintage");
-                }}
-              >
-                <option value="">Choose one</option>
-                {BUSINESS_VINTAGE.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {businessVintage === "Less than 1 year" ? (
-                <p className="mt-1.5 text-xs text-red-600">We can&apos;t process this loan if the business is less than 1 year old</p>
-              ) : (
-                <FieldError message={errors.businessVintage} />
-              )}
-            </div>
+              />
+            )}
           </div>
         ) : step === loanStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
@@ -1493,155 +1342,121 @@ export default function PartnerApplyForm() {
               ) : null}
             </div>
 
-            <div>
-              <label htmlFor="az-apply-net-salary" className={ADMIN_LABEL}>
-                Net monthly salary
-              </label>
-              <input
-                id="az-apply-net-salary"
-                type="text"
-                inputMode="numeric"
-                autoComplete="off"
-                className={inputClass(Boolean(errors.netSalary))}
-                value={netSalary}
-                placeholder="e.g. 35000"
-                onChange={(e) => {
-                  setNetSalary(e.target.value.replace(/\D/g, ""));
-                  clearError("netSalary");
+            <TextField
+              id="az-apply-net-salary"
+              label="Net monthly salary"
+              inputMode="numeric"
+              autoComplete="off"
+              digits
+              value={netSalary}
+              placeholder="e.g. 35000"
+              hint={isVehicleLoan ? "Minimum ₹10,000. Whole rupees." : "Minimum ₹18,000. Whole rupees."}
+              error={
+                errors.netSalary ||
+                (netSalary
+                  ? salaryError(netSalary, isVehicleLoan ? MIN_VEHICLE_NET_MONTHLY_INCOME : MIN_NET_MONTHLY_INCOME, "salary")
+                  : undefined)
+              }
+              onValue={(value) => {
+                setNetSalary(value);
+                clearError("netSalary");
+              }}
+            />
+            <ChoicePills
+              className="sm:col-span-2"
+              label="Salary Transfer Mode"
+              options={TRANSFER_OPTIONS}
+              value={transferMode}
+              error={errors.transferMode}
+              notice={transferMode === "cash" || transferMode === "cheque" ? MSG_SALARY_CASH : undefined}
+              onChange={(value) => {
+                setTransferMode(value);
+                clearError("transferMode");
+              }}
+            />
+            {hasIntro ? null : (
+              <CibilScoreField
+                id="az-apply-salary-cibil"
+                value={cibilBand}
+                error={errors.cibilBand}
+                onChange={(value) => {
+                  setCibilBand(value);
+                  clearError("cibilBand");
                 }}
               />
-              <FieldError message={errors.netSalary} />
-              {!errors.netSalary ? <p className="mt-1.5 text-xs text-slate-500">In whole rupees.</p> : null}
-            </div>
-
-            <div className="sm:col-span-2">
-              <p className={ADMIN_LABEL}>Salary Transfer Mode</p>
-              <div className="flex flex-wrap gap-2">
-                {TRANSFER_OPTIONS.map((option) => {
-                  const selected = transferMode === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => {
-                        setTransferMode(option.value);
-                        clearError("transferMode");
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                        selected
-                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
-                          : errors.transferMode
-                            ? "border-red-300 bg-white text-slate-700"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                          selected ? "border-[#4236FB]" : "border-slate-300"
-                        }`}
-                      >
-                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
-                      </span>
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <FieldError message={errors.transferMode} />
-            </div>
+            )}
           </div>
         ) : step === customerStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="az-apply-full-name" className={ADMIN_LABEL}>
-                Full name
-              </label>
-              <input
-                id="az-apply-full-name"
-                type="text"
-                autoComplete="name"
-                className={inputClass(Boolean(errors.fullName))}
-                value={fullName}
-                placeholder="Customer full name"
-                onChange={(e) => {
-                  setFullName(e.target.value);
-                  clearError("fullName");
-                }}
-              />
-              <FieldError message={errors.fullName} />
-            </div>
-            <div>
-              <label htmlFor="az-apply-dob" className={ADMIN_LABEL}>
-                Date of birth
-              </label>
-              <input
-                id="az-apply-dob"
-                type="date"
-                className={inputClass(Boolean(errors.dob))}
-                value={dob}
-                onChange={(e) => {
-                  setDob(e.target.value);
-                  clearError("dob");
-                }}
-              />
-              <FieldError message={errors.dob} />
-            </div>
-            <div>
-              <label htmlFor="az-apply-phone" className={ADMIN_LABEL}>
-                Phone number
-              </label>
-              <input
-                id="az-apply-phone"
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel"
-                className={inputClass(Boolean(errors.phone))}
-                value={phone}
-                placeholder="10-digit mobile"
-                onChange={(e) => {
-                  setPhone(sanitizeMobileInput(e.target.value));
-                  clearError("phone");
-                }}
-              />
-              <FieldError message={errors.phone} />
-            </div>
-            <div>
-              <label htmlFor="az-apply-email" className={ADMIN_LABEL}>
-                Email
-              </label>
-              <input
-                id="az-apply-email"
-                type="email"
-                autoComplete="email"
-                className={inputClass(Boolean(errors.email))}
-                value={email}
-                placeholder="name@email.com"
-                onChange={(e) => {
-                  setEmail(e.target.value.trim());
-                  clearError("email");
-                }}
-              />
-              <FieldError message={errors.email} />
-            </div>
-            <div>
-              <label htmlFor="az-apply-pan" className={ADMIN_LABEL}>
-                PAN card number
-              </label>
-              <input
-                id="az-apply-pan"
-                type="text"
-                autoComplete="off"
-                className={`${inputClass(Boolean(errors.pan))} uppercase`}
-                value={pan}
-                maxLength={10}
-                placeholder="ABCDE1234F"
-                onChange={(e) => {
-                  setPan(e.target.value.replace(/[^a-zA-Z0-9]/g, "").slice(0, 10).toUpperCase());
-                  clearError("pan");
-                }}
-              />
-              <FieldError message={errors.pan} />
-            </div>
+            <TextField
+              id="az-apply-full-name"
+              label="Full name"
+              autoComplete="name"
+              value={fullName}
+              placeholder="Customer full name"
+              error={errors.fullName}
+              onValue={(value) => {
+                setFullName(value);
+                clearError("fullName");
+              }}
+            />
+            <TextField
+              id="az-apply-dob"
+              label="Date of birth"
+              type="date"
+              min={isoShiftYears(-80)}
+              max={isoShiftYears(-18)}
+              value={dob}
+              error={errors.dob || (dob ? dobError(dob) : undefined)}
+              onValue={(value) => {
+                setDob(value);
+                clearError("dob");
+              }}
+            />
+            <TextField
+              id="az-apply-phone"
+              label="Phone number"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel"
+              value={phone}
+              placeholder="10-digit mobile"
+              error={errors.phone}
+              sanitize={sanitizeMobileInput}
+              onValue={(value) => {
+                setPhone(value);
+                clearError("phone");
+              }}
+            />
+            <TextField
+              id="az-apply-email"
+              label="Email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              placeholder="name@email.com"
+              error={errors.email}
+              sanitize={(value) => value.trim()}
+              onValue={(value) => {
+                setEmail(value);
+                clearError("email");
+              }}
+            />
+            <TextField
+              id="az-apply-pan"
+              label="PAN card number"
+              autoComplete="off"
+              value={pan}
+              maxLength={10}
+              placeholder="ABCDE1234F"
+              error={errors.pan}
+              inputClassName="uppercase"
+              sanitize={(value) => value.replace(/[^a-zA-Z0-9]/g, "").slice(0, 10).toUpperCase()}
+              onValue={(value) => {
+                setPan(value);
+                clearError("pan");
+              }}
+            />
           </div>
         ) : step === addressStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
@@ -1727,46 +1542,19 @@ export default function PartnerApplyForm() {
               </select>
               <FieldError message={errors.state} />
             </div>
-            <div>
-              <p className={ADMIN_LABEL}>House owned or rented</p>
-              <div className="flex flex-wrap gap-2">
-                {(
-                  [
-                    { value: "owned", label: "Owned" },
-                    { value: "rented", label: "Rented" },
-                  ] as const
-                ).map((option) => {
-                  const selected = houseType === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => {
-                        setHouseType(option.value);
-                        clearError("houseType");
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                        selected
-                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
-                          : errors.houseType
-                            ? "border-red-300 bg-white text-slate-700"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                          selected ? "border-[#4236FB]" : "border-slate-300"
-                        }`}
-                      >
-                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
-                      </span>
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <FieldError message={errors.houseType} />
-            </div>
+            <ChoicePills
+              label="House owned or rented"
+              options={[
+                { value: "owned", label: "Owned" },
+                { value: "rented", label: "Rented" },
+              ] as const}
+              value={houseType}
+              error={errors.houseType}
+              onChange={(value) => {
+                setHouseType(value);
+                clearError("houseType");
+              }}
+            />
           </div>
         ) : step === workStep && useBusinessDetails ? (
           <div className="grid gap-5 sm:grid-cols-2">
@@ -1892,46 +1680,20 @@ export default function PartnerApplyForm() {
               </select>
               <FieldError message={errors.workState} />
             </div>
-            <div className="sm:col-span-2">
-              <p className={ADMIN_LABEL}>Business place owned or rented</p>
-              <div className="flex flex-wrap gap-2">
-                {(
-                  [
-                    { value: "owned", label: "Owned" },
-                    { value: "rented", label: "Rented" },
-                  ] as const
-                ).map((option) => {
-                  const selected = businessPlace === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => {
-                        setBusinessPlace(option.value);
-                        clearError("businessPlace");
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                        selected
-                          ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
-                          : errors.businessPlace
-                            ? "border-red-300 bg-white text-slate-700"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-[#4236FB]/40"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                          selected ? "border-[#4236FB]" : "border-slate-300"
-                        }`}
-                      >
-                        {selected ? <span className="h-2 w-2 rounded-full bg-[#4236FB]" /> : null}
-                      </span>
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <FieldError message={errors.businessPlace} />
-            </div>
+            <ChoicePills
+              className="sm:col-span-2"
+              label="Business place owned or rented"
+              options={[
+                { value: "owned", label: "Owned" },
+                { value: "rented", label: "Rented" },
+              ] as const}
+              value={businessPlace}
+              error={errors.businessPlace}
+              onChange={(value) => {
+                setBusinessPlace(value);
+                clearError("businessPlace");
+              }}
+            />
           </div>
         ) : step === workStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
@@ -2228,6 +1990,7 @@ export default function PartnerApplyForm() {
                         ]
                       : []),
                     { label: "Employment type", value: EMPLOYMENT_TYPES.find((option) => option.value === employmentType)?.label ?? "—" },
+                    { label: "CIBIL score", value: cibilScoreLabel(cibilBand, isVehicleLoan) },
                   ]}
                 />
               ) : null}
@@ -2244,11 +2007,13 @@ export default function PartnerApplyForm() {
                         },
                         { label: "Yearly turnover", value: yearlyTurnover || "—" },
                         { label: "Business Vintage ( Business Age )", value: businessVintage || "—" },
+                        ...(hasIntro ? [] : [{ label: "CIBIL score", value: cibilScoreLabel(cibilBand, false) }]),
                       ]
                     : [
                         { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
                         { label: "Net monthly salary", value: netSalary ? `₹${Number(netSalary).toLocaleString("en-IN")}` : "—" },
                         { label: "Salary Transfer Mode", value: transferMode ? TRANSFER_LABEL[transferMode] : "—" },
+                        ...(hasIntro ? [] : [{ label: "CIBIL score", value: cibilScoreLabel(cibilBand, false) }]),
                       ]
                 }
               />
