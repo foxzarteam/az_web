@@ -31,6 +31,7 @@ const LEGAL_LINKS = [
   { href: "/terms-and-conditions/", label: seoSitelink("/terms-and-conditions", "Terms & Conditions") },
   { href: "/privacy-policy/", label: seoSitelink("/privacy-policy", "Privacy Policy") },
   { href: "/partner-terms/", label: seoSitelink("/partner-terms", "Partner Terms") },
+  { href: "/become-partner/", label: seoSitelink("/become-partner", "Become a Partner") },
 ] as const;
 
 export default function Footer() {
@@ -184,11 +185,6 @@ export default function Footer() {
               <li>
                 <Link href="/contact/" className={linkClass}>
                   Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/become-partner/" className={linkClass}>
-                  Become a Partner
                 </Link>
               </li>
             </ul>

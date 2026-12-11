@@ -43,8 +43,12 @@ export default function PartnerTermsPage() {
       <div className="theme-gradient-bg px-4 pb-6 pt-24 sm:px-6 sm:pb-8 sm:pt-28 md:pt-32">
         <div className="container mx-auto md:max-w-screen-md lg:max-w-screen-xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
-              Channel Partner and Referral Connector Terms
+            <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold text-white sm:mb-4 sm:px-4 sm:text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Channel Partner Terms
+            </span>
+            <p className="mb-3 text-2xl font-bold text-white xs:text-3xl sm:mb-4 sm:text-4xl md:text-5xl">
+              Partner Terms
             </p>
           </div>
         </div>
