@@ -13,6 +13,7 @@ const LOAN_ALIAS_MENU: SubmenuItem[] = [
 
 /** Shown in nav/footer when the services API is unreachable. */
 const LOAN_MENU_ITEM: SubmenuItem = { label: "Loan", href: "/products/loans/", slug: "loans" };
+const INSURANCE_MENU_ITEM: SubmenuItem = { label: "Insurance", href: "/products/insurance/", slug: "insurance" };
 const CREDIT_CARD_MENU_ITEM: SubmenuItem = {
   label: "Credit Card",
   href: "/products/credit-card/",
@@ -21,6 +22,7 @@ const CREDIT_CARD_MENU_ITEM: SubmenuItem = {
 
 export const FALLBACK_PRODUCT_SUBMENU: SubmenuItem[] = [
   ...LOAN_ALIAS_MENU,
+  INSURANCE_MENU_ITEM,
   CREDIT_CARD_MENU_ITEM,
 ];
 
@@ -51,5 +53,13 @@ export function serviceCardsToSubmenu(cards: ServiceSliderCard[], includeLoanHub
       }
     : CREDIT_CARD_MENU_ITEM;
   const loans = includeLoanHub ? [...LOAN_ALIAS_MENU, LOAN_MENU_ITEM] : LOAN_ALIAS_MENU;
-  return [...loans, creditCard, ...mapped];
+  const insuranceFromApi = cards.find((c) => c.href.replace(/\/+$/, "").endsWith("/insurance"));
+  const insurance = insuranceFromApi
+    ? {
+        label: insuranceFromApi.title || INSURANCE_MENU_ITEM.label,
+        href: "/products/insurance/",
+        slug: "insurance",
+      }
+    : INSURANCE_MENU_ITEM;
+  return [...loans, insurance, creditCard, ...mapped];
 }

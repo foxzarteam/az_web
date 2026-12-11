@@ -36,6 +36,13 @@ const structuredData = pageSeoGlue({
       path: "/products/loans",
       serviceType: "Personal loan",
     }),
+    financialServiceJsonLd({
+      name: "Insurance",
+      description:
+        "Compare and apply for life, health and motor insurance covers with Apni Zaroorat.",
+      path: "/products/insurance",
+      serviceType: "Insurance",
+    }),
     faqPageJsonLd(PRODUCTS_HUB_FAQ_ITEMS, "/products"),
   ],
 });

@@ -1,10 +1,10 @@
 # Apni Zaroorat
-> Compare personal, home & business loans, credit cards and insurance online. Check eligibility and choose the right financial plan on Apni Zaroorat.
+> Compare all types of loans, credit cards, and insurance online. Check your eligibility and choose the right financial solution with Apni Zaroorat.
 
 Apni Zaroorat (apnizaroorat.com) is a Jaipur-based A to Z finance platform. Compare and apply online for personal, home, business and vehicle loans, FD / lifetime-free credit cards, and life, health and motor insurance across India.
 
 ## Site map (indexable)
-- [Home](https://apnizaroorat.com/): Compare personal, home & business loans, credit cards and insurance online. Check eligibility and choose the right financial plan on Apni Zaroorat.
+- [Home](https://apnizaroorat.com/): Compare all types of loans, credit cards, and insurance online. Check your eligibility and choose the right financial solution with Apni Zaroorat.
 - [Products](https://apnizaroorat.com/products/): Explore personal loans, business loans, credit cards and insurance plans in India. Compare features and apply online with Apni Zaroorat.
 - [Loans](https://apnizaroorat.com/products/loans/): Compare personal, home, vehicle and business loans from top banks and NBFCs. Check eligibility and apply online easily with Apni Zaroorat.
 - [Personal Loan](https://apnizaroorat.com/products/personal-loan/): Get instant personal loans up to ₹50 lakh for medical, travel, wedding or urgent needs. Compare interest rates and check eligibility online.

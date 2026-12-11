@@ -16,6 +16,7 @@ const PRODUCT_LINKS = [
   { href: "/products/vehicle-loan/", label: seoSitelink("/products/vehicle-loan", "Vehicle Loan") },
   { href: "/products/loan-against-car/", label: seoSitelink("/products/loan-against-car", "Loan Against Car") },
   { href: "/products/business-loan/", label: seoSitelink("/products/business-loan", "Business Loan") },
+  { href: "/products/insurance/", label: seoSitelink("/products/insurance", "Insurance") },
   { href: "/products/credit-card/", label: seoSitelink("/products/credit-card", "Credit Card") },
 ] as const;
 

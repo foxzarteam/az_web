@@ -44,6 +44,7 @@ export default function Home() {
       <Hero />
       <LoanCategories
         className="!py-4 sm:!py-5"
+        showInsurance
         showApply
         softBg
         hideHeading

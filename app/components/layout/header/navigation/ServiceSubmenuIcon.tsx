@@ -7,8 +7,8 @@ const MENU_GIFS: Record<string, string> = {
   "vehicle-loan": "/images/loans/car-loan-white.gif?v=12",
   "loan-against-car": "/images/loans/loan-against-car-white.gif?v=3",
   "business-loan": "/images/loans/business-loan-white.gif",
-  insurance: "/images/loans/insurance-white.gif",
-  "credit-card": "/images/loans/credit-card-white.gif",
+  insurance: "/images/loans/insurance-white.gif?v=4",
+  "credit-card": "/images/loans/credit-card-white.gif?v=4",
 };
 
 export function submenuGifSrc(item: SubmenuItem): string {

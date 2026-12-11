@@ -7,17 +7,11 @@ const LOAN_CARDS = [
   { slug: "personal-loan", label: "Personal Loan", src: "/images/loans/personal-loan-white.gif", srcOnWhite: "/images/loans/personal-loan-white.gif", href: "/products/personal-loan/" },
   { slug: "home-loan", label: "Home Loan", src: "/images/loans/home-loan-white.gif", srcOnWhite: "/images/loans/home-loan-white.gif", href: "/products/home-loan/" },
   { slug: "vehicle-loan", label: "Vehicle Loan", src: "/images/loans/car-loan-white.gif?v=12", srcOnWhite: "/images/loans/car-loan-white.gif?v=12", href: "/products/vehicle-loan/" },
-  { slug: "loan-against-car", label: "Loan Against Car", src: "/images/loans/loan-against-car-white.gif?v=3", srcOnWhite: "/images/loans/loan-against-car-white.gif?v=3", href: "/products/loan-against-car/" },
   { slug: "business-loan", label: "Business Loan", src: "/images/loans/business-loan-white.gif", srcOnWhite: "/images/loans/business-loan-white.gif", href: "/products/business-loan/" },
+  { slug: "loan-against-car", label: "Loan Against Car", src: "/images/loans/loan-against-car-white.gif?v=3", srcOnWhite: "/images/loans/loan-against-car-white.gif?v=3", href: "/products/loan-against-car/" },
+  { slug: "credit-card", label: "Credit Card", src: "/images/loans/credit-card-white.gif?v=4", srcOnWhite: "/images/loans/credit-card-white.gif?v=4", href: "/products/credit-card/" },
+  { slug: "insurance", label: "Insurance", src: "/images/loans/insurance-white.gif?v=4", srcOnWhite: "/images/loans/insurance-white.gif?v=4", href: "/products/insurance/" },
 ] as const;
-
-const INSURANCE_CARD = {
-  slug: "insurance",
-  label: "Insurance",
-  src: "/images/loans/insurance-white.gif",
-  srcOnWhite: "/images/loans/insurance-white.gif",
-  href: "/products/insurance/",
-} as const;
 
 export default function LoanCategories({
   className = "!py-10 lg:!py-14",
@@ -40,10 +34,8 @@ export default function LoanCategories({
 }) {
   const selection = useLoanSelection();
   const selectedSlug = selection?.slug ?? null;
-  const cards = showInsurance ? [...LOAN_CARDS, INSURANCE_CARD] : LOAN_CARDS;
-  const gridClass = showInsurance
-    ? "sm:grid-cols-3 xl:grid-cols-6"
-    : "lg:grid-cols-5";
+  const cards = LOAN_CARDS;
+  const gridClass = "lg:grid-cols-4";
 
   const heading = hideHeading ? null : (
     <div className={embedded ? "mb-4 text-center sm:mb-5" : "mb-8 text-center sm:mb-10"}>
@@ -76,7 +68,7 @@ export default function LoanCategories({
         const cardEdge = whiteIcons ? "border border-[#E8ECF2]" : "";
         const imageSrc = (softBg || whiteIcons) && "srcOnWhite" in item ? item.srcOnWhite : item.src;
         return (
-          <li key={item.slug} className={`h-full ${item.slug === "insurance" ? "col-span-2 sm:col-span-1" : ""}`}>
+          <li key={item.slug} className="h-full">
             {selection ? (
               <Link
                 href={item.href}

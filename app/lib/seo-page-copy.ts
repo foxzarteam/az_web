@@ -13,7 +13,7 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
     sitelink: "Home",
     title: "Apni Zaroorat | Loans, Credit Cards & Insurance Online",
     description:
-      "Compare personal, home & business loans, credit cards and insurance online. Check eligibility and choose the right financial plan on Apni Zaroorat.",
+      "Compare all types of loans, credit cards, and insurance online. Check your eligibility and choose the right financial solution with Apni Zaroorat.",
   },
   "/products": {
     sitelink: "Products",

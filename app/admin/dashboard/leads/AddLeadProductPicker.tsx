@@ -12,7 +12,7 @@ const PRODUCTS: { key: AddLeadProduct; label: string; image: string }[] = [
   { key: "home_loan", label: "Home Loan", image: "/images/loans/home-loan-white.gif" },
   { key: "vehicle_loan", label: "Vehicle Loan", image: "/images/loans/car-loan-white.gif?v=12" },
   { key: "business_loan", label: "Business Loan", image: "/images/loans/business-loan-white.gif" },
-  { key: "insurance", label: "Insurance", image: "/images/loans/insurance-white.gif" },
+  { key: "insurance", label: "Insurance", image: "/images/loans/insurance-white.gif?v=4" },
 ];
 
 export default function AddLeadProductPicker({

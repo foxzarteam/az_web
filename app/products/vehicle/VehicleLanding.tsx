@@ -31,7 +31,7 @@ const OFFERS: {
     id: "insurance",
     title: "Vehicle Insurance",
     text: "Get the Right Insurance Cover for Your Vehicle and Stay Safe",
-    image: "/images/loans/insurance-white.gif",
+    image: "/images/loans/insurance-white.gif?v=4",
   },
 ];
 
