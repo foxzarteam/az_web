@@ -159,7 +159,7 @@ export default function LendingNetworkPage() {
                 {group.names.map((name) => (
                   <li key={name}>
                     <Link
-                      href="/products/loans"
+                      href="/products/"
                       className="flex min-h-[4.75rem] items-center justify-center gap-2.5 rounded-2xl border border-[#cfc6ff] bg-white px-3.5 py-3.5 text-left text-sm font-semibold leading-snug text-slate-800 shadow-[0_8px_22px_rgba(66,54,251,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-[#FF7E29] hover:shadow-[0_12px_28px_rgba(255,126,41,0.16)] dark:border-[#4236FB]/50 dark:bg-darklight dark:text-white"
                     >
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4236FB] to-[#FF7E29] text-white">
