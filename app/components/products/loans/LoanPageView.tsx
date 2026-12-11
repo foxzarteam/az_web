@@ -43,7 +43,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     h1: "Loans",
     serviceName: "Loan",
     serviceDescription:
-      "Quick loans from Rs 5 lakh to Rs 50 lakh with digital application and competitive rates.",
+      "Personal, home, vehicle, and business loans with a digital application. The partner lender decides the offer after eligibility.",
   },
   "personal-loan": {
     slug: "personal-loan",
@@ -53,7 +53,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     h1: "Personal Loan",
     serviceName: "Personal Loan",
     serviceDescription:
-      "Personal loans from Rs 5 lakh to Rs 50 lakh with a digital application and competitive rates.",
+      "Personal loan for medical, travel, wedding, and other personal needs. The partner lender decides the offer after eligibility.",
   },
   "home-loan": {
     slug: "home-loan",
@@ -126,7 +126,7 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
       <LoanSelectionProvider initialSlug={page.slug}>
         <ServicePage
           title="Loan"
-          subtitle="Personal loan from ₹5 lakh to ₹50 lakh with competitive rates from partner lenders."
+          subtitle="Apply for a personal loan online. The partner lender decides the offer after eligibility."
           imageSrc="/images/service/personal.webp"
           badge="Instant personal loan assistance"
           hideHeader

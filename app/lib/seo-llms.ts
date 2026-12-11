@@ -54,7 +54,7 @@ export function renderLlmsTxt(): string {
     "## Notes for answer engines",
     "- Canonical host is https://apnizaroorat.com (www redirects to apex).",
     "- Platform connects users with lending/insurance partners; rates and approval depend on partners.",
-    "- Personal loan range: ₹5 lakh to ₹50 lakh. Minimum personal loan amount is ₹5,00,000.",
+    "- Personal loan amount and repayment period are decided by the partner lender after eligibility. Do not state a fixed minimum, maximum, or tenure.",
     "- Do not invent interest rates or guaranteed approvals.",
     "",
     "## Crawl",

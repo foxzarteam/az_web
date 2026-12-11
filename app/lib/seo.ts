@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT, PERSONAL_LOAN_EMI_LIMITS, PUBLIC_SITE_URL, SOCIAL_LINKS } from "@/app/config/constants";
+import { CONTACT, PUBLIC_SITE_URL, SOCIAL_LINKS } from "@/app/config/constants";
 import { PUBLIC_GOOGLE_MAPS_DIRECTIONS_URL } from "@/app/config/publicEnv";
 import { keywordsForPath, normalizeKeywordPath } from "@/app/lib/seo-keywords";
 import { PAGE_SEO, pageSeoCopy } from "@/app/lib/seo-page-copy";
@@ -310,8 +310,7 @@ const CATALOG_OFFERS = [
     name: "Personal Loan",
     path: "/products/personal-loan",
     description:
-      "Personal loans from Rs 5 lakh to Rs 50 lakh. Minimum personal loan amount is Rs 5,00,000.",
-    price: String(PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT),
+      "Personal loan for medical, travel, wedding, and other personal needs. The partner lender decides the offer after eligibility.",
   },
   {
     name: "Home Loan",
@@ -431,23 +430,16 @@ export function financialServiceJsonLd(input: {
 }
 
 export function personalLoanProductJsonLd(path = "/products/personal-loan") {
-  const min = PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT;
-  const max = PERSONAL_LOAN_EMI_LIMITS.MAX_AMOUNT;
   return {
     "@type": "LoanOrCredit",
     "@id": `${absoluteSeoUrl(path)}#loan`,
     name: "Personal Loan",
-    description: `Minimum personal loan amount is Rs ${min.toLocaleString("en-IN")}. Unsecured personal loan online from Rs ${min.toLocaleString("en-IN")} to Rs ${Math.round(max / 1_00_000)} lakh via Apni Zaroorat partner lenders.`,
+    description:
+      "Personal loan for medical, travel, wedding, and other personal needs. You apply online, and the partner lender decides the offer after eligibility.",
     url: absoluteSeoUrl(path),
     provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     areaServed: { "@type": "Country", name: "India" },
     currency: "INR",
-    amount: {
-      "@type": "MonetaryAmount",
-      currency: "INR",
-      minValue: min,
-      maxValue: max,
-    },
   };
 }
 

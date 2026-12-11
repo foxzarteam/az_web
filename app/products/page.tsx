@@ -32,7 +32,7 @@ const structuredData = pageSeoGlue({
     financialServiceJsonLd({
       name: "Personal Loan",
       description:
-        "Quick personal loans from Rs 5 lakh to Rs 50 lakh with digital application and competitive rates.",
+        "Personal loan for medical, travel, wedding, and other personal needs. The partner lender decides the offer after eligibility.",
       path: "/products/loans",
       serviceType: "Personal loan",
     }),

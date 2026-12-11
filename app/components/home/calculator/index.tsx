@@ -83,7 +83,7 @@ export default function Calculator() {
               Personal Loan <span className="theme-gradient-text">EMI Calculator</span>
             </h2>
             <p className="text-sm leading-snug text-gray sm:text-base md:text-lg">
-              Personal loan from ₹5 lakh to ₹50 lakh. Know your monthly EMI and total repayment before you apply.
+              Know your monthly EMI and total repayment before you apply.
             </p>
           </div>
 
@@ -282,7 +282,7 @@ export default function Calculator() {
 
               <div>
                 <label htmlFor="calc-pl-tenure" className="mb-1 block text-sm font-medium text-midnight_text dark:text-gray-300">
-                  Tenure (years) — typical personal loan up to 7 years
+                  Tenure (years)
                 </label>
                 <input
                   id="calc-pl-tenure"

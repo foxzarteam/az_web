@@ -15,7 +15,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "what-is-personal-loan",
     question: "What is a Personal Loan?",
     answer:
-      "A Personal Loan is money you can borrow to manage personal expenses such as medical emergencies, weddings, education, home renovation, travel, or any other financial need — without providing property or security as collateral. On Apni Zaroorat you can apply from ₹5 lakh to ₹50 lakh, subject to eligibility.",
+      "A Personal Loan is money you can borrow to manage personal expenses such as medical emergencies, weddings, education, home renovation, travel, or any other financial need — without providing property or security as collateral. You apply online, and the partner lender decides the offer after eligibility.",
   },
   {
     id: "what-is-insurance",
@@ -110,15 +110,15 @@ export const EMI_FAQ_ITEMS: FaqItem[] = [
 export const PERSONAL_LOAN_FAQ_ITEMS: FaqItem[] = [
   {
     id: "personal-loan-amount-range",
-    question: "What is the personal loan amount I can apply for?",
+    question: "Who decides the personal loan offer?",
     answer:
-      "You can apply for a personal loan from ₹5 lakh to ₹50 lakh. The final amount depends on your income, existing EMI, credit profile, and partner-lender approval.",
+      "The partner lender decides the offer after checking your income, existing EMI, and credit profile. Apni Zaroorat helps you apply online.",
   },
   {
     id: "what-is-personal-loan",
     question: "What is a Personal Loan?",
     answer:
-      "A Personal Loan is money you can borrow for personal expenses such as medical needs, weddings, education, travel, or home renovation. It is usually unsecured, so you do not have to pledge property or gold. You apply online, and the amount must stay within the range shown for Personal Loan.",
+      "A Personal Loan is money you can borrow for personal expenses such as medical needs, weddings, education, travel, or home renovation. It is usually unsecured, so you do not have to pledge property or gold. You apply online, and the partner lender decides the offer after eligibility.",
   },
   {
     id: "what-is-home-loan",
