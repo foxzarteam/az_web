@@ -3,6 +3,7 @@ import type { SubmenuItem } from "@/app/types/layout/menu";
 const MENU_GIFS: Record<string, string> = {
   "personal-loan": "/images/loans/personal-loan-white.gif",
   "home-loan": "/images/loans/home-loan-white.gif",
+  "balance-transfer-topup": "/images/loans/balance-transfer-white.gif?v=1",
   "car-loan": "/images/loans/car-loan-white.gif?v=12",
   "vehicle-loan": "/images/loans/car-loan-white.gif?v=12",
   "loan-against-car": "/images/loans/loan-against-car-white.gif?v=3",
@@ -16,6 +17,7 @@ export function submenuGifSrc(item: SubmenuItem): string {
   if (MENU_GIFS[slug]) return MENU_GIFS[slug];
   const label = item.label.toLowerCase();
   if (label.includes("personal")) return MENU_GIFS["personal-loan"];
+  if (label.includes("balance transfer") || label.includes("top-up") || label.includes("top up")) return MENU_GIFS["balance-transfer-topup"];
   if (label.includes("home")) return MENU_GIFS["home-loan"];
   if (label.includes("against car")) return MENU_GIFS["loan-against-car"];
   if (label.includes("vehicle loan") || label.includes("car loan")) return MENU_GIFS["vehicle-loan"];

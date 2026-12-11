@@ -43,6 +43,14 @@ const BY_PATH: Record<string, string[]> = {
     "home loan interest rates",
     "housing loan apply",
   ],
+  "/products/balance-transfer-topup": [
+    "home loan balance transfer",
+    "LAP balance transfer",
+    "home loan top up",
+    "loan against property balance transfer",
+    "balance transfer top-up loan",
+    "balance transfer eligibility",
+  ],
   "/products/vehicle-loan": [
     "vehicle loan online",
     "car loan India",

@@ -23,6 +23,7 @@ export const SITE_TREE: SiteTreeNode[] = [
   node("/products", [
     node("/products/personal-loan"),
     node("/products/home-loan"),
+    node("/products/balance-transfer-topup"),
     node("/products/vehicle-loan"),
     node("/products/loan-against-car"),
     node("/products/business-loan"),
@@ -69,6 +70,7 @@ export const INDEXABLE_ROUTES = [
   { path: "/products/loans", changeFrequency: "daily" as const, priority: 0.98 },
   { path: "/products/personal-loan", changeFrequency: "daily" as const, priority: 0.97 },
   { path: "/products/home-loan", changeFrequency: "daily" as const, priority: 0.96 },
+  { path: "/products/balance-transfer-topup", changeFrequency: "daily" as const, priority: 0.95 },
   { path: "/products/vehicle-loan", changeFrequency: "daily" as const, priority: 0.96 },
   { path: "/products/loan-against-car", changeFrequency: "daily" as const, priority: 0.95 },
   { path: "/products/business-loan", changeFrequency: "daily" as const, priority: 0.96 },

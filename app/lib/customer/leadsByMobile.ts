@@ -19,6 +19,7 @@ export type CustomerLead = {
   created_at: string | null;
   updated_at: string | null;
   otp_verified: boolean;
+  notes: string | null;
 };
 
 function digitsOnly(value: unknown): string {
@@ -78,6 +79,10 @@ function asCustomerLead(row: unknown): CustomerLead | null {
     created_at: r.created_at != null ? String(r.created_at) : null,
     updated_at: r.updated_at != null ? String(r.updated_at) : null,
     otp_verified: r.otp_verified === true,
+    notes:
+      String(r.category ?? "").trim().toLowerCase() === "balance_transfer_topup"
+        ? String(r.notes ?? "").trim() || null
+        : null,
   };
 }
 

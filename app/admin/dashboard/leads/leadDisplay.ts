@@ -18,6 +18,7 @@ export const CATEGORIES = [
   { value: "business_loan", label: "Business Loan" },
   { value: "insurance", label: "Insurance" },
   { value: "credit_card", label: "Credit Card" },
+  { value: "balance_transfer_topup", label: "Balance Transfer & Top-Up" },
 ] as const;
 
 export const STATUSES = [
@@ -97,6 +98,12 @@ export function viewFieldKeysForCategory(category: unknown): string[] {
       continue;
     }
     keys.push(raw);
+  }
+  if (cat === "balance_transfer_topup") {
+    const withoutPan = keys.filter((key) => key !== "pan" && key !== "pincode");
+    if (!withoutPan.includes("email")) withoutPan.splice(1, 0, "email");
+    if (!withoutPan.includes("notes")) withoutPan.push("notes");
+    return withoutPan;
   }
   return keys;
 }

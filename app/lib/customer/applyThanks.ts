@@ -25,6 +25,8 @@ export type ApplyThanksPayload = {
   name: string;
   product: string;
   variant?: "idfc_fd";
+  /** False skips the Meta Lead event. Other products omit this and still fire. */
+  fireMeta?: boolean;
 };
 
 export function applyThanksFirstName(name: string): string {
@@ -45,10 +47,10 @@ export function stashApplyThanks(payload: ApplyThanksPayload & { leadId: string 
       ...(payload.variant ? { variant: payload.variant } : {}),
     }),
   );
-  trackApplyConversion(product);
+  trackApplyConversion(product, payload.fireMeta !== false);
 }
 
-function trackApplyConversion(product: string): void {
+function trackApplyConversion(product: string, fireMeta: boolean): void {
   if (typeof window === "undefined") return;
   if (!claimApplyConversion(product, window.sessionStorage)) return;
   const w = window as Window & {
@@ -57,7 +59,8 @@ function trackApplyConversion(product: string): void {
     fbq?: (...args: unknown[]) => void;
   };
   w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push({ event: "apply_success", product });
+  w.dataLayer.push({ event: "apply_success", product, meta_lead: fireMeta });
+  if (fireMeta) w.dataLayer.push({ event: "meta_lead", product });
   if (
     shouldFireAdsGtag({
       gtmId: PUBLIC_GTM_ID,
@@ -69,6 +72,7 @@ function trackApplyConversion(product: string): void {
     w.gtag?.("event", "conversion", { send_to: `${PUBLIC_GOOGLE_ADS_ID}/${PUBLIC_ADS_CONVERSION_LABEL}` });
   }
   if (
+    fireMeta &&
     shouldFireMetaLead({
       gtmId: PUBLIC_GTM_ID,
       pixelId: PUBLIC_META_PIXEL_ID,

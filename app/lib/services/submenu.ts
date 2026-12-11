@@ -19,11 +19,17 @@ const CREDIT_CARD_MENU_ITEM: SubmenuItem = {
   href: "/products/credit-card/",
   slug: "credit-card",
 };
+const BALANCE_TRANSFER_MENU_ITEM: SubmenuItem = {
+  label: "Balance Transfer & Top-Up",
+  href: "/products/balance-transfer-topup/",
+  slug: "balance-transfer-topup",
+};
 
 export const FALLBACK_PRODUCT_SUBMENU: SubmenuItem[] = [
   ...LOAN_ALIAS_MENU,
   INSURANCE_MENU_ITEM,
   CREDIT_CARD_MENU_ITEM,
+  BALANCE_TRANSFER_MENU_ITEM,
 ];
 
 export function serviceCardsToSubmenu(cards: ServiceSliderCard[], includeLoanHub = false): SubmenuItem[] {
@@ -37,6 +43,7 @@ export function serviceCardsToSubmenu(cards: ServiceSliderCard[], includeLoanHub
         slug === "insurance" ||
         slug === "credit-card" ||
         slug === "loan-against-car" ||
+        slug === "balance-transfer-topup" ||
         slug === "used-car-loan")
     ) {
       return [];
@@ -61,5 +68,5 @@ export function serviceCardsToSubmenu(cards: ServiceSliderCard[], includeLoanHub
         slug: "insurance",
       }
     : INSURANCE_MENU_ITEM;
-  return [...loans, insurance, creditCard, ...mapped];
+  return [...loans, insurance, creditCard, ...mapped, BALANCE_TRANSFER_MENU_ITEM];
 }

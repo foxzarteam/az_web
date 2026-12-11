@@ -60,12 +60,40 @@ const STEPS: HowItWorksStep[] = [
   },
 ];
 
-export default function HowItWorks() {
+const BALANCE_TRANSFER_COPY = [
+  {
+    title: "60-Second Eligibility Check",
+    description:
+      "Share basic loan balance, current rate, and pincode — zero impact on your CIBIL score.",
+  },
+  {
+    title: "Compare Bank & NBFC Offers",
+    description:
+      "Our Jaipur credit desk compares rates, savings, and Top-Up options across leading RBI-regulated lenders.",
+  },
+  {
+    title: "Simple Document Verification",
+    description:
+      "Submit standard income & property papers digitally or via doorstep pickup — zero upfront fee to Apni Zaroorat.",
+  },
+  {
+    title: "Loan Transfer & Top-Up",
+    description:
+      "New lender closes your old loan directly and disburses approved Top-Up funds straight to your bank account.",
+  },
+] as const;
+
+export default function HowItWorks({ variant = "default" }: { variant?: "default" | "balance-transfer" }) {
+  const steps =
+    variant === "balance-transfer"
+      ? STEPS.map((step, index) => ({ ...step, ...BALANCE_TRANSFER_COPY[index] }))
+      : STEPS;
+
   return (
     <HowItWorksSection
       headingPrefix="Get Your Loan in"
       headingHighlight="4 Simple Steps"
-      steps={STEPS}
+      steps={steps}
     />
   );
 }

@@ -146,6 +146,39 @@ export const PERSONAL_LOAN_FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+export const BALANCE_TRANSFER_FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "bt-cibil",
+    question: "Does checking eligibility here affect my CIBIL score?",
+    answer:
+      "No. Submitting this inquiry does not trigger a hard CIBIL inquiry. A hard credit check happens only when you choose a lender and formally apply.",
+  },
+  {
+    id: "bt-minimum-amount",
+    question: "What is the minimum loan amount for Balance Transfer?",
+    answer:
+      "Balance Transfer is most cost-effective for remaining loan balances of ₹15 Lakh and above, with at least 12 timely EMIs already paid.",
+  },
+  {
+    id: "bt-topup",
+    question: "Can I get a Top-Up loan along with Balance Transfer?",
+    answer:
+      "Yes. Subject to your property valuation (LTV) and income eligibility (FOIR), lenders offer low-rate Top-Up loans alongside Balance Transfer—often much cheaper than a Personal Loan.",
+  },
+  {
+    id: "bt-fee",
+    question: "Does Apni Zaroorat charge any fee from customers?",
+    answer:
+      "No. Apni Zaroorat charges ₹0 upfront fee, cash, or personal UPI transfer. Any lender processing fee or statutory charge is paid strictly to the Bank/NBFC.",
+  },
+  {
+    id: "bt-timeline",
+    question: "How long does a Home Loan / LAP Balance Transfer take?",
+    answer:
+      "Typically 10 to 18 working days depending on document readiness, property legal/technical verification, and LOD issuance from your current bank.",
+  },
+];
+
 export const INSURANCE_FAQ_ITEMS: FaqItem[] = [
   {
     id: "what-is-insurance",

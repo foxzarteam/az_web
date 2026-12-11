@@ -5,8 +5,10 @@ import LoanPurposes from "@/app/components/home/loan-purposes";
 import VehicleNeedSection from "@/app/components/products/vehicle/VehicleNeedSection";
 import LoanCategories from "@/app/components/products/loans/LoanCategories";
 import { LoanSelectionProvider } from "@/app/components/products/loans/loanSelection";
+import BalanceTransferApply from "@/app/components/products/balance-transfer/BalanceTransferApply";
+import BalanceTransferTrust from "@/app/components/products/balance-transfer/BalanceTransferTrust";
 import FaqSection from "@/app/components/home/faq";
-import { PERSONAL_LOAN_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
+import { BALANCE_TRANSFER_FAQ_ITEMS, PERSONAL_LOAN_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import CtaBanner from "@/app/about/components/cta-banner";
 import BankPartners from "@/app/components/home/bank-partners";
 import JsonLd from "@/app/components/seo/JsonLd";
@@ -20,7 +22,13 @@ import {
   personalLoanProductJsonLd,
 } from "@/app/lib/seo";
 
-export type LoanPageKey = "loans" | "personal-loan" | "home-loan" | "vehicle-loan" | "business-loan";
+export type LoanPageKey =
+  | "loans"
+  | "personal-loan"
+  | "home-loan"
+  | "balance-transfer-topup"
+  | "vehicle-loan"
+  | "business-loan";
 
 type LoanPageCopy = {
   slug: string;
@@ -64,6 +72,16 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     serviceName: "Home Loan",
     serviceDescription: "Home loans from partner banks and NBFCs with a guided digital application.",
   },
+  "balance-transfer-topup": {
+    slug: "balance-transfer-topup",
+    path: "/products/balance-transfer-topup",
+    ...pageSeoCopy("/products/balance-transfer-topup"),
+    crumb: "Balance Transfer & Top-Up",
+    h1: "Home Loan Balance Transfer & Top-Up",
+    serviceName: "Home Loan Balance Transfer & Top-Up",
+    serviceDescription:
+      "Home loan and LAP balance transfer with an optional top-up. Compare partner bank and NBFC offers. The lender decides the rate after eligibility.",
+  },
   "vehicle-loan": {
     slug: "vehicle-loan",
     path: "/products/vehicle-loan",
@@ -95,6 +113,7 @@ export function loanPageMetadata(pageKey: LoanPageKey): Metadata {
 
 export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
   const page = LOAN_PAGES[pageKey];
+  const faqItems = pageKey === "balance-transfer-topup" ? BALANCE_TRANSFER_FAQ_ITEMS : PERSONAL_LOAN_FAQ_ITEMS;
   const structuredData = pageSeoGlue({
     name: page.title,
     description: page.description,
@@ -116,7 +135,7 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
       ...(pageKey === "personal-loan" || pageKey === "loans"
         ? [personalLoanProductJsonLd(page.path)]
         : []),
-      faqPageJsonLd(PERSONAL_LOAN_FAQ_ITEMS, page.path),
+      faqPageJsonLd(faqItems, page.path),
     ],
   });
 
@@ -124,15 +143,21 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
     <SeoSnippetSource title={page.title} description={page.description}>
       <JsonLd data={structuredData} />
       <LoanSelectionProvider initialSlug={page.slug}>
-        <ServicePage
-          title="Loan"
-          subtitle="Apply for a personal loan online. The partner lender decides the offer after eligibility."
-          imageSrc="/images/service/personal.webp"
-          badge="Instant personal loan assistance"
-          hideHeader
-          loanTabs
-          aboveForm={<LoanCategories embedded hideHeading whiteIcons className="!py-0" />}
-        />
+        {pageKey === "balance-transfer-topup" ? (
+          <BalanceTransferApply
+            aboveForm={<LoanCategories embedded hideHeading whiteIcons className="!py-0" />}
+          />
+        ) : (
+          <ServicePage
+            title="Loan"
+            subtitle="Apply for a personal loan online. The partner lender decides the offer after eligibility."
+            imageSrc="/images/service/personal.webp"
+            badge="Instant personal loan assistance"
+            hideHeader
+            loanTabs
+            aboveForm={<LoanCategories embedded hideHeading whiteIcons className="!py-0" />}
+          />
+        )}
         <section className="hidden bg-white pt-12 pb-10 dark:bg-darkmode sm:pb-12 lg:block">
           <div className="container mx-auto max-w-full px-4 sm:px-6 md:max-w-screen-md lg:max-w-screen-xl lg:px-8">
             <LoanCategories embedded hideHeading whiteIcons className="!py-0" />
@@ -140,10 +165,11 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
         </section>
       </LoanSelectionProvider>
       {pageKey === "vehicle-loan" ? <VehicleNeedSection /> : null}
-      <LoanPurposes />
+      {pageKey === "balance-transfer-topup" ? <HowItWorks variant="balance-transfer" /> : <LoanPurposes />}
+      {pageKey === "balance-transfer-topup" ? <BalanceTransferTrust /> : null}
       <BankPartners />
-      <HowItWorks />
-      <FaqSection items={PERSONAL_LOAN_FAQ_ITEMS} />
+      {pageKey === "balance-transfer-topup" ? null : <HowItWorks />}
+      <FaqSection items={faqItems} />
       <CtaBanner
         title="Your Loan Is One Step Away"
         description="Share a few details and we’ll help you move forward — a quick, simple, and secure process."

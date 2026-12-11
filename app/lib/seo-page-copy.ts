@@ -39,6 +39,12 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
     description:
       "Apply for a new home loan, construction loan or home loan balance transfer. Compare interest rates and EMI options across partner banks.",
   },
+  "/products/balance-transfer-topup": {
+    sitelink: "Balance Transfer & Top-Up",
+    title: "Home Loan & LAP Balance Transfer + Top-Up | Save Lakhs on EMI",
+    description:
+      "Check home loan or LAP balance transfer and Top-Up eligibility. Compare bank and NBFC offers. This inquiry does not trigger a hard CIBIL check.",
+  },
   "/products/vehicle-loan": {
     sitelink: "Vehicle Loan",
     title: "Car & Commercial Vehicle Loan Online | Apni Zaroorat",

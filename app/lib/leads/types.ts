@@ -24,6 +24,8 @@ export interface CreateLeadRequest {
   totalMonthlyEmi?: number;
   /** True only when the applicant checked the lead-form consent box. */
   consentAccepted: boolean;
+  /** Extra answers, such as the balance-transfer form. */
+  notes?: string;
 }
 
 export interface CreateLeadResponse {

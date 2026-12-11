@@ -66,14 +66,14 @@ export default function HeaderLink({ item }: { item: HeaderItem }) {
         </div>
       ) : null}
       {isProducts ? (
-        <div className={`absolute top-10 left-1/2 -translate-x-1/2 mt-1 bg-white dark:bg-darkmode shadow-xl dark:shadow-darkmd rounded-2xl z-50 border border-gray-100/80 dark:border-white/10 w-[min(90vw,300px)] sm:w-[min(320px,90vw)] max-w-[360px] px-3 sm:px-4 py-3 ${submenuOpen ? "" : "invisible pointer-events-none"}`}>
-          <div className="flex flex-col gap-1.5 sm:gap-2">
+        <div className={`absolute top-10 left-1/2 -translate-x-1/2 mt-1 bg-white dark:bg-darkmode shadow-xl dark:shadow-darkmd rounded-2xl z-50 border border-gray-100/80 dark:border-white/10 w-[min(92vw,640px)] px-3 py-3 sm:px-4 ${submenuOpen ? "" : "invisible pointer-events-none"}`}>
+          <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
             {item.submenu?.map((subItem) => {
               return (
                 <Link
                   key={subItem.slug ?? subItem.href}
                   href={subItem.href}
-                  className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                  className={`group flex min-w-0 items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
                     normalizePath(subItem.href) === current
                       ? "btn-gradient text-white"
                       : "hover:bg-light dark:hover:bg-semidark text-midnight_text dark:text-white"
@@ -82,7 +82,7 @@ export default function HeaderLink({ item }: { item: HeaderItem }) {
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white">
                     <ServiceSubmenuIcon item={subItem} />
                   </div>
-                  <span className="text-sm sm:text-base font-bold leading-snug whitespace-nowrap">
+                  <span className="min-w-0 text-sm font-bold leading-snug sm:text-base">
                     {subItem.label}
                   </span>
                 </Link>

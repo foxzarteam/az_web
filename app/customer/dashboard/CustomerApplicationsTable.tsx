@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { CustomerLead } from "@/app/lib/customer/leadsByMobile";
+import { balanceTransferDetailRows, balanceTransferDetailValue } from "@/app/lib/leads/balanceTransferDetails";
 import { IDFC_FD_APPLY_URL } from "@/app/lib/customer/applyThanks";
 import { cibilBandLabel, employmentTypeLabel, insuranceTypeLabel } from "@/app/lib/leads/leadForm";
 import CrmDataTable, {
@@ -38,12 +39,17 @@ function categoryLabel(category: string): string {
     credit_card: "Credit Card",
     insurance: "Insurance",
     vehicle_loan: "Vehicle Loan",
+    balance_transfer_topup: "Balance Transfer & Top-Up",
   };
   return map[category] || category.replace(/_/g, " ");
 }
 
 function isCreditCardLead(lead: { category?: string | null }): boolean {
   return String(lead.category ?? "").trim().toLowerCase() === "credit_card";
+}
+
+function isBalanceTransferLead(lead: { category?: string | null }): boolean {
+  return String(lead.category ?? "").trim().toLowerCase() === "balance_transfer_topup";
 }
 
 function openIdfcKyc(): void {
@@ -219,14 +225,16 @@ export default function CustomerApplicationsTable({
               header: "Amount / Type",
               sortable: true,
               sortValue: (row) => {
-                if (isCreditCardLead(row)) return "";
+                if (isCreditCardLead(row) || isBalanceTransferLead(row)) return "";
                 if (row.category === "insurance") {
                   return row.ins_type ? insuranceTypeLabel(row.ins_type) : "";
                 }
                 return row.required_amount ?? 0;
               },
               searchValue: (row) =>
-                isCreditCardLead(row)
+                isBalanceTransferLead(row)
+                  ? balanceTransferDetailValue(row.notes, "Outstanding loan amount")
+                  : isCreditCardLead(row)
                   ? ""
                   : row.category === "insurance"
                     ? row.ins_type
@@ -234,7 +242,9 @@ export default function CustomerApplicationsTable({
                       : ""
                     : formatInr(row.required_amount),
               cell: (row) =>
-                isCreditCardLead(row)
+                isBalanceTransferLead(row)
+                  ? balanceTransferDetailValue(row.notes, "Outstanding loan amount") || "—"
+                  : isCreditCardLead(row)
                   ? "—"
                   : row.category === "insurance"
                     ? row.ins_type
@@ -379,7 +389,7 @@ export default function CustomerApplicationsTable({
                   <span className="text-gray-500">Product</span>
                   <span className="text-right font-medium">{categoryLabel(viewLead.category)}</span>
                 </div>
-                {isCreditCardLead(viewLead) ? null : (
+                {isCreditCardLead(viewLead) || isBalanceTransferLead(viewLead) ? null : (
                 <div className="flex justify-between gap-4 border-b border-gray-100 pb-2">
                   <span className="text-gray-500">
                     {viewLead.category === "insurance" ? "Insurance type" : "Requested amount"}
@@ -393,6 +403,14 @@ export default function CustomerApplicationsTable({
                   </span>
                 </div>
                 )}
+                {isBalanceTransferLead(viewLead)
+                  ? balanceTransferDetailRows(viewLead.notes).map((row) => (
+                      <div key={row.label} className="flex justify-between gap-4 border-b border-gray-100 pb-2">
+                        <span className="text-gray-500">{row.label}</span>
+                        <span className="text-right font-medium">{row.value}</span>
+                      </div>
+                    ))
+                  : null}
                 {String(viewLead.category ?? "").endsWith("_loan") ? (
                   <>
                     <div className="flex justify-between gap-4 border-b border-gray-100 pb-2">

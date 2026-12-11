@@ -8,6 +8,7 @@ const LOAN_CARDS = [
   { slug: "home-loan", label: "Home Loan", src: "/images/loans/home-loan-white.gif", srcOnWhite: "/images/loans/home-loan-white.gif", href: "/products/home-loan/" },
   { slug: "vehicle-loan", label: "Vehicle Loan", src: "/images/loans/car-loan-white.gif?v=12", srcOnWhite: "/images/loans/car-loan-white.gif?v=12", href: "/products/vehicle-loan/" },
   { slug: "business-loan", label: "Business Loan", src: "/images/loans/business-loan-white.gif", srcOnWhite: "/images/loans/business-loan-white.gif", href: "/products/business-loan/" },
+  { slug: "balance-transfer-topup", label: "Balance Transfer & Top-Up", src: "/images/loans/balance-transfer-white.gif?v=1", srcOnWhite: "/images/loans/balance-transfer-white.gif?v=1", href: "/products/balance-transfer-topup/" },
   { slug: "loan-against-car", label: "Loan Against Car", src: "/images/loans/loan-against-car-white.gif?v=3", srcOnWhite: "/images/loans/loan-against-car-white.gif?v=3", href: "/products/loan-against-car/" },
   { slug: "credit-card", label: "Credit Card", src: "/images/loans/credit-card-white.gif?v=4", srcOnWhite: "/images/loans/credit-card-white.gif?v=4", href: "/products/credit-card/" },
   { slug: "insurance", label: "Insurance", src: "/images/loans/insurance-white.gif?v=4", srcOnWhite: "/images/loans/insurance-white.gif?v=4", href: "/products/insurance/" },

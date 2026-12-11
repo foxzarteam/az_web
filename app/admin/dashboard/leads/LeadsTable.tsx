@@ -9,6 +9,7 @@ import SuccessPopup from "@/app/components/shared/SuccessPopup";
 import { toPublicClientError } from "@/app/lib/publicClientError";
 import { useServiceCards } from "@/app/components/providers/ServiceCardsProvider";
 import { mapServiceToCategory } from "@/app/lib/leads/leadApi";
+import { balanceTransferDetailRows } from "@/app/lib/leads/balanceTransferDetails";
 import { productHrefToSlug } from "@/app/lib/services/allowedProducts";
 import {
   ADMIN_BTN_DANGER,
@@ -601,8 +602,19 @@ export default function LeadsTable({
               return (
               <li
                 key={key}
-                className="flex flex-wrap items-baseline gap-1 text-sm"
+                className={`flex flex-wrap items-baseline gap-1 text-sm ${key === "notes" ? "sm:col-span-2" : ""}`}
               >
+                {key === "notes" ? (
+                  <div className="grid w-full gap-2">
+                    {balanceTransferDetailRows(String(viewLead.notes ?? "")).map((row) => (
+                      <div key={row.label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-100 pb-2">
+                        <span className="font-semibold text-midnight_text dark:text-white">{row.label}</span>
+                        <span className="text-right text-midnight_text dark:text-gray-200">{row.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                <>
                 <span className="shrink-0 font-semibold text-midnight_text dark:text-white">
                   {FIELD_LABELS[key] ?? key}:
                 </span>
@@ -659,6 +671,8 @@ export default function LeadsTable({
                   <span className="text-midnight_text dark:text-gray-200">
                     {formatValue(key, viewLead[key], viewLead)}
                   </span>
+                )}
+                </>
                 )}
               </li>
               );

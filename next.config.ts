@@ -26,12 +26,22 @@ const nextConfig: NextConfig = {
       // Prefer one-hop permanent redirects to final trailing-slash URLs (helps Google sitelinks).
       {
         source: "/balance-transfertopup",
-        destination: "/products/home-loan/",
+        destination: "/products/balance-transfer-topup/",
         statusCode: 301,
       },
       {
         source: "/balance-transfertopup/",
-        destination: "/products/home-loan/",
+        destination: "/products/balance-transfer-topup/",
+        statusCode: 301,
+      },
+      {
+        source: "/balance-transfer-topup",
+        destination: "/products/balance-transfer-topup/",
+        statusCode: 301,
+      },
+      {
+        source: "/balance-transfer-topup/",
+        destination: "/products/balance-transfer-topup/",
         statusCode: 301,
       },
       {

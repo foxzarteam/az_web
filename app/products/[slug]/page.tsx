@@ -24,6 +24,7 @@ const DEDICATED_SLUGS = new Set([
   "loans",
   "vehicle",
   "loan-against-car",
+  "balance-transfer-topup",
 ]);
 
 function cardForSlug(
