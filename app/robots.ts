@@ -17,6 +17,10 @@ export default function robots(): MetadataRoute.Robots {
     "/customer/",
     "/customer",
     "/r/",
+    "/refund-policy",
+    "/refund-policy/",
+    "/disclaimer",
+    "/disclaimer/",
   ];
 
   return {

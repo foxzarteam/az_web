@@ -25,6 +25,36 @@ const nextConfig: NextConfig = {
       // Host-level www → apex is handled in middleware.ts (308).
       // Prefer one-hop permanent redirects to final trailing-slash URLs (helps Google sitelinks).
       {
+        source: "/checkeligibility",
+        destination: "/check-eligibility/",
+        statusCode: 301,
+      },
+      {
+        source: "/checkeligibility/",
+        destination: "/check-eligibility/",
+        statusCode: 301,
+      },
+      {
+        source: "/privacypolicy",
+        destination: "/privacy-policy/",
+        statusCode: 301,
+      },
+      {
+        source: "/privacypolicy/",
+        destination: "/privacy-policy/",
+        statusCode: 301,
+      },
+      {
+        source: "/banking-partners",
+        destination: "/lending-network/",
+        statusCode: 301,
+      },
+      {
+        source: "/banking-partners/",
+        destination: "/lending-network/",
+        statusCode: 301,
+      },
+      {
         source: "/services",
         destination: "/products/",
         permanent: true,
@@ -254,7 +284,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/banking-partners/:path*",
+        source: "/lending-network/:path*",
         headers: [
           {
             key: "Cache-Control",

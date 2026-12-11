@@ -29,6 +29,11 @@ function clampValue(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
+function roundTo(value: number, decimals: number): number {
+  const factor = 10 ** decimals;
+  return Math.round(value * factor) / factor;
+}
+
 /** Snap to step; always allow exact min/max so sliders can hit ₹50L / max rate. */
 function snapToStep(value: number, min: number, max: number, step: number): number {
   if (!Number.isFinite(value)) return min;
@@ -36,16 +41,32 @@ function snapToStep(value: number, min: number, max: number, step: number): numb
   if (value <= min) return min;
   const steps = Math.round((value - min) / step);
   const snapped = min + steps * step;
-  // Avoid float noise (e.g. 14.100000000000001) for 0.1 rate steps
   const decimals = String(step).includes(".") ? String(step).split(".")[1].length : 0;
   return clampValue(Number(snapped.toFixed(decimals)), min, max);
+}
+
+/** Keep what the user is typing. Only a complete in-range number updates the EMI. */
+function draftInRange(raw: string, min: number, max: number, decimals: number): number | null {
+  if (!raw || raw === ".") return null;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < min || value > max) return null;
+  return roundTo(value, decimals);
+}
+
+const LIMITS = PERSONAL_LOAN_EMI_LIMITS;
+
+function formatRate(value: number): string {
+  return String(roundTo(value, 2));
 }
 
 export default function Calculator() {
   const router = useRouter();
   const [principal, setPrincipal] = useState(500_000);
+  const [principalText, setPrincipalText] = useState("500000");
   const [annualRate, setAnnualRate] = useState(12);
+  const [rateText, setRateText] = useState("12");
   const [tenureYears, setTenureYears] = useState(4);
+  const [tenureText, setTenureText] = useState("4");
 
   const { emi, totalInterest, totalAmount } = useMemo(
     () => calculateEMI(principal, annualRate, tenureYears),
@@ -54,11 +75,30 @@ export default function Calculator() {
 
   const total = totalAmount || 1;
   const principalShare = totalAmount ? principal / total : 1;
-  const interestShare = totalAmount ? totalInterest / total : 0;
+  const principalPct = totalAmount ? Math.round(principalShare * 100) : 100;
+  const interestPct = totalAmount ? 100 - principalPct : 0;
+  const months = tenureYears * 12;
+
+  const setAmountFromSlider = (raw: number) => {
+    const next = snapToStep(raw, LIMITS.MIN_AMOUNT, LIMITS.MAX_AMOUNT, LIMITS.STEP_AMOUNT);
+    setPrincipal(next);
+    setPrincipalText(String(next));
+  };
+
+  const setRateFromSlider = (raw: number) => {
+    const next = snapToStep(raw, LIMITS.MIN_RATE, LIMITS.MAX_RATE, LIMITS.STEP_RATE);
+    setAnnualRate(next);
+    setRateText(formatRate(next));
+  };
+
+  const setTenureFromSlider = (raw: number) => {
+    const next = snapToStep(raw, LIMITS.MIN_TENURE, LIMITS.MAX_TENURE, 1);
+    setTenureYears(next);
+    setTenureText(String(next));
+  };
   const r = 80;
   const circumference = 2 * Math.PI * r;
   const principalDash = principalShare * circumference;
-  const interestDash = interestShare * circumference;
 
   return (
     <section
@@ -125,33 +165,31 @@ export default function Calculator() {
                   cy="100"
                   r={r}
                   fill="none"
-                  stroke="url(#principalGradient)"
+                  stroke="#D4BCFA"
                   strokeWidth="22"
-                  strokeDasharray={`${principalDash} ${circumference}`}
-                  strokeLinecap="round"
-                  className="transition-all duration-500 ease-out"
+                  className="dark:opacity-90"
                 />
                 <circle
                   cx="100"
                   cy="100"
                   r={r}
                   fill="none"
-                  stroke="#D4BCFA"
+                  stroke="url(#principalGradient)"
                   strokeWidth="22"
-                  strokeDasharray={`${interestDash} ${circumference}`}
-                  strokeDashoffset={-principalDash}
-                  strokeLinecap="round"
-                  className="transition-all duration-500 ease-out dark:opacity-90"
+                  strokeDasharray={`${principalDash} ${circumference - principalDash}`}
+                  strokeLinecap="butt"
+                  className="transition-all duration-500 ease-out"
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <span className="text-xs uppercase tracking-wide text-gray">Principal</span>
                 <span className="text-lg font-bold text-midnight_text dark:text-white sm:text-xl">
-                  {totalAmount ? Math.round(principalShare * 100) : 100}%
+                  {principalPct}%
                 </span>
                 <span className="mt-0.5 text-xs text-gray">
-                  Interest {totalAmount ? Math.round(interestShare * 100) : 0}%
+                  Interest {interestPct}%
                 </span>
+                <span className="mt-1 text-[11px] text-gray">{months} months</span>
               </div>
             </div>
           </div>
@@ -174,109 +212,85 @@ export default function Calculator() {
                 </label>
                 <input
                   id="calc-pl-principal"
-                  type="number"
-                  min={PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT}
-                  max={PERSONAL_LOAN_EMI_LIMITS.MAX_AMOUNT}
-                  step={PERSONAL_LOAN_EMI_LIMITS.STEP_AMOUNT}
-                  value={principal}
-                  onChange={(e) =>
-                    setPrincipal(
-                      clampValue(
-                        Number(e.target.value) || 0,
-                        PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT,
-                        PERSONAL_LOAN_EMI_LIMITS.MAX_AMOUNT
-                      )
-                    )
-                  }
-                  onBlur={() =>
-                    setPrincipal(
-                      snapToStep(
-                        principal,
-                        PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT,
-                        PERSONAL_LOAN_EMI_LIMITS.MAX_AMOUNT,
-                        PERSONAL_LOAN_EMI_LIMITS.STEP_AMOUNT
-                      )
-                    )
-                  }
-                  className="w-full px-4 py-3 rounded-lg border border-border dark:border-dark_border bg-white dark:bg-darkmode text-midnight_text dark:text-white focus:ring-2 focus:ring-primary focus:border-primary"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={principalText}
+                  onChange={(e) => {
+                    const raw = e.target.value.replace(/[^\d]/g, "");
+                    setPrincipalText(raw);
+                    const next = draftInRange(raw, LIMITS.MIN_AMOUNT, LIMITS.MAX_AMOUNT, 0);
+                    if (next != null) setPrincipal(next);
+                  }}
+                  onBlur={() => {
+                    const parsed = Number(principalText);
+                    const next = Number.isFinite(parsed)
+                      ? clampValue(Math.round(parsed), LIMITS.MIN_AMOUNT, LIMITS.MAX_AMOUNT)
+                      : principal;
+                    setPrincipal(next);
+                    setPrincipalText(String(next));
+                  }}
+                  className="w-full rounded-lg border border-border bg-white px-4 py-3 text-midnight_text focus:border-primary focus:ring-2 focus:ring-primary dark:border-dark_border dark:bg-darkmode dark:text-white"
                 />
-                <div className="flex justify-between text-xs text-gray mt-1">
-                  <span>{formatRupee(PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT)}</span>
-                  <span>{formatRupee(PERSONAL_LOAN_EMI_LIMITS.MAX_AMOUNT)}</span>
+                <div className="mt-1 flex justify-between text-xs text-gray">
+                  <span>{formatRupee(LIMITS.MIN_AMOUNT)}</span>
+                  <span>{formatRupee(LIMITS.MAX_AMOUNT)}</span>
                 </div>
                 <input
                   type="range"
-                  min={PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT}
-                  max={PERSONAL_LOAN_EMI_LIMITS.MAX_AMOUNT}
-                  step={PERSONAL_LOAN_EMI_LIMITS.STEP_AMOUNT}
+                  min={LIMITS.MIN_AMOUNT}
+                  max={LIMITS.MAX_AMOUNT}
+                  step={LIMITS.STEP_AMOUNT}
                   value={principal}
                   aria-label="Personal loan amount slider"
                   aria-valuetext={formatRupee(principal)}
-                  onChange={(e) =>
-                    setPrincipal(
-                      snapToStep(
-                        Number(e.target.value),
-                        PERSONAL_LOAN_EMI_LIMITS.MIN_AMOUNT,
-                        PERSONAL_LOAN_EMI_LIMITS.MAX_AMOUNT,
-                        PERSONAL_LOAN_EMI_LIMITS.STEP_AMOUNT
-                      )
-                    )
-                  }
-                  className="w-full h-2 bg-primary/20 rounded-lg appearance-none cursor-pointer accent-primary mt-2"
+                  onChange={(e) => setAmountFromSlider(Number(e.target.value))}
+                  className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-primary/20 accent-primary"
                 />
               </div>
 
               <div>
                 <label htmlFor="calc-pl-rate" className="mb-1 block text-sm font-medium text-midnight_text dark:text-gray-300">
-                  Interest rate (p.a. %) — personal loan range
+                  Interest rate (p.a. %)
                 </label>
                 <input
                   id="calc-pl-rate"
-                  type="number"
-                  min={PERSONAL_LOAN_EMI_LIMITS.MIN_RATE}
-                  max={PERSONAL_LOAN_EMI_LIMITS.MAX_RATE}
-                  step={PERSONAL_LOAN_EMI_LIMITS.STEP_RATE}
-                  value={annualRate}
-                  onChange={(e) =>
-                    setAnnualRate(
-                      clampValue(
-                        Number(e.target.value) || 0,
-                        PERSONAL_LOAN_EMI_LIMITS.MIN_RATE,
-                        PERSONAL_LOAN_EMI_LIMITS.MAX_RATE
-                      )
-                    )
-                  }
-                  onBlur={() =>
-                    setAnnualRate(
-                      snapToStep(
-                        annualRate,
-                        PERSONAL_LOAN_EMI_LIMITS.MIN_RATE,
-                        PERSONAL_LOAN_EMI_LIMITS.MAX_RATE,
-                        PERSONAL_LOAN_EMI_LIMITS.STEP_RATE
-                      )
-                    )
-                  }
-                  className="w-full px-4 py-3 rounded-lg border border-border dark:border-dark_border bg-white dark:bg-darkmode text-midnight_text dark:text-white focus:ring-2 focus:ring-primary focus:border-primary"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  value={rateText}
+                  onChange={(e) => {
+                    const cleaned = e.target.value.replace(/[^\d.]/g, "");
+                    const [head, ...rest] = cleaned.split(".");
+                    const raw = rest.length ? `${head}.${rest.join("").slice(0, 2)}` : head;
+                    setRateText(raw);
+                    const next = draftInRange(raw, LIMITS.MIN_RATE, LIMITS.MAX_RATE, 2);
+                    if (next != null) setAnnualRate(next);
+                  }}
+                  onBlur={() => {
+                    const parsed = Number(rateText);
+                    const next = Number.isFinite(parsed)
+                      ? clampValue(roundTo(parsed, 2), LIMITS.MIN_RATE, LIMITS.MAX_RATE)
+                      : annualRate;
+                    setAnnualRate(next);
+                    setRateText(formatRate(next));
+                  }}
+                  className="w-full rounded-lg border border-border bg-white px-4 py-3 text-midnight_text focus:border-primary focus:ring-2 focus:ring-primary dark:border-dark_border dark:bg-darkmode dark:text-white"
                 />
+                <div className="mt-1 flex justify-between text-xs text-gray">
+                  <span>{LIMITS.MIN_RATE}%</span>
+                  <span>{LIMITS.MAX_RATE}%</span>
+                </div>
                 <input
                   type="range"
-                  min={PERSONAL_LOAN_EMI_LIMITS.MIN_RATE}
-                  max={PERSONAL_LOAN_EMI_LIMITS.MAX_RATE}
-                  step={PERSONAL_LOAN_EMI_LIMITS.STEP_RATE}
+                  min={LIMITS.MIN_RATE}
+                  max={LIMITS.MAX_RATE}
+                  step={LIMITS.STEP_RATE}
                   value={annualRate}
                   aria-label="Interest rate slider"
                   aria-valuetext={`${annualRate}% per annum`}
-                  onChange={(e) =>
-                    setAnnualRate(
-                      snapToStep(
-                        Number(e.target.value),
-                        PERSONAL_LOAN_EMI_LIMITS.MIN_RATE,
-                        PERSONAL_LOAN_EMI_LIMITS.MAX_RATE,
-                        PERSONAL_LOAN_EMI_LIMITS.STEP_RATE
-                      )
-                    )
-                  }
-                  className="w-full h-2 bg-primary/20 rounded-lg appearance-none cursor-pointer accent-primary mt-2"
+                  onChange={(e) => setRateFromSlider(Number(e.target.value))}
+                  className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-primary/20 accent-primary"
                 />
               </div>
 
@@ -286,42 +300,40 @@ export default function Calculator() {
                 </label>
                 <input
                   id="calc-pl-tenure"
-                  type="number"
-                  min={PERSONAL_LOAN_EMI_LIMITS.MIN_TENURE}
-                  max={PERSONAL_LOAN_EMI_LIMITS.MAX_TENURE}
-                  step={1}
-                  value={tenureYears}
-                  onChange={(e) =>
-                    setTenureYears(
-                      clampValue(
-                        Number(e.target.value) || 0,
-                        PERSONAL_LOAN_EMI_LIMITS.MIN_TENURE,
-                        PERSONAL_LOAN_EMI_LIMITS.MAX_TENURE
-                      )
-                    )
-                  }
-                  onBlur={() =>
-                    setTenureYears(
-                      snapToStep(
-                        tenureYears,
-                        PERSONAL_LOAN_EMI_LIMITS.MIN_TENURE,
-                        PERSONAL_LOAN_EMI_LIMITS.MAX_TENURE,
-                        1
-                      )
-                    )
-                  }
-                  className="w-full px-4 py-3 rounded-lg border border-border dark:border-dark_border bg-white dark:bg-darkmode text-midnight_text dark:text-white focus:ring-2 focus:ring-primary focus:border-primary"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={tenureText}
+                  onChange={(e) => {
+                    const raw = e.target.value.replace(/\D/g, "").slice(0, 2);
+                    setTenureText(raw);
+                    const next = draftInRange(raw, LIMITS.MIN_TENURE, LIMITS.MAX_TENURE, 0);
+                    if (next != null) setTenureYears(next);
+                  }}
+                  onBlur={() => {
+                    const parsed = Number(tenureText);
+                    const next = Number.isFinite(parsed)
+                      ? clampValue(Math.round(parsed), LIMITS.MIN_TENURE, LIMITS.MAX_TENURE)
+                      : tenureYears;
+                    setTenureYears(next);
+                    setTenureText(String(next));
+                  }}
+                  className="w-full rounded-lg border border-border bg-white px-4 py-3 text-midnight_text focus:border-primary focus:ring-2 focus:ring-primary dark:border-dark_border dark:bg-darkmode dark:text-white"
                 />
+                <div className="mt-1 flex justify-between text-xs text-gray">
+                  <span>{LIMITS.MIN_TENURE} year</span>
+                  <span>{LIMITS.MAX_TENURE} years</span>
+                </div>
                 <input
                   type="range"
-                  min={PERSONAL_LOAN_EMI_LIMITS.MIN_TENURE}
-                  max={PERSONAL_LOAN_EMI_LIMITS.MAX_TENURE}
+                  min={LIMITS.MIN_TENURE}
+                  max={LIMITS.MAX_TENURE}
                   step={1}
                   value={tenureYears}
                   aria-label="Loan tenure slider"
-                  aria-valuetext={`${tenureYears} years`}
-                  onChange={(e) => setTenureYears(Number(e.target.value))}
-                  className="w-full h-2 bg-primary/20 rounded-lg appearance-none cursor-pointer accent-primary mt-2"
+                  aria-valuetext={`${tenureYears} years, ${months} months`}
+                  onChange={(e) => setTenureFromSlider(Number(e.target.value))}
+                  className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-primary/20 accent-primary"
                 />
               </div>
             </div>

@@ -91,8 +91,8 @@ const BY_PATH: Record<string, string[]> = {
     "new vs old tax regime",
     "80C 80D HRA NPS calculator",
   ],
-  "/banking-partners": [
-    "banking partners",
+  "/lending-network": [
+    "lending network",
     "NBFC partners India",
     "loan insurance partners",
   ],
@@ -105,8 +105,7 @@ const BY_PATH: Record<string, string[]> = {
   ],
   "/terms-and-conditions": ["Apni Zaroorat terms and conditions"],
   "/privacy-policy": ["Apni Zaroorat privacy policy", "data protection"],
-  "/refund-policy": ["Apni Zaroorat refund policy", "cancellation policy"],
-  "/disclaimer": ["Apni Zaroorat disclaimer", "aggregator platform"],
+  "/partner-terms": ["Apni Zaroorat partner terms", "DSA partner terms"],
 };
 
 function unique(items: string[]): string[] {

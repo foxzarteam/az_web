@@ -13,7 +13,7 @@ export { PAGE_SEO, pageSeoCopy } from "@/app/lib/seo-page-copy";
  * Bump this date (YYYY-MM-DD) whenever public titles/meta/content ship.
  * Sitemap lastmod uses it so crawlers re-prioritize after deploy.
  */
-export const SEO_CONTENT_VERSION = "2026-12-10";
+export const SEO_CONTENT_VERSION = "2026-12-11";
 
 /** Official social profiles — wired to Organization sameAs + footer + AEO/GEO docs. */
 export const SOCIAL_PROFILES = [

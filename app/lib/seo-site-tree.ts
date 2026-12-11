@@ -30,7 +30,7 @@ export const SITE_TREE: SiteTreeNode[] = [
     node("/products/insurance"),
     node("/products/credit-card"),
   ]),
-  node("/banking-partners"),
+  node("/lending-network"),
   {
     name: "Tools",
     path: "/emi-calculator",
@@ -77,14 +77,13 @@ export const INDEXABLE_ROUTES = [
   { path: "/check-eligibility", changeFrequency: "daily" as const, priority: 0.96 },
   { path: "/emi-calculator", changeFrequency: "daily" as const, priority: 0.96 },
   { path: "/tax-saving-calculator", changeFrequency: "daily" as const, priority: 0.96 },
-  { path: "/banking-partners", changeFrequency: "weekly" as const, priority: 0.8 },
+  { path: "/lending-network", changeFrequency: "weekly" as const, priority: 0.8 },
   { path: "/about", changeFrequency: "weekly" as const, priority: 0.92 },
   { path: "/contact", changeFrequency: "weekly" as const, priority: 0.92 },
   { path: "/become-partner", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/terms-and-conditions", changeFrequency: "monthly" as const, priority: 0.35 },
   { path: "/privacy-policy", changeFrequency: "monthly" as const, priority: 0.35 },
-  { path: "/refund-policy", changeFrequency: "monthly" as const, priority: 0.3 },
-  { path: "/disclaimer", changeFrequency: "monthly" as const, priority: 0.3 },
+  { path: "/partner-terms", changeFrequency: "monthly" as const, priority: 0.35 },
 ] as const;
 
 export const SITELINK_PAGES = flattenSiteTree(SITE_TREE);

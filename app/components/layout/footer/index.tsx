@@ -13,10 +13,10 @@ const linkClass =
 const PRODUCT_LINKS = [
   { href: "/products/personal-loan/", label: seoSitelink("/products/personal-loan", "Personal Loan") },
   { href: "/products/home-loan/", label: seoSitelink("/products/home-loan", "Home Loan") },
+  { href: "/balance-transfertopup/", label: "Balance Transfer & Top-Up" },
   { href: "/products/vehicle-loan/", label: seoSitelink("/products/vehicle-loan", "Vehicle Loan") },
   { href: "/products/loan-against-car/", label: seoSitelink("/products/loan-against-car", "Loan Against Car") },
   { href: "/products/business-loan/", label: seoSitelink("/products/business-loan", "Business Loan") },
-  { href: "/products/insurance/", label: seoSitelink("/products/insurance", "Insurance") },
   { href: "/products/credit-card/", label: seoSitelink("/products/credit-card", "Credit Card") },
 ] as const;
 
@@ -30,8 +30,7 @@ const TOOL_LINKS = [
 const LEGAL_LINKS = [
   { href: "/terms-and-conditions/", label: seoSitelink("/terms-and-conditions", "Terms & Conditions") },
   { href: "/privacy-policy/", label: seoSitelink("/privacy-policy", "Privacy Policy") },
-  { href: "/refund-policy/", label: seoSitelink("/refund-policy", "Refund Policy") },
-  { href: "/disclaimer/", label: seoSitelink("/disclaimer", "Disclaimer") },
+  { href: "/partner-terms/", label: seoSitelink("/partner-terms", "Partner Terms") },
 ] as const;
 
 export default function Footer() {
@@ -173,8 +172,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/banking-partners/" className={linkClass}>
-                  Banking Partners
+                <Link href="/lending-network/" className={linkClass}>
+                  Lending Network
                 </Link>
               </li>
               <li>

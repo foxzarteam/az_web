@@ -7,7 +7,7 @@ import { DEFAULT_IMAGES } from "@/app/config/constants";
 import { PAGE_SEO } from "@/app/lib/seo-page-copy";
 import HeroFeatureIcons from "./HeroFeatureIcons";
 
-const ROTATING_NEEDS = ["Personal Loan", "Home Loan", "Vehicle Loan", "Business Loan", "Insurance"];
+const ROTATING_NEEDS = ["Personal Loan", "Home Loan", "Vehicle Loan", "Business Loan"];
 
 export default function Hero() {
   const [needIndex, setNeedIndex] = useState(0);
@@ -62,10 +62,10 @@ export default function Hero() {
                 </svg>
               </Link>
               <Link
-                href="/products/insurance/"
+                href="/check-eligibility/"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-primary/30 bg-white px-6 py-3.5 text-sm font-bold text-primary transition duration-300 hover:border-primary hover:bg-primary/5 dark:bg-darklight dark:text-white sm:w-auto sm:px-8 sm:py-4 sm:text-base"
               >
-                Apply for Insurance
+                Check Loan Eligibility
                 <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
                   <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

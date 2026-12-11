@@ -79,7 +79,7 @@ export default function HomeDisclaimerBanner() {
       `}</style>
       <p className="sr-only">
         {DISCLAIMER_TEXT}{" "}
-        <Link href="/disclaimer/">Read full disclaimer</Link>
+        <Link href="/terms-and-conditions/">Read the terms</Link>
       </p>
       <div style={trackStyle} aria-hidden>
         {group}

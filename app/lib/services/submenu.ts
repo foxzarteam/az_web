@@ -6,6 +6,7 @@ import type { SubmenuItem } from "@/app/types/layout/menu";
 const LOAN_ALIAS_MENU: SubmenuItem[] = [
   { label: "Personal Loan", href: "/products/personal-loan/", slug: "personal-loan" },
   { label: "Home Loan", href: "/products/home-loan/", slug: "home-loan" },
+  { label: "Balance Transfer & Top-Up", href: "/balance-transfertopup/", slug: "balance-transfertopup" },
   { label: "Vehicle Loan", href: "/products/vehicle-loan/", slug: "vehicle-loan" },
   { label: "Loan Against Car", href: "/products/loan-against-car/", slug: "loan-against-car" },
   { label: "Business Loan", href: "/products/business-loan/", slug: "business-loan" },
@@ -13,7 +14,6 @@ const LOAN_ALIAS_MENU: SubmenuItem[] = [
 
 /** Shown in nav/footer when the services API is unreachable. */
 const LOAN_MENU_ITEM: SubmenuItem = { label: "Loan", href: "/products/loans/", slug: "loans" };
-const INSURANCE_MENU_ITEM: SubmenuItem = { label: "Insurance", href: "/products/insurance/", slug: "insurance" };
 const CREDIT_CARD_MENU_ITEM: SubmenuItem = {
   label: "Credit Card",
   href: "/products/credit-card/",
@@ -22,7 +22,6 @@ const CREDIT_CARD_MENU_ITEM: SubmenuItem = {
 
 export const FALLBACK_PRODUCT_SUBMENU: SubmenuItem[] = [
   ...LOAN_ALIAS_MENU,
-  INSURANCE_MENU_ITEM,
   CREDIT_CARD_MENU_ITEM,
 ];
 
@@ -44,14 +43,6 @@ export function serviceCardsToSubmenu(cards: ServiceSliderCard[], includeLoanHub
     const href = c.href.endsWith("/") || c.href.includes("#") ? c.href : `${c.href}/`;
     return [{ label: c.title, href, slug }];
   });
-  const insuranceFromApi = cards.find((c) => c.href.replace(/\/+$/, "").endsWith("/insurance"));
-  const insurance = insuranceFromApi
-    ? {
-        label: insuranceFromApi.title || INSURANCE_MENU_ITEM.label,
-        href: "/products/insurance/",
-        slug: "insurance",
-      }
-    : INSURANCE_MENU_ITEM;
   const creditCardFromApi = cards.find((c) => c.href.replace(/\/+$/, "").endsWith("/credit-card"));
   const creditCard = creditCardFromApi
     ? {
@@ -61,5 +52,5 @@ export function serviceCardsToSubmenu(cards: ServiceSliderCard[], includeLoanHub
       }
     : CREDIT_CARD_MENU_ITEM;
   const loans = includeLoanHub ? [...LOAN_ALIAS_MENU, LOAN_MENU_ITEM] : LOAN_ALIAS_MENU;
-  return [...loans, insurance, creditCard, ...mapped];
+  return [...loans, creditCard, ...mapped];
 }

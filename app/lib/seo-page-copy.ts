@@ -87,9 +87,9 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
     description:
       "Calculate income tax for FY 2026-27 and compare old vs. new tax regime slabs, deductions and tax savings online on Apni Zaroorat.",
   },
-  "/banking-partners": {
-    sitelink: "Banking Partners",
-    title: "Our Banking & NBFC Lending Partners | Apni Zaroorat",
+  "/lending-network": {
+    sitelink: "Our Lending Network",
+    title: "Our Lending Network | Apni Zaroorat",
     description:
       "Explore trusted banks, NBFCs and financial institutions partnered with Apni Zaroorat to offer loans, credit cards and insurance products.",
   },
@@ -123,17 +123,11 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
     description:
       "Read how Apni Zaroorat collects, uses, stores and protects your personal and financial information when you use our platform.",
   },
-  "/refund-policy": {
-    sitelink: "Refund Policy",
-    title: "Refund & Cancellation Policy | Apni Zaroorat",
+  "/partner-terms": {
+    sitelink: "Partner Terms",
+    title: "Partner Terms | Apni Zaroorat",
     description:
-      "Review the refund and cancellation policy, eligibility rules and timelines for applicable services on Apni Zaroorat.",
-  },
-  "/disclaimer": {
-    sitelink: "Disclaimer",
-    title: "Financial Services Disclaimer | Apni Zaroorat",
-    description:
-      "Read the official disclaimer regarding lender approvals, interest rates, eligibility estimates and financial calculators on Apni Zaroorat.",
+      "Read the partner terms for DSAs and financial partners who refer loans and credit cards through Apni Zaroorat, a loan facilitation platform.",
   },
 };
 

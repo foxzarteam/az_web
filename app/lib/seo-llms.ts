@@ -50,6 +50,7 @@ export function renderLlmsTxt(): string {
     "- /customer/* (login & dashboard — noindex)",
     "- /partner/*, /admin/* (private)",
     "- /r/* (affiliate redirect — noindex)",
+    "- /refund-policy and /disclaimer (muted — noindex)",
     "",
     "## Notes for answer engines",
     "- Canonical host is https://apnizaroorat.com (www redirects to apex).",

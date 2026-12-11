@@ -5,7 +5,8 @@ import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
-const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/banking-partners");
+const PATH = "/lending-network";
+const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy(PATH);
 
 function PartnerIcon({ kind }: { kind: "bank" | "company" }) {
   if (kind === "bank") {
@@ -28,123 +29,112 @@ function PartnerIcon({ kind }: { kind: "bank" | "company" }) {
 
 const GROUPS: { title: string; icon: "bank" | "company"; names: string[] }[] = [
   {
-    title: "Private Bank",
+    title: "Private & Foreign Banks",
     icon: "bank",
     names: [
-      "Axis Bank",
-      "Kotak Bank",
-      "IndusInd Bank",
-      "DCB Bank",
-      "IDFC FIRST Bank",
-      "ICICI Bank",
       "HDFC Bank",
+      "ICICI Bank",
+      "Axis Bank",
+      "Kotak Mahindra Bank",
+      "IDFC FIRST Bank",
+      "IndusInd Bank",
       "YES Bank",
-      "Reliance",
-      "HDFC Sales",
-      "CITI Bank",
-      "RBL Bank",
       "Federal Bank",
-      "Saraswat",
-      "Unity Small Finance",
-      "LIC",
+      "RBL Bank",
+      "DCB Bank",
+      "IDBI Bank",
       "HSBC",
-      "HDFC Home Loan",
       "Karur Vysya Bank",
-      "IDBI",
-      "UGRO Capital",
       "Karnataka Bank",
     ],
   },
   {
-    title: "NBFC",
-    icon: "company",
-    names: [
-      "DHFL",
-      "SMFG India Credit",
-      "L&T",
-      "Tata Capital",
-      "Bajaj Finserv",
-      "Cholamandalam",
-      "Hero Housing Finance",
-      "Shriram Bank",
-      "Godrej",
-      "Aditya Birla",
-      "IIFL",
-      "Edelweiss",
-      "Piramal Finance",
-      "Vastu Housing Finance",
-      "Clix Capital",
-      "InCred",
-      "Ujjivan Small Finance",
-      "Capri Global",
-      "NeoGrowth",
-      "Capital First Ltd.",
-      "Hero FinCorp",
-      "Aadhar Housing Finance",
-      "Lending Kart",
-      "FT Cash",
-      "LoanTap",
-      "Indifi Technologies",
-      "PaySense",
-      "Home First Finance",
-      "Digikredit",
-      "INTELLEGROW",
-      "PNB Housing Finance",
-      "Poonawalla Fincorp",
-      "Muthoot Finance",
-      "Auxilo",
-      "Bhanix Finance",
-      "Art Housing Finance Ltd",
-      "FatakPay",
-      "Credila",
-      "Prefr",
-      "Epifi",
-      "Credit Sea",
-      "Avanse",
-      "Zype",
-      "Privo",
-      "MoneyWide",
-      "AU Small Finance",
-      "IndiaBulls",
-      "Arka Fincap",
-      "Propelld",
-      "Aavas Financiers",
-    ],
-  },
-  {
-    title: "Nationalized Bank",
+    title: "Public Sector Banks",
     icon: "bank",
     names: [
       "State Bank of India",
       "Bank of Baroda",
-      "Canara Bank",
-      "Punjab & Sind Bank",
-      "Bank of Maharashtra",
       "Punjab National Bank",
-      "Indian Bank",
+      "Canara Bank",
       "Union Bank of India",
       "Bank of India",
+      "Indian Bank",
+      "Bank of Maharashtra",
+      "Punjab & Sind Bank",
+    ],
+  },
+  {
+    title: "Small Finance Banks",
+    icon: "bank",
+    names: ["AU Small Finance Bank", "Ujjivan Small Finance Bank", "Unity Small Finance Bank"],
+  },
+  {
+    title: "NBFCs & Housing Finance Companies (HFCs)",
+    icon: "company",
+    names: [
+      "Bajaj Finserv",
+      "Tata Capital",
+      "Piramal Finance",
+      "Chola Finance",
+      "L&T Finance",
+      "Aditya Birla Finance",
+      "Shriram Finance",
+      "Godrej Capital",
+      "LIC Housing Finance",
+      "PNB Housing Finance",
+      "Aavas Financiers",
+      "Aadhar Housing Finance",
+      "Home First Finance",
+      "Vastu Housing Finance",
+      "Hero Housing Finance",
+      "Hero FinCorp",
+      "Sammaan Capital",
+      "Poonawalla Fincorp",
+      "Muthoot Finance",
+      "SMFG India Credit",
+      "IIFL Finance",
+      "UGRO Capital",
+      "WeRize",
+      "Clix Capital",
+      "Capri Global",
+      "NeoGrowth",
+      "Lendingkart",
+      "Indifi",
+      "LoanTap",
+      "PaySense",
+      "Credila",
+      "Avanse",
+      "Auxilo",
+      "Propelld",
+      "ART Housing Finance",
+      "Arka Fincap",
+      "FatakPay",
+      "Prefr",
+      "Privo",
+      "Zype",
+      "MoneyWide",
+      "Digikredit",
     ],
   },
 ];
 
-export const metadata: Metadata = indexedPageMetadata("/banking-partners", {
+export const metadata: Metadata = indexedPageMetadata(PATH, {
   image: "/images/og-default.jpg",
-  imageAlt: "Apni Zaroorat banking partners",
+  imageAlt: "Apni Zaroorat lending network",
 });
 
 const structuredData = pageSeoGlue({
   name: PAGE_TITLE,
   description: PAGE_DESC,
-  path: "/banking-partners",
+  path: PATH,
   image: "/images/og-default.jpg",
   crumbs: [
     { name: "Home", path: "/" },
-    { name: "Banking Partners", path: "/banking-partners" },
+    { name: "Our Lending Network", path: PATH },
   ],
 });
 
-export default function BankingPartnersPage() {
+export default function LendingNetworkPage() {
   return (
     <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
@@ -152,7 +142,10 @@ export default function BankingPartnersPage() {
         <div className="container mx-auto md:max-w-screen-md lg:max-w-screen-xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
-              Our Banking Partners
+              Our Lending Network
+            </p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
+              Loan facilitation across RBI-regulated banks, NBFCs, and housing finance companies. The lender decides the offer.
             </p>
           </div>
         </div>
@@ -181,13 +174,23 @@ export default function BankingPartnersPage() {
           ))}
         </div>
       </section>
+      <section className="bg-white px-4 pb-4 dark:bg-darkmode sm:px-6" aria-label="Network disclosure">
+        <div className="container mx-auto max-w-6xl">
+          <div className="rounded-2xl border border-[#cfc6ff] bg-[#f7f5ff] px-4 py-4 text-sm leading-relaxed text-slate-700 dark:border-[#4236FB]/40 dark:bg-darklight dark:text-gray-200 sm:px-6 sm:py-5 sm:text-[15px]">
+            <p>
+              <span className="font-bold text-midnight_text dark:text-white">Network Disclosure:</span>{" "}
+              Apni Zaroorat is a registered Direct Sales Agent (DSA) and loan facilitation firm, not a Bank, NBFC, or HFC. The institutions listed above represent our direct lending tie-ups as well as RBI-regulated lenders accessible through our authorized national lending distribution networks. Availability of specific lenders depends on borrower eligibility, product category, and serviceable pincode. All institution names, brands, and logos belong strictly to their respective owners.
+            </p>
+          </div>
+        </div>
+      </section>
       <CtaBanner
-        title="Ready to apply?"
-        description="Start a personal loan or insurance application — simple, digital, and secure."
-        primaryHref="/products/loans/"
-        primaryLabel="Personal loan"
-        secondaryHref="/products/insurance/"
-        secondaryLabel="Insurance"
+        title="Ready to check your best loan option?"
+        description="Compare loan options across leading RBI-regulated Banks & NBFCs — zero upfront fee, clean digital process."
+        primaryHref="/balance-transfertopup/"
+        primaryLabel="Balance Transfer / Home Loan"
+        secondaryHref="/check-eligibility/"
+        secondaryLabel="Check Loan Eligibility"
       />
     </SeoSnippetSource>
   );
