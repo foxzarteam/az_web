@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
@@ -14,13 +15,7 @@ const structuredData = pageSeoGlue({
   path: "/privacy-policy",
 });
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="pb-4 sm:pb-6">
       <h2 className="text-xl font-bold sm:text-2xl">{title}</h2>
@@ -29,12 +24,20 @@ function Section({
   );
 }
 
+function Clause({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <p>
+      <span className="font-semibold text-midnight_text dark:text-white">{id}</span> {children}
+    </p>
+  );
+}
+
 export default function PrivacyPolicyPage() {
   return (
     <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
-      <div className="pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 theme-gradient-bg px-4 sm:px-6">
-        <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md">
+      <div className="theme-gradient-bg px-4 pb-6 pt-24 sm:px-6 sm:pb-8 sm:pt-28 md:pt-32">
+        <div className="container mx-auto md:max-w-screen-md lg:max-w-screen-xl">
           <div className="mx-auto max-w-3xl text-center">
             <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold text-white sm:mb-4 sm:px-4 sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -47,215 +50,142 @@ export default function PrivacyPolicyPage() {
         </div>
       </div>
 
-      <section className="dark:bg-darkmode py-12 sm:py-16 lg:py-20 px-4 sm:px-6">
+      <section className="px-4 py-12 dark:bg-darkmode sm:px-6 sm:py-16 lg:py-20">
         <div className="container mx-auto w-full min-w-0 max-w-full md:max-w-screen-md lg:max-w-screen-xl">
           <div className="rounded-2xl border border-border bg-white p-6 shadow-sm dark:border-dark_border dark:bg-darklight sm:p-10 lg:p-12">
             <p className="mb-6 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary sm:mb-8 sm:px-4 sm:text-sm">
-              Last update: October 2026
+              Effective Date: December 2026
             </p>
             <div className="space-y-10 text-base leading-relaxed text-midnight_text dark:text-gray-200 sm:space-y-12 sm:text-[17px]">
               <Section title="1. Introduction">
-                <p>
-                  At Apni Zaroorat (hereinafter referred to as &quot;Company,&quot; &quot;we,&quot; &quot;our,&quot; or
-                  &quot;us&quot;), we are deeply committed to protecting the privacy and security of your
-                  personal and financial information. This Privacy Policy outlines our practices
-                  regarding the collection, use, storage, sharing, and protection of your data when
-                  you access our website, mobile application, or digital platforms (collectively,
-                  the &quot;Platform&quot;) to apply for financial products such as Personal Loans and
-                  Insurance.
-                </p>
-                <p>
-                  By using the Platform, you explicitly consent to the data practices described in
-                  this policy. If you do not agree with these practices, please do not use our
-                  services.
-                </p>
+                <Clause id="1.1">
+                  Apni Zaroorat, a registered partnership firm based in Jaipur, Rajasthan (&quot;Apni Zaroorat&quot;, &quot;Firm&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), is committed to protecting personal and financial data in accordance with the Information Technology Act, 2000, the IT Rules, 2021, and the Digital Personal Data Protection (DPDP) Act, 2023.
+                </Clause>
+                <Clause id="1.2">
+                  This Privacy Policy explains how we collect, process, store, share, and safeguard information when you use apnizaroorat.com, our mobile web applications, WhatsApp channels, or partner portal (collectively, the &quot;Platform&quot;) for loan or credit card facilitation and Non-Life/Health POS insurance inquiry forwarding, or when you register as a Channel Partner or Referral Connector.
+                </Clause>
               </Section>
 
               <Section title="2. Information We Collect">
-                <p>
-                  To facilitate your loan or insurance applications effectively, we collect the
-                  following categories of information on a strict &quot;need-to-know&quot; basis:
-                </p>
+                <Clause id="2.1">From Loan and Credit Card Customers:</Clause>
                 <ul className="list-disc space-y-2 pl-5">
                   <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Personally Identifiable Information (PII):
-                    </span>{" "}
-                    Name, Date of Birth, Gender, PAN (Permanent Account Number), and demographic
-                    information.
+                    <span className="font-semibold text-midnight_text dark:text-white">Identity and Contact Information:</span> Full name, date of birth, gender, PAN, mobile number, email address, and residential or office address.
                   </li>
                   <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Contact Information:
-                    </span>{" "}
-                    Mobile number, email address, and residential address.
+                    <span className="font-semibold text-midnight_text dark:text-white">Employment, Business, and Financial Records:</span> Employment type, employer or business name, monthly income or turnover, salary slips, bank statements, Income Tax Returns (ITR), Form 26AS, GST returns, existing loan obligations, property details (for Home Loans and LAP), and vehicle or RC details (for Vehicle Loans and Car Refinance).
                   </li>
                   <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Employment &amp; Financial Information:
-                    </span>{" "}
-                    Employment type, monthly income, employer details, and basic financial data
-                    required by lending or insurance partners to assess eligibility.
+                    <span className="font-semibold text-midnight_text dark:text-white">KYC and Banking Verification:</span> We do not collect or store unmasked Aadhaar numbers. Where identity proof is required for offline facilitation, only Masked Aadhaar (with the first eight digits hidden) is accepted. Digital e-KYC, DigiLocker, or Account Aggregator (AA) verification journeys are completed directly on the respective Bank or NBFC&apos;s official platform.
                   </li>
                   <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Technical &amp; Device Data:
-                    </span>{" "}
-                    IP address, browser type, operating system, device identifiers, and platform
-                    usage logs. This is collected automatically to enhance platform security,
-                    prevent fraud, and comply with Google Play Store data safety guidelines.
-                  </li>
-                  <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Campaign measurement:
-                    </span>{" "}
-                    We may use Google Ads and Meta Pixel (or Google Tag Manager) only to measure
-                    our own advertising campaigns. We do not display third-party advertisements on
-                    this website.
+                    <span className="font-semibold text-midnight_text dark:text-white">Excluded Information:</span> We never collect or store net-banking passwords, ATM or UPI PINs, transaction OTPs, or credit and debit card CVV numbers.
                   </li>
                 </ul>
-                <p>
-                  <span className="font-semibold text-midnight_text dark:text-white">Note:</span>{" "}
-                  Apni Zaroorat does not collect or store your core banking passwords, UPI PINs, or
-                  credit card CVVs.
-                </p>
+                <Clause id="2.2">
+                  From Channel Partners and Referral Connectors: We collect full name, mobile number, email address, city, profession or business category, PAN, GST registration (if applicable), bank account details matching the verified PAN or GST entity name, address proof (such as Masked Aadhaar or business registration), video or selfie verification records where required, and statutory payout and TDS records.
+                </Clause>
+                <Clause id="2.3">
+                  Technical, Device, and Measurement Data: We automatically log IP address, browser type, device metadata, and access timestamps for security, fraud prevention, and consent audit records. We may also use cookies, Google Ads, Meta Pixel, or Google Tag Manager to measure the performance of our own marketing campaigns. We do not display third-party banner advertisements on the Platform. You may manage or disable cookies through your browser settings.
+                </Clause>
               </Section>
 
-              <Section title="3. How We Use Your Information">
-                <p>
-                  Your data is utilized strictly for the following legal and operational purposes:
-                </p>
+              <Section title="3. Purpose of Processing">
+                <p>We use collected information solely for lawful operational purposes:</p>
+                <ul className="list-disc space-y-2 pl-5">
+                  <li>Assessing indicative eligibility and transmitting applications to suitable RBI-regulated Banks, NBFCs, HFCs, and authorized lending aggregators.</li>
+                  <li>Facilitating soft or hard credit bureau checks upon your explicit consent.</li>
+                  <li>Communicating application updates, document requirements, and support via call, SMS, WhatsApp, or email.</li>
+                  <li>Conducting partner KYC, processing referral payouts, filing TDS returns, and maintaining statutory accounts.</li>
+                  <li>Recording technical consent logs (date, timestamp, IP address, and policy version) as proof of explicit consent.</li>
+                  <li>Detecting fraud, preventing document tampering, and complying with Anti-Money Laundering (AML) and Indian tax laws.</li>
+                </ul>
+              </Section>
+
+              <Section title="4. Data Sharing and Third-Party Disclosures">
+                <Clause id="4.1">
+                  Apni Zaroorat does not sell or rent personal data to third-party telemarketers or unrelated marketing agencies.
+                </Clause>
+                <Clause id="4.2">As a financial intermediary, we disclose information on a need-to-know basis only to:</Clause>
                 <ul className="list-disc space-y-2 pl-5">
                   <li>
-                    To match your profile with the eligibility criteria of our RBI-registered
-                    Lending Partners (for loans) and IRDAI-registered Insurance Partners (for
-                    insurance).
+                    <span className="font-semibold text-midnight_text dark:text-white">Regulated Lending Entities:</span> RBI-registered Banks, NBFCs, and HFCs for evaluating and processing your requested credit product.
                   </li>
                   <li>
-                    To fetch your credit report from Credit Information Companies (CICs) upon your
-                    explicit consent.
+                    <span className="font-semibold text-midnight_text dark:text-white">Authorized Lending Aggregators and Channel Distributors:</span> Verified national lending distribution partners bound by confidentiality and data-protection obligations, solely for logging and facilitating your application with lenders.
                   </li>
                   <li>
-                    To communicate application status and provide customer support.
+                    <span className="font-semibold text-midnight_text dark:text-white">Authorized Insurance Servicing Partner:</span> Where you voluntarily submit a Non-Life or Health POS insurance inquiry, your contact and basic inquiry details are shared solely with Gaurav Patel (Individual POSP, ID: SIBPOS20281) and Square Insurance Brokers Private Limited for policy consultation and issuance.
                   </li>
                   <li>
-                    To prevent fraudulent activities, unauthorized access, and ensure compliance
-                    with Anti-Money Laundering (AML) laws.
+                    <span className="font-semibold text-midnight_text dark:text-white">Technology and Communication Providers:</span> Cloud hosting, database, verification API, and communication service providers operating under confidentiality agreements.
                   </li>
                   <li>
-                    To measure our own Google Ads and Meta campaigns (for example a successful
-                    application), so we can improve how we reach people who need loans or insurance.
+                    <span className="font-semibold text-midnight_text dark:text-white">Legal and Regulatory Authorities:</span> Courts, tax authorities, Cyber Crime or law enforcement agencies, and the RBI where mandated by law.
                   </li>
                 </ul>
               </Section>
 
-              <Section title="4. Data Sharing &amp; Disclosure (Third-Party Sharing)">
-                <p>
-                  Apni Zaroorat does NOT sell your personal data to third-party marketing agencies.
-                </p>
-                <p>
-                  We operate as an intermediary (DSA/LSP) and only share your encrypted data with:
-                </p>
-                <ul className="list-disc space-y-2 pl-5">
-                  <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Authorized Partners:
-                    </span>{" "}
-                    Registered Banks, NBFCs, and Insurance Companies to process your requested
-                    financial product.
-                  </li>
-                  <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Service Providers:
-                    </span>{" "}
-                    Credit bureaus, KYC verification APIs, and secure cloud hosting providers (e.g.,
-                    AWS/Google Cloud) bound by strict non-disclosure agreements.
-                  </li>
-                  <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Legal &amp; Regulatory Authorities:
-                    </span>{" "}
-                    When legally mandated by court orders, government agencies, or regulatory
-                    bodies (RBI/IRDAI) for investigation or compliance purposes.
-                  </li>
-                </ul>
+              <Section title="5. Data Storage, Security, and Retention">
+                <Clause id="5.1">
+                  Security and Data Localization: We maintain industry-standard safeguards, including SSL/TLS encryption and role-based access controls. Core application, KYC, and financial records are hosted on secure servers located in India. Certain third-party messaging or campaign analytics tools (such as WhatsApp Business API, Google Ads, or Meta Pixel) may process limited technical or messaging metadata in accordance with applicable Indian cross-border data norms.
+                </Clause>
+                <Clause id="5.2">
+                  Retention Policy: Personal data and supporting documents are retained only for the duration required to complete loan facilitation, lender verification, post-disbursement compliance, Risk Control Unit (RCU) audits, or early-default review windows. Once operational and audit periods conclude, raw supporting copies are deleted or anonymized, while consent logs, GST invoices, TDS records, and legal-defense records are retained for periods mandated under Indian tax and statutory laws.
+                </Clause>
               </Section>
 
-              <Section title="5. Data Security &amp; Retention">
-                <p>
-                  We implement industry-standard security measures, including 256-bit SSL encryption
-                  and secure API gateways, to protect your data against unauthorized access or
-                  alteration.
-                </p>
-                <p>
-                  We retain your personal data only for as long as necessary to fulfill the purposes
-                  outlined in this policy or as mandated by the statutory retention laws of India.
-                  Once the purpose is fulfilled and the legal retention period expires, your data is
-                  securely deleted or anonymized.
-                </p>
-              </Section>
-
-              <Section title="6. Your Rights (Right to Be Forgotten)">
-                <p>Under applicable data protection laws, you possess the right to:</p>
-                <ul className="list-disc space-y-2 pl-5">
-                  <li>Access and review the personal information you have provided to us.</li>
-                  <li>Request corrections to any inaccurate or incomplete data.</li>
-                  <li>
-                    Request the deletion of your account and data (&quot;Right to be Forgotten&quot;).
-                    Please note that data deletion requests are subject to the mandatory retention
-                    guidelines imposed by the RBI/IRDAI on our lending and insurance partners.
-                  </li>
-                </ul>
-                <p>
-                  To request the deletion of your account and personal data, please email us at{" "}
-                  <a
-                    href="mailto:grievance@apnizaroorat.com"
-                    className="font-semibold text-primary hover:underline"
-                  >
+              <Section title="6. Your Privacy Rights">
+                <Clause id="6.1">
+                  Under applicable Indian data protection laws (including the DPDP Act, 2023), you may request access to your personal data, correction of inaccurate details, or withdrawal of consent for promotional communications or ongoing processing. Withdrawing consent during an active application may halt further processing.
+                </Clause>
+                <Clause id="6.2">
+                  Account and Data Deletion: You may request deletion of your account and personal data through{" "}
+                  <Link href="/delete-account/" className="font-semibold text-primary hover:underline">
+                    https://apnizaroorat.com/delete-account
+                  </Link>
+                  , via the in-app &quot;Delete Account&quot; option (where available), or by writing to{" "}
+                  <a href="mailto:grievance@apnizaroorat.com" className="font-semibold text-primary hover:underline">
                     grievance@apnizaroorat.com
-                  </a>{" "}
-                  or use the &apos;Delete Account&apos; option within the App&apos;s profile section.
-                </p>
+                  </a>
+                  , subject to mandatory statutory, tax, anti-fraud, and lender audit retention requirements.
+                </Clause>
+                <Clause id="6.3">
+                  Lender-Held Data: Personal or financial records already transmitted to a Bank, NBFC, or Lending Partner prior to a deletion request remain governed by that lender&apos;s own privacy and statutory retention policies.
+                </Clause>
               </Section>
 
-              <Section title="7. Changes to This Privacy Policy">
-                <p>
-                  The Company reserves the right to modify or update this Privacy Policy at any time
-                  to reflect changes in legal or regulatory frameworks. Any significant changes will
-                  be updated on this page. Continued use of the Platform signifies your acceptance
-                  of the updated policy.
-                </p>
+              <Section title="7. Children's Privacy and Policy Updates">
+                <Clause id="7.1">
+                  The Platform is intended solely for individuals aged 18 years and above. We do not knowingly collect personal data from minors.
+                </Clause>
+                <Clause id="7.2">
+                  We may update this Privacy Policy periodically to reflect operational or regulatory changes. The revised policy takes effect upon publication on this page with an updated effective date.
+                </Clause>
               </Section>
 
               <Section title="8. Data Grievance Officer">
-                <p>
-                  If you have any questions, concerns, or discrepancies regarding the processing of
-                  your personal data, please contact our designated Data Grievance Officer:
-                </p>
-                <ul className="list-none space-y-2 pl-0">
+                <p>For privacy inquiries, consent withdrawal, or deletion requests, please contact:</p>
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>Grievance Officer: Atul Kumar</li>
                   <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">Email:</span>{" "}
-                    <a
-                      href="mailto:grievance@apnizaroorat.com"
-                      className="font-semibold text-primary hover:underline"
-                    >
+                    Email:{" "}
+                    <a href="mailto:grievance@apnizaroorat.com" className="font-semibold text-primary hover:underline">
                       grievance@apnizaroorat.com
                     </a>
                   </li>
                   <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Address:
-                    </span>{" "}
-                    937, Subhash Chowk, Jaipur, Rajasthan 302002.
+                    Phone:{" "}
+                    <a href="tel:9251283215" className="font-semibold text-primary hover:underline">
+                      9251283215
+                    </a>
                   </li>
-                  <li>
-                    <span className="font-semibold text-midnight_text dark:text-white">
-                      Response Time:
-                    </span>{" "}
-                    We strive to acknowledge data-related queries within 48 hours and resolve them
-                    within the legally mandated timeframe.
-                  </li>
+                  <li>Working Hours: Monday to Friday, 10:00 AM to 6:00 PM IST (excluding public holidays)</li>
+                  <li>Registered Address: Subhash Chowk, Tripoliya Bazar, Jaipur, Rajasthan 302002</li>
                 </ul>
+                <p>
+                  All privacy grievances and deletion requests shall be acknowledged within 24 hours of receipt and resolved within 15 days from the date of receipt in accordance with applicable Indian IT Rules.
+                </p>
               </Section>
             </div>
           </div>
