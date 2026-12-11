@@ -6,7 +6,6 @@ import type { SubmenuItem } from "@/app/types/layout/menu";
 const LOAN_ALIAS_MENU: SubmenuItem[] = [
   { label: "Personal Loan", href: "/products/personal-loan/", slug: "personal-loan" },
   { label: "Home Loan", href: "/products/home-loan/", slug: "home-loan" },
-  { label: "Balance Transfer & Top-Up", href: "/balance-transfertopup/", slug: "balance-transfertopup" },
   { label: "Vehicle Loan", href: "/products/vehicle-loan/", slug: "vehicle-loan" },
   { label: "Loan Against Car", href: "/products/loan-against-car/", slug: "loan-against-car" },
   { label: "Business Loan", href: "/products/business-loan/", slug: "business-loan" },

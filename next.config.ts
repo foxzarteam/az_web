@@ -25,6 +25,16 @@ const nextConfig: NextConfig = {
       // Host-level www → apex is handled in middleware.ts (308).
       // Prefer one-hop permanent redirects to final trailing-slash URLs (helps Google sitelinks).
       {
+        source: "/balance-transfertopup",
+        destination: "/products/home-loan/",
+        statusCode: 301,
+      },
+      {
+        source: "/balance-transfertopup/",
+        destination: "/products/home-loan/",
+        statusCode: 301,
+      },
+      {
         source: "/checkeligibility",
         destination: "/check-eligibility/",
         statusCode: 301,

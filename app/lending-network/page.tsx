@@ -187,7 +187,7 @@ export default function LendingNetworkPage() {
       <CtaBanner
         title="Ready to check your best loan option?"
         description="Compare loan options across leading RBI-regulated Banks & NBFCs — zero upfront fee, clean digital process."
-        primaryHref="/balance-transfertopup/"
+        primaryHref="/products/home-loan/"
         primaryLabel="Balance Transfer / Home Loan"
         secondaryHref="/check-eligibility/"
         secondaryLabel="Check Loan Eligibility"

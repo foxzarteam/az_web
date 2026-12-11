@@ -13,7 +13,6 @@ const linkClass =
 const PRODUCT_LINKS = [
   { href: "/products/personal-loan/", label: seoSitelink("/products/personal-loan", "Personal Loan") },
   { href: "/products/home-loan/", label: seoSitelink("/products/home-loan", "Home Loan") },
-  { href: "/balance-transfertopup/", label: "Balance Transfer & Top-Up" },
   { href: "/products/vehicle-loan/", label: seoSitelink("/products/vehicle-loan", "Vehicle Loan") },
   { href: "/products/loan-against-car/", label: seoSitelink("/products/loan-against-car", "Loan Against Car") },
   { href: "/products/business-loan/", label: seoSitelink("/products/business-loan", "Business Loan") },
