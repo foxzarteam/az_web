@@ -42,22 +42,26 @@ const BALANCES = [
 
 const RATES = ["Below 9%", "9–9.75%", "9.75–10.50%", "10.50–12%", "Above 12%", "Not Sure"] as const;
 
+function savingsLine(amount: string, extra: string): string {
+  return `Congratulations! 🎉 You get an estimated Interest Savings Potential: ${amount} ${extra}`;
+}
+
 const SAVINGS_BY_BALANCE: Record<string, { headline: string; detail: string }> = {
   "₹15–25 Lakh": {
-    headline: "Estimated Interest Savings Potential: Up to ₹2.5 Lakh – ₹4.5 Lakh*",
-    detail: "+ Top-Up Eligibility",
+    headline: savingsLine("Up to ₹2.5 Lakh – ₹4.5 Lakh*", "+ Top-Up Eligibility"),
+    detail: "",
   },
   "₹25–50 Lakh": {
-    headline: "Estimated Interest Savings Potential: Up to ₹4.5 Lakh – ₹9.0 Lakh*",
-    detail: "+ Top-Up Eligibility",
+    headline: savingsLine("Up to ₹4.5 Lakh – ₹9.0 Lakh*", "+ Top-Up Eligibility"),
+    detail: "",
   },
   "₹50 Lakh–₹1 Crore": {
-    headline: "Estimated Interest Savings Potential: Up to ₹9.0 Lakh – ₹16.0 Lakh*",
-    detail: "+ Top-Up Eligibility",
+    headline: savingsLine("Up to ₹9.0 Lakh – ₹16.0 Lakh*", "+ Top-Up Eligibility"),
+    detail: "",
   },
   "Above ₹1 Crore": {
-    headline: "Estimated Interest Savings Potential: ₹16.0 Lakh+*",
-    detail: "+ Priority Bank RM Desk",
+    headline: savingsLine("₹16.0 Lakh+*", "+ Priority Bank RM Desk"),
+    detail: "",
   },
 };
 
@@ -440,7 +444,7 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
       `Monthly income: ${values.income}`,
       `Property pincode: ${values.pincode}`,
       `Lead quality: ${qualifiedLead ? "Qualified Lead" : "Manual Review"}`,
-      `Indicative savings: ${preview.headline} ${preview.detail}`,
+      `Indicative savings: ${[preview.headline, preview.detail].filter(Boolean).join(" ")}`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -714,8 +718,10 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                         </span>
                       )}
                       <div className="min-w-0">
-                        <p className="text-sm font-bold leading-relaxed text-emerald-950 sm:text-base">{savings.headline}</p>
-                        <p className="mt-1.5 text-sm font-medium leading-relaxed text-emerald-800">{savings.detail}</p>
+                        <p className="text-sm font-semibold leading-relaxed text-emerald-950 sm:text-base">{savings.headline}</p>
+                        {savings.detail ? (
+                          <p className="mt-1.5 text-sm font-semibold leading-relaxed text-emerald-950 sm:text-base">{savings.detail}</p>
+                        ) : null}
                       </div>
                     </div>
                       <div className="flex flex-col gap-1.5">
