@@ -77,13 +77,9 @@ export default function LoanCategories({
         return (
           <li key={item.slug} className={`h-full ${item.slug === "insurance" ? "col-span-2 sm:col-span-1" : ""}`}>
             {selection ? (
-              <button
-                type="button"
-                aria-pressed={selected}
-                onClick={() => {
-                  selection.setSlug(item.slug);
-                  document.getElementById("apply-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
+              <Link
+                href={item.href}
+                aria-current={selected ? "page" : undefined}
                 className={`flex h-full w-full flex-col items-center rounded-2xl p-[2px] text-center transition duration-300 ${
                   selected
                     ? "-translate-y-1 bg-[linear-gradient(90deg,#4236FB_0%,#4236FB_42%,#FF7E29_100%)] shadow-[0_16px_34px_rgba(66,54,251,0.22)]"
@@ -109,7 +105,7 @@ export default function LoanCategories({
                   />
                   <p className="mt-2 text-xs font-semibold leading-snug text-midnight_text sm:text-sm">{item.label}</p>
                 </span>
-              </button>
+              </Link>
             ) : (
               <div className="flex h-full w-full flex-col items-center rounded-2xl bg-transparent p-[2px] text-center">
                 <span className={`relative flex h-full w-full flex-col items-center rounded-[14px] px-3 py-4 sm:px-4 sm:py-5 ${cardBg} ${cardEdge}`}>
