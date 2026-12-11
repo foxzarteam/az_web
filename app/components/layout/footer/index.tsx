@@ -168,11 +168,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/products/loans/" className={linkClass}>
-                  Loans
-                </Link>
-              </li>
-              <li>
                 <Link href="/lending-network/" className={linkClass}>
                   Lending Network
                 </Link>
