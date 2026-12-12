@@ -5,7 +5,7 @@ const CHARGES = [
   },
   {
     title: "Standard Lender Transfer Costs",
-    body: "The new lender may charge a one-time processing fee and statutory MODT/stamp duty (typically ~0.2%–0.5% depending on state rules), payable directly to the bank — never in cash to any agent.",
+    body: "The new lender may charge a processing fee and applicable stamp duty (typically 0.2%–0.5%). Pay all charges directly to the bank, never to an agent in cash.",
   },
   {
     title: "Net Savings First",
