@@ -45,12 +45,46 @@ function snapToStep(value: number, min: number, max: number, step: number): numb
   return clampValue(Number(snapped.toFixed(decimals)), min, max);
 }
 
-/** Keep what the user is typing. Only a complete in-range number updates the EMI. */
-function draftInRange(raw: string, min: number, max: number, decimals: number): number | null {
-  if (!raw || raw === ".") return null;
+/**
+ * Block numbers outside min/max. A short prefix (such as "10" while typing "1000000")
+ * stays in the box so the rest can be typed. A finished out-of-range number snaps to the limit.
+ * In-range numbers update the EMI immediately.
+ */
+function applyBoundedText(
+  raw: string,
+  min: number,
+  max: number,
+  decimals: number,
+  setText: (value: string) => void,
+  setValue: (value: number) => void,
+) {
+  if (!raw || raw === ".") {
+    setText(raw);
+    return;
+  }
   const value = Number(raw);
-  if (!Number.isFinite(value) || value < min || value > max) return null;
-  return roundTo(value, decimals);
+  if (!Number.isFinite(value)) return;
+  const show = (next: number) => (decimals === 0 ? String(next) : String(roundTo(next, decimals)));
+  if (value > max) {
+    const capped = roundTo(max, decimals);
+    setText(show(capped));
+    setValue(capped);
+    return;
+  }
+  if (value >= min) {
+    setText(raw);
+    setValue(roundTo(value, decimals));
+    return;
+  }
+  const intDigits = (raw.split(".")[0] ?? "").replace(/^0+/, "") || "0";
+  const stillTyping = !raw.includes(".") && intDigits.length < String(Math.trunc(max)).length;
+  if (stillTyping) {
+    setText(raw);
+    return;
+  }
+  const floored = roundTo(min, decimals);
+  setText(show(floored));
+  setValue(floored);
 }
 
 /** Amount range for this tool only. Apply forms keep their own product limits. */
@@ -222,9 +256,7 @@ export default function Calculator() {
                   value={principalText}
                   onChange={(e) => {
                     const raw = e.target.value.replace(/[^\d]/g, "");
-                    setPrincipalText(raw);
-                    const next = draftInRange(raw, LIMITS.MIN_AMOUNT, LIMITS.MAX_AMOUNT, 0);
-                    if (next != null) setPrincipal(next);
+                    applyBoundedText(raw, LIMITS.MIN_AMOUNT, LIMITS.MAX_AMOUNT, 0, setPrincipalText, setPrincipal);
                   }}
                   onBlur={() => {
                     const parsed = Number(principalText);
@@ -263,9 +295,7 @@ export default function Calculator() {
                     const cleaned = e.target.value.replace(/[^\d.]/g, "");
                     const [head, ...rest] = cleaned.split(".");
                     const raw = rest.length ? `${head}.${rest.join("").slice(0, 2)}` : head;
-                    setRateText(raw);
-                    const next = draftInRange(raw, LIMITS.MIN_RATE, LIMITS.MAX_RATE, 2);
-                    if (next != null) setAnnualRate(next);
+                    applyBoundedText(raw, LIMITS.MIN_RATE, LIMITS.MAX_RATE, 2, setRateText, setAnnualRate);
                   }}
                   onBlur={() => {
                     const parsed = Number(rateText);
@@ -302,9 +332,7 @@ export default function Calculator() {
                   value={tenureText}
                   onChange={(e) => {
                     const raw = e.target.value.replace(/\D/g, "").slice(0, 2);
-                    setTenureText(raw);
-                    const next = draftInRange(raw, LIMITS.MIN_TENURE, LIMITS.MAX_TENURE, 0);
-                    if (next != null) setTenureYears(next);
+                    applyBoundedText(raw, LIMITS.MIN_TENURE, LIMITS.MAX_TENURE, 0, setTenureText, setTenureYears);
                   }}
                   onBlur={() => {
                     const parsed = Number(tenureText);

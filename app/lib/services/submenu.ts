@@ -32,19 +32,26 @@ export const FALLBACK_PRODUCT_SUBMENU: SubmenuItem[] = [
   BALANCE_TRANSFER_MENU_ITEM,
 ];
 
+function isBalanceTransfer(slug: string | undefined, title: string): boolean {
+  const s = (slug ?? "").trim().toLowerCase();
+  const t = title.trim().toLowerCase();
+  return s.includes("balance-transfer") || s.includes("balance_transfer") || t.includes("balance transfer");
+}
+
 export function serviceCardsToSubmenu(cards: ServiceSliderCard[], includeLoanHub = false): SubmenuItem[] {
   const mapped = cards.flatMap((c) => {
     const slug =
       c.href.replace(/^\/products\//, "").replace(/\/$/, "") || undefined;
     if (
-      slug &&
-      (isIndividualLoanSlug(slug) ||
-        slug === "loans" ||
-        slug === "insurance" ||
-        slug === "credit-card" ||
-        slug === "loan-against-car" ||
-        slug === "balance-transfer-topup" ||
-        slug === "used-car-loan")
+      isBalanceTransfer(slug, c.title) ||
+      (slug &&
+        (isIndividualLoanSlug(slug) ||
+          slug === "loans" ||
+          slug === "insurance" ||
+          slug === "credit-card" ||
+          slug === "loan-against-car" ||
+          slug === "balance-transfer-topup" ||
+          slug === "used-car-loan"))
     ) {
       return [];
     }
