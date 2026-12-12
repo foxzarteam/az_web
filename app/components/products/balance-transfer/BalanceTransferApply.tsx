@@ -556,31 +556,33 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                         error={errors.loanType}
                         onChange={(value) => setField("loanType", value)}
                       />
-                      <BankSelect
-                        id="bt-bank"
-                        value={values.bank}
-                        error={errors.bank}
-                        onChange={(value) => {
-                          setField("bank", value);
-                          if (value !== OTHER_BANK) setField("otherBank", "");
-                        }}
-                      />
-                      {values.bank === OTHER_BANK ? (
-                        <div className="flex flex-col gap-1.5">
-                          <label htmlFor="bt-other-bank" className="text-sm font-medium text-midnight_text dark:text-gray-300">
-                            Enter Bank / NBFC Name <span className="text-red-500">*</span>
-                          </label>
-                          <input
-                            id="bt-other-bank"
-                            type="text"
-                            value={values.otherBank}
-                            placeholder="Enter Bank / NBFC Name"
-                            onChange={(e) => setField("otherBank", e.target.value.slice(0, 80))}
-                            className={`${inputClass} ${errors.otherBank ? "border-red-500" : ""}`}
-                          />
-                          <FieldError message={errors.otherBank} />
-                        </div>
-                      ) : null}
+                      <div className={values.bank === OTHER_BANK ? "grid grid-cols-1 items-start gap-4 lg:grid-cols-2" : undefined}>
+                        <BankSelect
+                          id="bt-bank"
+                          value={values.bank}
+                          error={errors.bank}
+                          onChange={(value) => {
+                            setField("bank", value);
+                            if (value !== OTHER_BANK) setField("otherBank", "");
+                          }}
+                        />
+                        {values.bank === OTHER_BANK ? (
+                          <div className="flex min-w-0 flex-col gap-1.5">
+                            <label htmlFor="bt-other-bank" className="text-sm font-medium text-midnight_text dark:text-gray-300">
+                              Enter Bank / NBFC Name <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              id="bt-other-bank"
+                              type="text"
+                              value={values.otherBank}
+                              placeholder="Enter Bank / NBFC Name"
+                              onChange={(e) => setField("otherBank", e.target.value.slice(0, 80))}
+                              className={`${inputClass} ${errors.otherBank ? "border-red-500" : ""}`}
+                            />
+                            <FieldError message={errors.otherBank} />
+                          </div>
+                        ) : null}
+                      </div>
                       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         <SelectField
                           id="bt-balance"
