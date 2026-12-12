@@ -1570,31 +1570,17 @@ export default function ServicePage({
                       <button
                         type="button"
                         onClick={(e) => goToLoanStep2(e.currentTarget.form)}
-                        className={`inline-flex w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
+                        className={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
                       >
-                        {isCreditCard ? "Continue" : lockVehicleCategory ? "Get Loan Offer" : "Check Eligibility"}
-                        <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
-                          <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                        Check Eligibility
                       </button>
                     ) : (
                       <button
                         type="submit"
                         disabled={isSubmittingForm}
-                        className={`inline-flex w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md transition-opacity disabled:cursor-not-allowed disabled:opacity-70 sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
+                        className={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md transition-opacity disabled:cursor-not-allowed disabled:opacity-70 sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
                       >
-                        {isSubmittingForm
-                          ? "Submitting…"
-                          : lockVehicleCategory
-                            ? "Get Loan Offer"
-                            : loanTabs
-                              ? "Check Eligibility"
-                              : "Apply Now"}
-                        {!isSubmittingForm && loanTabs ? (
-                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
-                            <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        ) : null}
+                        {isSubmittingForm ? "Submitting…" : "Check Eligibility"}
                       </button>
                     )}
                     {showLoanAmount ? (

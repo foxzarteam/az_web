@@ -2091,21 +2091,16 @@ export default function PartnerApplyForm() {
           <p className="text-sm text-slate-500">Fields for this step will be added next.</p>
         )}
 
-        {isLast && !isCreditCard ? null : step === 0 || isLast ? (
-          <div className="mt-8 border-t border-slate-100 pt-5">
-            <button type="button" className={`${ADMIN_BTN_PRIMARY} w-full`} onClick={goNext}>
-              {isLast ? "Submit application" : "Check Eligibility"}
-            </button>
-          </div>
-        ) : (
-          <div className="mt-8 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5">
-            <button type="button" className={ADMIN_BTN_SECONDARY} onClick={() => goTo(step - 1)}>
-              Back
-            </button>
-            <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext}>
-              Next
-            </button>
-          </div>
+        {isLast && !isCreditCard ? null : (
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+          <button type="button" className={ADMIN_BTN_SECONDARY} disabled={step === 0} onClick={() => goTo(step - 1)}>
+            Back
+          </button>
+          <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext}>
+            {isCreditCard && isLast ? "Submit application" : "Save and go on"}
+            {isCreditCard && isLast ? null : <span aria-hidden>→</span>}
+          </button>
+        </div>
         )}
       </div>
     </div>
