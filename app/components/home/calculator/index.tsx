@@ -6,7 +6,7 @@ import { PERSONAL_LOAN_EMI_LIMITS, COLORS } from "@/app/config/constants";
 import { formatRupee } from "@/app/lib/format";
 import { captureAffiliateCodeFromLocation } from "@/app/lib/affiliate/refCookie";
 
-/** Monthly reducing-balance EMI — same method lenders use for personal loans. */
+/** Monthly reducing-balance EMI — the standard method lenders use for term loans. */
 function calculateEMI(principal: number, annualRate: number, years: number) {
   if (principal <= 0 || years <= 0) return { emi: 0, totalInterest: 0, totalAmount: 0 };
   const monthlyRate = annualRate / 100 / 12;
@@ -34,7 +34,7 @@ function roundTo(value: number, decimals: number): number {
   return Math.round(value * factor) / factor;
 }
 
-/** Snap to step; always allow exact min/max so sliders can hit ₹50L / max rate. */
+/** Snap to step; always allow exact min/max so the amount slider can hit ₹1 crore. */
 function snapToStep(value: number, min: number, max: number, step: number): number {
   if (!Number.isFinite(value)) return min;
   if (value >= max) return max;
@@ -53,7 +53,11 @@ function draftInRange(raw: string, min: number, max: number, decimals: number): 
   return roundTo(value, decimals);
 }
 
-const LIMITS = PERSONAL_LOAN_EMI_LIMITS;
+/** Amount range for this tool only. Apply forms keep their own product limits. */
+const LIMITS = {
+  ...PERSONAL_LOAN_EMI_LIMITS,
+  MAX_AMOUNT: 1_00_00_000,
+};
 
 function formatRate(value: number): string {
   return String(roundTo(value, 2));
@@ -120,7 +124,7 @@ export default function Calculator() {
               id="emi-calculator-heading"
               className="mb-1 text-lg font-bold text-midnight_text dark:text-white sm:text-xl md:text-2xl lg:text-3xl"
             >
-              Personal Loan <span className="theme-gradient-text">EMI Calculator</span>
+              Loan <span className="theme-gradient-text">EMI Calculator</span>
             </h2>
             <p className="text-sm leading-snug text-gray sm:text-base md:text-lg">
               Know your monthly EMI and total repayment before you apply.
@@ -201,14 +205,14 @@ export default function Calculator() {
         >
           <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-border bg-white shadow-lg dark:border-dark_border dark:bg-darklight">
             <div className="theme-gradient-bg px-6 py-4 text-center">
-              <p className="text-xl font-bold text-white">Personal Loan EMI Calculator</p>
-              <p className="mt-1 text-sm text-white/80">Calculate EMI for your Personal Loan</p>
+              <p className="text-xl font-bold text-white">Loan EMI Calculator</p>
+              <p className="mt-1 text-sm text-white/80">Calculate EMI for your loan</p>
             </div>
 
             <div className="space-y-6 p-6 text-left">
               <div>
                 <label htmlFor="calc-pl-principal" className="mb-1 block text-sm font-medium text-midnight_text dark:text-gray-300">
-                  Personal loan amount (₹)
+                  Loan amount (₹)
                 </label>
                 <input
                   id="calc-pl-principal"
@@ -238,7 +242,7 @@ export default function Calculator() {
                   max={LIMITS.MAX_AMOUNT}
                   step={LIMITS.STEP_AMOUNT}
                   value={principal}
-                  aria-label="Personal loan amount slider"
+                  aria-label="Loan amount slider"
                   aria-valuetext={formatRupee(principal)}
                   onChange={(e) => setAmountFromSlider(Number(e.target.value))}
                   className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-primary/20 accent-primary"
@@ -341,7 +345,7 @@ export default function Calculator() {
                 </svg>
               </button>
               <p className="mt-3 text-center text-[11px] leading-relaxed text-gray italic">
-                *Example only. This slider is not a minimum, maximum, or tenure for a personal loan. The partner lender decides the offer.
+                *Example only. This is not a loan offer. The partner lender decides the amount, rate, and tenure.
               </p>
             </div>
           </div>

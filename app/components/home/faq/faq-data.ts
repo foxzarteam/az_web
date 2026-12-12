@@ -89,9 +89,9 @@ export const ELIGIBILITY_FAQ_ITEMS: FaqItem[] = [
 export const EMI_FAQ_ITEMS: FaqItem[] = [
   {
     id: "emi-how-calculated",
-    question: "How is personal loan EMI calculated?",
+    question: "How is loan EMI calculated?",
     answer:
-      "EMI is calculated on a reducing balance basis. Your monthly payment depends on the loan amount (principal), annual interest rate, and tenure in years. As you repay, interest is charged only on the remaining principal, which is the method most lenders use for personal loans.",
+      "EMI is calculated on a reducing balance basis. Your monthly payment depends on the loan amount (principal), annual interest rate, and tenure in years. As you repay, interest is charged only on the remaining principal, which is the method most lenders use for term loans.",
   },
   {
     id: "emi-what-affects",
@@ -103,7 +103,7 @@ export const EMI_FAQ_ITEMS: FaqItem[] = [
     id: "emi-indicative-only",
     question: "Is this EMI calculator the final loan amount I’ll pay?",
     answer:
-      "No. This tool shows an indicative EMI only. Actual rate, tenure, fees, and monthly amount depend on the lender, your credit profile, and final sanction terms. Always check the offer documents before accepting a personal loan.",
+      "No. This tool shows an indicative EMI only. Actual rate, tenure, fees, and monthly amount depend on the lender, your credit profile, and final sanction terms. Always check the offer documents before accepting a loan.",
   },
 ];
 

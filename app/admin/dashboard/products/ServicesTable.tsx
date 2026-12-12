@@ -340,14 +340,14 @@ export default function ServicesTable({
       });
       const data = (await res.json()) as { success?: boolean; data?: AdminServiceRow; error?: string; message?: string };
       if (!res.ok) {
-        setError(toPublicClientError(data.error ?? data.message, "Could not create category."));
+        setError(toPublicClientError(data.error ?? data.message, "Could not create product."));
         return;
       }
       if (data.data) {
         setServices((prev) => [...prev, data.data!]);
       }
       closeModals();
-      setSuccessMsg("Category added.");
+      setSuccessMsg("Product added.");
       router.refresh();
     } catch {
       setError("Network error. Try again.");
@@ -394,14 +394,14 @@ export default function ServicesTable({
       });
       const data = (await res.json()) as { success?: boolean; data?: AdminServiceRow; error?: string; message?: string };
       if (!res.ok) {
-        setError(toPublicClientError(data.error ?? data.message, "Could not update category."));
+        setError(toPublicClientError(data.error ?? data.message, "Could not update product."));
         return;
       }
       if (data.data) {
         setServices((prev) => prev.map((s) => (s.id === data.data!.id ? data.data! : s)));
       }
       closeModals();
-      setSuccessMsg("Category updated successfully.");
+      setSuccessMsg("Product updated successfully.");
       router.refresh();
     } catch {
       setError("Network error. Try again.");
@@ -421,12 +421,12 @@ export default function ServicesTable({
       });
       const data = (await res.json()) as { success?: boolean; error?: string; message?: string };
       if (!res.ok) {
-        setError(toPublicClientError(data.error ?? data.message, "Could not delete category."));
+        setError(toPublicClientError(data.error ?? data.message, "Could not delete product."));
         return;
       }
       setServices((prev) => prev.filter((s) => s.id !== deleteRow.id));
       closeModals();
-      setSuccessMsg("Category deleted successfully.");
+      setSuccessMsg("Product deleted successfully.");
       router.refresh();
     } catch {
       setError("Network error. Try again.");
@@ -557,7 +557,7 @@ export default function ServicesTable({
       )}
 
       {viewRow && (
-        <AdminModal title="Category details" wide onClose={() => setViewRow(null)}>
+        <AdminModal title="Product details" wide onClose={() => setViewRow(null)}>
           <ul className="grid grid-cols-1 gap-x-8 gap-y-5 p-6 sm:grid-cols-2 sm:p-8">
             {VIEW_FIELDS.map((key) => (
               <li key={key} className={`flex flex-wrap items-baseline gap-1 text-sm ${key === "description" ? "sm:col-span-2" : ""}`}>
@@ -576,7 +576,7 @@ export default function ServicesTable({
       )}
 
       {canEdit && createOpen && createForm && (
-        <AdminModal title="Add category" wide onClose={closeModals}>
+        <AdminModal title="Add product" wide onClose={closeModals}>
           <form onSubmit={handleCreate} className="space-y-6 p-6 sm:p-8">
             {error && <p className={ADMIN_ERROR}>{error}</p>}
             <div className="grid gap-5 sm:grid-cols-2">
@@ -671,7 +671,7 @@ export default function ServicesTable({
       )}
 
       {canEdit && editRow && editForm && (
-        <AdminModal title="Edit category" wide onClose={closeModals}>
+        <AdminModal title="Edit product" wide onClose={closeModals}>
           <form onSubmit={handleSaveEdit} className="space-y-6 p-6 sm:p-8">
             {error && <p className={ADMIN_ERROR}>{error}</p>}
             <div className="grid gap-5 sm:grid-cols-2">
@@ -734,10 +734,10 @@ export default function ServicesTable({
       )}
 
       {canDelete && deleteRow && (
-        <AdminModal title="Delete category" onClose={closeModals}>
+        <AdminModal title="Delete product" onClose={closeModals}>
           <div className="p-6 sm:p-8">
             <p className="text-sm text-midnight_text dark:text-gray-200">
-              Delete category <strong>{cellText(deleteRow, "title")}</strong>? This cannot be undone.
+              Delete product <strong>{cellText(deleteRow, "title")}</strong>? This cannot be undone.
             </p>
             {error && <p className={`mt-3 ${ADMIN_ERROR}`}>{error}</p>}
             <div className="mt-8 flex justify-end gap-3">

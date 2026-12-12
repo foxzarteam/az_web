@@ -50,7 +50,7 @@ export default function AggregatorDetailsModal({
   }
 
   return (
-    <AdminModal title="Product details" wide onClose={onClose}>
+    <AdminModal title="Lender details" wide onClose={onClose}>
       <div className="space-y-6 p-6 sm:p-8">
         <div className="flex items-center gap-4">
           {imageSrc ? (

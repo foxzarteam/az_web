@@ -100,12 +100,12 @@ export default function ProductCatalog({
       });
       const data = (await res.json()) as { data?: AdminPartnerRow; error?: string; message?: string };
       if (!res.ok) {
-        setError(data.error ?? data.message ?? "Could not add product.");
+        setError(data.error ?? data.message ?? "Could not add lender.");
         return;
       }
       if (data.data) setPartners((prev) => [data.data!, ...prev]);
       closeModals();
-      setSuccessMsg("Product added successfully.");
+      setSuccessMsg("Lender added successfully.");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Network error. Try again.");
@@ -132,12 +132,12 @@ export default function ProductCatalog({
       });
       const data = (await res.json()) as { data?: AdminPartnerRow; error?: string; message?: string };
       if (!res.ok) {
-        setError(data.error ?? data.message ?? "Could not update product.");
+        setError(data.error ?? data.message ?? "Could not update lender.");
         return;
       }
       if (data.data) setPartners((prev) => prev.map((p) => (p.id === data.data!.id ? data.data! : p)));
       closeModals();
-      setSuccessMsg("Product updated successfully.");
+      setSuccessMsg("Lender updated successfully.");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Network error. Try again.");
@@ -156,12 +156,12 @@ export default function ProductCatalog({
       });
       const data = (await res.json()) as { error?: string; message?: string };
       if (!res.ok) {
-        setError(data.error ?? data.message ?? "Could not delete product.");
+        setError(data.error ?? data.message ?? "Could not delete lender.");
         return;
       }
       setPartners((prev) => prev.filter((p) => p.id !== deleteRow.id));
       closeModals();
-      setSuccessMsg("Product deleted successfully.");
+      setSuccessMsg("Lender deleted successfully.");
       router.refresh();
     } catch {
       setError("Network error. Try again.");
@@ -177,7 +177,7 @@ export default function ProductCatalog({
         partners={partners}
         headerRight={
           <button type="button" onClick={() => { setCreateOpen(true); setForm(emptyCatalogForm()); setImageFile(null); setError(null); }} className={ADMIN_BTN_PRIMARY}>
-            Add product
+            Add lender
           </button>
         }
         onEdit={(row) => {
@@ -190,7 +190,7 @@ export default function ProductCatalog({
       />
 
       {createOpen ? (
-        <AdminModal title="Add product" wide onClose={closeModals}>
+        <AdminModal title="Add lender" wide onClose={closeModals}>
           <form onSubmit={handleCreate} className="space-y-6 p-6 sm:p-8">
             {error ? <p className={ADMIN_ERROR}>{error}</p> : null}
             <CatalogProductForm form={form} setForm={setForm} serviceOptions={serviceOptions} onPickImage={setImageFile} />
@@ -203,7 +203,7 @@ export default function ProductCatalog({
       ) : null}
 
       {editRow ? (
-        <AdminModal title="Edit product" wide onClose={closeModals}>
+        <AdminModal title="Edit lender" wide onClose={closeModals}>
           <form onSubmit={handleSaveEdit} className="space-y-6 p-6 sm:p-8">
             {error ? <p className={ADMIN_ERROR}>{error}</p> : null}
             <CatalogProductForm form={form} setForm={setForm} serviceOptions={serviceOptions} onPickImage={setImageFile} />
@@ -216,10 +216,10 @@ export default function ProductCatalog({
       ) : null}
 
       {deleteRow ? (
-        <AdminModal title="Delete product" onClose={closeModals}>
+        <AdminModal title="Delete lender" onClose={closeModals}>
           <div className="p-6 sm:p-8">
             <p className="text-sm text-midnight_text dark:text-gray-200">
-              Delete product <strong>{String(deleteRow.name ?? "")}</strong>? This cannot be undone.
+              Delete lender <strong>{String(deleteRow.name ?? "")}</strong>? This cannot be undone.
             </p>
             {error ? <p className={`mt-3 ${ADMIN_ERROR}`}>{error}</p> : null}
             <div className="mt-8 flex justify-end gap-3">

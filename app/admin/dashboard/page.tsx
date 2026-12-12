@@ -39,8 +39,8 @@ function PartnersIcon() {
 const quickLinks = [
   { href: "/admin/dashboard/leads", title: "Manage Leads", desc: "Review applications & follow-ups" },
   { href: "/admin/dashboard/users", title: "Partners", desc: "Add or update partner access" },
-  { href: "/admin/dashboard/products", title: "Category", desc: "Loan & insurance catalogue" },
-  { href: "/admin/dashboard/all-products", title: "Product", desc: "Catalog cards and policies" },
+  { href: "/admin/dashboard/products", title: "Products", desc: "Loan and insurance products" },
+  { href: "/admin/dashboard/all-products", title: "Lenders", desc: "Lender cards and policies" },
 ];
 
 export default async function AdminDashboardPage() {
@@ -99,7 +99,7 @@ export default async function AdminDashboardPage() {
               Welcome to Apni Zaroorat Admin
             </h2>
             <p className="mt-0.5 max-w-xl text-sm text-slate-500 dark:text-gray-400">
-              Monitor leads, partners, product and category from one place.
+              Monitor leads, partners, products and lenders from one place.
             </p>
           </div>
           <Link href="/admin/dashboard/leads" className={ADMIN_BTN_PRIMARY}>
@@ -127,9 +127,9 @@ export default async function AdminDashboardPage() {
               icon={<AgentsIcon />}
             />
             <DashboardStatCard
-              label="Product"
+              label="Lenders"
               value={stats.totalPartners}
-              description="Catalog cards in the product table"
+              description="Lender cards in the catalog"
               href="/admin/dashboard/all-products"
               icon={<PartnersIcon />}
             />

@@ -52,7 +52,7 @@ export default function EmiCalculatorPage() {
       <FaqSection items={EMI_FAQ_ITEMS} />
 
       <CtaBanner
-        title="Your Personal Loan Is One Step Away"
+        title="Your loan is one step away"
         description="Share a few details and we’ll help you move forward — a quick, simple, and secure process."
         primaryHref="/products/loans/"
         primaryLabel="Apply Now"

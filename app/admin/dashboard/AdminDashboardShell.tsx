@@ -9,15 +9,15 @@ import WhatsappIncomingNotify from "./whatsapp/WhatsappIncomingNotify";
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   "/admin/dashboard": {
     title: "Dashboard",
-    subtitle: "Overview of leads, partners, product and category",
+    subtitle: "Overview of leads, partners, products and lenders",
   },
   "/admin/dashboard/leads": {
     title: "Leads",
     subtitle: "Manage and track all incoming leads",
   },
   "/admin/dashboard/all-products": {
-    title: "Product",
-    subtitle: "Catalog cards, policy and required documents",
+    title: "Lenders",
+    subtitle: "Lender cards, policy and required documents",
   },
   "/admin/dashboard/earnings": {
     title: "Earning",
@@ -28,16 +28,16 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
     subtitle: "Manage partner accounts and access",
   },
   "/admin/dashboard/products": {
-    title: "Category",
-    subtitle: "Loan and insurance categories",
+    title: "Products",
+    subtitle: "Loan and insurance products",
   },
   "/admin/dashboard/apply": {
     title: "Apply",
     subtitle: "Customer application",
   },
   "/admin/dashboard/partners": {
-    title: "Product",
-    subtitle: "Catalog cards, policy and required documents",
+    title: "Lenders",
+    subtitle: "Lender cards, policy and required documents",
   },
   "/admin/dashboard/contacts": {
     title: "Contact",

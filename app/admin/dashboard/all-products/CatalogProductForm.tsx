@@ -198,7 +198,7 @@ export default function CatalogProductForm({
       </label>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="block min-w-0">
-          <span className={ADMIN_LABEL}>Category</span>
+          <span className={ADMIN_LABEL}>Product</span>
           <ServiceMultiSelect
             options={serviceOptions}
             selected={form.selectedSortOrders}
