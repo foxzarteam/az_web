@@ -11,7 +11,6 @@ import { stashApplyThanks } from "@/app/lib/customer/applyThanks";
 import { applyLead, isExistingApplicationError, leadIdFromResponse } from "@/app/lib/leads/leadApi";
 import { SERVICE_INPUT_CLASS } from "@/app/components/services/servicePageChrome";
 
-const STEPS = ["Loan Details", "Quick Eligibility", "View Savings"] as const;
 const STEP_TITLES = ["Loan Details", "Quick Eligibility", "View Savings"] as const;
 
 const LOAN_TYPES = ["Home Loan", "Loan Against Property (LAP)"] as const;
@@ -527,48 +526,18 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                     else void submit();
                   }}
                 >
-                  <div aria-label={`Step ${step} of 3`}>
-                    <div className="flex items-center justify-between gap-3 text-xs font-medium text-gray-600 dark:text-gray-300 sm:text-sm">
+                  <div className="space-y-1.5" aria-label={`Step ${step} of 3`}>
+                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-gray-600 dark:text-gray-400 sm:text-sm">
                       <span>
                         Step {step} of 3 — {STEP_TITLES[step - 1]}
                       </span>
                       <span className="tabular-nums">{step}/3</span>
                     </div>
-                    <div className="mt-2 grid w-full grid-cols-3 gap-1.5" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
-                      {STEPS.map((label, index) => {
-                        const number = index + 1;
-                        const reached = number <= step;
-                        return (
-                          <button
-                            key={label}
-                            type="button"
-                            disabled={number > step}
-                            onClick={() => {
-                              if (number < step) goBack(number);
-                            }}
-                            className={`h-1.5 w-full rounded-full ${reached ? "theme-gradient-bg" : "bg-gray-200 dark:bg-dark_border"}`}
-                            aria-label={label}
-                          />
-                        );
-                      })}
-                    </div>
-                    <div className="mt-2 grid w-full grid-cols-3 gap-2 text-center text-[11px] leading-snug sm:text-xs" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
-                      {STEPS.map((label, index) => {
-                        const number = index + 1;
-                        const className =
-                          number === step ? "font-semibold text-primary" : "text-gray-500 dark:text-gray-400";
-                        return (
-                          <div key={label} className={`min-w-0 ${className}`}>
-                            {number < step ? (
-                              <button type="button" className={className} onClick={() => goBack(number)}>
-                                {label}
-                              </button>
-                            ) : (
-                              label
-                            )}
-                          </div>
-                        );
-                      })}
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-dark_border">
+                      <div
+                        className="theme-gradient-bg h-full rounded-full transition-[width] duration-300 ease-out"
+                        style={{ width: step === 1 ? "33%" : step === 2 ? "66%" : "100%" }}
+                      />
                     </div>
                   </div>
 
