@@ -6,6 +6,7 @@ import UsedCarOfferSection from "@/app/components/products/vehicle/UsedCarOfferS
 import VehicleNeedSection from "@/app/components/products/vehicle/VehicleNeedSection";
 import ServicePage from "@/app/components/services/ServicePage";
 import HowItWorksSection, { type HowItWorksStep } from "@/app/components/products/HowItWorksSection";
+import LoanCategories from "@/app/components/products/loans/LoanCategories";
 import { LoanSelectionProvider } from "@/app/components/products/loans/loanSelection";
 import { setVehicleCategoryPick, subscribeVehicleCategoryPick } from "@/app/lib/leads/vehicleCategoryPick";
 import FaqSection from "@/app/components/home/faq";
@@ -250,7 +251,7 @@ export default function VehicleLanding({
       <div className="h-16 bg-white dark:bg-darkmode sm:h-20" aria-hidden />
 
       {usedCarPage || offer === "loan" ? (
-        <LoanSelectionProvider initialSlug="vehicle-loan">
+        <LoanSelectionProvider initialSlug={needSection === "used-car-offer" ? "loan-against-car" : "vehicle-loan"}>
           <ServicePage
             key="vehicle-loan"
             title={loanTitle}
@@ -266,6 +267,13 @@ export default function VehicleLanding({
             lockVehicleCategory={lockVehicleCategory}
             formHeading={formHeading}
           />
+          {needSection === "used-car-offer" ? (
+            <section className="bg-white pb-8 pt-6 dark:bg-darkmode sm:pb-12 sm:pt-10 lg:pt-12">
+              <div className="container mx-auto max-w-full px-4 sm:px-6 md:max-w-screen-md lg:max-w-screen-xl lg:px-8">
+                <LoanCategories embedded hideHeading whiteIcons className="!py-0" />
+              </div>
+            </section>
+          ) : null}
         </LoanSelectionProvider>
       ) : (
         <ServicePage

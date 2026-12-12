@@ -17,7 +17,7 @@ export default function RefundPolicyPage() {
         <Link href="/" className="mt-6 inline-flex font-semibold text-primary hover:underline">
           Back to home
         </Link>
-      </div>
-    </section>
+        </div>
+      </section>
   );
 }

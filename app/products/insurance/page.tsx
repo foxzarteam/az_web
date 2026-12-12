@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ServicePage from "@/app/components/services/ServicePage";
+import LoanCategories from "@/app/components/products/loans/LoanCategories";
+import { LoanSelectionProvider } from "@/app/components/products/loans/loanSelection";
 import HowItWorks from "@/app/components/products/insurance/HowItWorks";
 import InsuranceCategories from "@/app/components/products/insurance/InsuranceCategories";
 import { InsuranceSelectionProvider } from "@/app/components/products/insurance/insuranceSelection";
@@ -57,6 +59,13 @@ export default function InsurancePage() {
           hideHeader
           navBorder
         />
+        <LoanSelectionProvider initialSlug="insurance">
+          <section className="bg-white pb-8 pt-6 dark:bg-darkmode sm:pb-12 sm:pt-10 lg:pt-12">
+            <div className="container mx-auto max-w-full px-4 sm:px-6 md:max-w-screen-md lg:max-w-screen-xl lg:px-8">
+              <LoanCategories embedded hideHeading whiteIcons className="!py-0" />
+            </div>
+          </section>
+        </LoanSelectionProvider>
         <InsuranceCategories />
       </InsuranceSelectionProvider>
       <HowItWorks />
