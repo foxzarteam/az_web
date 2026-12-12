@@ -12,7 +12,9 @@ import ApplyThanksPopup from "./ApplyThanksPopup";
 const CUSTOMER_NAV = [
   { href: "/", label: "Home" },
   { href: "/products/loans/", label: "Loan" },
+  { href: "/products/credit-card/", label: "Credit Card" },
   { href: "/products/insurance/", label: "Insurance" },
+  { href: "/products/balance-transfer-topup/", label: "BT & Top-Up" },
 ] as const;
 
 type CustomerDashboardShellProps = {
@@ -99,12 +101,12 @@ export default function CustomerDashboardShell({
             className="pointer-events-none absolute inset-0 hidden items-center justify-center lg:flex"
             aria-label="Customer"
           >
-            <ul className="pointer-events-auto flex items-center gap-8">
+            <ul className="pointer-events-auto flex items-center gap-4 xl:gap-7">
               {CUSTOMER_NAV.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm font-semibold text-midnight_text transition hover:text-primary"
+                    className="whitespace-nowrap text-sm font-semibold text-midnight_text transition hover:text-primary"
                   >
                     {item.label}
                   </Link>

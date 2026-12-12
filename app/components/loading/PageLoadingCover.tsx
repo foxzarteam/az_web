@@ -11,7 +11,10 @@ export default function PageLoadingCover({ marker = true }: { marker?: boolean }
       className="fixed inset-0 z-[1200] flex items-center justify-center"
       style={{ backgroundColor: "#F7F5FF" }}
     >
-      <LoadingClock />
+      <div className="flex flex-col items-center">
+        <LoadingClock />
+        <p className="mt-4 text-xs font-medium tracking-wide text-[#1B2A6B]">Please wait</p>
+      </div>
     </div>
   );
 }
