@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLoanSelection } from "@/app/components/products/loans/loanSelection";
+
+function pagePath(path: string) {
+  const clean = path.split("?")[0].split("#")[0];
+  if (clean.length > 1 && clean.endsWith("/")) return clean.slice(0, -1);
+  return clean;
+}
 
 const LOAN_CARDS = [
   { slug: "personal-loan", label: "Personal Loan", src: "/images/loans/personal-loan-white.gif", srcOnWhite: "/images/loans/personal-loan-white.gif", href: "/products/personal-loan/" },
@@ -34,8 +41,10 @@ export default function LoanCategories({
   embedded?: boolean;
 }) {
   const selection = useLoanSelection();
-  const selectedSlug = selection?.slug ?? null;
+  const pathname = usePathname();
   const cards = LOAN_CARDS;
+  const pathSlug = cards.find((item) => pagePath(item.href) === pagePath(pathname || ""))?.slug ?? null;
+  const selectedSlug = pathSlug ?? selection?.slug ?? null;
   const gridClass = "lg:grid-cols-4";
 
   const heading = hideHeading ? null : (
