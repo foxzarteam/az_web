@@ -31,8 +31,7 @@ const BY_PATH: Record<string, string[]> = {
   ],
   "/products/personal-loan": [
     "personal loan online",
-    "personal loan from 5 lakh",
-    "personal loan up to 50 lakh",
+    "compare personal loan offers",
     "apply personal loan India",
     "personal loan eligibility",
     "instant personal loan",

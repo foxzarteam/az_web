@@ -52,6 +52,15 @@ function isBalanceTransferLead(lead: { category?: string | null }): boolean {
   return String(lead.category ?? "").trim().toLowerCase() === "balance_transfer_topup";
 }
 
+const CUSTOMER_HIDDEN_BT_LABELS = new Set([
+  "EMI payment track",
+  "Employment type",
+  "Monthly income",
+  "Property pincode",
+  "Lead quality",
+  "Indicative savings",
+]);
+
 function openIdfcKyc(): void {
   window.open(IDFC_FD_APPLY_URL, "_blank", "noopener,noreferrer");
 }
@@ -233,7 +242,7 @@ export default function CustomerApplicationsTable({
               },
               searchValue: (row) =>
                 isBalanceTransferLead(row)
-                  ? balanceTransferDetailValue(row.notes, "Outstanding loan amount")
+                  ? balanceTransferDetailValue(row, "Outstanding loan amount")
                   : isCreditCardLead(row)
                   ? ""
                   : row.category === "insurance"
@@ -243,7 +252,7 @@ export default function CustomerApplicationsTable({
                     : formatInr(row.required_amount),
               cell: (row) =>
                 isBalanceTransferLead(row)
-                  ? balanceTransferDetailValue(row.notes, "Outstanding loan amount") || "—"
+                  ? balanceTransferDetailValue(row, "Outstanding loan amount") || "—"
                   : isCreditCardLead(row)
                   ? "—"
                   : row.category === "insurance"
@@ -404,7 +413,9 @@ export default function CustomerApplicationsTable({
                 </div>
                 )}
                 {isBalanceTransferLead(viewLead)
-                  ? balanceTransferDetailRows(viewLead.notes).map((row) => (
+                  ? balanceTransferDetailRows(viewLead)
+                      .filter((row) => !CUSTOMER_HIDDEN_BT_LABELS.has(row.label))
+                      .map((row) => (
                       <div key={row.label} className="flex justify-between gap-4 border-b border-gray-100 pb-2">
                         <span className="text-gray-500">{row.label}</span>
                         <span className="text-right font-medium">{row.value}</span>
@@ -447,10 +458,12 @@ export default function CustomerApplicationsTable({
                     </div>
                   </>
                 ) : null}
+                {isBalanceTransferLead(viewLead) ? null : (
                 <div className="flex justify-between gap-4 border-b border-gray-100 pb-2">
                   <span className="text-gray-500">Submitted</span>
                   <span className="font-medium">{formatDate(viewLead.created_at)}</span>
                 </div>
+                )}
                 <div className="flex justify-between gap-4">
                   <span className="text-gray-500">Mobile</span>
                   <span className="font-medium">+91 {viewLead.mobile_number}</span>

@@ -605,11 +605,13 @@ export default function LeadsTable({
                 className={`flex flex-wrap items-baseline gap-1 text-sm ${key === "notes" ? "sm:col-span-2" : ""}`}
               >
                 {key === "notes" ? (
-                  <div className="grid w-full gap-2">
-                    {balanceTransferDetailRows(String(viewLead.notes ?? "")).map((row) => (
-                      <div key={row.label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-100 pb-2">
-                        <span className="font-semibold text-midnight_text dark:text-white">{row.label}</span>
-                        <span className="text-right text-midnight_text dark:text-gray-200">{row.value}</span>
+                  <div className="grid w-full grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+                    {balanceTransferDetailRows(viewLead)
+                      .filter((row) => row.label !== "Indicative savings")
+                      .map((row) => (
+                      <div key={row.label} className="flex min-w-0 items-baseline justify-between gap-3 border-b border-slate-100 pb-2">
+                        <span className="shrink-0 font-semibold text-midnight_text dark:text-white">{row.label}</span>
+                        <span className="min-w-0 text-right text-midnight_text dark:text-gray-200">{row.value}</span>
                       </div>
                     ))}
                   </div>

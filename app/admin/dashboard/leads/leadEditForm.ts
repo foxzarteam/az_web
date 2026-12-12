@@ -280,8 +280,24 @@ export function buildLeadPayload(
     payload.loanAmt = null;
     payload.netMonthlyIncome = null;
     payload.employmentType = null;
+  } else if (form.category === "credit_card") {
+    payload.insType = null;
+    payload.requiredAmount = null;
+    payload.loanAmt = null;
+    payload.vehicleCategory = null;
+    const income = Number(form.netMonthlyIncome);
+    if (Number.isFinite(income) && income > 0) payload.netMonthlyIncome = income;
+    if (form.employmentType.trim()) payload.employmentType = form.employmentType.trim();
+    if (form.cibilBand.trim()) payload.cibilBand = form.cibilBand.trim();
+    if (form.hasExistingEmi === "yes" || form.hasExistingEmi === "no") {
+      payload.hasExistingEmi = form.hasExistingEmi === "yes";
+      payload.totalMonthlyEmi = form.hasExistingEmi === "no" ? 0 : Number(form.totalMonthlyEmi);
+    }
+  } else if (form.category === "balance_transfer_topup") {
+    payload.insType = null;
+    payload.requiredAmount = null;
+    payload.loanAmt = null;
   } else {
-    /** credit_card and other non-loan products: same basic fields as the public form. */
     payload.insType = null;
     payload.requiredAmount = null;
     payload.loanAmt = null;

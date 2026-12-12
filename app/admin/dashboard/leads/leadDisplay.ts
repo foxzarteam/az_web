@@ -1,5 +1,6 @@
 import type { AdminLeadRow } from "@/app/lib/admin/fetchLeads";
 import { formatIpLocationDisplay } from "@/app/lib/admin/formatIpLocation";
+import { balanceTransferDetailValue } from "@/app/lib/leads/balanceTransferDetails";
 import {
   cibilBandLabel,
   creditCardKindLabel,
@@ -284,12 +285,14 @@ export function amountOrInsuranceText(row: AdminLeadRow): string {
   if (category === "insurance") {
     return row.ins_type ? insuranceTypeLabel(String(row.ins_type)) : "—";
   }
+  if (category === "balance_transfer_topup") {
+    return balanceTransferDetailValue(row, "Existing loan type") || "—";
+  }
   if (category === "credit_card") {
-    const kind = String(row.credit_card_kind ?? "").trim().toLowerCase();
-    if (kind === "fd") {
-      return row.fd_amount != null && row.fd_amount !== "" ? formatCurrencyInr(row.fd_amount) : "Fixed Deposit Credit Card";
-    }
-    if (kind === "normal") return "Normal Credit Card";
+    const kind = String(row.credit_card_kind ?? row.creditCardKind ?? "").trim().toLowerCase();
+    if (kind === "fd") return "FD";
+    if (kind === "normal") return "Normal";
+    if (row.fd_amount != null && row.fd_amount !== "") return "FD";
     return "—";
   }
   if (category.endsWith("_loan")) {

@@ -29,9 +29,9 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
   },
   "/products/personal-loan": {
     sitelink: "Personal Loan",
-    title: "Personal Loan Online up to ₹50 Lakh | Apni Zaroorat",
+    title: "Personal Loan Online | Check Eligibility | Apni Zaroorat",
     description:
-      "Get instant personal loans up to ₹50 lakh for medical, travel, wedding or urgent needs. Compare interest rates and check eligibility online.",
+      "Check personal loan eligibility online for medical, travel, wedding or urgent needs. The partner lender sets the amount and tenure after you apply.",
   },
   "/products/home-loan": {
     sitelink: "Home Loan",

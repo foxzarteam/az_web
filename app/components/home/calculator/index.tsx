@@ -232,10 +232,6 @@ export default function Calculator() {
                   }}
                   className="w-full rounded-lg border border-border bg-white px-4 py-3 text-midnight_text focus:border-primary focus:ring-2 focus:ring-primary dark:border-dark_border dark:bg-darkmode dark:text-white"
                 />
-                <div className="mt-1 flex justify-between text-xs text-gray">
-                  <span>{formatRupee(LIMITS.MIN_AMOUNT)}</span>
-                  <span>{formatRupee(LIMITS.MAX_AMOUNT)}</span>
-                </div>
                 <input
                   type="range"
                   min={LIMITS.MIN_AMOUNT}
@@ -277,10 +273,6 @@ export default function Calculator() {
                   }}
                   className="w-full rounded-lg border border-border bg-white px-4 py-3 text-midnight_text focus:border-primary focus:ring-2 focus:ring-primary dark:border-dark_border dark:bg-darkmode dark:text-white"
                 />
-                <div className="mt-1 flex justify-between text-xs text-gray">
-                  <span>{LIMITS.MIN_RATE}%</span>
-                  <span>{LIMITS.MAX_RATE}%</span>
-                </div>
                 <input
                   type="range"
                   min={LIMITS.MIN_RATE}
@@ -320,10 +312,6 @@ export default function Calculator() {
                   }}
                   className="w-full rounded-lg border border-border bg-white px-4 py-3 text-midnight_text focus:border-primary focus:ring-2 focus:ring-primary dark:border-dark_border dark:bg-darkmode dark:text-white"
                 />
-                <div className="mt-1 flex justify-between text-xs text-gray">
-                  <span>{LIMITS.MIN_TENURE} year</span>
-                  <span>{LIMITS.MAX_TENURE} years</span>
-                </div>
                 <input
                   type="range"
                   min={LIMITS.MIN_TENURE}
@@ -353,7 +341,7 @@ export default function Calculator() {
                 </svg>
               </button>
               <p className="mt-3 text-center text-[11px] leading-relaxed text-gray italic">
-                *Indicative EMI only. Actual rate, tenure, and EMI depend on the lender and your profile.
+                *Example only. This slider is not a minimum, maximum, or tenure for a personal loan. The partner lender decides the offer.
               </p>
             </div>
           </div>

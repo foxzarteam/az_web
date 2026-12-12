@@ -880,9 +880,11 @@ export default function ServicePage({
                             min={loanBounds?.min}
                             max={loanBounds?.max}
                             placeholder={
-                              loanBounds
-                                ? `₹${loanBounds.min.toLocaleString("en-IN")} – ₹${loanBounds.max.toLocaleString("en-IN")}`
-                                : ""
+                              selectedCategory === "personal_loan"
+                                ? "Enter the amount you need"
+                                : loanBounds
+                                  ? `₹${loanBounds.min.toLocaleString("en-IN")} – ₹${loanBounds.max.toLocaleString("en-IN")}`
+                                  : ""
                             }
                             required
                             error={loanAmountError}
@@ -1162,9 +1164,11 @@ export default function ServicePage({
                                   min={loanBounds?.min}
                                   max={loanBounds?.max}
                                   placeholder={
-                                    loanBounds
-                                      ? `₹${loanBounds.min.toLocaleString("en-IN")} – ₹${loanBounds.max.toLocaleString("en-IN")}`
-                                      : ""
+                                    selectedCategory === "personal_loan"
+                                      ? "Enter the amount you need"
+                                      : loanBounds
+                                        ? `₹${loanBounds.min.toLocaleString("en-IN")} – ₹${loanBounds.max.toLocaleString("en-IN")}`
+                                        : ""
                                   }
                                   required
                                   error={loanAmountError}
@@ -1207,9 +1211,11 @@ export default function ServicePage({
                               min={loanBounds?.min}
                               max={loanBounds?.max}
                               placeholder={
-                                loanBounds
-                                  ? `₹${loanBounds.min.toLocaleString("en-IN")} – ₹${loanBounds.max.toLocaleString("en-IN")}`
-                                  : ""
+                                selectedCategory === "personal_loan"
+                                  ? "Enter the amount you need"
+                                  : loanBounds
+                                    ? `₹${loanBounds.min.toLocaleString("en-IN")} – ₹${loanBounds.max.toLocaleString("en-IN")}`
+                                    : ""
                               }
                               required
                               error={loanAmountError}

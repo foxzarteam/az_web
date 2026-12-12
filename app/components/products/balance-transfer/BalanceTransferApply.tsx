@@ -429,24 +429,7 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
     setSubmitting(true);
     setFormError("");
     const name = cleanName(values.fullName);
-    const preview = savingsPreview(values.balance, values.rate);
     const qualifiedLead = isQualifiedBalanceTransfer(values);
-    const notes = [
-      `Existing loan type: ${values.loanType}`,
-      `Current bank / NBFC: ${bankLabel}`,
-      `Outstanding loan amount: ${values.balance}`,
-      `Current interest rate: ${values.rate}`,
-      `Top-up requirement: ${values.topup}`,
-      `EMI duration: ${values.emiDuration}`,
-      `EMI payment track: ${values.emiTrack}`,
-      `Employment type: ${values.employment}`,
-      `Monthly income: ${values.income}`,
-      `Property pincode: ${values.pincode}`,
-      `Lead quality: ${qualifiedLead ? "Qualified Lead" : "Manual Review"}`,
-      `Indicative savings: ${[preview.headline, preview.detail].filter(Boolean).join(" ")}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
     try {
       const res = await applyLead({
         fullName: name,
@@ -455,7 +438,15 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
         pincode: values.pincode,
         category: "balance_transfer_topup",
         consentAccepted: true,
-        notes,
+        loanType: values.loanType,
+        bank: bankLabel,
+        balance: values.balance,
+        rate: values.rate,
+        topup: values.topup,
+        emiDuration: values.emiDuration,
+        emiTrack: values.emiTrack,
+        employment: values.employment,
+        income: values.income,
       });
       if (!res.success) {
         if (isExistingApplicationError(res)) {

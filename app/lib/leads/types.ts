@@ -24,8 +24,16 @@ export interface CreateLeadRequest {
   totalMonthlyEmi?: number;
   /** True only when the applicant checked the lead-form consent box. */
   consentAccepted: boolean;
-  /** Extra answers, such as the balance-transfer form. */
-  notes?: string;
+  /** Balance transfer and top-up answers. Stored by these input names. */
+  loanType?: string;
+  bank?: string;
+  balance?: string;
+  rate?: string;
+  topup?: string;
+  emiDuration?: string;
+  emiTrack?: string;
+  employment?: string;
+  income?: string;
 }
 
 export interface CreateLeadResponse {

@@ -20,6 +20,16 @@ export type CustomerLead = {
   updated_at: string | null;
   otp_verified: boolean;
   notes: string | null;
+  loanType?: string | null;
+  bank?: string | null;
+  balance?: string | null;
+  rate?: string | null;
+  topup?: string | null;
+  emiDuration?: string | null;
+  emiTrack?: string | null;
+  employment?: string | null;
+  income?: string | null;
+  leadQuality?: string | null;
 };
 
 function digitsOnly(value: unknown): string {
@@ -42,10 +52,14 @@ function asCustomerLead(row: unknown): CustomerLead | null {
   const r = row as Record<string, unknown>;
   const id = String(r.id ?? "").trim();
   if (!id) return null;
-  const amount =
-    typeof r.required_amount === "number" && Number.isFinite(r.required_amount)
-      ? r.required_amount
-      : null;
+  const amount = (() => {
+    if (typeof r.required_amount === "number" && Number.isFinite(r.required_amount)) return r.required_amount;
+    if (typeof r.required_amount === "string" && r.required_amount.trim()) {
+      const n = Number(r.required_amount);
+      return Number.isFinite(n) ? n : null;
+    }
+    return null;
+  })();
   const income =
     typeof r.net_monthly_income === "number" && Number.isFinite(r.net_monthly_income)
       ? r.net_monthly_income
@@ -83,6 +97,16 @@ function asCustomerLead(row: unknown): CustomerLead | null {
       String(r.category ?? "").trim().toLowerCase() === "balance_transfer_topup"
         ? String(r.notes ?? "").trim() || null
         : null,
+    loanType: String(r.loanType ?? "").trim() || null,
+    bank: String(r.bank ?? "").trim() || null,
+    balance: String(r.balance ?? "").trim() || null,
+    rate: String(r.rate ?? "").trim() || null,
+    topup: String(r.topup ?? "").trim() || null,
+    emiDuration: String(r.emiDuration ?? "").trim() || null,
+    emiTrack: String(r.emiTrack ?? "").trim() || null,
+    employment: String(r.employment ?? "").trim() || null,
+    income: String(r.income ?? "").trim() || null,
+    leadQuality: String(r.leadQuality ?? "").trim() || null,
   };
 }
 
