@@ -505,7 +505,7 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                     <span className="theme-gradient-text font-extrabold">Balance Transfer</span>{" "}
                     &amp; Top-Up Eligibility
                   </h1>
-                  {step > 1 ? (
+                  {step === 3 ? (
                     <button
                       type="button"
                       onClick={() => goBack()}
@@ -578,24 +578,26 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
 
                   {step === 1 ? (
                     <>
-                      <SelectField
-                        id="bt-loan-type"
-                        label="Existing Loan Type"
-                        value={values.loanType}
-                        placeholder="Select Loan Type"
-                        options={LOAN_TYPES}
-                        error={errors.loanType}
-                        onChange={(value) => setField("loanType", value)}
-                      />
-                      <BankSelect
-                        id="bt-bank"
-                        value={values.bank}
-                        error={errors.bank}
-                        onChange={(value) => {
-                          setField("bank", value);
-                          if (value !== OTHER_BANK) setField("otherBank", "");
-                        }}
-                      />
+                      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <SelectField
+                          id="bt-loan-type"
+                          label="Existing Loan Type"
+                          value={values.loanType}
+                          placeholder="Select Loan Type"
+                          options={LOAN_TYPES}
+                          error={errors.loanType}
+                          onChange={(value) => setField("loanType", value)}
+                        />
+                        <BankSelect
+                          id="bt-bank"
+                          value={values.bank}
+                          error={errors.bank}
+                          onChange={(value) => {
+                            setField("bank", value);
+                            if (value !== OTHER_BANK) setField("otherBank", "");
+                          }}
+                        />
+                      </div>
                       {values.bank === OTHER_BANK ? (
                         <div className="flex flex-col gap-1.5">
                           <label htmlFor="bt-other-bank" className="text-sm font-medium text-midnight_text dark:text-gray-300">
@@ -646,24 +648,26 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
 
                   {step === 2 ? (
                     <>
-                      <SelectField
-                        id="bt-emi-duration"
-                        label="How Many EMIs Have You Paid So Far?"
-                        value={values.emiDuration}
-                        placeholder="Select EMIs Paid"
-                        options={EMI_DURATIONS}
-                        error={errors.emiDuration}
-                        onChange={(value) => setField("emiDuration", value)}
-                      />
-                      <SelectField
-                        id="bt-emi-track"
-                        label="EMI Payment Track (Last 12 Months)"
-                        value={values.emiTrack}
-                        placeholder="Select EMI Payment Track"
-                        options={EMI_TRACKS}
-                        error={errors.emiTrack}
-                        onChange={(value) => setField("emiTrack", value)}
-                      />
+                      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <SelectField
+                          id="bt-emi-duration"
+                          label="How Many EMIs Have You Paid So Far?"
+                          value={values.emiDuration}
+                          placeholder="Select EMIs Paid"
+                          options={EMI_DURATIONS}
+                          error={errors.emiDuration}
+                          onChange={(value) => setField("emiDuration", value)}
+                        />
+                        <SelectField
+                          id="bt-emi-track"
+                          label="EMI Payment Track (Last 12 Months)"
+                          value={values.emiTrack}
+                          placeholder="Select EMI Payment Track"
+                          options={EMI_TRACKS}
+                          error={errors.emiTrack}
+                          onChange={(value) => setField("emiTrack", value)}
+                        />
+                      </div>
                       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         <SelectField
                           id="bt-employment"
@@ -803,26 +807,44 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                   />
                   <FieldError message={errors.terms} />
 
-                  <div className="w-full">
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
-                    >
-                      {submitting
-                        ? "Submitting…"
-                        : step === 1
-                          ? "Continue"
-                          : step === 2
-                            ? "Check Eligibility"
-                            : "Get My Savings & Free Callback"}
-                      {!submitting && step < 3 ? (
+                  {step === 2 ? (
+                    <div className="grid w-full grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => goBack()}
+                        className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-full bg-midnight_text px-4 text-sm font-semibold text-white sm:text-base"
+                      >
+                        <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
+                          <path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        Back
+                      </button>
+                      <button
+                        type="submit"
+                        className="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md sm:text-base"
+                      >
+                        Next
                         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
                           <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                      ) : null}
-                    </button>
-                  </div>
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="w-full">
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
+                      >
+                        {submitting ? "Submitting…" : step === 1 ? "Continue" : "Check Eligibility"}
+                        {!submitting && step < 3 ? (
+                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
+                            <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        ) : null}
+                      </button>
+                    </div>
+                  )}
                   <LeadCreditDisclaimer className="text-center text-xs" />
                 </form>
               </div>
