@@ -832,10 +832,10 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
 
           <div className="order-2 flex w-full min-w-0 items-center justify-center lg:col-span-5">
             <Image
-              src="/images/service/bt.webp?v=1"
+              src="/images/service/bt.webp?v=2"
               alt="Home loan balance transfer and top-up"
-              width={1024}
-              height={1535}
+              width={1200}
+              height={1500}
               className="block h-auto w-full max-w-[560px] object-contain lg:max-w-none"
               sizes="(max-width: 1024px) 100vw, 560px"
               priority

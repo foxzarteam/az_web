@@ -63,23 +63,19 @@ const STEPS: HowItWorksStep[] = [
 const BALANCE_TRANSFER_COPY = [
   {
     title: "60-Second Eligibility Check",
-    description:
-      "Share basic loan balance, current rate, and pincode — zero impact on your CIBIL score.",
+    description: "Check eligibility with basic loan details, without affecting your CIBIL score.",
   },
   {
     title: "Compare Bank & NBFC Offers",
-    description:
-      "Our Jaipur credit desk compares rates, savings, and Top-Up options across leading RBI-regulated lenders.",
+    description: "Compare interest rates, savings and Top-Up options from leading lenders.",
   },
   {
     title: "Simple Document Verification",
-    description:
-      "Submit standard income & property papers digitally or via doorstep pickup — zero upfront fee to Apni Zaroorat.",
+    description: "Submit income and property documents online or via doorstep pickup.",
   },
   {
     title: "Loan Transfer & Top-Up",
-    description:
-      "New lender closes your old loan directly and disburses approved Top-Up funds straight to your bank account.",
+    description: "Transfer your existing loan and receive approved Top-Up funds directly in your bank.",
   },
 ] as const;
 

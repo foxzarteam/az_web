@@ -28,8 +28,17 @@ export function submenuGifSrc(item: SubmenuItem): string {
 }
 
 export default function ServiceSubmenuIcon({ item }: { item: SubmenuItem }) {
+  const bigger =
+    (item.slug ?? "").toLowerCase() === "balance-transfer-topup" ||
+    item.label.toLowerCase().includes("balance transfer");
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={submenuGifSrc(item)} alt="" width={40} height={40} className="h-9 w-9 object-contain" />
+    <img
+      src={submenuGifSrc(item)}
+      alt=""
+      width={40}
+      height={40}
+      className={bigger ? "h-11 w-11 object-contain" : "h-9 w-9 object-contain"}
+    />
   );
 }

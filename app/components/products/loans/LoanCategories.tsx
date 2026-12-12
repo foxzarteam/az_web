@@ -68,6 +68,7 @@ export default function LoanCategories({
         const cardBg = softBg || whiteIcons ? "bg-white" : "bg-[#EEF0FF]";
         const cardEdge = whiteIcons ? "border border-[#E8ECF2]" : "";
         const imageSrc = (softBg || whiteIcons) && "srcOnWhite" in item ? item.srcOnWhite : item.src;
+        const biggerIcon = item.slug === "balance-transfer-topup";
         return (
           <li key={item.slug} className="h-full">
             {selection ? (
@@ -95,7 +96,7 @@ export default function LoanCategories({
                     width={240}
                     height={240}
                     decoding="async"
-                    className="h-20 w-20 object-contain sm:h-24 sm:w-24"
+                    className={biggerIcon ? "h-24 w-24 object-contain sm:h-28 sm:w-28" : "h-20 w-20 object-contain sm:h-24 sm:w-24"}
                   />
                   <p className="mt-2 text-xs font-semibold leading-snug text-midnight_text sm:text-sm">{item.label}</p>
                 </span>
@@ -110,7 +111,7 @@ export default function LoanCategories({
                     width={240}
                     height={240}
                     decoding="async"
-                    className="h-24 w-24 object-contain sm:h-28 sm:w-28"
+                    className={biggerIcon ? "h-28 w-28 object-contain sm:h-32 sm:w-32" : "h-24 w-24 object-contain sm:h-28 sm:w-28"}
                   />
                   <p className="mt-3 text-xs font-semibold leading-snug text-midnight_text sm:text-sm">{item.label}</p>
                   {showApply ? (
