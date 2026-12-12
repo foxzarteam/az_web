@@ -836,12 +836,7 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                         disabled={submitting}
                         className="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
                       >
-                        {submitting ? "Submitting…" : step === 1 ? "Continue" : "Check Eligibility"}
-                        {!submitting && step < 3 ? (
-                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
-                            <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        ) : null}
+                        {submitting ? "Submitting…" : "Check Eligibility"}
                       </button>
                     </div>
                   )}
