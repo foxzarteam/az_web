@@ -1,1 +1,1 @@
-export { default } from "@/app/admin/dashboard/leads/loading";
+export { default } from "@/app/admin/dashboard/loading";

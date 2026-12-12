@@ -388,7 +388,7 @@ export default function PartnerApplyForm() {
   function validateStep(index: number): boolean {
     const next: Partial<Record<FieldKey, string>> = {};
     if (isInsurance) {
-      if (index === 0) {
+    if (index === 0) {
         if (!INSURANCE_APPLY_TYPES.some((option) => option.value === insuranceType)) {
           next.insuranceType = "Select insurance type.";
         }
@@ -522,9 +522,9 @@ export default function PartnerApplyForm() {
           "salary",
         );
         if (salary) next.netSalary = salary;
-        if (!transferMode) next.transferMode = "Select salary transfer mode.";
+      if (!transferMode) next.transferMode = "Select salary transfer mode.";
         else if (transferMode === "cash" || transferMode === "cheque") next.transferMode = MSG_SALARY_CASH;
-      }
+    }
     }
     if (index === customerStep) {
       const name = fullName.trim();
@@ -738,17 +738,17 @@ export default function PartnerApplyForm() {
                 <>
                   <label htmlFor="az-cc-fd-amount" className={ADMIN_LABEL}>
                     {creditCardKind === "fd" ? "FD amount" : "FD amount / CIBIL"}
-                  </label>
-                  <input
+              </label>
+              <input
                     id="az-cc-fd-amount"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="off"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
                     disabled={!creditCardKind}
                     className={`${inputClass(Boolean(errors.fdAmount))} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400`}
                     value={fdAmount}
                     placeholder={creditCardKind === "fd" ? "Minimum 5000" : "Select card type first"}
-                    onChange={(e) => {
+                onChange={(e) => {
                       setFdAmount(e.target.value.replace(/\D/g, "").slice(0, 10));
                       clearError("fdAmount");
                     }}
@@ -814,17 +814,17 @@ export default function PartnerApplyForm() {
             <TextField
               id="az-cc-income"
               label="Net monthly income"
-              inputMode="numeric"
-              autoComplete="off"
+                inputMode="numeric"
+                autoComplete="off"
               digits
-              value={netSalary}
-              placeholder="e.g. 35000"
+                value={netSalary}
+                placeholder="e.g. 35000"
               error={errors.netSalary || (netSalary ? salaryError(netSalary, MIN_VEHICLE_NET_MONTHLY_INCOME, "income") : undefined)}
               onValue={(value) => {
                 setNetSalary(value);
-                clearError("netSalary");
-              }}
-            />
+                  clearError("netSalary");
+                }}
+              />
             <SelectField
               id="az-cc-salary-paid-by"
               wrapperClassName="sm:col-span-2"
@@ -835,10 +835,10 @@ export default function PartnerApplyForm() {
               error={errors.transferMode}
               onValue={(value) => {
                 setTransferMode(value as typeof transferMode);
-                clearError("transferMode");
-              }}
+                        clearError("transferMode");
+                      }}
             />
-          </div>
+              </div>
         ) : isInsurance && step === 0 ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <SelectField
@@ -1075,8 +1075,8 @@ export default function PartnerApplyForm() {
                   </label>
                   <input
                     id="az-apply-car-model"
-                    type="text"
-                    autoComplete="off"
+                type="text"
+                autoComplete="off"
                     className={inputClass(Boolean(errors.carModel))}
                     value={carModel}
                     maxLength={120}
@@ -1432,18 +1432,18 @@ export default function PartnerApplyForm() {
               id="az-apply-pan"
               label="PAN card number"
               autoComplete="off"
-              value={pan}
-              maxLength={10}
-              placeholder="ABCDE1234F"
+                value={pan}
+                maxLength={10}
+                placeholder="ABCDE1234F"
               error={errors.pan}
               inputClassName="uppercase"
               sanitize={(value) => value.replace(/[^a-zA-Z0-9]/g, "").slice(0, 10).toUpperCase()}
               onValue={(value) => {
                 setPan(value);
-                clearError("pan");
-              }}
-            />
-          </div>
+                  clearError("pan");
+                }}
+              />
+            </div>
         ) : step === addressStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="sm:col-span-2">
@@ -1528,16 +1528,16 @@ export default function PartnerApplyForm() {
               id="az-apply-house-type"
               label="House owned or rented"
               options={[
-                { value: "owned", label: "Owned" },
-                { value: "rented", label: "Rented" },
+                    { value: "owned", label: "Owned" },
+                    { value: "rented", label: "Rented" },
               ]}
               value={houseType}
               placeholder="Select"
               error={errors.houseType}
               onValue={(value) => {
                 if (value === "owned" || value === "rented") setHouseType(value);
-                clearError("houseType");
-              }}
+                        clearError("houseType");
+                      }}
             />
           </div>
         ) : step === workStep && useBusinessDetails ? (
@@ -1576,12 +1576,12 @@ export default function PartnerApplyForm() {
                 <option value="">Choose one</option>
                 {BUSINESS_TYPES.map((option) => (
                   <option key={option.value} value={option.value}>
-                    {option.label}
+                      {option.label}
                   </option>
                 ))}
               </select>
               <FieldError message={errors.businessType} />
-            </div>
+              </div>
             <div className="sm:col-span-2">
               <label htmlFor="az-apply-business-address" className={ADMIN_LABEL}>
                 Address
@@ -1616,7 +1616,7 @@ export default function PartnerApplyForm() {
                 }}
               />
               <FieldError message={errors.workCity} />
-            </div>
+          </div>
             <div>
               <label htmlFor="az-apply-work-pincode" className={ADMIN_LABEL}>
                 Pincode
@@ -1816,57 +1816,57 @@ export default function PartnerApplyForm() {
             />
             {useBusinessDetails ? (
               <>
-                <DocUploadCard
+            <DocUploadCard
                   title="ITR"
-                  hint="PDF, JPEG or PNG, up to 10 MB."
+              hint="PDF, JPEG or PNG, up to 10 MB."
                   note="Upload latest 3 year ITR here. You can pick multiple files here."
-                  required
+              required
                   files={itrs}
                   multiple
                   maxFiles={3}
-                  accept={APPLY_DOC_ACCEPT}
+              accept={APPLY_DOC_ACCEPT}
                   error={errors.itrs}
                   password={itrPass}
                   onPasswordChange={setItrPass}
-                  onChange={(files) => {
+              onChange={(files) => {
                     setItrs(files.slice(0, 3));
                     clearError("itrs");
-                  }}
-                />
-                <DocUploadCard
+              }}
+            />
+            <DocUploadCard
                   title="GST/MSME certificate"
-                  hint="PDF, JPEG or PNG, up to 10 MB."
+              hint="PDF, JPEG or PNG, up to 10 MB."
                   required
                   files={gstCert}
-                  accept={APPLY_DOC_ACCEPT}
+              accept={APPLY_DOC_ACCEPT}
                   error={errors.gstCert}
                   password={gstPass}
                   onPasswordChange={setGstPass}
-                  onChange={(files) => {
+              onChange={(files) => {
                     setGstCert(files.slice(0, 1));
                     clearError("gstCert");
-                  }}
-                />
+              }}
+            />
               </>
             ) : (
               <>
-                <DocUploadCard
+            <DocUploadCard
                   title="Salary slips"
-                  hint="PDF, JPEG or PNG, up to 10 MB."
+              hint="PDF, JPEG or PNG, up to 10 MB."
                   note="Upload latest 3 month salary slip here. You can pick multiple files here."
                   required
                   files={salarySlips}
                   multiple
                   maxFiles={3}
-                  accept={APPLY_DOC_ACCEPT}
+              accept={APPLY_DOC_ACCEPT}
                   error={errors.salarySlips}
                   password={salaryPass}
                   onPasswordChange={setSalaryPass}
-                  onChange={(files) => {
+              onChange={(files) => {
                     setSalarySlips(files.slice(0, 3));
                     clearError("salarySlips");
-                  }}
-                />
+              }}
+            />
               </>
             )}
             <DocUploadCard
@@ -1930,10 +1930,10 @@ export default function PartnerApplyForm() {
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
             <div className="space-y-4">
               {hasIntro ? (
-                <ReviewBlock
+              <ReviewBlock
                   title={isLoanAgainstCar ? "Loan Against Car" : isVehicleLoan ? "New Vehicle Loan" : "Start"}
-                  onChange={() => goTo(0)}
-                  rows={[
+                onChange={() => goTo(0)}
+                rows={[
                     ...(isHomeLoan
                       ? [{ label: "Purpose of the loan", value: LOAN_PURPOSES.find((option) => option.value === loanPurpose)?.label ?? "—" }]
                       : []),
@@ -1984,9 +1984,9 @@ export default function PartnerApplyForm() {
                         ...(hasIntro ? [] : [{ label: "CIBIL score", value: cibilScoreLabel(cibilBand, false) }]),
                       ]
                     : [
-                        { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
-                        { label: "Net monthly salary", value: netSalary ? `₹${Number(netSalary).toLocaleString("en-IN")}` : "—" },
-                        { label: "Salary Transfer Mode", value: transferMode ? TRANSFER_LABEL[transferMode] : "—" },
+                  { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
+                  { label: "Net monthly salary", value: netSalary ? `₹${Number(netSalary).toLocaleString("en-IN")}` : "—" },
+                  { label: "Salary Transfer Mode", value: transferMode ? TRANSFER_LABEL[transferMode] : "—" },
                         ...(hasIntro ? [] : [{ label: "CIBIL score", value: cibilScoreLabel(cibilBand, false) }]),
                       ]
                 }
@@ -2028,11 +2028,11 @@ export default function PartnerApplyForm() {
                         { label: "Business place", value: businessPlace === "owned" ? "Owned" : businessPlace === "rented" ? "Rented" : "—" },
                       ]
                     : [
-                        { label: "Company name", value: companyName.trim() || "—" },
-                        { label: "Company address", value: companyAddress.trim() || "—" },
-                        { label: "City", value: workCity.trim() || "—" },
-                        { label: "Pincode", value: workPincode || "—" },
-                        { label: "State", value: workState || "—" },
+                  { label: "Company name", value: companyName.trim() || "—" },
+                  { label: "Company address", value: companyAddress.trim() || "—" },
+                  { label: "City", value: workCity.trim() || "—" },
+                  { label: "Pincode", value: workPincode || "—" },
+                  { label: "State", value: workState || "—" },
                       ]
                 }
               />

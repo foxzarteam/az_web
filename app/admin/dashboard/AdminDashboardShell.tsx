@@ -190,7 +190,7 @@ export default function AdminDashboardShell({
           className={
             isWhatsappInbox
               ? "relative flex h-full min-h-0 flex-1 flex-col overflow-hidden"
-              : "admin-scroll-light min-h-0 flex-1 overflow-y-auto overflow-x-hidden"
+              : "admin-scroll-light relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden"
           }
         >
           {children}

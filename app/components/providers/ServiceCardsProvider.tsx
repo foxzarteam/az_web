@@ -3,7 +3,8 @@
 import {
   createContext,
   useContext,
-  useLayoutEffect,
+  useEffect,
+  useState,
   type ReactNode,
 } from "react";
 import type { InsuranceTypeOption, LoanProductTab, ServiceSliderCard } from "@/app/lib/services/types";
@@ -30,20 +31,37 @@ export function ServiceCardsProvider({
   loanProducts?: LoanProductTab[];
   children: ReactNode;
 }) {
-  useLayoutEffect(() => {
-    if (cards.length > 0 || insuranceTypes.length > 0 || loanProducts.length > 0 || vehicleCategories.length > 0) {
+  const [fetched, setFetched] = useState<Awaited<ReturnType<typeof fetchActiveServiceCards>> | null>(null);
+  const serverHasData =
+    cards.length > 0 ||
+    insuranceTypes.length > 0 ||
+    loanProducts.length > 0 ||
+    vehicleCategories.length > 0;
+
+  useEffect(() => {
+    if (serverHasData) {
       primeServicesClientCache(cards, insuranceTypes, loanProducts, vehicleCategories);
       return;
     }
-    // Warm the client cache as early as possible when the server had no cards.
-    void fetchActiveServiceCards();
-  }, [cards, insuranceTypes, loanProducts, vehicleCategories]);
+    let cancelled = false;
+    void fetchActiveServiceCards().then((result) => {
+      if (!cancelled && result.status === "ok") setFetched(result);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [serverHasData, cards, insuranceTypes, loanProducts, vehicleCategories]);
+
+  const shownCards = fetched?.cards ?? cards;
+  const shownInsurance = fetched?.insuranceTypes ?? insuranceTypes;
+  const shownVehicles = fetched?.vehicleCategories ?? vehicleCategories;
+  const shownLoans = fetched?.loanProducts ?? loanProducts;
 
   return (
-    <ServiceCardsContext.Provider value={cards}>
-      <InsuranceTypesContext.Provider value={insuranceTypes}>
-        <VehicleCategoriesContext.Provider value={vehicleCategories}>
-          <LoanProductsContext.Provider value={loanProducts}>
+    <ServiceCardsContext.Provider value={shownCards}>
+      <InsuranceTypesContext.Provider value={shownInsurance}>
+        <VehicleCategoriesContext.Provider value={shownVehicles}>
+          <LoanProductsContext.Provider value={shownLoans}>
             {children}
           </LoanProductsContext.Provider>
         </VehicleCategoriesContext.Provider>
