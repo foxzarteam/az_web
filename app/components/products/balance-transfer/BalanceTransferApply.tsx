@@ -849,13 +849,12 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
 
           <div className="order-2 flex w-full min-w-0 items-center justify-center lg:col-span-5">
             <Image
-              src="/images/service/bt.webp?v=3"
+              src="/images/service/bt.webp?v=4"
               alt="Home loan balance transfer and top-up"
               width={900}
               height={1349}
-              className="mx-auto block max-w-full object-contain"
-              style={{ width: "auto", height: "auto", maxHeight: "min(680px, 72vh)" }}
-              sizes="(max-width: 1024px) 340px, 460px"
+              className="block h-auto w-full max-w-[560px] object-contain lg:max-w-none"
+              sizes="(max-width: 1024px) 100vw, 560px"
               priority
               unoptimized
             />
