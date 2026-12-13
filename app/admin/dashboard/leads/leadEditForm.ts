@@ -241,6 +241,7 @@ export function leadIneligibleMessage(form: EditForm): string | null {
     cibilBand: form.cibilBand,
     hasExistingEmi: vehicle ? false : form.hasExistingEmi === "yes",
     totalMonthlyEmi: vehicle || form.hasExistingEmi === "no" ? 0 : Number(form.totalMonthlyEmi),
+    requiredAmount: form.requiredAmount,
   });
 }
 

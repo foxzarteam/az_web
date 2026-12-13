@@ -60,9 +60,7 @@ export default function LoanAmountSlider({
           value={digits}
           placeholder={
             placeholder ??
-            (min != null
-              ? `₹${min.toLocaleString("en-IN")} – ₹${max.toLocaleString("en-IN")}`
-              : "Enter loan amount")
+            (min != null ? `Minimum ₹${min.toLocaleString("en-IN")} or more` : "Enter loan amount")
           }
           onChange={(e) => {
             const next = digitsOnly(e.target.value).slice(0, String(max).length);

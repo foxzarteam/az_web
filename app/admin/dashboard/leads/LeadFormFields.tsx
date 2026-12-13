@@ -273,11 +273,6 @@ export default function LeadFormFields({
                 value={form.requiredAmount}
                 min={loanCard?.limitStart ?? undefined}
                 max={loanCard?.limitEnd ?? undefined}
-                placeholder={
-                  loanCard?.limitStart != null && loanCard?.limitEnd != null
-                    ? `₹${loanCard.limitStart.toLocaleString("en-IN")} – ₹${loanCard.limitEnd.toLocaleString("en-IN")}`
-                    : undefined
-                }
                 error={fieldErrors.requiredAmount}
                 onChange={(value) => {
                   if (commissionLocked) return;

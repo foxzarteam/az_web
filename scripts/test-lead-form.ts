@@ -13,6 +13,7 @@ import {
   MSG_CIBIL_BELOW,
   MSG_CIBIL_BELOW_650,
   MSG_EMI_HALF,
+  MSG_FOIR,
   MSG_SALARY_CASH,
   SELECTABLE_CIBIL_BANDS,
   netMonthlyIncomeError,
@@ -67,6 +68,37 @@ assert.equal(
 assert.equal(
   loanNotEligibleMessage({ netMonthlyIncome: 40000, cibilBand: "above_700", hasExistingEmi: true, totalMonthlyEmi: 20000 }),
   MSG_EMI_HALF,
+);
+assert.equal(
+  loanNotEligibleMessage({
+    netMonthlyIncome: 18000,
+    cibilBand: "above_700",
+    hasExistingEmi: false,
+    totalMonthlyEmi: 0,
+    requiredAmount: 500000,
+  }),
+  MSG_FOIR,
+);
+assert.equal(
+  loanNotEligibleMessage({
+    netMonthlyIncome: 40000,
+    cibilBand: "above_700",
+    hasExistingEmi: false,
+    totalMonthlyEmi: 0,
+    requiredAmount: 500000,
+  }),
+  null,
+);
+assert.equal(
+  loanNotEligibleMessage({
+    netMonthlyIncome: 40000,
+    employmentType: "self_employed",
+    cibilBand: "above_700",
+    hasExistingEmi: true,
+    totalMonthlyEmi: 8000,
+    requiredAmount: 500000,
+  }),
+  MSG_FOIR,
 );
 assert.equal(
   loanNotEligibleMessage({ netMonthlyIncome: 40000, cibilBand: "unknown", hasExistingEmi: true, totalMonthlyEmi: 19999 }),
@@ -203,6 +235,7 @@ if (existsSync(serverRulesPath)) {
   assert.equal(api.MSG_CIBIL_BELOW, MSG_CIBIL_BELOW);
   assert.equal(api.MSG_CIBIL_BELOW_650, MSG_CIBIL_BELOW_650);
   assert.equal(api.MSG_EMI_HALF, MSG_EMI_HALF);
+  assert.equal(api.MSG_FOIR, MSG_FOIR);
   assert.equal(api.MSG_SALARY_CASH, MSG_SALARY_CASH);
   const sample = {
     category: "personal_loan",

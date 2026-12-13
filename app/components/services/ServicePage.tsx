@@ -571,6 +571,7 @@ export default function ServicePage({
         cibilBand: isCreditCard && appliedCreditCardKind !== "normal" ? "" : cibilBand,
         hasExistingEmi: vehicleLoan ? false : hasExistingEmi === "yes",
         totalMonthlyEmi: vehicleLoan || hasExistingEmi !== "yes" ? 0 : monthlyEmiAmount,
+        requiredAmount: loanAmount,
       });
       if (blocked) {
         setFormError("");
@@ -879,13 +880,6 @@ export default function ServicePage({
                             }}
                             min={loanBounds?.min}
                             max={loanBounds?.max}
-                            placeholder={
-                              selectedCategory === "personal_loan"
-                                ? "Enter the amount you need"
-                                : loanBounds
-                                  ? `₹${loanBounds.min.toLocaleString("en-IN")} – ₹${loanBounds.max.toLocaleString("en-IN")}`
-                                  : ""
-                            }
                             required
                             error={loanAmountError}
                           />
@@ -1163,13 +1157,6 @@ export default function ServicePage({
                                   }}
                                   min={loanBounds?.min}
                                   max={loanBounds?.max}
-                                  placeholder={
-                                    selectedCategory === "personal_loan"
-                                      ? "Enter the amount you need"
-                                      : loanBounds
-                                        ? `₹${loanBounds.min.toLocaleString("en-IN")} – ₹${loanBounds.max.toLocaleString("en-IN")}`
-                                        : ""
-                                  }
                                   required
                                   error={loanAmountError}
                                 />
@@ -1210,13 +1197,6 @@ export default function ServicePage({
                               }}
                               min={loanBounds?.min}
                               max={loanBounds?.max}
-                              placeholder={
-                                selectedCategory === "personal_loan"
-                                  ? "Enter the amount you need"
-                                  : loanBounds
-                                    ? `₹${loanBounds.min.toLocaleString("en-IN")} – ₹${loanBounds.max.toLocaleString("en-IN")}`
-                                    : ""
-                              }
                               required
                               error={loanAmountError}
                             />

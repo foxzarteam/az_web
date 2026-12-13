@@ -13,6 +13,7 @@ import {
   MSG_VEHICLE_NET_INCOME_MIN,
   validateLeadPincode,
 } from "@/app/lib/leads/leadForm";
+import { loanNotEligibleMessage } from "@/app/lib/leads/loan-rules";
 import { INDIA_STATES } from "@/app/lib/india/states";
 import { usePincodeLookup } from "@/app/lib/india/usePincodeLookup";
 import DocUploadCard, {
@@ -23,6 +24,8 @@ import DocUploadCard, {
 } from "./DocUploadCard";
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
 import { useVehicleCategoryOptions } from "@/app/lib/services/useVehicleCategoryOptions";
+import { useServiceCards } from "@/app/components/providers/ServiceCardsProvider";
+import { productHrefToSlug } from "@/app/lib/services/allowedProducts";
 import {
   CibilScoreField,
   DocChip,
@@ -136,6 +139,15 @@ function applyProduct(rawSlug: string): ApplyProduct {
   if (slug === "home-loan" || slug.includes("home-loan")) return "home";
   if (slug === "business-loan" || slug.includes("business")) return "business";
   return "personal";
+}
+
+function applyProductSlug(product: ApplyProduct): string {
+  if (product === "personal") return "personal-loan";
+  if (product === "home") return "home-loan";
+  if (product === "business") return "business-loan";
+  if (product === "loan-against-car") return "loan-against-car";
+  if (product === "vehicle") return "vehicle-loan";
+  return "";
 }
 
 function applySteps(product: ApplyProduct, useBusinessDetails: boolean, vehicleStepTitle: string): readonly string[] {
@@ -282,6 +294,12 @@ export default function PartnerApplyForm() {
   const [step, setStep] = useState(0);
   const [maxReached, setMaxReached] = useState(0);
   const [loanAmount, setLoanAmount] = useState("");
+  const serviceCards = useServiceCards();
+  const catalogLoanMin = serviceCards.find((card) => productHrefToSlug(card.href) === applyProductSlug(product))?.limitStart;
+  const loanAmountPlaceholder =
+    catalogLoanMin != null
+      ? `Minimum ₹${catalogLoanMin.toLocaleString("en-IN")} or more`
+      : `Minimum ₹${(isPersonalLoan ? 500000 : 50000).toLocaleString("en-IN")} or more`;
   const [netSalary, setNetSalary] = useState("");
   const [transferMode, setTransferMode] = useState<TransferMode>("");
   const [existingLoan, setExistingLoan] = useState<"" | "yes" | "no">("");
@@ -534,6 +552,18 @@ export default function PartnerApplyForm() {
       } else if (existingLoan === "yes") {
         const monthly = rupeeAmount(monthlyLoan);
         if (monthly == null || monthly < 1) next.monthlyLoan = "Enter how much loan goes every month.";
+      }
+      if (!useBusinessDetails && !isVehicleLoan && !next.loanAmount && !next.netSalary && !next.existingLoan && !next.monthlyLoan) {
+        const blocked = loanNotEligibleMessage({
+          category: "personal_loan",
+          netMonthlyIncome: Number(netSalary),
+          employmentType: "salaried",
+          cibilBand: "above_700",
+          hasExistingEmi: existingLoan === "yes",
+          totalMonthlyEmi: existingLoan === "yes" ? Number(monthlyLoan) : 0,
+          requiredAmount: Number(loanAmount),
+        });
+        if (blocked) next.loanAmount = blocked;
       }
     }
     if (index === customerStep) {
@@ -1299,7 +1329,7 @@ export default function PartnerApplyForm() {
                 autoComplete="off"
                 className={inputClass(Boolean(errors.loanAmount))}
                 value={loanAmount}
-                placeholder="e.g. 500000"
+                placeholder={loanAmountPlaceholder}
                 onChange={(e) => {
                   setLoanAmount(e.target.value.replace(/\D/g, ""));
                   clearError("loanAmount");
@@ -1379,7 +1409,7 @@ export default function PartnerApplyForm() {
                 autoComplete="off"
                 className={inputClass(Boolean(errors.loanAmount))}
                 value={loanAmount}
-                placeholder={isPersonalLoan ? "e.g. 500000" : "e.g. 50000"}
+                placeholder={loanAmountPlaceholder}
                 onChange={(e) => {
                   setLoanAmount(e.target.value.replace(/\D/g, ""));
                   clearError("loanAmount");
