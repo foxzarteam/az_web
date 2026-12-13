@@ -9,6 +9,7 @@ import SuccessPopup from "@/app/components/shared/SuccessPopup";
 import { toPublicClientError } from "@/app/lib/publicClientError";
 import { useServiceCards } from "@/app/components/providers/ServiceCardsProvider";
 import { mapServiceToCategory } from "@/app/lib/leads/leadApi";
+import { effectiveLoanAmountBounds } from "@/app/lib/leads/loanAmountLimits";
 import { balanceTransferDetailRows } from "@/app/lib/leads/balanceTransferDetails";
 import { productHrefToSlug } from "@/app/lib/services/allowedProducts";
 import {
@@ -106,8 +107,12 @@ export default function LeadsTable({
       const card = serviceCards.find(
         (item) => mapServiceToCategory(productHrefToSlug(item.href)) === category,
       );
-      if (card?.limitStart == null || card.limitEnd == null || card.limitEnd < card.limitStart) return {};
-      return { amountMin: card.limitStart, amountMax: card.limitEnd };
+      if (card?.limitStart == null || card.limitEnd == null || card.limitEnd < card.limitStart) {
+        const limits = effectiveLoanAmountBounds(category);
+        return { amountMin: limits.min, amountMax: limits.max };
+      }
+      const limits = effectiveLoanAmountBounds(category, { min: card.limitStart, max: card.limitEnd });
+      return { amountMin: limits.min, amountMax: limits.max };
     },
     [serviceCards],
   );

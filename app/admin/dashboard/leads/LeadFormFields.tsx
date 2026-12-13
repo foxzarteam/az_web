@@ -16,6 +16,7 @@ import { productHrefToSlug } from "@/app/lib/services/allowedProducts";
 import { useInsuranceTypeOptions } from "@/app/lib/services/useInsuranceTypeOptions";
 import { useVehicleCategoryOptions } from "@/app/lib/services/useVehicleCategoryOptions";
 import { mapServiceToCategory } from "@/app/lib/leads/leadApi";
+import { effectiveLoanAmountBounds } from "@/app/lib/leads/loanAmountLimits";
 import { insuranceTypeLabel, isVehicleLoanCategory, vehicleCategoryLabel } from "@/app/lib/leads/leadForm";
 import {
   ADMIN_BTN_SECONDARY,
@@ -88,6 +89,12 @@ export default function LeadFormFields({
   const serviceCards = useServiceCards();
   const loanCard = serviceCards.find(
     (card) => mapServiceToCategory(productHrefToSlug(card.href)) === form.category,
+  );
+  const loanLimits = effectiveLoanAmountBounds(
+    form.category,
+    loanCard?.limitStart != null && loanCard.limitEnd != null && loanCard.limitEnd >= loanCard.limitStart
+      ? { min: loanCard.limitStart, max: loanCard.limitEnd }
+      : null,
   );
   const categoryOptions = useMemo(() => {
     const seen = new Set<string>();
@@ -271,8 +278,8 @@ export default function LeadFormFields({
               <LoanAmountSlider
                 id="admin-lead-loan-amount"
                 value={form.requiredAmount}
-                min={loanCard?.limitStart ?? undefined}
-                max={loanCard?.limitEnd ?? undefined}
+                min={loanLimits.min}
+                max={loanLimits.max}
                 error={fieldErrors.requiredAmount}
                 onChange={(value) => {
                   if (commissionLocked) return;

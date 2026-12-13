@@ -14,6 +14,7 @@ import {
   validateLeadPincode,
 } from "@/app/lib/leads/leadForm";
 import { loanNotEligibleMessage } from "@/app/lib/leads/loan-rules";
+import { effectiveLoanAmountBounds } from "@/app/lib/leads/loanAmountLimits";
 import { INDIA_STATES } from "@/app/lib/india/states";
 import { usePincodeLookup } from "@/app/lib/india/usePincodeLookup";
 import DocUploadCard, {
@@ -297,9 +298,15 @@ export default function PartnerApplyForm() {
   const [maxReached, setMaxReached] = useState(0);
   const [loanAmount, setLoanAmount] = useState("");
   const serviceCards = useServiceCards();
-  const catalogLoanMin = serviceCards.find((card) => productHrefToSlug(card.href) === pageSlug)?.limitStart
-    ?? serviceCards.find((card) => productHrefToSlug(card.href) === applyProductSlug(product))?.limitStart;
-  const loanMin = catalogLoanMin ?? (isPersonalLoan || isHomeLoan || isBusinessLoan ? 5_00_000 : 50_000);
+  const catalogCard = serviceCards.find((card) => productHrefToSlug(card.href) === pageSlug)
+    ?? serviceCards.find((card) => productHrefToSlug(card.href) === applyProductSlug(product));
+  const loanLimits = effectiveLoanAmountBounds(
+    pageSlug,
+    catalogCard?.limitStart != null && catalogCard.limitEnd != null && catalogCard.limitEnd >= catalogCard.limitStart
+      ? { min: catalogCard.limitStart, max: catalogCard.limitEnd }
+      : null,
+  );
+  const loanMin = loanLimits.min;
   const loanAmountPlaceholder = `Minimum ₹${loanMin.toLocaleString("en-IN")} or more`;
   const [netSalary, setNetSalary] = useState("");
   const [transferMode, setTransferMode] = useState<TransferMode>("");
@@ -520,13 +527,11 @@ export default function PartnerApplyForm() {
       }
       const amount = rupeeAmount(loanAmount);
       const minAmount = loanMin;
-      const maxAmount = isPersonalLoan ? 50_00_000 : 10_00_00_000;
+      const maxAmount = loanLimits.max;
       if (amount == null) next.loanAmount = "Enter the required loan amount.";
       else if (amount < minAmount) next.loanAmount = `Loan amount must be at least ₹${minAmount.toLocaleString("en-IN")}.`;
       else if (amount > maxAmount) {
-        next.loanAmount = isPersonalLoan
-          ? "Loan amount cannot be more than ₹50,00,000."
-          : "Loan amount cannot be more than ₹10 crore.";
+        next.loanAmount = `Loan amount cannot be more than ₹${maxAmount.toLocaleString("en-IN")}.`;
       }
       if (useBusinessDetails) {
         if (!businessRegistration) next.businessRegistration = "Select business registration.";

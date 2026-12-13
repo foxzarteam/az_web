@@ -40,7 +40,9 @@ export {
 /**
  * Bounds for the home personal loan EMI calculator (illustrative ranges; actual offers vary by lender).
  * EMI uses the standard monthly reducing-balance formula used for personal loans in India.
- * STEP_AMOUNT must divide (MAX_AMOUNT - MIN_AMOUNT) exactly so the slider can reach ₹50L.
+ * Personal loan apply bounds are ₹5 lakh to ₹50 lakh.
+ * The EMI calculator overrides the maximum to ₹1 crore.
+ * STEP_AMOUNT must divide (MAX_AMOUNT - MIN_AMOUNT) exactly.
  */
 export const PERSONAL_LOAN_EMI_LIMITS = {
   MIN_AMOUNT: 5_00_000,

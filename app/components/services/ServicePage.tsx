@@ -26,6 +26,7 @@ import {
   mapServiceToCategory,
 } from "@/app/lib/leads/leadApi";
 import { personalLoanApplyPayload } from "@/app/lib/leads/personalLoanApply";
+import { effectiveLoanAmountBounds } from "@/app/lib/leads/loanAmountLimits";
 import { useLoanProducts, useServiceCards } from "@/app/components/providers/ServiceCardsProvider";
 import { fetchActiveServiceCards } from "@/app/lib/services/fetchActiveServiceCards";
 import type { LoanProductTab } from "@/app/lib/services/types";
@@ -212,14 +213,14 @@ export default function ServicePage({
       const tab = loanProducts.find((item) => item.slug === loanSlug);
       const min = tab?.limitStart;
       const max = tab?.limitEnd;
-      if (min == null || max == null || max < min) return undefined;
-      return { min, max };
+      if (min == null || max == null || max < min) return effectiveLoanAmountBounds(loanSlug);
+      return effectiveLoanAmountBounds(loanSlug, { min, max });
     }
     const card = cards.find((item) => productHrefToSlug(item.href) === "personal-loan");
     const min = card?.limitStart;
     const max = card?.limitEnd;
-    if (min == null || max == null || max < min) return undefined;
-    return { min, max };
+    if (min == null || max == null || max < min) return effectiveLoanAmountBounds("personal-loan");
+    return effectiveLoanAmountBounds("personal-loan", { min, max });
   }, [cards, loanProducts, loanSlug, loanTabs]);
   const showInsuranceType = selectedCategory === "insurance";
   const vehicleLoan = isVehicleLoanCategory(selectedCategory);
