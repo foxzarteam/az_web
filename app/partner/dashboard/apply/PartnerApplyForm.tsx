@@ -1230,7 +1230,7 @@ export default function PartnerApplyForm() {
             </div>
           </div>
         ) : hasIntro && step === 0 && isBalanceTransfer ? (
-          <div className="grid gap-5">
+          <div className="grid gap-5 sm:grid-cols-2">
             <SelectField
               id="az-apply-bt-loan-type"
               label="Existing Loan Type"
@@ -1243,69 +1243,65 @@ export default function PartnerApplyForm() {
                 clearError("btLoanType");
               }}
             />
-            <div className={btBank === BT_OTHER_BANK ? "grid gap-5 sm:grid-cols-2" : undefined}>
-              <SelectField
-                id="az-apply-bt-bank"
-                label="Current Bank / NBFC"
-                options={BT_BANKS}
-                value={btBank}
-                placeholder="Select Your Current Bank / NBFC"
-                error={errors.btBank}
-                onValue={(value) => {
-                  setBtBank(value);
-                  if (value !== BT_OTHER_BANK) setBtOtherBank("");
-                  clearError("btBank");
-                  clearError("btOtherBank");
-                }}
-              />
-              {btBank === BT_OTHER_BANK ? (
-                <div>
-                  <label htmlFor="az-apply-bt-other-bank" className={ADMIN_LABEL}>
-                    Enter Bank / NBFC Name
-                  </label>
-                  <input
-                    id="az-apply-bt-other-bank"
-                    type="text"
-                    autoComplete="off"
-                    className={inputClass(Boolean(errors.btOtherBank))}
-                    value={btOtherBank}
-                    maxLength={80}
-                    placeholder="Enter Bank / NBFC Name"
-                    onChange={(e) => {
-                      setBtOtherBank(e.target.value.slice(0, 80));
-                      clearError("btOtherBank");
-                    }}
-                  />
-                  <FieldError message={errors.btOtherBank} />
-                </div>
-              ) : null}
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <SelectField
-                id="az-apply-bt-balance"
-                label="Remaining Loan Balance"
-                options={BT_BALANCES}
-                value={btBalance}
-                placeholder="Select Outstanding Loan Amount"
-                error={errors.btBalance}
-                onValue={(value) => {
-                  setBtBalance(value);
-                  clearError("btBalance");
-                }}
-              />
-              <SelectField
-                id="az-apply-bt-rate"
-                label="Current Interest Rate"
-                options={BT_RATES}
-                value={btRate}
-                placeholder="Select Current Interest Rate"
-                error={errors.btRate}
-                onValue={(value) => {
-                  setBtRate(value);
-                  clearError("btRate");
-                }}
-              />
-            </div>
+            <SelectField
+              id="az-apply-bt-bank"
+              label="Current Bank / NBFC"
+              options={BT_BANKS}
+              value={btBank}
+              placeholder="Select Your Current Bank / NBFC"
+              error={errors.btBank}
+              onValue={(value) => {
+                setBtBank(value);
+                if (value !== BT_OTHER_BANK) setBtOtherBank("");
+                clearError("btBank");
+                clearError("btOtherBank");
+              }}
+            />
+            {btBank === BT_OTHER_BANK ? (
+              <div>
+                <label htmlFor="az-apply-bt-other-bank" className={ADMIN_LABEL}>
+                  Enter Bank / NBFC Name
+                </label>
+                <input
+                  id="az-apply-bt-other-bank"
+                  type="text"
+                  autoComplete="off"
+                  className={inputClass(Boolean(errors.btOtherBank))}
+                  value={btOtherBank}
+                  maxLength={80}
+                  placeholder="Enter Bank / NBFC Name"
+                  onChange={(e) => {
+                    setBtOtherBank(e.target.value.slice(0, 80));
+                    clearError("btOtherBank");
+                  }}
+                />
+                <FieldError message={errors.btOtherBank} />
+              </div>
+            ) : null}
+            <SelectField
+              id="az-apply-bt-balance"
+              label="Remaining Loan Balance"
+              options={BT_BALANCES}
+              value={btBalance}
+              placeholder="Select Outstanding Loan Amount"
+              error={errors.btBalance}
+              onValue={(value) => {
+                setBtBalance(value);
+                clearError("btBalance");
+              }}
+            />
+            <SelectField
+              id="az-apply-bt-rate"
+              label="Current Interest Rate"
+              options={BT_RATES}
+              value={btRate}
+              placeholder="Select Current Interest Rate"
+              error={errors.btRate}
+              onValue={(value) => {
+                setBtRate(value);
+                clearError("btRate");
+              }}
+            />
             <SelectField
               id="az-apply-bt-topup"
               label="Do You Also Need a Top-Up Loan?"
@@ -1502,7 +1498,7 @@ export default function PartnerApplyForm() {
             </div>
           </div>
         ) : step === loanStep && isBalanceTransfer ? (
-          <div className="grid gap-5">
+          <div className="grid gap-5 sm:grid-cols-2">
             <SelectField
               id="az-apply-bt-emi-duration"
               label="How Many EMIs Have You Paid So Far?"
@@ -1527,32 +1523,30 @@ export default function PartnerApplyForm() {
                 clearError("btEmiTrack");
               }}
             />
-            <div className="grid gap-5 sm:grid-cols-2">
-              <SelectField
-                id="az-apply-bt-employment"
-                label="Employment type"
-                options={BT_EMPLOYMENT}
-                value={btEmployment}
-                placeholder="Select employment type"
-                error={errors.btEmployment}
-                onValue={(value) => {
-                  setBtEmployment(value);
-                  clearError("btEmployment");
-                }}
-              />
-              <SelectField
-                id="az-apply-bt-income"
-                label="Monthly Net Income / Business Profit"
-                options={BT_INCOMES}
-                value={btIncome}
-                placeholder="Select Monthly Income"
-                error={errors.btIncome}
-                onValue={(value) => {
-                  setBtIncome(value);
-                  clearError("btIncome");
-                }}
-              />
-            </div>
+            <SelectField
+              id="az-apply-bt-employment"
+              label="Employment type"
+              options={BT_EMPLOYMENT}
+              value={btEmployment}
+              placeholder="Select employment type"
+              error={errors.btEmployment}
+              onValue={(value) => {
+                setBtEmployment(value);
+                clearError("btEmployment");
+              }}
+            />
+            <SelectField
+              id="az-apply-bt-income"
+              label="Monthly Net Income / Business Profit"
+              options={BT_INCOMES}
+              value={btIncome}
+              placeholder="Select Monthly Income"
+              error={errors.btIncome}
+              onValue={(value) => {
+                setBtIncome(value);
+                clearError("btIncome");
+              }}
+            />
             <TextField
               id="az-apply-bt-property-pincode"
               label="Property Location Pincode"
@@ -1568,7 +1562,7 @@ export default function PartnerApplyForm() {
                 clearError("btPropertyPincode");
               }}
             />
-            <div className="grid gap-5 sm:grid-cols-2">{existingLoanFields}</div>
+            {existingLoanFields}
           </div>
         ) : step === loanStep && useBusinessDetails ? (
           <div className="grid gap-5 sm:grid-cols-2">
