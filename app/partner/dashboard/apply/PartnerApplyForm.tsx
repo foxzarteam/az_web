@@ -299,10 +299,8 @@ export default function PartnerApplyForm() {
   const serviceCards = useServiceCards();
   const catalogLoanMin = serviceCards.find((card) => productHrefToSlug(card.href) === pageSlug)?.limitStart
     ?? serviceCards.find((card) => productHrefToSlug(card.href) === applyProductSlug(product))?.limitStart;
-  const loanAmountPlaceholder =
-    catalogLoanMin != null
-      ? `Minimum ₹${catalogLoanMin.toLocaleString("en-IN")} or more`
-      : `Minimum ₹${(isPersonalLoan ? 500000 : 50000).toLocaleString("en-IN")} or more`;
+  const loanMin = catalogLoanMin ?? (isPersonalLoan || isHomeLoan || isBusinessLoan ? 5_00_000 : 50_000);
+  const loanAmountPlaceholder = `Minimum ₹${loanMin.toLocaleString("en-IN")} or more`;
   const [netSalary, setNetSalary] = useState("");
   const [transferMode, setTransferMode] = useState<TransferMode>("");
   const [existingLoan, setExistingLoan] = useState<"" | "yes" | "no">("");
@@ -521,7 +519,7 @@ export default function PartnerApplyForm() {
         if (blocked) next.cibilBand = blocked;
       }
       const amount = rupeeAmount(loanAmount);
-      const minAmount = isPersonalLoan ? 5_00_000 : 50_000;
+      const minAmount = loanMin;
       const maxAmount = isPersonalLoan ? 50_00_000 : 10_00_00_000;
       if (amount == null) next.loanAmount = "Enter the required loan amount.";
       else if (amount < minAmount) next.loanAmount = `Loan amount must be at least ₹${minAmount.toLocaleString("en-IN")}.`;
