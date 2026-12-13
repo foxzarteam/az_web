@@ -136,6 +136,7 @@ function applyProduct(rawSlug: string): ApplyProduct {
   if (slug === "insurance" || slug.endsWith("-insurance")) return "insurance";
   if (slug === "loan-against-car" || slug.includes("against-car")) return "loan-against-car";
   if (slug === "vehicle-loan" || slug === "car-loan" || slug.includes("vehicle")) return "vehicle";
+  if (slug.includes("balance-transfer")) return "home";
   if (slug === "home-loan" || slug.includes("home-loan")) return "home";
   if (slug === "business-loan" || slug.includes("business")) return "business";
   return "personal";
@@ -282,7 +283,8 @@ export default function PartnerApplyForm() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useParams<{ slug?: string }>();
-  const product = applyProduct(decodeURIComponent(String(params?.slug ?? "")));
+  const pageSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase().replace(/_/g, "-");
+  const product = applyProduct(pageSlug);
   const isCreditCard = product === "credit-card";
   const isInsurance = product === "insurance";
   const isPersonalLoan = product === "personal";
@@ -295,7 +297,8 @@ export default function PartnerApplyForm() {
   const [maxReached, setMaxReached] = useState(0);
   const [loanAmount, setLoanAmount] = useState("");
   const serviceCards = useServiceCards();
-  const catalogLoanMin = serviceCards.find((card) => productHrefToSlug(card.href) === applyProductSlug(product))?.limitStart;
+  const catalogLoanMin = serviceCards.find((card) => productHrefToSlug(card.href) === pageSlug)?.limitStart
+    ?? serviceCards.find((card) => productHrefToSlug(card.href) === applyProductSlug(product))?.limitStart;
   const loanAmountPlaceholder =
     catalogLoanMin != null
       ? `Minimum ₹${catalogLoanMin.toLocaleString("en-IN")} or more`
