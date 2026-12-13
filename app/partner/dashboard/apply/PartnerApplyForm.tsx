@@ -160,6 +160,8 @@ type FieldKey =
   | "loanAmount"
   | "netSalary"
   | "transferMode"
+  | "existingLoan"
+  | "monthlyLoan"
   | "businessRegistration"
   | "yearlyTurnover"
   | "businessVintage"
@@ -282,6 +284,8 @@ export default function PartnerApplyForm() {
   const [loanAmount, setLoanAmount] = useState("");
   const [netSalary, setNetSalary] = useState("");
   const [transferMode, setTransferMode] = useState<TransferMode>("");
+  const [existingLoan, setExistingLoan] = useState<"" | "yes" | "no">("");
+  const [monthlyLoan, setMonthlyLoan] = useState("");
   const [businessRegistration, setBusinessRegistration] = useState<BusinessRegistration>("gst");
   const [yearlyTurnover, setYearlyTurnover] = useState("");
   const [businessVintage, setBusinessVintage] = useState("");
@@ -524,7 +528,13 @@ export default function PartnerApplyForm() {
         if (salary) next.netSalary = salary;
       if (!transferMode) next.transferMode = "Select salary transfer mode.";
         else if (transferMode === "cash" || transferMode === "cheque") next.transferMode = MSG_SALARY_CASH;
-    }
+      }
+      if (existingLoan !== "yes" && existingLoan !== "no") {
+        next.existingLoan = "Select yes or no.";
+      } else if (existingLoan === "yes") {
+        const monthly = rupeeAmount(monthlyLoan);
+        if (monthly == null || monthly < 1) next.monthlyLoan = "Enter how much loan goes every month.";
+      }
     }
     if (index === customerStep) {
       const name = fullName.trim();
@@ -617,6 +627,55 @@ export default function PartnerApplyForm() {
     setErrors({});
     setStep(index);
   }
+
+  function setExistingLoanChoice(value: string) {
+    if (value !== "yes" && value !== "no") return;
+    setExistingLoan(value);
+    setMonthlyLoan(value === "no" ? "0" : monthlyLoan === "0" ? "" : monthlyLoan);
+    clearError("existingLoan");
+    clearError("monthlyLoan");
+  }
+
+  const existingLoanFields = (
+    <>
+      <SelectField
+        id="az-apply-existing-loan"
+        label="Existing loan"
+        options={[
+          { value: "yes", label: "Yes" },
+          { value: "no", label: "No" },
+        ]}
+        value={existingLoan}
+        placeholder="Select"
+        error={errors.existingLoan}
+        onValue={setExistingLoanChoice}
+      />
+      <TextField
+        id="az-apply-monthly-loan"
+        label="How much loan goes every month?"
+        inputMode="numeric"
+        autoComplete="off"
+        digits
+        disabled={existingLoan !== "yes"}
+        value={existingLoan === "no" ? "0" : monthlyLoan}
+        placeholder={existingLoan === "yes" ? "e.g. 8000" : "0"}
+        error={errors.monthlyLoan}
+        onValue={(value) => {
+          setMonthlyLoan(value);
+          clearError("monthlyLoan");
+        }}
+      />
+    </>
+  );
+
+  const existingLoanRows = [
+    { label: "Existing loan", value: existingLoan === "yes" ? "Yes" : existingLoan === "no" ? "No" : "—" },
+    {
+      label: "How much loan goes every month?",
+      value:
+        existingLoan === "no" ? "₹0" : monthlyLoan ? `₹${Number(monthlyLoan).toLocaleString("en-IN")}` : "—",
+    },
+  ];
 
   function goNext() {
     if (!validateStep(step)) return;
@@ -1305,6 +1364,7 @@ export default function PartnerApplyForm() {
                 }}
               />
             )}
+            {existingLoanFields}
           </div>
         ) : step === loanStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
@@ -1371,6 +1431,7 @@ export default function PartnerApplyForm() {
                 }}
               />
             )}
+            {existingLoanFields}
           </div>
         ) : step === customerStep ? (
           <div className="grid gap-5 sm:grid-cols-2">
@@ -1982,12 +2043,14 @@ export default function PartnerApplyForm() {
                         { label: "Yearly turnover", value: yearlyTurnover || "—" },
                         { label: "Business Vintage ( Business Age )", value: businessVintage || "—" },
                         ...(hasIntro ? [] : [{ label: "CIBIL score", value: cibilScoreLabel(cibilBand, false) }]),
+                        ...existingLoanRows,
                       ]
                     : [
                   { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
                   { label: "Net monthly salary", value: netSalary ? `₹${Number(netSalary).toLocaleString("en-IN")}` : "—" },
                   { label: "Salary Transfer Mode", value: transferMode ? TRANSFER_LABEL[transferMode] : "—" },
                         ...(hasIntro ? [] : [{ label: "CIBIL score", value: cibilScoreLabel(cibilBand, false) }]),
+                        ...existingLoanRows,
                       ]
                 }
               />
