@@ -2465,8 +2465,8 @@ export default function PartnerApplyForm() {
             Back
           </button>
           <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext}>
-            {isLast ? "Check Eligibility" : "Next"}
-            {isLast ? null : <span aria-hidden>→</span>}
+            Next
+            <span aria-hidden>→</span>
           </button>
         </div>
         )}

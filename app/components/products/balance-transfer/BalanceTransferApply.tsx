@@ -489,29 +489,11 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
           <div className="order-1 flex min-w-0 w-full flex-col lg:col-span-7 lg:justify-center">
             <div id="apply-form" className="theme-gradient-bg flex w-full min-w-0 scroll-mt-24 flex-col rounded-2xl p-[1px] shadow-xl sm:rounded-3xl">
               <div className="flex min-h-0 min-w-0 flex-1 flex-col rounded-2xl bg-white px-4 py-4 dark:bg-darklight sm:rounded-3xl sm:px-6 sm:py-6 md:px-7 lg:py-7">
-                <div className="flex items-center justify-between gap-2">
-                  <h1 className="min-w-0 flex-1 text-xl font-semibold leading-snug text-midnight_text dark:text-white sm:text-2xl">
-                    Check{" "}
-                    <span className="theme-gradient-text font-extrabold">Balance Transfer</span>{" "}
-                    &amp; Top-Up Eligibility
-                  </h1>
-                  {step === 3 ? (
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        goBack();
-                      }}
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-midnight_text px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:px-4 sm:text-sm"
-                    >
-                      <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" aria-hidden>
-                        <path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      Back
-                    </button>
-                  ) : null}
-                </div>
+                <h1 className="text-xl font-semibold leading-snug text-midnight_text dark:text-white sm:text-2xl">
+                  Check{" "}
+                  <span className="theme-gradient-text font-extrabold">Balance Transfer</span>{" "}
+                  &amp; Top-Up Eligibility
+                </h1>
 
                 <form
                   className="mt-4 flex flex-col gap-4"
@@ -792,12 +774,10 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                         disabled={submitting}
                         className="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
                       >
-                        {step === 3 ? (submitting ? "Submitting…" : "Check Eligibility") : "Next"}
-                        {step === 3 ? null : (
-                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
-                            <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        )}
+                        {submitting ? "Submitting…" : "Next"}
+                        <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
+                          <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
                       </button>
                     </div>
                   ) : (

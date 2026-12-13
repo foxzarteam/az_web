@@ -726,40 +726,23 @@ export default function ServicePage({
 
             <div id="apply-form" className="theme-gradient-bg scroll-mt-24 p-[1px] rounded-2xl sm:rounded-3xl shadow-xl w-full min-w-0 flex flex-col">
               <div className="bg-white dark:bg-darklight rounded-2xl sm:rounded-3xl py-4 sm:py-6 lg:py-7 px-4 sm:px-6 md:px-7 flex flex-1 flex-col min-h-0 min-w-0">
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <h2 className={`min-w-0 flex-1 leading-snug ${loanTabs ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} font-semibold text-midnight_text dark:text-white`}>
-                    {formHeading ??
-                      (loanTabs ? (
-                        <>
-                          Check{" "}
-                          <span className="theme-gradient-text font-extrabold">{selectedLoanTitle}</span>
-                          {" "}Eligibility
-                        </>
-                      ) : (
-                        <>
-                          Apply for{" "}
-                          <span className="theme-gradient-text font-extrabold">
-                            {isCreditCard ? "Fixed Deposit Credit Card" : selectedLoanTitle}
-                          </span>
-                        </>
-                      ))}
-                  </h2>
-                  {multiStep && loanStep === 2 ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFormError("");
-                        setLoanStep(1);
-                      }}
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-midnight_text px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:px-4 sm:text-sm"
-                    >
-                      <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" aria-hidden>
-                        <path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      Back
-                    </button>
-                  ) : null}
-                </div>
+                <h2 className={`mb-3 min-w-0 leading-snug ${loanTabs ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} font-semibold text-midnight_text dark:text-white`}>
+                  {formHeading ??
+                    (loanTabs ? (
+                      <>
+                        Check{" "}
+                        <span className="theme-gradient-text font-extrabold">{selectedLoanTitle}</span>
+                        {" "}Eligibility
+                      </>
+                    ) : (
+                      <>
+                        Apply for{" "}
+                        <span className="theme-gradient-text font-extrabold">
+                          {isCreditCard ? "Fixed Deposit Credit Card" : selectedLoanTitle}
+                        </span>
+                      </>
+                    ))}
+                </h2>
 
                 {lockVehicleCategory && usedCarEligibility ? (
                   <div
@@ -1583,7 +1566,7 @@ export default function ServicePage({
                           disabled={isSubmittingForm}
                           className={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md transition-opacity disabled:cursor-not-allowed disabled:opacity-70 sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
                         >
-                          {isSubmittingForm ? "Submitting…" : "Check Eligibility"}
+                          {isSubmittingForm ? "Submitting…" : "Next"}
                         </button>
                       </div>
                     ) : (
