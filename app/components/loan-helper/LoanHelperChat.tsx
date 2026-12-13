@@ -248,7 +248,7 @@ export default function LoanHelperChat({
 
   return (
     <div
-      className="fixed bottom-28 left-[max(0.75rem,env(safe-area-inset-left))] z-[1000] flex flex-col items-start sm:bottom-28 sm:left-6"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-[1000] flex flex-col items-start sm:bottom-6 sm:left-6"
     >
       {isOpen && (
         <div
