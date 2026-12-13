@@ -27,6 +27,14 @@ import {
   loanAmountRangeError,
   serviceApplyHasFieldError,
 } from "../app/lib/leads/serviceApplyValidate.ts";
+import {
+  BT_OTHER_BANK,
+  balanceTransferEligibilityErrors,
+  balanceTransferLoanErrors,
+  balanceTransferOtherBankError,
+  balanceTransferPincodeError,
+  isQualifiedBalanceTransfer,
+} from "../app/lib/leads/balanceTransferOptions.ts";
 
 assert.equal(LEAD_PAN_PATTERN.test("ABCDE1234F"), true);
 assert.equal(LEAD_PAN_PATTERN.test("ABCDE12345"), false);
@@ -290,4 +298,48 @@ assert.equal(validateCreditCardExtras({ creditCardKind: "normal", cibilBand: "un
 assert.equal(Object.keys(validateCreditCardExtras({ creditCardKind: "normal", cibilBand: "above_700" })).length, 0);
 assert.equal(Object.keys(validateCreditCardExtras({ creditCardKind: "normal", cibilBand: "below_700" })).length, 0);
 
+assert.equal(balanceTransferPincodeError("302002"), undefined);
+assert.ok(balanceTransferPincodeError("000000"));
+assert.ok(balanceTransferPincodeError("012345"));
+assert.equal(balanceTransferOtherBankError(BT_OTHER_BANK, "My NBFC"), undefined);
+assert.equal(balanceTransferOtherBankError(BT_OTHER_BANK, "A"), "Enter the bank or NBFC name.");
+assert.equal(
+  balanceTransferLoanErrors({
+    loanType: "Home Loan",
+    bank: "HDFC Bank",
+    otherBank: "",
+    balance: "Below ₹15 Lakh",
+    rate: "Above 12%",
+    topup: "No, Only Rate Reduction",
+  }).balance,
+  "Minimum remaining loan balance is ₹15 lakh.",
+);
+assert.equal(
+  balanceTransferEligibilityErrors({
+    emiDuration: "Less than 12 Months",
+    emiTrack: "All EMIs Paid on Time (0 Bounces)",
+    employment: "Salaried (Bank Account Transfer)",
+    income: "Above ₹1 Lakh",
+    pincode: "302002",
+  }).emiDuration,
+  "At least 12 months of EMIs must already be paid.",
+);
+assert.equal(
+  isQualifiedBalanceTransfer({
+    balance: "₹15–25 Lakh",
+    emiDuration: "12–24 Months",
+    emiTrack: "All EMIs Paid on Time (0 Bounces)",
+    income: "₹35,000–₹60,000",
+  }),
+  true,
+);
+assert.equal(
+  isQualifiedBalanceTransfer({
+    balance: "₹15–25 Lakh",
+    emiDuration: "12–24 Months",
+    emiTrack: "1 Late Payment / Bounce",
+    income: "₹35,000–₹60,000",
+  }),
+  false,
+);
 console.log("test-lead-form: ok");

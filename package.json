@@ -10,12 +10,11 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/assert-loan-rules-sync.mjs && node scripts/test-lead-patch-gate.mjs && node scripts/test-catalog.mjs && node --experimental-strip-types --no-warnings scripts/test-lead-form.ts && node --experimental-strip-types --no-warnings scripts/test-seo.ts && node scripts/test-campaign-tracking.mjs",
+    "test": "node scripts/assert-loan-rules-sync.mjs && node scripts/assert-balance-transfer-sync.mjs && node scripts/test-lead-patch-gate.mjs && node scripts/test-catalog.mjs && node --experimental-strip-types --no-warnings scripts/test-lead-form.ts && node --experimental-strip-types --no-warnings scripts/test-seo.ts && node scripts/test-campaign-tracking.mjs",
     "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "aos": "^2.3.4",
-    "firebase": "^11.10.0",
     "next": "16.1.6",
     "next-themes": "^0.4.4",
     "react": "19.2.3",

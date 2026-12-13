@@ -10,36 +10,25 @@ import { customerLogin } from "@/app/lib/customer/authApi";
 import { stashApplyThanks } from "@/app/lib/customer/applyThanks";
 import { applyLead, isExistingApplicationError, leadIdFromResponse } from "@/app/lib/leads/leadApi";
 import { SERVICE_INPUT_CLASS } from "@/app/components/services/servicePageChrome";
+import LeadFormActions from "@/app/components/leads/LeadFormActions";
+import {
+  BT_BALANCES as BALANCES,
+  BT_BANKS as BANKS,
+  BT_EMI_DURATIONS as EMI_DURATIONS,
+  BT_EMI_TRACKS as EMI_TRACKS,
+  BT_EMPLOYMENT as EMPLOYMENT,
+  BT_INCOMES as INCOMES,
+  BT_LOAN_TYPES as LOAN_TYPES,
+  BT_OTHER_BANK as OTHER_BANK,
+  BT_RATES as RATES,
+  BT_TOPUPS as TOPUPS,
+  balanceTransferEligibilityErrors,
+  balanceTransferLoanErrors,
+  balanceTransferMinimumError,
+  isQualifiedBalanceTransfer,
+} from "@/app/lib/leads/balanceTransferOptions";
 
 const STEP_TITLES = ["Loan Details", "Quick Eligibility", "View Savings"] as const;
-
-const LOAN_TYPES = ["Home Loan", "Loan Against Property (LAP)"] as const;
-
-const BANKS = [
-  "HDFC Bank",
-  "ICICI Bank",
-  "SBI",
-  "Axis Bank",
-  "PNB / PNB Housing",
-  "LIC Housing Finance",
-  "Bajaj Housing Finance",
-  "Tata Capital",
-  "Piramal Finance",
-  "Aavas Financiers",
-  "AU Small Finance Bank",
-  "Cholamandalam",
-  "Other Bank / NBFC",
-] as const;
-
-const BALANCES = [
-  "Below ₹15 Lakh",
-  "₹15–25 Lakh",
-  "₹25–50 Lakh",
-  "₹50 Lakh–₹1 Crore",
-  "Above ₹1 Crore",
-] as const;
-
-const RATES = ["Below 9%", "9–9.75%", "9.75–10.50%", "10.50–12%", "Above 12%", "Not Sure"] as const;
 
 function savingsLine(amount: string, extra: string): string {
   return `Congratulations! 🎉 You get an estimated Interest Savings Potential: ${amount} ${extra}`;
@@ -74,70 +63,6 @@ function savingsPreview(balance: string, rate: string): { headline: string; deta
   return SAVINGS_BY_BALANCE[balance] ?? SPECIAL_RATE_CHECK;
 }
 
-const TOPUPS = ["No, Only Rate Reduction", "Yes, ₹5–10 Lakh", "Yes, ₹10–25 Lakh", "Yes, Above ₹25 Lakh"] as const;
-
-const EMI_DURATIONS = ["Less than 12 Months", "12–24 Months", "2–5 Years", "More than 5 Years"] as const;
-
-const EMI_TRACKS = [
-  "All EMIs Paid on Time (0 Bounces)",
-  "1 Late Payment / Bounce",
-  "2 or More Late Payments / Bounces",
-] as const;
-
-const EMPLOYMENT = [
-  "Salaried (Bank Account Transfer)",
-  "Salaried (Cash / Cheque)",
-  "Self-Employed / Business",
-] as const;
-
-const INCOMES = ["Below ₹35,000", "₹35,000–₹60,000", "₹60,000–₹1 Lakh", "Above ₹1 Lakh"] as const;
-
-const MINIMUM_RULES: Partial<Record<"balance" | "emiDuration" | "emiTrack" | "income", { value: string; message: string }>> = {
-  balance: {
-    value: "Below ₹15 Lakh",
-    message: "Minimum remaining loan balance is ₹15 lakh.",
-  },
-  emiDuration: {
-    value: "Less than 12 Months",
-    message: "At least 12 months of EMIs must already be paid.",
-  },
-  emiTrack: {
-    value: "2 or More Late Payments / Bounces",
-    message: "2 or more late payments or bounces do not meet the minimum eligibility.",
-  },
-  income: {
-    value: "Below ₹35,000",
-    message: "Minimum monthly income is ₹35,000.",
-  },
-};
-
-function minimumError(key: keyof typeof MINIMUM_RULES, value: string): string | undefined {
-  const rule = MINIMUM_RULES[key];
-  if (!rule || value !== rule.value) return undefined;
-  return rule.message;
-}
-
-const QUALIFIED_BALANCES = new Set(["₹15–25 Lakh", "₹25–50 Lakh", "₹50 Lakh–₹1 Crore", "Above ₹1 Crore"]);
-const QUALIFIED_EMI_DURATIONS = new Set(["12–24 Months", "2–5 Years", "More than 5 Years"]);
-const QUALIFIED_INCOMES = new Set(["₹35,000–₹60,000", "₹60,000–₹1 Lakh", "Above ₹1 Lakh"]);
-
-/** Meta Lead only when every qualified rule passes, including 0 bounces. */
-function isQualifiedBalanceTransfer(input: {
-  balance: string;
-  emiDuration: string;
-  emiTrack: string;
-  income: string;
-}): boolean {
-  return (
-    QUALIFIED_BALANCES.has(input.balance) &&
-    QUALIFIED_EMI_DURATIONS.has(input.emiDuration) &&
-    input.emiTrack === "All EMIs Paid on Time (0 Bounces)" &&
-    QUALIFIED_INCOMES.has(input.income)
-  );
-}
-
-const OTHER_BANK = "Other Bank / NBFC";
-const PIN_PATTERN = /^\d{6}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_PATTERN = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 
@@ -344,7 +269,7 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
       const next = { ...current };
       delete next[key];
       if (key === "balance" || key === "emiDuration" || key === "emiTrack" || key === "income") {
-        const blocked = minimumError(key, value);
+        const blocked = balanceTransferMinimumError(key, value);
         if (blocked) next[key] = blocked;
       }
       return next;
@@ -352,43 +277,11 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
   }
 
   function step1Errors(): Partial<Record<keyof FormState, string>> {
-    const next: Partial<Record<keyof FormState, string>> = {};
-    if (!values.loanType) next.loanType = "Select your existing loan type.";
-    if (!values.bank) next.bank = "Select your current bank or NBFC.";
-    if (values.bank === OTHER_BANK && values.otherBank.trim().length < 2) {
-      next.otherBank = "Enter the bank or NBFC name.";
-    }
-    if (!values.balance) next.balance = "Select the outstanding loan amount.";
-    else {
-      const blocked = minimumError("balance", values.balance);
-      if (blocked) next.balance = blocked;
-    }
-    if (!values.rate) next.rate = "Select the current interest rate.";
-    if (!values.topup) next.topup = "Select your top-up requirement.";
-    return next;
+    return balanceTransferLoanErrors(values);
   }
 
   function step2Errors(): Partial<Record<keyof FormState, string>> {
-    const next: Partial<Record<keyof FormState, string>> = {};
-    if (!values.emiDuration) next.emiDuration = "Select how long you have been paying the EMI.";
-    else {
-      const blocked = minimumError("emiDuration", values.emiDuration);
-      if (blocked) next.emiDuration = blocked;
-    }
-    if (!values.emiTrack) next.emiTrack = "Select your EMI payment track.";
-    else {
-      const blocked = minimumError("emiTrack", values.emiTrack);
-      if (blocked) next.emiTrack = blocked;
-    }
-    if (!values.employment) next.employment = "Select your employment type.";
-    if (!values.income) next.income = "Select your monthly income.";
-    else {
-      const blocked = minimumError("income", values.income);
-      if (blocked) next.income = blocked;
-    }
-    if (!values.pincode) next.pincode = "Enter the 6-digit property pincode.";
-    else if (!PIN_PATTERN.test(values.pincode)) next.pincode = "Enter a 6-digit pincode.";
-    return next;
+    return balanceTransferEligibilityErrors(values);
   }
 
   function contactErrors(): Partial<Record<keyof FormState | "terms", string>> {
@@ -554,6 +447,7 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                             type="text"
                             value={values.otherBank}
                             placeholder="Enter Bank / NBFC Name"
+                            maxLength={80}
                             onChange={(e) => setField("otherBank", e.target.value.slice(0, 80))}
                             className={`${inputClass} ${errors.otherBank ? "border-red-500" : ""}`}
                           />
@@ -754,41 +648,22 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                   <FieldError message={errors.terms} />
 
                   {step > 1 ? (
-                    <div className="relative z-[1100] grid w-full grid-cols-2 gap-3">
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.preventDefault();
-                          event.stopPropagation();
-                          goBack();
-                        }}
-                        className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-full bg-midnight_text px-4 text-sm font-semibold text-white sm:text-base"
-                      >
-                        <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
-                          <path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        Back
-                      </button>
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
-                      >
-                        {submitting ? "Submitting…" : "Next"}
-                        <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
-                          <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </button>
-                    </div>
+                    <LeadFormActions
+                      submitting={submitting}
+                      label="Next"
+                      showNextIcon
+                      onBack={goBack}
+                      rowClassName="relative z-[1100] grid w-full grid-cols-2 gap-3"
+                      backClassName="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-full bg-midnight_text px-4 text-sm font-semibold text-white sm:text-base"
+                      buttonClassName="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
+                    />
                   ) : (
                     <div className="relative z-[1100] w-full">
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
-                      >
-                        {submitting ? "Submitting…" : "Check Eligibility"}
-                      </button>
+                      <LeadFormActions
+                        submitting={submitting}
+                        label="Check Eligibility"
+                        buttonClassName="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
+                      />
                     </div>
                   )}
                   <LeadCreditDisclaimer className="text-center text-xs" />

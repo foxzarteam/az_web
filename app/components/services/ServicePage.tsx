@@ -9,6 +9,7 @@ import TermsAgreementCheckbox, {
 } from "@/app/components/shared/TermsAgreementCheckbox";
 import { reportFormValidity } from "@/app/lib/formValidation";
 import CheckApplicationStatusLink from "@/app/components/leads/CheckApplicationStatusLink";
+import LeadFormActions from "@/app/components/leads/LeadFormActions";
 import IndiaFlag from "@/app/components/home/hero/IndiaFlag";
 import LoanAmountSlider from "@/app/components/services/LoanAmountSlider";
 import EmploymentIncomeFields, {
@@ -1537,46 +1538,29 @@ export default function ServicePage({
 
                   <div className={`relative z-[1100] ${multiStep ? "w-full" : "mt-auto w-full pt-2 sm:pt-3"}`}>
                     {multiStep && loanStep === 1 ? (
-                      <button
-                        type="button"
-                        onClick={(e) => goToLoanStep2(e.currentTarget.form)}
-                        className={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
-                      >
-                        Check Eligibility
-                      </button>
+                      <LeadFormActions
+                        label="Check Eligibility"
+                        buttonType="button"
+                        onPress={(form) => goToLoanStep2(form)}
+                        buttonClassName={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
+                      />
                     ) : multiStep && loanStep === 2 ? (
-                      <div className="grid w-full grid-cols-2 gap-3">
-                        <button
-                          type="button"
-                          onClick={(event) => {
-                            event.preventDefault();
-                            event.stopPropagation();
-                            setFormError("");
-                            setLoanStep(1);
-                          }}
-                          className={`inline-flex w-full min-w-0 items-center justify-center gap-1.5 whitespace-nowrap bg-midnight_text px-4 text-sm font-semibold text-white sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
-                        >
-                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
-                            <path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                          Back
-                        </button>
-                        <button
-                          type="submit"
-                          disabled={isSubmittingForm}
-                          className={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md transition-opacity disabled:cursor-not-allowed disabled:opacity-70 sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
-                        >
-                          {isSubmittingForm ? "Submitting…" : "Next"}
-                        </button>
-                      </div>
+                      <LeadFormActions
+                        submitting={isSubmittingForm}
+                        label="Next"
+                        onBack={() => {
+                          setFormError("");
+                          setLoanStep(1);
+                        }}
+                        backClassName={`inline-flex w-full min-w-0 items-center justify-center gap-1.5 whitespace-nowrap bg-midnight_text px-4 text-sm font-semibold text-white sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
+                        buttonClassName={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md transition-opacity disabled:cursor-not-allowed disabled:opacity-70 sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
+                      />
                     ) : (
-                      <button
-                        type="submit"
-                        disabled={isSubmittingForm}
-                        className={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md transition-opacity disabled:cursor-not-allowed disabled:opacity-70 sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
-                      >
-                        {isSubmittingForm ? "Submitting…" : "Check Eligibility"}
-                      </button>
+                      <LeadFormActions
+                        submitting={isSubmittingForm}
+                        label="Check Eligibility"
+                        buttonClassName={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md transition-opacity disabled:cursor-not-allowed disabled:opacity-70 sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
+                      />
                     )}
                     {showLoanAmount ? (
                       <LeadCreditDisclaimer className="mt-2 text-xs" />

@@ -1,0 +1,660 @@
+"use client";
+
+import { createContext, useContext, useState, type ReactNode } from "react";
+import { useParams, usePathname, useRouter } from "next/navigation";
+import { validateMobileNumber } from "@/app/lib/validation";
+import { MIN_NET_MONTHLY_INCOME, MIN_VEHICLE_NET_MONTHLY_INCOME, MSG_SALARY_CASH, validateLeadPincode } from "@/app/lib/leads/leadForm";
+import { loanNotEligibleMessage } from "@/app/lib/leads/loan-rules";
+import { effectiveLoanAmountBounds } from "@/app/lib/leads/loanAmountLimits";
+import { INDIA_STATES } from "@/app/lib/india/states";
+import { usePincodeLookup } from "@/app/lib/india/usePincodeLookup";
+import { useVehicleCategoryOptions } from "@/app/lib/services/useVehicleCategoryOptions";
+import { useServiceCards } from "@/app/components/providers/ServiceCardsProvider";
+import { productHrefToSlug } from "@/app/lib/services/allowedProducts";
+import { cibilChoices, cibilRejectMessage } from "./applyUi";
+import { balanceTransferEligibilityErrors, balanceTransferLoanErrors } from "@/app/lib/leads/balanceTransferOptions";
+import { CAR_MODEL_MIN_YEAR, CAR_OWNERSHIP_OPTIONS, CAR_YEAR_START, EMAIL_PATTERN, INSURANCE_APPLY_TYPES, NAME_PATTERN, PAN_PATTERN, PLACE_PATTERN, applyProduct, applyProductSlug, applySteps, dobError, fileIssue, rupeeAmount, salaryError, type BusinessPlace, type BusinessRegistration, type BusinessType, type EmploymentType, type FieldKey, type HouseType, type InsuranceApplyType, type LoanPurpose, type TransferMode } from "./partnerApplyModel";
+
+function usePartnerApplyState() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useParams<{ slug?: string }>();
+  const pageSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase().replace(/_/g, "-");
+  const product = applyProduct(pageSlug);
+  const isCreditCard = product === "credit-card";
+  const isInsurance = product === "insurance";
+  const isBusinessLoan = product === "business";
+  const isHomeLoan = product === "home";
+  const isBalanceTransfer = pageSlug.includes("balance-transfer");
+  const isLoanAgainstCar = product === "loan-against-car";
+  const isVehicleLoan = product === "vehicle" || isLoanAgainstCar;
+  const vehicleOptions = useVehicleCategoryOptions();
+  const [step, setStep] = useState(0);
+  const [maxReached, setMaxReached] = useState(0);
+  const [loanAmount, setLoanAmount] = useState("");
+  const serviceCards = useServiceCards();
+  const catalogCard = serviceCards.find((card) => productHrefToSlug(card.href) === pageSlug)
+    ?? serviceCards.find((card) => productHrefToSlug(card.href) === applyProductSlug(product));
+  const loanLimits = effectiveLoanAmountBounds(
+    pageSlug,
+    catalogCard?.limitStart != null && catalogCard.limitEnd != null && catalogCard.limitEnd >= catalogCard.limitStart
+      ? { min: catalogCard.limitStart, max: catalogCard.limitEnd }
+      : null,
+  );
+  const loanMin = loanLimits.min;
+  const loanAmountPlaceholder = `Minimum ₹${loanMin.toLocaleString("en-IN")} or more`;
+  const [netSalary, setNetSalary] = useState("");
+  const [transferMode, setTransferMode] = useState<TransferMode>("");
+  const [existingLoan, setExistingLoan] = useState<"" | "yes" | "no">("");
+  const [monthlyLoan, setMonthlyLoan] = useState("");
+  const [businessRegistration, setBusinessRegistration] = useState<BusinessRegistration>("gst");
+  const [yearlyTurnover, setYearlyTurnover] = useState("");
+  const [businessVintage, setBusinessVintage] = useState("");
+  const [loanPurpose, setLoanPurpose] = useState<LoanPurpose>("home_purchase");
+  const [btLoanType, setBtLoanType] = useState("");
+  const [btBank, setBtBank] = useState("");
+  const [btOtherBank, setBtOtherBank] = useState("");
+  const [btBalance, setBtBalance] = useState("");
+  const [btRate, setBtRate] = useState("");
+  const [btTopup, setBtTopup] = useState("");
+  const [btEmiDuration, setBtEmiDuration] = useState("");
+  const [btEmiTrack, setBtEmiTrack] = useState("");
+  const [btEmployment, setBtEmployment] = useState("");
+  const [btIncome, setBtIncome] = useState("");
+  const [btPropertyPincode, setBtPropertyPincode] = useState("");
+  const [employmentType, setEmploymentType] = useState<EmploymentType>("salaried");
+  const [vehicleType, setVehicleType] = useState("");
+  const [carModel, setCarModel] = useState("");
+  const [carOwnership, setCarOwnership] = useState("");
+  const [carYear, setCarYear] = useState("");
+  const [existingCarLoan, setExistingCarLoan] = useState<"" | "yes" | "no">("");
+  const [pendingCarLoan, setPendingCarLoan] = useState("");
+  const [insuranceType, setInsuranceType] = useState<InsuranceApplyType>("");
+  const [previousInsurance, setPreviousInsurance] = useState<File[]>([]);
+  const [creditCardKind, setCreditCardKind] = useState<"" | "fd" | "normal">("");
+  const [fdAmount, setFdAmount] = useState("");
+  const [cibilBand, setCibilBand] = useState("");
+  const [businessType, setBusinessType] = useState<BusinessType>("");
+  const [businessPlace, setBusinessPlace] = useState<BusinessPlace>("");
+  const [fullName, setFullName] = useState("");
+  const [dob, setDob] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [pan, setPan] = useState("");
+  const [homeAddress, setHomeAddress] = useState("");
+  const [city, setCity] = useState("");
+  const [pincode, setPincode] = useState("");
+  const [state, setState] = useState("");
+  const [houseType, setHouseType] = useState<HouseType>("");
+  const [companyName, setCompanyName] = useState("");
+  const [companyAddress, setCompanyAddress] = useState("");
+  const [workCity, setWorkCity] = useState("");
+  const [workPincode, setWorkPincode] = useState("");
+  const [workState, setWorkState] = useState("");
+  const [panDoc, setPanDoc] = useState<File[]>([]);
+  const [aadhaarDoc, setAadhaarDoc] = useState<File[]>([]);
+  const [aadhaarPass, setAadhaarPass] = useState("");
+  const [photoDoc, setPhotoDoc] = useState<File[]>([]);
+  const [salarySlips, setSalarySlips] = useState<File[]>([]);
+  const [salaryPass, setSalaryPass] = useState("");
+  const [itrs, setItrs] = useState<File[]>([]);
+  const [itrPass, setItrPass] = useState("");
+  const [gstCert, setGstCert] = useState<File[]>([]);
+  const [gstPass, setGstPass] = useState("");
+  const [propertyPaper, setPropertyPaper] = useState<File[]>([]);
+  const [vehicleRc, setVehicleRc] = useState<File[]>([]);
+  const [bankStatement, setBankStatement] = useState<File[]>([]);
+  const [otherDoc, setOtherDoc] = useState<File[]>([]);
+  const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const homePin = usePincodeLookup(pincode);
+  const workPin = usePincodeLookup(workPincode);
+  const hasIntro = isHomeLoan || isVehicleLoan;
+  const useBusinessDetails = isBusinessLoan || (hasIntro && employmentType === "self_employed");
+  const vehicleStepTitle = isLoanAgainstCar ? "Loan Against Car" : "New Vehicle Loan";
+  const carYears = Array.from({ length: new Date().getFullYear() - CAR_YEAR_START + 1 }, (_, index) =>
+    String(new Date().getFullYear() - index),
+  );
+  const insuranceNeedsRc = isInsurance && insuranceType !== "" && insuranceType !== "health";
+  const steps = applySteps(product, useBusinessDetails, vehicleStepTitle);
+  const loanStep = hasIntro ? 1 : 0;
+  const customerStep = loanStep + 1;
+  const addressStep = loanStep + 2;
+  const workStep = loanStep + 3;
+  const docsStep = loanStep + 4;
+  const current = steps[step] ?? steps[0];
+  const isLast = step === steps.length - 1;
+
+  const [seenHomeFill, setSeenHomeFill] = useState(homePin.fill);
+  if (homePin.fill !== seenHomeFill) {
+    setSeenHomeFill(homePin.fill);
+    if (homePin.fill?.city) setCity(homePin.fill.city);
+    if (homePin.fill?.state) setState(homePin.fill.state);
+    if (homePin.fill) {
+      setErrors((prev) => {
+        if (!prev.city && !prev.state && !prev.pincode) return prev;
+        const next = { ...prev };
+        delete next.city;
+        delete next.state;
+        delete next.pincode;
+        return next;
+      });
+    }
+  }
+
+  const [seenWorkFill, setSeenWorkFill] = useState(workPin.fill);
+  if (workPin.fill !== seenWorkFill) {
+    setSeenWorkFill(workPin.fill);
+    if (workPin.fill?.city) setWorkCity(workPin.fill.city);
+    if (workPin.fill?.state) setWorkState(workPin.fill.state);
+    if (workPin.fill) {
+      setErrors((prev) => {
+        if (!prev.workCity && !prev.workState && !prev.workPincode) return prev;
+        const next = { ...prev };
+        delete next.workCity;
+        delete next.workState;
+        delete next.workPincode;
+        return next;
+      });
+    }
+  }
+
+  function clearError(key: FieldKey) {
+    setErrors((prev) => {
+      if (!prev[key]) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  }
+
+  function validateStep(index: number): boolean {
+    const next: Partial<Record<FieldKey, string>> = {};
+    if (isInsurance) {
+    if (index === 0) {
+        if (!INSURANCE_APPLY_TYPES.some((option) => option.value === insuranceType)) {
+          next.insuranceType = "Select insurance type.";
+        }
+        const name = fullName.trim();
+        if (!name) next.fullName = "Enter the customer's full name.";
+        else if (!NAME_PATTERN.test(name)) next.fullName = "Use letters only (spaces and . ' allowed).";
+        const mobile = validateMobileNumber(phone);
+        if (!mobile.isValid) next.phone = mobile.error ?? "Enter a valid 10-digit mobile number.";
+        if (!email.trim()) next.email = "Enter an email address.";
+        else if (!EMAIL_PATTERN.test(email.trim().toLowerCase())) next.email = "Enter a valid email address.";
+        const pinErr = validateLeadPincode(pincode);
+        if (!pincode.trim()) next.pincode = "Enter pincode.";
+        else if (pinErr) next.pincode = pinErr;
+      }
+      if (index === 1) {
+        const panErr = fileIssue(panDoc, { min: 1, max: 1, label: "PAN card" });
+        if (panErr) next.panDoc = panErr;
+        const aadhaarErr = fileIssue(aadhaarDoc, { min: 1, max: 2, label: "Aadhaar images (front and back)" });
+        if (aadhaarErr) next.aadhaarDoc = aadhaarErr;
+        if (insuranceType !== "health") {
+          const rcErr = fileIssue(vehicleRc, { min: 1, max: 1, label: "vehicle RC" });
+          if (rcErr) next.vehicleRc = rcErr;
+        }
+        if (previousInsurance.length) {
+          const prevErr = fileIssue(previousInsurance, { min: 0, max: 1, label: "previous insurance copy" });
+          if (prevErr) next.previousInsurance = prevErr;
+        }
+        if (otherDoc.length) {
+          const otherErr = fileIssue(otherDoc, { min: 0, max: 5, label: "other document" });
+          if (otherErr) next.otherDoc = otherErr;
+        }
+      }
+      setErrors(next);
+      return Object.keys(next).length === 0;
+    }
+    if (isCreditCard) {
+      if (index === 0) {
+        const name = fullName.trim();
+        if (!name) next.fullName = "Enter the customer's full name.";
+        else if (!NAME_PATTERN.test(name)) next.fullName = "Use letters only (spaces and . ' allowed).";
+        const mobile = validateMobileNumber(phone);
+        if (!mobile.isValid) next.phone = mobile.error ?? "Enter a valid 10-digit mobile number.";
+        if (creditCardKind !== "fd" && creditCardKind !== "normal") {
+          next.creditCardKind = "Select card type.";
+        } else if (creditCardKind === "fd") {
+          const amount = rupeeAmount(fdAmount);
+          if (amount == null) next.fdAmount = "Enter FD amount.";
+          else if (amount < 5_000) next.fdAmount = "FD amount must be at least ₹5,000.";
+        } else if (cibilBand) {
+          const blocked = cibilRejectMessage(cibilBand, false);
+          if (blocked) next.cibilBand = blocked;
+        }
+      }
+      if (index === 1) {
+        if (!email.trim()) next.email = "Enter an email address.";
+        else if (!EMAIL_PATTERN.test(email.trim().toLowerCase())) next.email = "Enter a valid email address.";
+        const pinErr = validateLeadPincode(pincode);
+        if (!pincode.trim()) next.pincode = "Enter pincode.";
+        else if (pinErr) next.pincode = pinErr;
+        const birth = dobError(dob);
+        if (birth) next.dob = birth;
+        const income = salaryError(netSalary, MIN_VEHICLE_NET_MONTHLY_INCOME, "income");
+        if (income) next.netSalary = income;
+        if (!transferMode) next.transferMode = "Select how salary is paid.";
+      }
+      setErrors(next);
+      return Object.keys(next).length === 0;
+    }
+    if (hasIntro && index === 0 && isBalanceTransfer) {
+      const loanErrors = balanceTransferLoanErrors({
+        loanType: btLoanType,
+        bank: btBank,
+        otherBank: btOtherBank,
+        balance: btBalance,
+        rate: btRate,
+        topup: btTopup,
+      });
+      if (loanErrors.loanType) next.btLoanType = loanErrors.loanType;
+      if (loanErrors.bank) next.btBank = loanErrors.bank;
+      if (loanErrors.otherBank) next.btOtherBank = loanErrors.otherBank;
+      if (loanErrors.balance) next.btBalance = loanErrors.balance;
+      if (loanErrors.rate) next.btRate = loanErrors.rate;
+      if (loanErrors.topup) next.btTopup = loanErrors.topup;
+    } else if (hasIntro && index === 0) {
+      if (isHomeLoan && !loanPurpose) next.loanPurpose = "Select the purpose of the loan.";
+      if (isVehicleLoan && !isLoanAgainstCar && !vehicleType) next.vehicleType = "Select vehicle type.";
+      if (isLoanAgainstCar) {
+        const model = carModel.trim();
+        if (model.length < 2) next.carModel = "Enter car detail / model.";
+        if (!CAR_OWNERSHIP_OPTIONS.some((option) => option.value === carOwnership)) {
+          next.carOwnership = "Select car ownership.";
+        }
+        const year = Number(carYear);
+        const thisYear = new Date().getFullYear();
+        if (!Number.isInteger(year) || year < CAR_YEAR_START || year > thisYear) {
+          next.carYear = "Select car manufacturing year.";
+        } else if (year < CAR_MODEL_MIN_YEAR) {
+          next.carYear = "We can't process this loan if the car model is older than 2015.";
+        }
+        if (existingCarLoan !== "yes" && existingCarLoan !== "no") {
+          next.existingCarLoan = "Select yes or no.";
+        } else if (existingCarLoan === "yes") {
+          const pending = rupeeAmount(pendingCarLoan);
+          if (pending == null || pending < 1) next.pendingCarLoan = "Enter how much loan is pending.";
+        }
+      }
+      if (!employmentType) next.employmentType = "Select employment type.";
+      if (!cibilChoices(isVehicleLoan).some((option) => option.value === cibilBand)) {
+        next.cibilBand = "Select CIBIL score.";
+      } else {
+        const blocked = cibilRejectMessage(cibilBand, isVehicleLoan);
+        if (blocked) next.cibilBand = blocked;
+      }
+    }
+    if (index === loanStep && isBalanceTransfer) {
+      const eligibilityErrors = balanceTransferEligibilityErrors({
+        emiDuration: btEmiDuration,
+        emiTrack: btEmiTrack,
+        employment: btEmployment,
+        income: btIncome,
+        pincode: btPropertyPincode,
+      });
+      if (eligibilityErrors.emiDuration) next.btEmiDuration = eligibilityErrors.emiDuration;
+      if (eligibilityErrors.emiTrack) next.btEmiTrack = eligibilityErrors.emiTrack;
+      if (eligibilityErrors.employment) next.btEmployment = eligibilityErrors.employment;
+      if (eligibilityErrors.income) next.btIncome = eligibilityErrors.income;
+      if (eligibilityErrors.pincode) next.btPropertyPincode = eligibilityErrors.pincode;
+      if (existingLoan !== "yes" && existingLoan !== "no") {
+        next.existingLoan = "Select yes or no.";
+      } else if (existingLoan === "yes") {
+        const monthly = rupeeAmount(monthlyLoan);
+        if (monthly == null || monthly < 1) next.monthlyLoan = "Enter how much loan goes every month.";
+      }
+    } else if (index === loanStep) {
+      if (!hasIntro && !cibilChoices(false).some((option) => option.value === cibilBand)) {
+        next.cibilBand = "Select CIBIL score.";
+      } else if (!hasIntro) {
+        const blocked = cibilRejectMessage(cibilBand, false);
+        if (blocked) next.cibilBand = blocked;
+      }
+      const amount = rupeeAmount(loanAmount);
+      const minAmount = loanMin;
+      const maxAmount = loanLimits.max;
+      if (amount == null) next.loanAmount = "Enter the required loan amount.";
+      else if (amount < minAmount) next.loanAmount = `Loan amount must be at least ₹${minAmount.toLocaleString("en-IN")}.`;
+      else if (amount > maxAmount) {
+        next.loanAmount = `Loan amount cannot be more than ₹${maxAmount.toLocaleString("en-IN")}.`;
+      }
+      if (useBusinessDetails) {
+        if (!businessRegistration) next.businessRegistration = "Select business registration.";
+        else if (businessRegistration === "none") {
+          next.businessRegistration = "We can't process this loan without a business registration";
+        }
+        if (!yearlyTurnover) next.yearlyTurnover = "Select yearly turnover.";
+        if (!businessVintage) next.businessVintage = "Select business vintage.";
+        else if (businessVintage === "Less than 1 year") {
+          next.businessVintage = "We can't process this loan if the business is less than 1 year old";
+        }
+      } else {
+        const salary = salaryError(
+          netSalary,
+          isVehicleLoan ? MIN_VEHICLE_NET_MONTHLY_INCOME : MIN_NET_MONTHLY_INCOME,
+          "salary",
+        );
+        if (salary) next.netSalary = salary;
+      if (!transferMode) next.transferMode = "Select salary transfer mode.";
+        else if (transferMode === "cash" || transferMode === "cheque") next.transferMode = MSG_SALARY_CASH;
+      }
+      if (existingLoan !== "yes" && existingLoan !== "no") {
+        next.existingLoan = "Select yes or no.";
+      } else if (existingLoan === "yes") {
+        const monthly = rupeeAmount(monthlyLoan);
+        if (monthly == null || monthly < 1) next.monthlyLoan = "Enter how much loan goes every month.";
+      }
+      if (!useBusinessDetails && !isVehicleLoan && !next.loanAmount && !next.netSalary && !next.existingLoan && !next.monthlyLoan) {
+        const blocked = loanNotEligibleMessage({
+          category: "personal_loan",
+          netMonthlyIncome: Number(netSalary),
+          employmentType: "salaried",
+          cibilBand: "above_700",
+          hasExistingEmi: existingLoan === "yes",
+          totalMonthlyEmi: existingLoan === "yes" ? Number(monthlyLoan) : 0,
+          requiredAmount: Number(loanAmount),
+        });
+        if (blocked) next.loanAmount = blocked;
+      }
+    }
+    if (index === customerStep) {
+      const name = fullName.trim();
+      if (!name) next.fullName = "Enter the customer's full name.";
+      else if (!NAME_PATTERN.test(name)) next.fullName = "Use letters only (spaces and . ' allowed).";
+      const birth = dobError(dob);
+      if (birth) next.dob = birth;
+      const mobile = validateMobileNumber(phone);
+      if (!mobile.isValid) next.phone = mobile.error ?? "Enter a valid 10-digit mobile number.";
+      if (!email.trim()) next.email = "Enter an email address.";
+      else if (!EMAIL_PATTERN.test(email.trim().toLowerCase())) next.email = "Enter a valid email address.";
+      if (!pan) next.pan = "Enter PAN card number.";
+      else if (!PAN_PATTERN.test(pan)) next.pan = "Enter a valid PAN (e.g. ABCDE1234F).";
+    }
+    if (index === addressStep) {
+      const address = homeAddress.trim();
+      if (!address) next.homeAddress = "Enter current home address.";
+      else if (address.length < 8) next.homeAddress = "Enter a complete home address.";
+      const cityName = city.trim();
+      if (!cityName) next.city = "Enter city.";
+      else if (!PLACE_PATTERN.test(cityName)) next.city = "Enter a valid city name.";
+      const pinErr = validateLeadPincode(pincode);
+      if (!pincode.trim()) next.pincode = "Enter pincode.";
+      else if (pinErr) next.pincode = pinErr;
+      if (!state) next.state = "Select state.";
+      else if (!(INDIA_STATES as readonly string[]).includes(state)) next.state = "Select a valid state.";
+      if (!houseType) next.houseType = "Select whether the house is owned or rented.";
+    }
+    if (index === workStep) {
+      const name = companyName.trim();
+      if (!name) next.companyName = useBusinessDetails ? "Enter business name." : "Enter company name.";
+      else if (name.length < 2) next.companyName = useBusinessDetails ? "Enter a valid business name." : "Enter a valid company name.";
+      if (useBusinessDetails && !businessType) next.businessType = "Select business type.";
+      const address = companyAddress.trim();
+      if (!address) next.companyAddress = useBusinessDetails ? "Enter business address." : "Enter company address.";
+      else if (address.length < 8) next.companyAddress = useBusinessDetails ? "Enter a complete business address." : "Enter a complete company address.";
+      if (useBusinessDetails && !businessPlace) next.businessPlace = "Select whether the business place is owned or rented.";
+      const cityName = workCity.trim();
+      if (!cityName) next.workCity = "Enter city.";
+      else if (!PLACE_PATTERN.test(cityName)) next.workCity = "Enter a valid city name.";
+      const pinErr = validateLeadPincode(workPincode);
+      if (!workPincode.trim()) next.workPincode = "Enter pincode.";
+      else if (pinErr) next.workPincode = pinErr;
+      if (!workState) next.workState = "Select state.";
+      else if (!(INDIA_STATES as readonly string[]).includes(workState)) next.workState = "Select a valid state.";
+    }
+    if (index === docsStep) {
+      const panErr = fileIssue(panDoc, { min: 1, max: 1, label: "PAN card" });
+      if (panErr) next.panDoc = panErr;
+      const aadhaarErr = fileIssue(aadhaarDoc, { min: 1, max: 2, label: "Aadhaar images (front and back)" });
+      if (aadhaarErr) next.aadhaarDoc = aadhaarErr;
+      const photoErr = fileIssue(photoDoc, { min: 1, max: 1, imagesOnly: true, label: "photo" });
+      if (photoErr) next.photoDoc = photoErr;
+      if (useBusinessDetails) {
+        if (itrs.length !== 3) next.itrs = "Upload all 3 ITR files in this card.";
+        else {
+          const itrErr = fileIssue(itrs, { min: 3, max: 3, label: "ITR files" });
+          if (itrErr) next.itrs = itrErr;
+        }
+        const gstErr = fileIssue(gstCert, { min: 1, max: 1, label: "GST/MSME certificate" });
+        if (gstErr) next.gstCert = gstErr;
+      } else {
+        if (salarySlips.length !== 3) next.salarySlips = "Upload all 3 salary slips in this card.";
+        else {
+          const slipErr = fileIssue(salarySlips, { min: 3, max: 3, label: "salary slips" });
+          if (slipErr) next.salarySlips = slipErr;
+        }
+      }
+      const bankErr = fileIssue(bankStatement, { min: 1, max: 12, label: "bank statement for 1 year" });
+      if (bankErr) next.bankStatement = bankErr;
+      if (otherDoc.length) {
+        const otherErr = fileIssue(otherDoc, { min: 0, max: 5, label: "other document" });
+        if (otherErr) next.otherDoc = otherErr;
+      }
+      if (isHomeLoan && propertyPaper.length) {
+        const paperErr = fileIssue(propertyPaper, { min: 0, max: 1, label: "property paper" });
+        if (paperErr) next.propertyPaper = paperErr;
+      }
+      if (isVehicleLoan) {
+        const rcErr = fileIssue(vehicleRc, { min: 1, max: 1, label: "vehicle RC" });
+        if (rcErr) next.vehicleRc = rcErr;
+      }
+    }
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  }
+
+  function goTo(index: number) {
+    if (index < 0 || index > maxReached) return;
+    setErrors({});
+    setStep(index);
+  }
+
+  const existingLoanRows = [
+    { label: "Existing loan", value: existingLoan === "yes" ? "Yes" : existingLoan === "no" ? "No" : "—" },
+    {
+      label: "How much loan goes every month?",
+      value:
+        existingLoan === "no" ? "₹0" : monthlyLoan ? `₹${Number(monthlyLoan).toLocaleString("en-IN")}` : "—",
+    },
+  ];
+
+  function goNext() {
+    if (!validateStep(step)) return;
+    if (isLast) {
+      router.push(pathname.startsWith("/admin/") ? "/admin/dashboard/products" : "/partner/dashboard/products");
+      return;
+    }
+    const next = step + 1;
+    setStep(next);
+    setMaxReached((n) => Math.max(n, next));
+  }
+
+  return {
+    router,
+    pathname,
+    params,
+    pageSlug,
+    product,
+    isCreditCard,
+    isInsurance,
+    isBusinessLoan,
+    isHomeLoan,
+    isBalanceTransfer,
+    isLoanAgainstCar,
+    isVehicleLoan,
+    vehicleOptions,
+    step,
+    setStep,
+    maxReached,
+    setMaxReached,
+    loanAmount,
+    setLoanAmount,
+    serviceCards,
+    catalogCard,
+    loanLimits,
+    loanMin,
+    loanAmountPlaceholder,
+    netSalary,
+    setNetSalary,
+    transferMode,
+    setTransferMode,
+    existingLoan,
+    setExistingLoan,
+    monthlyLoan,
+    setMonthlyLoan,
+    businessRegistration,
+    setBusinessRegistration,
+    yearlyTurnover,
+    setYearlyTurnover,
+    businessVintage,
+    setBusinessVintage,
+    loanPurpose,
+    setLoanPurpose,
+    btLoanType,
+    setBtLoanType,
+    btBank,
+    setBtBank,
+    btOtherBank,
+    setBtOtherBank,
+    btBalance,
+    setBtBalance,
+    btRate,
+    setBtRate,
+    btTopup,
+    setBtTopup,
+    btEmiDuration,
+    setBtEmiDuration,
+    btEmiTrack,
+    setBtEmiTrack,
+    btEmployment,
+    setBtEmployment,
+    btIncome,
+    setBtIncome,
+    btPropertyPincode,
+    setBtPropertyPincode,
+    employmentType,
+    setEmploymentType,
+    vehicleType,
+    setVehicleType,
+    carModel,
+    setCarModel,
+    carOwnership,
+    setCarOwnership,
+    carYear,
+    setCarYear,
+    existingCarLoan,
+    setExistingCarLoan,
+    pendingCarLoan,
+    setPendingCarLoan,
+    insuranceType,
+    setInsuranceType,
+    previousInsurance,
+    setPreviousInsurance,
+    creditCardKind,
+    setCreditCardKind,
+    fdAmount,
+    setFdAmount,
+    cibilBand,
+    setCibilBand,
+    businessType,
+    setBusinessType,
+    businessPlace,
+    setBusinessPlace,
+    fullName,
+    setFullName,
+    dob,
+    setDob,
+    phone,
+    setPhone,
+    email,
+    setEmail,
+    pan,
+    setPan,
+    homeAddress,
+    setHomeAddress,
+    city,
+    setCity,
+    pincode,
+    setPincode,
+    state,
+    setState,
+    houseType,
+    setHouseType,
+    companyName,
+    setCompanyName,
+    companyAddress,
+    setCompanyAddress,
+    workCity,
+    setWorkCity,
+    workPincode,
+    setWorkPincode,
+    workState,
+    setWorkState,
+    panDoc,
+    setPanDoc,
+    aadhaarDoc,
+    setAadhaarDoc,
+    aadhaarPass,
+    setAadhaarPass,
+    photoDoc,
+    setPhotoDoc,
+    salarySlips,
+    setSalarySlips,
+    salaryPass,
+    setSalaryPass,
+    itrs,
+    setItrs,
+    itrPass,
+    setItrPass,
+    gstCert,
+    setGstCert,
+    gstPass,
+    setGstPass,
+    propertyPaper,
+    setPropertyPaper,
+    vehicleRc,
+    setVehicleRc,
+    bankStatement,
+    setBankStatement,
+    otherDoc,
+    setOtherDoc,
+    errors,
+    setErrors,
+    homePin,
+    workPin,
+    hasIntro,
+    useBusinessDetails,
+    vehicleStepTitle,
+    carYears,
+    insuranceNeedsRc,
+    steps,
+    loanStep,
+    customerStep,
+    addressStep,
+    workStep,
+    docsStep,
+    current,
+    isLast,
+    clearError,
+    validateStep,
+    goTo,
+    existingLoanRows,
+    goNext,
+  };
+}
+
+type PartnerApplyState = ReturnType<typeof usePartnerApplyState>;
+
+const PartnerApplyContext = createContext<PartnerApplyState | null>(null);
+
+export function PartnerApplyProvider({ children }: { children: ReactNode }) {
+  const value = usePartnerApplyState();
+  return <PartnerApplyContext.Provider value={value}>{children}</PartnerApplyContext.Provider>;
+}
+
+export function usePartnerApply() {
+  const value = useContext(PartnerApplyContext);
+  if (!value) throw new Error("Partner apply form is missing its provider.");
+  return value;
+}
