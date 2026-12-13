@@ -2454,7 +2454,7 @@ export default function PartnerApplyForm() {
         )}
 
         {isLast && !isCreditCard ? null : (
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+        <div className="relative z-[1100] mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
           <button type="button" className={ADMIN_BTN_SECONDARY} disabled={step === 0} onClick={() => goTo(step - 1)}>
             Back
           </button>

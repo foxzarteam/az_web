@@ -414,10 +414,10 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
     setStep((current) => Math.min(3, current + 1));
   }
 
-  function goBack(target = step - 1) {
+  function goBack() {
     setFormError("");
     setErrors({});
-    setStep(Math.max(1, target));
+    setStep((current) => (current <= 1 ? 1 : current - 1));
   }
 
   const bankLabel = values.bank === OTHER_BANK ? values.otherBank.trim() || OTHER_BANK : values.bank;
@@ -498,7 +498,11 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                   {step === 3 ? (
                     <button
                       type="button"
-                      onClick={() => goBack()}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        goBack();
+                      }}
                       className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-midnight_text px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:px-4 sm:text-sm"
                     >
                       <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" aria-hidden>
@@ -767,11 +771,15 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                   />
                   <FieldError message={errors.terms} />
 
-                  {step === 2 ? (
-                    <div className="grid w-full grid-cols-2 gap-3">
+                  {step > 1 ? (
+                    <div className="relative z-[1100] grid w-full grid-cols-2 gap-3">
                       <button
                         type="button"
-                        onClick={() => goBack()}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          goBack();
+                        }}
                         className="inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-full bg-midnight_text px-4 text-sm font-semibold text-white sm:text-base"
                       >
                         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
@@ -781,16 +789,19 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                       </button>
                       <button
                         type="submit"
-                        className="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md sm:text-base"
+                        disabled={submitting}
+                        className="btn-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white shadow-md disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
                       >
-                        Next
-                        <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
-                          <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                        {step === 3 ? (submitting ? "Submitting…" : "Check Eligibility") : "Next"}
+                        {step === 3 ? null : (
+                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
+                            <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        )}
                       </button>
                     </div>
                   ) : (
-                    <div className="w-full">
+                    <div className="relative z-[1100] w-full">
                       <button
                         type="submit"
                         disabled={submitting}

@@ -1552,7 +1552,7 @@ export default function ServicePage({
                     textClassName="text-xs leading-snug text-gray-600 dark:text-gray-400 sm:text-sm"
                   />
 
-                  <div className={multiStep ? "w-full" : "mt-auto w-full pt-2 sm:pt-3"}>
+                  <div className={`relative z-[1100] ${multiStep ? "w-full" : "mt-auto w-full pt-2 sm:pt-3"}`}>
                     {multiStep && loanStep === 1 ? (
                       <button
                         type="button"
@@ -1561,6 +1561,31 @@ export default function ServicePage({
                       >
                         Check Eligibility
                       </button>
+                    ) : multiStep && loanStep === 2 ? (
+                      <div className="grid w-full grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            setFormError("");
+                            setLoanStep(1);
+                          }}
+                          className={`inline-flex w-full min-w-0 items-center justify-center gap-1.5 whitespace-nowrap bg-midnight_text px-4 text-sm font-semibold text-white sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
+                        >
+                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>
+                            <path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                          Back
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={isSubmittingForm}
+                          className={`inline-flex w-full min-w-0 items-center justify-center whitespace-nowrap btn-gradient px-4 text-sm font-semibold text-white shadow-md transition-opacity disabled:cursor-not-allowed disabled:opacity-70 sm:text-base ${loanTabs ? "min-h-12 rounded-full py-3" : "min-h-[44px] rounded-xl py-2.5 sm:rounded-2xl sm:py-3"}`}
+                        >
+                          {isSubmittingForm ? "Submitting…" : "Check Eligibility"}
+                        </button>
+                      </div>
                     ) : (
                       <button
                         type="submit"
