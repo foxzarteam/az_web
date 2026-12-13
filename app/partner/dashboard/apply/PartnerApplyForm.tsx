@@ -61,6 +61,45 @@ const LOAN_PURPOSES: { value: LoanPurpose; label: string }[] = [
   { value: "construction", label: "Construction" },
 ];
 
+const BT_LOAN_TYPES = ["Home Loan", "Loan Against Property (LAP)"] as const;
+const BT_OTHER_BANK = "Other Bank / NBFC";
+const BT_BANKS = [
+  "HDFC Bank",
+  "ICICI Bank",
+  "SBI",
+  "Axis Bank",
+  "PNB / PNB Housing",
+  "LIC Housing Finance",
+  "Bajaj Housing Finance",
+  "Tata Capital",
+  "Piramal Finance",
+  "Aavas Financiers",
+  "AU Small Finance Bank",
+  "Cholamandalam",
+  BT_OTHER_BANK,
+] as const;
+const BT_BALANCES = [
+  "Below ₹15 Lakh",
+  "₹15–25 Lakh",
+  "₹25–50 Lakh",
+  "₹50 Lakh–₹1 Crore",
+  "Above ₹1 Crore",
+] as const;
+const BT_RATES = ["Below 9%", "9–9.75%", "9.75–10.50%", "10.50–12%", "Above 12%", "Not Sure"] as const;
+const BT_TOPUPS = ["No, Only Rate Reduction", "Yes, ₹5–10 Lakh", "Yes, ₹10–25 Lakh", "Yes, Above ₹25 Lakh"] as const;
+const BT_EMI_DURATIONS = ["Less than 12 Months", "12–24 Months", "2–5 Years", "More than 5 Years"] as const;
+const BT_EMI_TRACKS = [
+  "All EMIs Paid on Time (0 Bounces)",
+  "1 Late Payment / Bounce",
+  "2 or More Late Payments / Bounces",
+] as const;
+const BT_EMPLOYMENT = [
+  "Salaried (Bank Account Transfer)",
+  "Salaried (Cash / Cheque)",
+  "Self-Employed / Business",
+] as const;
+const BT_INCOMES = ["Below ₹35,000", "₹35,000–₹60,000", "₹60,000–₹1 Lakh", "Above ₹1 Lakh"] as const;
+
 const EMPLOYMENT_TYPES: { value: EmploymentType; label: string }[] = [
   { value: "salaried", label: "Salaried (Job)" },
   { value: "self_employed", label: "Self-employed (Business)" },
@@ -180,6 +219,17 @@ type FieldKey =
   | "yearlyTurnover"
   | "businessVintage"
   | "loanPurpose"
+  | "btLoanType"
+  | "btBank"
+  | "btOtherBank"
+  | "btBalance"
+  | "btRate"
+  | "btTopup"
+  | "btEmiDuration"
+  | "btEmiTrack"
+  | "btEmployment"
+  | "btIncome"
+  | "btPropertyPincode"
   | "employmentType"
   | "vehicleType"
   | "carModel"
@@ -291,6 +341,7 @@ export default function PartnerApplyForm() {
   const isPersonalLoan = product === "personal";
   const isBusinessLoan = product === "business";
   const isHomeLoan = product === "home";
+  const isBalanceTransfer = pageSlug.includes("balance-transfer");
   const isLoanAgainstCar = product === "loan-against-car";
   const isVehicleLoan = product === "vehicle" || isLoanAgainstCar;
   const vehicleOptions = useVehicleCategoryOptions();
@@ -316,6 +367,17 @@ export default function PartnerApplyForm() {
   const [yearlyTurnover, setYearlyTurnover] = useState("");
   const [businessVintage, setBusinessVintage] = useState("");
   const [loanPurpose, setLoanPurpose] = useState<LoanPurpose>("home_purchase");
+  const [btLoanType, setBtLoanType] = useState("");
+  const [btBank, setBtBank] = useState("");
+  const [btOtherBank, setBtOtherBank] = useState("");
+  const [btBalance, setBtBalance] = useState("");
+  const [btRate, setBtRate] = useState("");
+  const [btTopup, setBtTopup] = useState("");
+  const [btEmiDuration, setBtEmiDuration] = useState("");
+  const [btEmiTrack, setBtEmiTrack] = useState("");
+  const [btEmployment, setBtEmployment] = useState("");
+  const [btIncome, setBtIncome] = useState("");
+  const [btPropertyPincode, setBtPropertyPincode] = useState("");
   const [employmentType, setEmploymentType] = useState<EmploymentType>("salaried");
   const [vehicleType, setVehicleType] = useState("");
   const [carModel, setCarModel] = useState("");
@@ -487,7 +549,15 @@ export default function PartnerApplyForm() {
       setErrors(next);
       return Object.keys(next).length === 0;
     }
-    if (hasIntro && index === 0) {
+    if (hasIntro && index === 0 && isBalanceTransfer) {
+      if (!BT_LOAN_TYPES.some((option) => option === btLoanType)) next.btLoanType = "Select your existing loan type.";
+      if (!BT_BANKS.some((option) => option === btBank)) next.btBank = "Select your current bank or NBFC.";
+      if (btBank === BT_OTHER_BANK && btOtherBank.trim().length < 2) next.btOtherBank = "Enter the bank or NBFC name.";
+      if (!BT_BALANCES.some((option) => option === btBalance)) next.btBalance = "Select the outstanding loan amount.";
+      else if (btBalance === "Below ₹15 Lakh") next.btBalance = "Minimum remaining loan balance is ₹15 lakh.";
+      if (!BT_RATES.some((option) => option === btRate)) next.btRate = "Select the current interest rate.";
+      if (!BT_TOPUPS.some((option) => option === btTopup)) next.btTopup = "Select your top-up requirement.";
+    } else if (hasIntro && index === 0) {
       if (isHomeLoan && !loanPurpose) next.loanPurpose = "Select the purpose of the loan.";
       if (isVehicleLoan && !isLoanAgainstCar && !vehicleType) next.vehicleType = "Select vehicle type.";
       if (isLoanAgainstCar) {
@@ -518,7 +588,26 @@ export default function PartnerApplyForm() {
         if (blocked) next.cibilBand = blocked;
       }
     }
-    if (index === loanStep) {
+    if (index === loanStep && isBalanceTransfer) {
+      if (!BT_EMI_DURATIONS.some((option) => option === btEmiDuration)) next.btEmiDuration = "Select how long you have been paying the EMI.";
+      else if (btEmiDuration === "Less than 12 Months") next.btEmiDuration = "At least 12 months of EMIs must already be paid.";
+      if (!BT_EMI_TRACKS.some((option) => option === btEmiTrack)) next.btEmiTrack = "Select your EMI payment track.";
+      else if (btEmiTrack === "2 or More Late Payments / Bounces") {
+        next.btEmiTrack = "2 or more late payments or bounces do not meet the minimum eligibility.";
+      }
+      if (!BT_EMPLOYMENT.some((option) => option === btEmployment)) next.btEmployment = "Select your employment type.";
+      if (!BT_INCOMES.some((option) => option === btIncome)) next.btIncome = "Select your monthly income.";
+      else if (btIncome === "Below ₹35,000") next.btIncome = "Minimum monthly income is ₹35,000.";
+      const pinErr = validateLeadPincode(btPropertyPincode);
+      if (!btPropertyPincode.trim()) next.btPropertyPincode = "Enter the 6-digit property pincode.";
+      else if (pinErr) next.btPropertyPincode = pinErr;
+      if (existingLoan !== "yes" && existingLoan !== "no") {
+        next.existingLoan = "Select yes or no.";
+      } else if (existingLoan === "yes") {
+        const monthly = rupeeAmount(monthlyLoan);
+        if (monthly == null || monthly < 1) next.monthlyLoan = "Enter how much loan goes every month.";
+      }
+    } else if (index === loanStep) {
       if (!hasIntro && !cibilChoices(false).some((option) => option.value === cibilBand)) {
         next.cibilBand = "Select CIBIL score.";
       } else if (!hasIntro) {
@@ -1140,6 +1229,96 @@ export default function PartnerApplyForm() {
               </div>
             </div>
           </div>
+        ) : hasIntro && step === 0 && isBalanceTransfer ? (
+          <div className="grid gap-5">
+            <SelectField
+              id="az-apply-bt-loan-type"
+              label="Existing Loan Type"
+              options={BT_LOAN_TYPES}
+              value={btLoanType}
+              placeholder="Select Loan Type"
+              error={errors.btLoanType}
+              onValue={(value) => {
+                setBtLoanType(value);
+                clearError("btLoanType");
+              }}
+            />
+            <div className={btBank === BT_OTHER_BANK ? "grid gap-5 sm:grid-cols-2" : undefined}>
+              <SelectField
+                id="az-apply-bt-bank"
+                label="Current Bank / NBFC"
+                options={BT_BANKS}
+                value={btBank}
+                placeholder="Select Your Current Bank / NBFC"
+                error={errors.btBank}
+                onValue={(value) => {
+                  setBtBank(value);
+                  if (value !== BT_OTHER_BANK) setBtOtherBank("");
+                  clearError("btBank");
+                  clearError("btOtherBank");
+                }}
+              />
+              {btBank === BT_OTHER_BANK ? (
+                <div>
+                  <label htmlFor="az-apply-bt-other-bank" className={ADMIN_LABEL}>
+                    Enter Bank / NBFC Name
+                  </label>
+                  <input
+                    id="az-apply-bt-other-bank"
+                    type="text"
+                    autoComplete="off"
+                    className={inputClass(Boolean(errors.btOtherBank))}
+                    value={btOtherBank}
+                    maxLength={80}
+                    placeholder="Enter Bank / NBFC Name"
+                    onChange={(e) => {
+                      setBtOtherBank(e.target.value.slice(0, 80));
+                      clearError("btOtherBank");
+                    }}
+                  />
+                  <FieldError message={errors.btOtherBank} />
+                </div>
+              ) : null}
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <SelectField
+                id="az-apply-bt-balance"
+                label="Remaining Loan Balance"
+                options={BT_BALANCES}
+                value={btBalance}
+                placeholder="Select Outstanding Loan Amount"
+                error={errors.btBalance}
+                onValue={(value) => {
+                  setBtBalance(value);
+                  clearError("btBalance");
+                }}
+              />
+              <SelectField
+                id="az-apply-bt-rate"
+                label="Current Interest Rate"
+                options={BT_RATES}
+                value={btRate}
+                placeholder="Select Current Interest Rate"
+                error={errors.btRate}
+                onValue={(value) => {
+                  setBtRate(value);
+                  clearError("btRate");
+                }}
+              />
+            </div>
+            <SelectField
+              id="az-apply-bt-topup"
+              label="Do You Also Need a Top-Up Loan?"
+              options={BT_TOPUPS}
+              value={btTopup}
+              placeholder="Select Your Requirement"
+              error={errors.btTopup}
+              onValue={(value) => {
+                setBtTopup(value);
+                clearError("btTopup");
+              }}
+            />
+          </div>
         ) : hasIntro && step === 0 ? (
           <div className="grid gap-5">
             {isVehicleLoan && !isLoanAgainstCar ? (
@@ -1321,6 +1500,75 @@ export default function PartnerApplyForm() {
                 }}
               />
             </div>
+          </div>
+        ) : step === loanStep && isBalanceTransfer ? (
+          <div className="grid gap-5">
+            <SelectField
+              id="az-apply-bt-emi-duration"
+              label="How Many EMIs Have You Paid So Far?"
+              options={BT_EMI_DURATIONS}
+              value={btEmiDuration}
+              placeholder="Select EMIs Paid"
+              error={errors.btEmiDuration}
+              onValue={(value) => {
+                setBtEmiDuration(value);
+                clearError("btEmiDuration");
+              }}
+            />
+            <SelectField
+              id="az-apply-bt-emi-track"
+              label="EMI Payment Track (Last 12 Months)"
+              options={BT_EMI_TRACKS}
+              value={btEmiTrack}
+              placeholder="Select EMI Payment Track"
+              error={errors.btEmiTrack}
+              onValue={(value) => {
+                setBtEmiTrack(value);
+                clearError("btEmiTrack");
+              }}
+            />
+            <div className="grid gap-5 sm:grid-cols-2">
+              <SelectField
+                id="az-apply-bt-employment"
+                label="Employment type"
+                options={BT_EMPLOYMENT}
+                value={btEmployment}
+                placeholder="Select employment type"
+                error={errors.btEmployment}
+                onValue={(value) => {
+                  setBtEmployment(value);
+                  clearError("btEmployment");
+                }}
+              />
+              <SelectField
+                id="az-apply-bt-income"
+                label="Monthly Net Income / Business Profit"
+                options={BT_INCOMES}
+                value={btIncome}
+                placeholder="Select Monthly Income"
+                error={errors.btIncome}
+                onValue={(value) => {
+                  setBtIncome(value);
+                  clearError("btIncome");
+                }}
+              />
+            </div>
+            <TextField
+              id="az-apply-bt-property-pincode"
+              label="Property Location Pincode"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              digits
+              maxLength={6}
+              value={btPropertyPincode}
+              placeholder="Enter 6-digit Property Pincode"
+              error={errors.btPropertyPincode}
+              onValue={(value) => {
+                setBtPropertyPincode(value);
+                clearError("btPropertyPincode");
+              }}
+            />
+            <div className="grid gap-5 sm:grid-cols-2">{existingLoanFields}</div>
           </div>
         ) : step === loanStep && useBusinessDetails ? (
           <div className="grid gap-5 sm:grid-cols-2">
@@ -2031,9 +2279,17 @@ export default function PartnerApplyForm() {
                   title={isLoanAgainstCar ? "Loan Against Car" : isVehicleLoan ? "New Vehicle Loan" : "Start"}
                 onChange={() => goTo(0)}
                 rows={[
-                    ...(isHomeLoan
-                      ? [{ label: "Purpose of the loan", value: LOAN_PURPOSES.find((option) => option.value === loanPurpose)?.label ?? "—" }]
-                      : []),
+                    ...(isBalanceTransfer
+                      ? [
+                          { label: "Existing Loan Type", value: btLoanType || "—" },
+                          { label: "Current Bank / NBFC", value: btBank === BT_OTHER_BANK ? btOtherBank.trim() || BT_OTHER_BANK : btBank || "—" },
+                          { label: "Remaining Loan Balance", value: btBalance || "—" },
+                          { label: "Current Interest Rate", value: btRate || "—" },
+                          { label: "Do You Also Need a Top-Up Loan?", value: btTopup || "—" },
+                        ]
+                      : isHomeLoan
+                        ? [{ label: "Purpose of the loan", value: LOAN_PURPOSES.find((option) => option.value === loanPurpose)?.label ?? "—" }]
+                        : []),
                     ...(isVehicleLoan && !isLoanAgainstCar
                       ? [{ label: "Vehicle type", value: vehicleOptions.find((option) => option.value === vehicleType)?.label ?? "—" }]
                       : []),
@@ -2060,8 +2316,12 @@ export default function PartnerApplyForm() {
                           },
                         ]
                       : []),
-                    { label: "Employment type", value: EMPLOYMENT_TYPES.find((option) => option.value === employmentType)?.label ?? "—" },
-                    { label: "CIBIL score", value: cibilScoreLabel(cibilBand, isVehicleLoan) },
+                    ...(isBalanceTransfer
+                      ? []
+                      : [
+                          { label: "Employment type", value: EMPLOYMENT_TYPES.find((option) => option.value === employmentType)?.label ?? "—" },
+                          { label: "CIBIL score", value: cibilScoreLabel(cibilBand, isVehicleLoan) },
+                        ]),
                   ]}
                 />
               ) : null}
@@ -2069,7 +2329,16 @@ export default function PartnerApplyForm() {
                 title={useBusinessDetails ? "Loan and business" : "Loan and salary"}
                 onChange={() => goTo(loanStep)}
                 rows={
-                  useBusinessDetails
+                  isBalanceTransfer
+                    ? [
+                        { label: "How Many EMIs Have You Paid So Far?", value: btEmiDuration || "—" },
+                        { label: "EMI Payment Track (Last 12 Months)", value: btEmiTrack || "—" },
+                        { label: "Employment type", value: btEmployment || "—" },
+                        { label: "Monthly Net Income / Business Profit", value: btIncome || "—" },
+                        { label: "Property Location Pincode", value: btPropertyPincode || "—" },
+                        ...existingLoanRows,
+                      ]
+                    : useBusinessDetails
                     ? [
                         { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
                         {
