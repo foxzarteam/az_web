@@ -538,16 +538,16 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
 
                   {step === 1 ? (
                     <>
-                      <SelectField
-                        id="bt-loan-type"
-                        label="Existing Loan Type"
-                        value={values.loanType}
-                        placeholder="Select Loan Type"
-                        options={LOAN_TYPES}
-                        error={errors.loanType}
-                        onChange={(value) => setField("loanType", value)}
-                      />
-                      <div className={values.bank === OTHER_BANK ? "grid grid-cols-1 items-start gap-4 lg:grid-cols-2" : undefined}>
+                      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <SelectField
+                          id="bt-loan-type"
+                          label="Existing Loan Type"
+                          value={values.loanType}
+                          placeholder="Select Loan Type"
+                          options={LOAN_TYPES}
+                          error={errors.loanType}
+                          onChange={(value) => setField("loanType", value)}
+                        />
                         <BankSelect
                           id="bt-bank"
                           value={values.bank}
@@ -557,23 +557,23 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
                             if (value !== OTHER_BANK) setField("otherBank", "");
                           }}
                         />
-                        {values.bank === OTHER_BANK ? (
-                          <div className="flex min-w-0 flex-col gap-1.5">
-                            <label htmlFor="bt-other-bank" className="text-sm font-medium text-midnight_text dark:text-gray-300">
-                              Enter Bank / NBFC Name <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                              id="bt-other-bank"
-                              type="text"
-                              value={values.otherBank}
-                              placeholder="Enter Bank / NBFC Name"
-                              onChange={(e) => setField("otherBank", e.target.value.slice(0, 80))}
-                              className={`${inputClass} ${errors.otherBank ? "border-red-500" : ""}`}
-                            />
-                            <FieldError message={errors.otherBank} />
-                          </div>
-                        ) : null}
                       </div>
+                      {values.bank === OTHER_BANK ? (
+                        <div className="flex min-w-0 flex-col gap-1.5">
+                          <label htmlFor="bt-other-bank" className="text-sm font-medium text-midnight_text dark:text-gray-300">
+                            Enter Bank / NBFC Name <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            id="bt-other-bank"
+                            type="text"
+                            value={values.otherBank}
+                            placeholder="Enter Bank / NBFC Name"
+                            onChange={(e) => setField("otherBank", e.target.value.slice(0, 80))}
+                            className={`${inputClass} ${errors.otherBank ? "border-red-500" : ""}`}
+                          />
+                          <FieldError message={errors.otherBank} />
+                        </div>
+                      ) : null}
                       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         <SelectField
                           id="bt-balance"
@@ -608,24 +608,26 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
 
                   {step === 2 ? (
                     <>
-                      <SelectField
-                        id="bt-emi-duration"
-                        label="How Many EMIs Have You Paid So Far?"
-                        value={values.emiDuration}
-                        placeholder="Select EMIs Paid"
-                        options={EMI_DURATIONS}
-                        error={errors.emiDuration}
-                        onChange={(value) => setField("emiDuration", value)}
-                      />
-                      <SelectField
-                        id="bt-emi-track"
-                        label="EMI Payment Track (Last 12 Months)"
-                        value={values.emiTrack}
-                        placeholder="Select EMI Payment Track"
-                        options={EMI_TRACKS}
-                        error={errors.emiTrack}
-                        onChange={(value) => setField("emiTrack", value)}
-                      />
+                      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <SelectField
+                          id="bt-emi-duration"
+                          label="How Many EMIs Have You Paid So Far?"
+                          value={values.emiDuration}
+                          placeholder="Select EMIs Paid"
+                          options={EMI_DURATIONS}
+                          error={errors.emiDuration}
+                          onChange={(value) => setField("emiDuration", value)}
+                        />
+                        <SelectField
+                          id="bt-emi-track"
+                          label="EMI Payment Track (Last 12 Months)"
+                          value={values.emiTrack}
+                          placeholder="Select EMI Payment Track"
+                          options={EMI_TRACKS}
+                          error={errors.emiTrack}
+                          onChange={(value) => setField("emiTrack", value)}
+                        />
+                      </div>
                       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         <SelectField
                           id="bt-employment"
