@@ -24,6 +24,8 @@ function PartnerApplyView() {
     isLast,
     goTo,
     goNext,
+    submitting,
+    submitError,
   } = usePartnerApply();
   return (
     <div className="px-4 py-5 sm:px-6 lg:px-8">
@@ -75,20 +77,26 @@ function PartnerApplyView() {
           <PartnerDocsStep />
         )}
 
+        {submitError ? (
+          <p className="mt-4 text-sm text-red-600" role="alert">
+            {submitError}
+          </p>
+        ) : null}
+
         {isLast && !isCreditCard ? null : step === 0 ? (
         <div className="relative z-[1100] mt-8 flex justify-end border-t border-slate-100 pt-5">
-          <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext}>
+          <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext} disabled={submitting}>
             Check Eligibility
           </button>
         </div>
         ) : (
         <div className="relative z-[1100] mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
-          <button type="button" className={ADMIN_BTN_SECONDARY} onClick={() => goTo(step - 1)}>
+          <button type="button" className={ADMIN_BTN_SECONDARY} onClick={() => goTo(step - 1)} disabled={submitting}>
             Back
           </button>
-          <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext}>
-            Next
-            <span aria-hidden>→</span>
+          <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext} disabled={submitting}>
+            {isLast ? (submitting ? "Submitting…" : "Submit application") : "Next"}
+            {!isLast ? <span aria-hidden>→</span> : null}
           </button>
         </div>
         )}

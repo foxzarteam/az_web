@@ -13,6 +13,8 @@ import { useServiceCards } from "@/app/components/providers/ServiceCardsProvider
 import { productHrefToSlug } from "@/app/lib/services/allowedProducts";
 import { cibilChoices, cibilRejectMessage } from "./applyUi";
 import { balanceTransferEligibilityErrors, balanceTransferLoanErrors } from "@/app/lib/leads/balanceTransferOptions";
+import { toPublicClientError } from "@/app/lib/publicClientError";
+import { buildPanelApplyFormData } from "./applySubmit";
 import { CAR_MODEL_MIN_YEAR, CAR_OWNERSHIP_OPTIONS, CAR_YEAR_START, EMAIL_PATTERN, INSURANCE_APPLY_TYPES, NAME_PATTERN, PAN_PATTERN, PLACE_PATTERN, applyProduct, applyProductSlug, applySteps, dobError, fileIssue, rupeeAmount, salaryError, type BusinessPlace, type BusinessRegistration, type BusinessType, type EmploymentType, type FieldKey, type HouseType, type InsuranceApplyType, type LoanPurpose, type TransferMode } from "./partnerApplyModel";
 
 function usePartnerApplyState() {
@@ -31,6 +33,8 @@ function usePartnerApplyState() {
   const vehicleOptions = useVehicleCategoryOptions();
   const [step, setStep] = useState(0);
   const [maxReached, setMaxReached] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [loanAmount, setLoanAmount] = useState("");
   const serviceCards = useServiceCards();
   const catalogCard = serviceCards.find((card) => productHrefToSlug(card.href) === pageSlug)
@@ -459,10 +463,108 @@ function usePartnerApplyState() {
     },
   ];
 
+  async function submitApplication() {
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const form = buildPanelApplyFormData({
+        product,
+        isBalanceTransfer,
+        isLoanAgainstCar,
+        isVehicleLoan,
+        isBusinessLoan,
+        isHomeLoan,
+        isCreditCard,
+        isInsurance,
+        loanAmount,
+        netSalary,
+        transferMode,
+        existingLoan,
+        monthlyLoan,
+        businessRegistration,
+        yearlyTurnover,
+        businessVintage,
+        loanPurpose,
+        btLoanType,
+        btBank,
+        btOtherBank,
+        btBalance,
+        btRate,
+        btTopup,
+        btEmiDuration,
+        btEmiTrack,
+        btEmployment,
+        btIncome,
+        btPropertyPincode,
+        employmentType,
+        vehicleType,
+        carModel,
+        carOwnership,
+        carYear,
+        existingCarLoan,
+        pendingCarLoan,
+        insuranceType,
+        creditCardKind,
+        fdAmount,
+        cibilBand,
+        businessType,
+        businessPlace,
+        fullName,
+        dob,
+        phone,
+        email,
+        pan,
+        homeAddress,
+        city,
+        pincode,
+        state,
+        houseType,
+        companyName,
+        companyAddress,
+        workCity,
+        workPincode,
+        workState,
+        panDoc,
+        aadhaarDoc,
+        aadhaarPass,
+        photoDoc,
+        salarySlips,
+        salaryPass,
+        itrs,
+        itrPass,
+        gstCert,
+        gstPass,
+        propertyPaper,
+        vehicleRc,
+        bankStatement,
+        otherDoc,
+        previousInsurance,
+      });
+      const res = await fetch("/api/admin/leads/apply", { method: "POST", body: form });
+      const data = (await res.json().catch(() => ({}))) as {
+        success?: boolean;
+        error?: string;
+        message?: string;
+        field?: string;
+        code?: string;
+      };
+      if (!res.ok || data.success === false) {
+        setSubmitError(toPublicClientError(data.error ?? data.message, "Could not submit application."));
+        return;
+      }
+      router.push(pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads");
+    } catch {
+      setSubmitError("Network error. Try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   function goNext() {
     if (!validateStep(step)) return;
     if (isLast) {
-      router.push(pathname.startsWith("/admin/") ? "/admin/dashboard/products" : "/partner/dashboard/products");
+      void submitApplication();
       return;
     }
     const next = step + 1;
@@ -488,6 +590,9 @@ function usePartnerApplyState() {
     setStep,
     maxReached,
     setMaxReached,
+    submitting,
+    submitError,
+    setSubmitError,
     loanAmount,
     setLoanAmount,
     serviceCards,

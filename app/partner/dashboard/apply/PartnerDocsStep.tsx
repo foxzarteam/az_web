@@ -99,6 +99,7 @@ export function PartnerDocsStep() {
     goTo,
     existingLoanRows,
     goNext,
+    submitting,
   } = usePartnerApply();
   return (
     <>
@@ -427,9 +428,10 @@ export function PartnerDocsStep() {
                 <button
                   type="button"
                   onClick={goNext}
-                  className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50"
+                  disabled={submitting}
+                  className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50 disabled:opacity-60"
                 >
-                  Check Eligibility
+                  {submitting ? "Submitting…" : "Submit application"}
                 </button>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-white p-5">

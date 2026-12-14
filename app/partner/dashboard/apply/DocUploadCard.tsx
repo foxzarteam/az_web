@@ -84,21 +84,25 @@ export default function DocUploadCard({
       </div>
 
       <div className={`rounded-xl border border-dashed p-4 ${error ? "border-red-300 bg-red-50/40" : "border-slate-300 bg-slate-50"}`}>
-        <p className="mb-2 text-sm font-medium text-slate-800">{multiple ? "Choose files" : "Choose a file"}</p>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 shadow-sm hover:bg-slate-50"
+            className={`${ADMIN_BTN_PRIMARY} h-10 px-4`}
           >
-            Choose File
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Upload File
           </button>
-          <span className="min-w-0 truncate text-sm text-slate-500">
-            {files.length > 1 ? `${files.length} files chosen` : chosen}
+          <span className="min-w-0 truncate text-sm text-slate-600">
+            {files.length > 1 ? `${files.length} files selected` : files.length === 1 ? chosen : "No file selected"}
           </span>
         </div>
-        {multiple && files.length > 0 ? (
-          <ul className="mt-2 space-y-1 text-xs text-slate-600">
+        {files.length > 0 ? (
+          <ul className="mt-3 space-y-1 text-xs text-slate-600">
             {files.map((file, index) => (
               <li key={`${file.name}-${file.size}-${index}`} className="flex items-center justify-between gap-2">
                 <span className="min-w-0 truncate">{file.name}</span>
@@ -148,18 +152,6 @@ export default function DocUploadCard({
             </span>
           </label>
         ) : null}
-        <button
-          type="button"
-          className={`${ADMIN_BTN_PRIMARY} mt-4 h-10 px-4`}
-          onClick={() => inputRef.current?.click()}
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="17 8 12 3 7 8" />
-            <line x1="12" y1="3" x2="12" y2="15" />
-          </svg>
-          Upload
-        </button>
         <input
           ref={inputRef}
           type="file"
