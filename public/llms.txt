@@ -1,24 +1,24 @@
 # Apni Zaroorat
-> Compare all types of loans, credit cards, and insurance online. Check your eligibility and choose the right financial solution with Apni Zaroorat.
+> Apni Zaroorat is an A to Z finance platform in India. Check eligibility and apply online for loans, credit cards and insurance from partner lenders.
 
 Apni Zaroorat (apnizaroorat.com) is a Jaipur-based A to Z finance platform. Compare and apply online for personal, home, business and vehicle loans, FD / lifetime-free credit cards, and life, health and motor insurance across India.
 
 ## Site map (indexable)
-- [Home](https://apnizaroorat.com/): Compare all types of loans, credit cards, and insurance online. Check your eligibility and choose the right financial solution with Apni Zaroorat.
-- [Products](https://apnizaroorat.com/products/): Explore personal loans, business loans, credit cards and insurance plans in India. Compare features and apply online with Apni Zaroorat.
+- [Home](https://apnizaroorat.com/): Apni Zaroorat is an A to Z finance platform in India. Check eligibility and apply online for loans, credit cards and insurance from partner lenders.
+- [Products](https://apnizaroorat.com/products/): Browse personal, home, vehicle and business loans, plus credit cards and insurance. Choose a product and start your application with Apni Zaroorat.
 - [Loans](https://apnizaroorat.com/products/loans/): Compare personal, home, vehicle and business loans from top banks and NBFCs. Check eligibility and apply online easily with Apni Zaroorat.
 - [Personal Loan](https://apnizaroorat.com/products/personal-loan/): Apply online for a personal loan from ₹5 lakh to ₹50 lakh. Check eligibility; the partner lender sets the final amount and tenure.
 - [Home Loan](https://apnizaroorat.com/products/home-loan/): Apply for a new home loan, construction loan or home loan balance transfer. Compare interest rates and EMI options across partner banks.
 - [Balance Transfer & Top-Up](https://apnizaroorat.com/products/balance-transfer-topup/): Check home loan or LAP balance transfer and Top-Up eligibility. Compare bank and NBFC offers. This inquiry does not trigger a hard CIBIL check.
-- [Vehicle Loan](https://apnizaroorat.com/products/vehicle-loan/): Finance new or used cars, taxis, tractors and commercial vehicles with flexible tenures. Compare vehicle loan offers on Apni Zaroorat.
+- [Vehicle Loan](https://apnizaroorat.com/products/vehicle-loan/): Finance new or used cars, taxis, tractors and commercial vehicles with flexible tenures. Check eligibility and apply online on Apni Zaroorat.
 - [Loan Against Car](https://apnizaroorat.com/products/loan-against-car/): Unlock your car's value for personal or business needs without selling it. Compare loan against car offers and eligibility on Apni Zaroorat.
 - [Business Loan](https://apnizaroorat.com/products/business-loan/): Get unsecured and secured business loans for working capital, machinery or expansion. Compare MSME loan options on Apni Zaroorat.
 - [Insurance](https://apnizaroorat.com/products/insurance/): Compare term life, health, car and commercial vehicle insurance policies. Check coverage benefits and secure your family or vehicle online.
-- [Credit Card](https://apnizaroorat.com/products/credit-card/): Compare lifetime-free, cashback, rewards and FD-backed credit cards from leading banks. Check eligibility and apply online easily.
+- [Credit Card](https://apnizaroorat.com/products/credit-card/): Apply for FD-backed or lifetime-free credit cards online. Check eligibility, shopping offers and rewards from partner banks on Apni Zaroorat.
 - [Check Eligibility](https://apnizaroorat.com/check-eligibility/): Check your loan eligibility in minutes based on monthly income, age and existing EMIs. Find matching loan offers on Apni Zaroorat.
 - [EMI Calculator](https://apnizaroorat.com/emi-calculator/): Free EMI calculator for illustration only. Personal loan applications on Apni Zaroorat are ₹5 lakh–₹50 lakh; lenders set the final offer.
 - [Tax Calculator](https://apnizaroorat.com/tax-saving-calculator/): Calculate income tax for FY 2026-27 and compare old vs. new tax regime slabs, deductions and tax savings online on Apni Zaroorat.
-- [Our Lending Network](https://apnizaroorat.com/lending-network/): Explore trusted banks, NBFCs and financial institutions partnered with Apni Zaroorat to offer loans, credit cards and insurance products.
+- [Our Lending Network](https://apnizaroorat.com/lending-network/): See banks, NBFCs and finance partners connected with Apni Zaroorat for loans, credit cards and insurance applications across India.
 - [About Us](https://apnizaroorat.com/about/): Learn about Apni Zaroorat, our mission and how we simplify loans, credit cards and insurance comparison for individuals and MSMEs in India.
 - [Contact Us](https://apnizaroorat.com/contact/): Contact Apni Zaroorat for loan assistance, credit card queries, insurance support or DSA partnership inquiries. We are here to help.
 - [Become a Partner](https://apnizaroorat.com/become-partner/): Join Apni Zaroorat as a DSA and financial partner. Refer loans, credit cards and insurance, track leads online and earn attractive payouts.
