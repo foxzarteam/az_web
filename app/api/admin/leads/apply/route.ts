@@ -6,6 +6,7 @@ import {
 } from "@/app/lib/admin/session";
 import { adminInternalHeaders } from "@/app/lib/admin/adminInternalKey";
 import { nestApiBase } from "@/app/lib/server/nestBase";
+import { clientIpFromRequest } from "@/app/lib/security/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -28,12 +29,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid form data." }, { status: 400 });
   }
 
+  // Real browser IP — Nest must not see the AWS/BFF host as the applicant.
+  const visitorIp = clientIpFromRequest(request);
+  if (visitorIp && visitorIp !== "unknown") {
+    form.set("clientIp", visitorIp.slice(0, 45));
+  }
+
   // json=false so Content-Type is unset and fetch can set multipart boundary.
-  const headers = adminInternalHeaders(false, {
-    sub: session.sub,
-    email: session.email,
-    role: session.role,
-  });
+  const headers: Record<string, string> = {
+    ...(adminInternalHeaders(false, {
+      sub: session.sub,
+      email: session.email,
+      role: session.role,
+    }) as Record<string, string>),
+  };
+  if (visitorIp && visitorIp !== "unknown") {
+    headers["x-az-client-ip"] = visitorIp.slice(0, 45);
+    headers["x-forwarded-for"] = visitorIp.slice(0, 45);
+    headers["x-real-ip"] = visitorIp.slice(0, 45);
+  }
 
   try {
     const res = await fetch(`${base}/api/leads/admin/apply`, {

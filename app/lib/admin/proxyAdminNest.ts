@@ -23,6 +23,8 @@ export async function proxyAdminToNest(opts: {
   fallbackError: string;
   successStatus?: number;
   passThroughError?: boolean;
+  /** Browser IP from the Next request — forwarded so Nest does not store the AWS host. */
+  clientIp?: string | null;
 }): Promise<NextResponse> {
   const base = nestApiBase();
   if (!base) {
@@ -31,15 +33,24 @@ export async function proxyAdminToNest(opts: {
 
   const method = opts.method.toUpperCase();
   const hasBody = opts.body !== undefined && method !== "GET" && method !== "HEAD";
+  const headers = {
+    ...(adminInternalHeaders(hasBody, {
+      sub: opts.session.sub,
+      email: opts.session.email,
+      role: opts.session.role,
+    }) as Record<string, string>),
+  };
+  const ip = String(opts.clientIp ?? "").trim().slice(0, 45);
+  if (ip && ip !== "unknown") {
+    headers["x-az-client-ip"] = ip;
+    headers["x-forwarded-for"] = ip;
+    headers["x-real-ip"] = ip;
+  }
 
   try {
     const res = await fetch(`${base}${opts.nestPath}`, {
       method,
-      headers: adminInternalHeaders(hasBody, {
-        sub: opts.session.sub,
-        email: opts.session.email,
-        role: opts.session.role,
-      }),
+      headers,
       ...(hasBody ? { body: JSON.stringify(opts.body) } : {}),
       cache: "no-store",
     });

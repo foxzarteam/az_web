@@ -28,13 +28,13 @@ function PartnerApplyView() {
     submitError,
   } = usePartnerApply();
   return (
-    <div className="px-4 py-5 sm:px-6 lg:px-8">
+    <div className="min-w-0 max-w-full px-3 py-4 sm:px-6 sm:py-5 lg:px-8">
       <p className="mb-2 text-sm text-slate-500">
         Step {step + 1} of {steps.length}:{" "}
         <span className="font-semibold text-slate-900">{current}</span>
       </p>
 
-      <div className="mb-6 flex gap-2">
+      <div className="mb-5 flex min-w-0 gap-1.5 sm:mb-6 sm:gap-2">
         {steps.map((label, index) => {
           const active = index === step;
           const done = index < step;
@@ -64,7 +64,7 @@ function PartnerApplyView() {
         })}
       </div>
 
-      <div className={`${ADMIN_CARD} p-5 sm:p-7`}>
+      <div className={`${ADMIN_CARD} min-w-0 max-w-full p-4 sm:p-7`}>
         {isCreditCard || isInsurance ? (
           <PartnerCardSteps />
         ) : hasIntro && step === 0 ? (
@@ -78,23 +78,23 @@ function PartnerApplyView() {
         )}
 
         {submitError ? (
-          <p className="mt-4 text-sm text-red-600" role="alert">
+          <p className="mt-4 break-words text-sm text-red-600" role="alert">
             {submitError}
           </p>
         ) : null}
 
         {isLast && !isCreditCard ? null : step === 0 ? (
-        <div className="relative z-[1100] mt-8 flex justify-end border-t border-slate-100 pt-5">
-          <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext} disabled={submitting}>
+        <div className="relative z-[1100] mt-6 flex justify-stretch border-t border-slate-100 pt-4 sm:mt-8 sm:justify-end sm:pt-5">
+          <button type="button" className={`${ADMIN_BTN_PRIMARY} w-full sm:w-auto`} onClick={goNext} disabled={submitting}>
             Check Eligibility
           </button>
         </div>
         ) : (
-        <div className="relative z-[1100] mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
-          <button type="button" className={ADMIN_BTN_SECONDARY} onClick={() => goTo(step - 1)} disabled={submitting}>
+        <div className="relative z-[1100] mt-6 flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pt-5">
+          <button type="button" className={`${ADMIN_BTN_SECONDARY} w-full sm:w-auto`} onClick={() => goTo(step - 1)} disabled={submitting}>
             Back
           </button>
-          <button type="button" className={ADMIN_BTN_PRIMARY} onClick={goNext} disabled={submitting}>
+          <button type="button" className={`${ADMIN_BTN_PRIMARY} w-full sm:w-auto`} onClick={goNext} disabled={submitting}>
             {isLast ? (submitting ? "Submitting…" : "Submit application") : "Next"}
             {!isLast ? <span aria-hidden>→</span> : null}
           </button>

@@ -5,6 +5,7 @@ import {
   isAgentRole,
   isCrmAdminRole,
 } from "@/app/lib/admin/session";
+import { clientIpFromRequest } from "@/app/lib/security/rateLimit";
 
 export async function POST(request: Request) {
   const session = await getAdminSession();
@@ -19,8 +20,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  if (isAgentRole(session.role) && body && typeof body === "object") {
-    (body as Record<string, unknown>).status = "pending";
+  if (body && typeof body === "object") {
+    const payload = body as Record<string, unknown>;
+    if (isAgentRole(session.role)) payload.status = "pending";
+    const visitorIp = clientIpFromRequest(request);
+    if (visitorIp && visitorIp !== "unknown") payload.clientIp = visitorIp.slice(0, 45);
   }
 
   return proxyAdminToNest({
@@ -30,5 +34,6 @@ export async function POST(request: Request) {
     body,
     fallbackError: "Create failed",
     successStatus: 201,
+    clientIp: clientIpFromRequest(request),
   });
 }

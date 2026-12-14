@@ -104,7 +104,7 @@ export function PartnerDocsStep() {
   return (
     <>
     {step === docsStep ? (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2 [&>*]:min-w-0">
             <DocUploadCard
               title="PAN card"
               hint="PDF, JPEG or PNG, up to 10 MB. One image."
@@ -258,8 +258,8 @@ export function PartnerDocsStep() {
             />
           </div>
         ) : isLast ? (
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
-            <div className="space-y-4">
+          <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
+            <div className="min-w-0 space-y-4">
               {hasIntro ? (
               <ReviewBlock
                   title={isLoanAgainstCar ? "Loan Against Car" : isVehicleLoan ? "New Vehicle Loan" : "Start"}
@@ -414,13 +414,13 @@ export function PartnerDocsStep() {
                   ))}
                 </div>
               </ReviewBlock>
-              <button type="button" className={ADMIN_BTN_SECONDARY} onClick={() => goTo(step - 1)}>
+              <button type="button" className={`${ADMIN_BTN_SECONDARY} w-full sm:w-auto`} onClick={() => goTo(step - 1)}>
                 Back
               </button>
             </div>
 
-            <div className="space-y-4 lg:sticky lg:top-4">
-              <div className="rounded-2xl bg-gradient-to-br from-[#4236FB] to-[#6D4CFF] p-6 text-white shadow-lg">
+            <div className="min-w-0 space-y-4 lg:sticky lg:top-4">
+              <div className="rounded-2xl bg-gradient-to-br from-[#4236FB] to-[#6D4CFF] p-5 text-white shadow-lg sm:p-6">
                 <p className="text-xl font-bold">Ready to submit</p>
                 <p className="mt-2 text-sm leading-6 text-indigo-100">
                   It gets a Lead ID and goes to our team, who choose the lender. You follow every step in Leads.

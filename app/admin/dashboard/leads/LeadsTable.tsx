@@ -25,6 +25,8 @@ import AddLeadProductPicker, { type AddLeadProduct } from "./AddLeadProductPicke
 import { buildLeadColumns } from "./leadColumns";
 import { downloadLeadsWorkbook } from "./leadsWorkbook";
 import {
+  leadDocumentDownloadUrl,
+  leadDocuments,
   viewFieldKeysForCategory,
   FIELD_LABELS,
   categoryLabel,
@@ -603,7 +605,7 @@ export default function LeadsTable({
       {viewLead && (
         <AdminModal title="Lead details" wide onClose={closeModals}>
           <ul className="grid grid-cols-1 gap-x-8 gap-y-5 p-6 sm:grid-cols-2 sm:p-8">
-            {viewFieldKeysForCategory(viewLead.category).map((key) => {
+            {viewFieldKeysForCategory(viewLead.category, viewLead).map((key) => {
               return (
               <li
                 key={key}
@@ -612,7 +614,11 @@ export default function LeadsTable({
                 {key === "notes" ? (
                   <div className="grid w-full grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                     {balanceTransferDetailRows(viewLead)
-                      .filter((row) => row.label !== "Indicative savings")
+                      .filter((row) => {
+                        if (row.label === "Indicative savings") return false;
+                        const value = String(row.value ?? "").trim();
+                        return Boolean(value && value !== "—");
+                      })
                       .map((row) => (
                       <div key={row.label} className="flex min-w-0 items-baseline justify-between gap-3 border-b border-slate-100 pb-2">
                         <span className="shrink-0 font-semibold text-midnight_text dark:text-white">{row.label}</span>
@@ -675,7 +681,7 @@ export default function LeadsTable({
                     {formatValue(key, viewLead[key], viewLead)}
                   </span>
                 ) : (
-                  <span className="text-midnight_text dark:text-gray-200">
+                  <span className="min-w-0 break-words text-midnight_text dark:text-gray-200">
                     {formatValue(key, viewLead[key], viewLead)}
                   </span>
                 )}
@@ -685,6 +691,32 @@ export default function LeadsTable({
               );
             })}
           </ul>
+          {leadDocuments(viewLead).length > 0 && viewLead.id ? (
+            <div className="border-t border-slate-100 px-6 pb-6 sm:px-8 sm:pb-8">
+              <p className="mb-3 text-sm font-semibold text-midnight_text dark:text-white">Documents</p>
+              <ul className="space-y-2">
+                {leadDocuments(viewLead).map((doc) => (
+                  <li
+                    key={`${doc.field}-${doc.index}-${doc.name}`}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm dark:border-dark_border dark:bg-darklight"
+                  >
+                    <span className="min-w-0">
+                      <span className="font-medium text-slate-800 dark:text-white">{doc.label}</span>
+                      <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-gray-400">
+                        {doc.name}
+                      </span>
+                    </span>
+                    <a
+                      href={leadDocumentDownloadUrl(String(viewLead.id), doc)}
+                      className="inline-flex h-9 shrink-0 items-center justify-center rounded-lg bg-[#4236FB] px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-[#3528E8]"
+                    >
+                      Download
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {error && <p className={`px-6 pb-4 sm:px-8 ${ADMIN_ERROR}`}>{error}</p>}
         </AdminModal>
       )}

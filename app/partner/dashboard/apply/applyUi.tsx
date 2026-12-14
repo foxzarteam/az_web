@@ -12,7 +12,7 @@ export function inputClass(hasError: boolean): string {
 
 export function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="mt-1.5 text-xs text-red-600">{message}</p>;
+  return <p className="mt-1.5 break-words text-xs text-red-600">{message}</p>;
 }
 
 export function FieldHint({ children }: { children?: ReactNode }) {
@@ -51,7 +51,7 @@ export function ChoicePills<T extends string>({
               key={option.value}
               type="button"
               onClick={() => onChange(option.value)}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+              className={`inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-2 text-sm font-medium transition sm:px-4 ${
                 selected
                   ? "border-[#4236FB] bg-[#EEF0FF] text-[#4236FB]"
                   : message
@@ -192,19 +192,22 @@ export function ReviewBlock({
   children?: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-base font-semibold text-slate-900">{title}</p>
-        <button type="button" onClick={onChange} className="text-sm font-semibold text-[#4236FB] hover:underline">
+    <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <p className="min-w-0 text-base font-semibold text-slate-900">{title}</p>
+        <button type="button" onClick={onChange} className="shrink-0 text-sm font-semibold text-[#4236FB] hover:underline">
           Change
         </button>
       </div>
       {rows?.length ? (
         <dl className="divide-y divide-slate-100">
           {rows.map((row) => (
-            <div key={row.label} className="flex justify-between gap-4 py-2.5 text-sm first:pt-0 last:pb-0">
-              <dt className="text-slate-500">{row.label}</dt>
-              <dd className="text-right font-semibold text-slate-900">{row.value}</dd>
+            <div
+              key={row.label}
+              className="flex flex-col gap-0.5 py-2.5 text-sm first:pt-0 last:pb-0 sm:flex-row sm:justify-between sm:gap-4"
+            >
+              <dt className="shrink-0 text-slate-500">{row.label}</dt>
+              <dd className="min-w-0 break-words font-semibold text-slate-900 sm:text-right">{row.value}</dd>
             </div>
           ))}
         </dl>

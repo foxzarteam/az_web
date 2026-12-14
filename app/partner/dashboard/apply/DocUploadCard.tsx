@@ -67,12 +67,12 @@ export default function DocUploadCard({
   }
 
   return (
-    <div className={`rounded-2xl border bg-white p-4 sm:p-5 ${error ? "border-red-300" : "border-slate-200"}`}>
+    <div className={`min-w-0 rounded-2xl border bg-white p-4 sm:p-5 ${error ? "border-red-300" : "border-slate-200"}`}>
       <div className="mb-3 flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="text-base font-semibold text-slate-900">{title}</p>
           <p className="mt-0.5 text-xs text-slate-500">{hint}</p>
-          {note ? <p className="mt-1 text-sm font-bold text-red-600">{note}</p> : null}
+          {note ? <p className="mt-1 break-words text-sm font-bold text-red-600">{note}</p> : null}
         </div>
         {required ? (
           <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
