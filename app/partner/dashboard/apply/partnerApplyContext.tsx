@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { validateMobileNumber } from "@/app/lib/validation";
-import { MIN_NET_MONTHLY_INCOME, MSG_SALARY_CASH, validateLeadPincode } from "@/app/lib/leads/leadForm";
+import { MIN_NET_MONTHLY_INCOME, MSG_SALARY_CASH_PANEL, validateLeadPincode } from "@/app/lib/leads/leadForm";
 import { loanNotEligibleMessage } from "@/app/lib/leads/loan-rules";
 import { effectiveLoanAmountBounds } from "@/app/lib/leads/loanAmountLimits";
 import { INDIA_STATES } from "@/app/lib/india/states";
@@ -341,7 +341,7 @@ function usePartnerApplyState() {
         );
         if (salary) next.netSalary = salary;
       if (!transferMode) next.transferMode = "Select salary transfer mode.";
-        else if (transferMode === "cash" || transferMode === "cheque") next.transferMode = MSG_SALARY_CASH;
+        else if (transferMode === "cash" || transferMode === "cheque") next.transferMode = MSG_SALARY_CASH_PANEL;
       }
       if (existingLoan !== "yes" && existingLoan !== "no") {
         next.existingLoan = "Select yes or no.";

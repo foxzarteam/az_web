@@ -1,6 +1,6 @@
 "use client";
 
-import { MIN_NET_MONTHLY_INCOME, MSG_SALARY_CASH } from "@/app/lib/leads/leadForm";
+import { MIN_NET_MONTHLY_INCOME, MSG_SALARY_CASH_PANEL } from "@/app/lib/leads/leadForm";
 import { ApplyAmountField, ApplyExistingLoanFields, ApplyPincodeField } from "./applyFields";
 import { CibilScoreField, SelectField } from "./applyUi";
 import { BT_EMI_DURATIONS, BT_EMI_TRACKS, BT_EMPLOYMENT, BT_INCOMES } from "@/app/lib/leads/balanceTransferOptions";
@@ -206,7 +206,7 @@ export function PartnerLoanStep() {
               value={transferMode}
               placeholder="Select"
               error={errors.transferMode}
-              notice={transferMode === "cash" || transferMode === "cheque" ? MSG_SALARY_CASH : undefined}
+              notice={transferMode === "cash" || transferMode === "cheque" ? MSG_SALARY_CASH_PANEL : undefined}
               onValue={(value) => {
                 setTransferMode(value as typeof transferMode);
                 clearError("transferMode");

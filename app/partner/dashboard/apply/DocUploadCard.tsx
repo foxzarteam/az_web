@@ -43,6 +43,8 @@ export default function DocUploadCard({
   onPasswordChange?: (value: string) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const filesRef = useRef(files);
+  filesRef.current = files;
   const [showPassword, setShowPassword] = useState(false);
   const chosen = files[0]?.name ?? "No file chosen";
 
@@ -52,7 +54,8 @@ export default function DocUploadCard({
       onChange(incoming.slice(0, maxFiles));
       return;
     }
-    const merged = [...files];
+    // Append each pick so one-by-one uploads stack under the card (up to maxFiles).
+    const merged = [...filesRef.current];
     for (const file of incoming) {
       if (merged.length >= maxFiles) break;
       const exists = merged.some(
