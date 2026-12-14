@@ -17,7 +17,7 @@ import { useInsuranceTypeOptions } from "@/app/lib/services/useInsuranceTypeOpti
 import { useVehicleCategoryOptions } from "@/app/lib/services/useVehicleCategoryOptions";
 import { mapServiceToCategory } from "@/app/lib/leads/leadApi";
 import { effectiveLoanAmountBounds } from "@/app/lib/leads/loanAmountLimits";
-import { insuranceTypeLabel, isVehicleLoanCategory, vehicleCategoryLabel } from "@/app/lib/leads/leadForm";
+import { insuranceTypeLabel, isVehicleLoanCategory, usesVehicleCibilBands, vehicleCategoryLabel } from "@/app/lib/leads/leadForm";
 import {
   ADMIN_BTN_SECONDARY,
   ADMIN_LABEL,
@@ -75,6 +75,7 @@ export default function LeadFormFields({
   const panLocked = panMode === "edit" && isMaskedPanValue(form.pan);
   const loanForm = form.category.trim().toLowerCase().endsWith("_loan");
   const vehicleLoan = isVehicleLoanCategory(form.category);
+  const vehicleCibil = usesVehicleCibilBands(form.category);
   const catalogVehicleOptions = useVehicleCategoryOptions();
   const employmentOptions =
     form.employmentType === "salaried"
@@ -317,9 +318,9 @@ export default function LeadFormFields({
               incomeWithRupee
             />
             </div>
-            {panMode === "create" || vehicleLoan ? (
+            {panMode === "create" || vehicleLoan || vehicleCibil ? (
               <LoanProfileFields
-                vehicle={vehicleLoan}
+                vehicle={vehicleCibil}
                 idPrefix="admin-lead"
                 cibilBand={form.cibilBand}
                 onCibilBand={(value) => {

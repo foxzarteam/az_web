@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { validateMobileNumber } from "@/app/lib/validation";
-import { MIN_NET_MONTHLY_INCOME, MIN_VEHICLE_NET_MONTHLY_INCOME, MSG_SALARY_CASH, validateLeadPincode } from "@/app/lib/leads/leadForm";
+import { MIN_NET_MONTHLY_INCOME, MSG_SALARY_CASH, validateLeadPincode } from "@/app/lib/leads/leadForm";
 import { loanNotEligibleMessage } from "@/app/lib/leads/loan-rules";
 import { effectiveLoanAmountBounds } from "@/app/lib/leads/loanAmountLimits";
 import { INDIA_STATES } from "@/app/lib/india/states";
@@ -236,7 +236,7 @@ function usePartnerApplyState() {
         else if (pinErr) next.pincode = pinErr;
         const birth = dobError(dob);
         if (birth) next.dob = birth;
-        const income = salaryError(netSalary, MIN_VEHICLE_NET_MONTHLY_INCOME, "income");
+        const income = salaryError(netSalary, MIN_NET_MONTHLY_INCOME, "income");
         if (income) next.netSalary = income;
         if (!transferMode) next.transferMode = "Select how salary is paid.";
       }
@@ -336,7 +336,7 @@ function usePartnerApplyState() {
       } else {
         const salary = salaryError(
           netSalary,
-          isVehicleLoan ? MIN_VEHICLE_NET_MONTHLY_INCOME : MIN_NET_MONTHLY_INCOME,
+          MIN_NET_MONTHLY_INCOME,
           "salary",
         );
         if (salary) next.netSalary = salary;

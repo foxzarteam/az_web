@@ -1,6 +1,6 @@
 "use client";
 
-import { MIN_NET_MONTHLY_INCOME, MIN_VEHICLE_NET_MONTHLY_INCOME, MSG_SALARY_CASH } from "@/app/lib/leads/leadForm";
+import { MIN_NET_MONTHLY_INCOME, MSG_SALARY_CASH } from "@/app/lib/leads/leadForm";
 import { ApplyAmountField, ApplyExistingLoanFields, ApplyPincodeField } from "./applyFields";
 import { CibilScoreField, SelectField } from "./applyUi";
 import { BT_EMI_DURATIONS, BT_EMI_TRACKS, BT_EMPLOYMENT, BT_INCOMES } from "@/app/lib/leads/balanceTransferOptions";
@@ -194,7 +194,7 @@ export function PartnerLoanStep() {
               error={
                 errors.netSalary ||
                 (netSalary
-                  ? salaryError(netSalary, isVehicleLoan ? MIN_VEHICLE_NET_MONTHLY_INCOME : MIN_NET_MONTHLY_INCOME, "salary")
+                  ? salaryError(netSalary, MIN_NET_MONTHLY_INCOME, "salary")
                   : undefined)
               }
               onValue={(value) => { setNetSalary(value); clearError("netSalary"); }}

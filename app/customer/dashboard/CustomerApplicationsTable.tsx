@@ -35,10 +35,10 @@ function categoryLabel(category: string): string {
     personal_loan: "Personal Loan",
     home_loan: "Home Loan",
     business_loan: "Business Loan",
+    vehicle_loan: "Vehicle Loan",
     car_loan: "Vehicle Loan",
     credit_card: "Credit Card",
     insurance: "Insurance",
-    vehicle_loan: "Vehicle Loan",
     balance_transfer_topup: "Balance Transfer & Top-Up",
   };
   return map[category] || category.replace(/_/g, " ");

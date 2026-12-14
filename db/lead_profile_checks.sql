@@ -1,6 +1,6 @@
 -- Run once in the Supabase SQL editor.
 -- Employment: allow salaried_bank / salaried_cash.
--- CIBIL: personal loan 700, vehicle 650. Map old 680→700 and 600→650, then drop those values.
+-- CIBIL: personal loan 700, vehicle 680. Prefer vehicle_cibil_680.sql for the 650→680 cutover.
 
 alter table public.leads drop constraint if exists leads_employment_type_check;
 alter table public.leads drop constraint if exists leads_cibil_band_check;

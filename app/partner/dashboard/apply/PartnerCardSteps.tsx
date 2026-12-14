@@ -1,7 +1,7 @@
 "use client";
 
 import { ADMIN_LABEL } from "@/app/components/shared/crm/ui";
-import { CREDIT_CARD_KIND_OPTIONS, MIN_VEHICLE_NET_MONTHLY_INCOME } from "@/app/lib/leads/leadForm";
+import { CREDIT_CARD_KIND_OPTIONS, MIN_NET_MONTHLY_INCOME } from "@/app/lib/leads/leadForm";
 import DocUploadCard, { APPLY_DOC_ACCEPT } from "./DocUploadCard";
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
 import { ApplyAmountField, ApplyDobField, ApplyEmailField, ApplyMobileField, ApplyNameField, ApplyPincodeField } from "./applyFields";
@@ -134,12 +134,11 @@ export function PartnerCardSteps() {
               label="Net monthly income"
               value={netSalary}
               placeholder="e.g. 35000"
-              error={errors.netSalary || (netSalary ? salaryError(netSalary, MIN_VEHICLE_NET_MONTHLY_INCOME, "income") : undefined)}
+              error={errors.netSalary || (netSalary ? salaryError(netSalary, MIN_NET_MONTHLY_INCOME, "income") : undefined)}
               onValue={(value) => { setNetSalary(value); clearError("netSalary"); }}
             />
             <SelectField
               id="az-cc-salary-paid-by"
-              wrapperClassName="sm:col-span-2"
               label="Salary paid by"
               options={TRANSFER_OPTIONS}
               value={transferMode}
@@ -147,15 +146,14 @@ export function PartnerCardSteps() {
               error={errors.transferMode}
               onValue={(value) => {
                 setTransferMode(value as typeof transferMode);
-                        clearError("transferMode");
-                      }}
+                clearError("transferMode");
+              }}
             />
-              </div>
+          </div>
         ) : isInsurance && step === 0 ? (
           <div className="grid gap-5 sm:grid-cols-2">
             <SelectField
               id="az-ins-type"
-              wrapperClassName="sm:col-span-2"
               label="Insurance type"
               options={INSURANCE_APPLY_TYPES}
               value={insuranceType}

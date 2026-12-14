@@ -142,7 +142,7 @@ export function PartnerIntroStep() {
             />
           </div>
         ) : hasIntro && step === 0 ? (
-          <div className="grid gap-5">
+          <div className="grid gap-5 sm:grid-cols-2">
             {isVehicleLoan && !isLoanAgainstCar ? (
               <div>
                 <label htmlFor="az-apply-vehicle-type" className={ADMIN_LABEL}>
@@ -164,15 +164,15 @@ export function PartnerIntroStep() {
               </div>
             ) : null}
             {isLoanAgainstCar ? (
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="sm:col-span-2">
+              <>
+                <div>
                   <label htmlFor="az-apply-car-model" className={ADMIN_LABEL}>
                     Car detail / model
                   </label>
                   <input
                     id="az-apply-car-model"
-                type="text"
-                autoComplete="off"
+                    type="text"
+                    autoComplete="off"
                     className={inputClass(Boolean(errors.carModel))}
                     value={carModel}
                     maxLength={120}
@@ -276,52 +276,49 @@ export function PartnerIntroStep() {
                   />
                   <FieldError message={errors.pendingCarLoan} />
                 </div>
-              </div>
+              </>
             ) : null}
-            <div className="grid gap-5 sm:grid-cols-2">
-              {isHomeLoan ? (
-                <SelectField
-                  id="az-apply-loan-purpose"
-                  wrapperClassName="sm:col-span-2"
-                  label="Purpose of the loan"
-                  options={LOAN_PURPOSES}
-                  value={loanPurpose}
-                  placeholder="Select purpose"
-                  error={errors.loanPurpose}
-                  onValue={(value) => {
-                    if (LOAN_PURPOSES.some((option) => option.value === value)) setLoanPurpose(value as typeof loanPurpose);
-                    clearError("loanPurpose");
-                  }}
-                />
-              ) : null}
+            {isHomeLoan ? (
               <SelectField
-                id="az-apply-employment"
-                label="Employment type"
-                options={EMPLOYMENT_TYPES}
-                value={employmentType}
-                placeholder="Select employment type"
-                error={errors.employmentType}
+                id="az-apply-loan-purpose"
+                label="Purpose of the loan"
+                options={LOAN_PURPOSES}
+                value={loanPurpose}
+                placeholder="Select purpose"
+                error={errors.loanPurpose}
                 onValue={(value) => {
-                  if (value !== "salaried" && value !== "self_employed") return;
-                  if (value !== employmentType) {
-                    setStep(0);
-                    setMaxReached(0);
-                    setErrors({});
-                  }
-                  setEmploymentType(value);
+                  if (LOAN_PURPOSES.some((option) => option.value === value)) setLoanPurpose(value as typeof loanPurpose);
+                  clearError("loanPurpose");
                 }}
               />
-              <CibilScoreField
-                id="az-apply-intro-cibil"
-                value={cibilBand}
-                error={errors.cibilBand}
-                vehicle={isVehicleLoan}
-                onChange={(value) => {
-                  setCibilBand(value);
-                  clearError("cibilBand");
-                }}
-              />
-            </div>
+            ) : null}
+            <SelectField
+              id="az-apply-employment"
+              label="Employment type"
+              options={EMPLOYMENT_TYPES}
+              value={employmentType}
+              placeholder="Select employment type"
+              error={errors.employmentType}
+              onValue={(value) => {
+                if (value !== "salaried" && value !== "self_employed") return;
+                if (value !== employmentType) {
+                  setStep(0);
+                  setMaxReached(0);
+                  setErrors({});
+                }
+                setEmploymentType(value);
+              }}
+            />
+            <CibilScoreField
+              id="az-apply-intro-cibil"
+              value={cibilBand}
+              error={errors.cibilBand}
+              vehicle={isVehicleLoan}
+              onChange={(value) => {
+                setCibilBand(value);
+                clearError("cibilBand");
+              }}
+            />
           </div>
         ) : null}
     </>

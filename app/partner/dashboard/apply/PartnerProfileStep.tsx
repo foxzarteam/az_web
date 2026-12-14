@@ -70,7 +70,6 @@ export function PartnerProfileStep() {
               value={homeAddress}
               placeholder="House / street / area"
               error={errors.homeAddress}
-              wrapperClassName="sm:col-span-2"
               onValue={(value) => { setHomeAddress(value); clearError("homeAddress"); }}
             />
             <ApplyCityPinState
@@ -140,7 +139,6 @@ export function PartnerProfileStep() {
               value={companyAddress}
               placeholder="Shop / street / area"
               error={errors.companyAddress}
-              wrapperClassName="sm:col-span-2"
               onValue={(value) => { setCompanyAddress(value); clearError("companyAddress"); }}
             />
             <ApplyCityPinState
@@ -157,7 +155,6 @@ export function PartnerProfileStep() {
               stateValue={workState}
               stateError={errors.workState}
               statePlaceholder="Filled from the pincode"
-              stateClassName="sm:col-span-2"
               onState={(value) => { setWorkState(value); clearError("workState"); }}
             />
             <ApplyOwnedOrRented
@@ -165,7 +162,6 @@ export function PartnerProfileStep() {
               label="Business place owned or rented"
               value={businessPlace}
               error={errors.businessPlace}
-              wrapperClassName="sm:col-span-2"
               onValue={(value) => {
                 if (value === "owned" || value === "rented") setBusinessPlace(value);
                 clearError("businessPlace");
@@ -205,7 +201,6 @@ export function PartnerProfileStep() {
               stateId="az-apply-work-state"
               stateValue={workState}
               stateError={errors.workState}
-              stateClassName="sm:col-span-2"
               onState={(value) => { setWorkState(value); clearError("workState"); }}
             />
           </div>

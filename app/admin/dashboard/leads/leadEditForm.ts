@@ -8,6 +8,7 @@ import {
 import {
   employmentTypeForForm,
   isVehicleLoanCategory,
+  usesVehicleCibilBands,
   loanNotEligibleMessage,
   netMonthlyIncomeError,
   validateLeadPincode,
@@ -180,6 +181,7 @@ export function validateLeadForm(
   }
   if (isLoanFormCategory(form.category)) {
     const vehicle = isVehicleLoanCategory(form.category);
+    const vehicleCibil = usesVehicleCibilBands(form.category);
     if (!Number.isFinite(form.requiredAmount) || form.requiredAmount <= 0) {
       errors.requiredAmount = "Enter the loan amount";
     } else if (opts?.amountMin != null && form.requiredAmount < opts.amountMin) {
@@ -187,16 +189,17 @@ export function validateLeadForm(
     } else if (opts?.amountMax != null && form.requiredAmount > opts.amountMax) {
       errors.requiredAmount = `Enter up to ₹${opts.amountMax.toLocaleString("en-IN")}`;
     }
-    if (vehicle || opts?.requireLoanProfile) {
+    if (vehicle || vehicleCibil || opts?.requireLoanProfile) {
       Object.assign(
         errors,
         validateLoanFinishStep({
           netMonthlyIncome: form.netMonthlyIncome,
           employmentType: form.employmentType,
           cibilBand: form.cibilBand,
-          hasExistingEmi: vehicle ? "no" : form.hasExistingEmi,
-          totalMonthlyEmi: vehicle ? "0" : form.totalMonthlyEmi,
-          vehicle,
+          hasExistingEmi: vehicleCibil ? "no" : form.hasExistingEmi,
+          totalMonthlyEmi: vehicleCibil ? "0" : form.totalMonthlyEmi,
+          vehicle: vehicleCibil,
+          category: form.category,
         }),
       );
       if (vehicle && !form.vehicleCategory.trim()) {
@@ -233,14 +236,14 @@ export function validateLeadForm(
 /** Popup text when the lead must not be saved. Personal-loan edits skip this. */
 export function leadIneligibleMessage(form: EditForm): string | null {
   if (!isLoanFormCategory(form.category)) return null;
-  const vehicle = isVehicleLoanCategory(form.category);
+  const vehicleCibil = usesVehicleCibilBands(form.category);
   return loanNotEligibleMessage({
     category: form.category,
     netMonthlyIncome: Number(form.netMonthlyIncome),
     employmentType: form.employmentType,
     cibilBand: form.cibilBand,
-    hasExistingEmi: vehicle ? false : form.hasExistingEmi === "yes",
-    totalMonthlyEmi: vehicle || form.hasExistingEmi === "no" ? 0 : Number(form.totalMonthlyEmi),
+    hasExistingEmi: vehicleCibil ? false : form.hasExistingEmi === "yes",
+    totalMonthlyEmi: vehicleCibil || form.hasExistingEmi === "no" ? 0 : Number(form.totalMonthlyEmi),
     requiredAmount: form.requiredAmount,
   });
 }
@@ -261,9 +264,11 @@ export function buildLeadPayload(
     payload.loanAmt = null;
     const income = Number(form.netMonthlyIncome);
     payload.netMonthlyIncome = Number.isFinite(income) && income > 0 ? income : null;
-    if (isVehicleLoanCategory(form.category)) {
+    if (isVehicleLoanCategory(form.category) || usesVehicleCibilBands(form.category)) {
       payload.employmentType = form.employmentType;
-      payload.vehicleCategory = form.vehicleCategory.trim();
+      if (isVehicleLoanCategory(form.category)) {
+        payload.vehicleCategory = form.vehicleCategory.trim();
+      }
       payload.cibilBand = form.cibilBand;
       payload.hasExistingEmi = false;
       payload.totalMonthlyEmi = 0;

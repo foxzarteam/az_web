@@ -7,8 +7,7 @@ export {
   MIN_VEHICLE_NET_MONTHLY_INCOME,
   MSG_CIBIL_BELOW,
   MSG_CIBIL_BELOW_650,
-  MSG_EMI_HALF,
-  MSG_FOIR,
+  MSG_CIBIL_BELOW_680,
   MSG_SALARY_CASH,
   MSG_NET_INCOME_MIN,
   MSG_VEHICLE_NET_INCOME_MIN,
@@ -18,6 +17,7 @@ export {
   isVehicleLoanCategory,
   loanNotEligibleMessage,
   selectableCibilBands,
+  usesVehicleCibilBands,
 } from "./loan-rules.ts";
 
 import {
@@ -257,10 +257,8 @@ function formMoney(raw: string): number {
 export function netMonthlyIncomeError(value: string, min = MIN_NET_MONTHLY_INCOME): string | undefined {
   const raw = String(value).replace(/,/g, "").trim();
   const incomeNum = formMoney(raw);
-  const message =
-    min === MIN_VEHICLE_NET_MONTHLY_INCOME ? MSG_VEHICLE_NET_INCOME_MIN : MSG_NET_INCOME_MIN;
   if (!raw || !Number.isFinite(incomeNum) || incomeNum < min) {
-    return message;
+    return MSG_NET_INCOME_MIN;
   }
   return undefined;
 }
@@ -335,7 +333,9 @@ export function validateLoanFinishStep(values: {
     ),
   };
   if (!values.skipCibil) {
-    const bands = selectableCibilBands(values.vehicle ? "vehicle_loan" : "personal_loan");
+    const bands = selectableCibilBands(
+      values.category || (values.vehicle ? "vehicle_loan" : "personal_loan"),
+    );
     if (!(bands as readonly string[]).includes(values.cibilBand)) {
       errors.cibilBand = "Select your CIBIL score";
     }

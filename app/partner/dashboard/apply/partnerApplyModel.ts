@@ -1,8 +1,4 @@
-import {
-  MIN_VEHICLE_NET_MONTHLY_INCOME,
-  MSG_NET_INCOME_MIN,
-  MSG_VEHICLE_NET_INCOME_MIN,
-} from "@/app/lib/leads/leadForm";
+import { MSG_NET_INCOME_MIN } from "@/app/lib/leads/leadForm";
 import { APPLY_DOC_MAX_BYTES, isAllowedApplyFile } from "./DocUploadCard";
 
 const STEPS = ["Loan and salary", "Customer", "Home", "Work", "Documents", "Review"] as const;
@@ -225,7 +221,7 @@ export function salaryError(raw: string, min: number, kind: "salary" | "income")
   const noun = kind === "income" ? "income" : "salary";
   if (!/^\d+$/.test(raw.trim())) return `Enter net monthly ${noun} in whole rupees.`;
   const amount = Number(raw);
-  if (amount < min) return min === MIN_VEHICLE_NET_MONTHLY_INCOME ? MSG_VEHICLE_NET_INCOME_MIN : MSG_NET_INCOME_MIN;
+  if (amount < min) return MSG_NET_INCOME_MIN;
   if (amount > 1_00_00_000) return `Enter a realistic net monthly ${noun}.`;
   return undefined;
 }

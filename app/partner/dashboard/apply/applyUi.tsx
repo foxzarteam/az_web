@@ -3,7 +3,7 @@
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
 import { ADMIN_INPUT, ADMIN_LABEL } from "@/app/components/shared/crm/ui";
 import CibilBandSelect, { STANDARD_CIBIL_OPTIONS, VEHICLE_CIBIL_OPTIONS } from "@/app/components/leads/CibilBandSelect";
-import { MSG_CIBIL_BELOW, MSG_CIBIL_BELOW_650 } from "@/app/lib/leads/leadForm";
+import { MSG_CIBIL_BELOW, MSG_CIBIL_BELOW_680 } from "@/app/lib/leads/leadForm";
 
 export function inputClass(hasError: boolean): string {
   const field = `${ADMIN_INPUT} min-h-12`;
@@ -238,7 +238,7 @@ export function cibilScoreLabel(value: string, vehicle: boolean): string {
 }
 
 export function cibilRejectMessage(value: string, vehicle: boolean): string | undefined {
-  if (vehicle && value === "below_650") return MSG_CIBIL_BELOW_650;
+  if (vehicle && value === "below_680") return MSG_CIBIL_BELOW_680;
   if (!vehicle && value === "below_700") return MSG_CIBIL_BELOW;
   return undefined;
 }
