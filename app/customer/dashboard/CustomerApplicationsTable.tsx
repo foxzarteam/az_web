@@ -36,7 +36,7 @@ function categoryLabel(category: string): string {
     home_loan: "Home Loan",
     business_loan: "Business Loan",
     vehicle_loan: "Vehicle Loan",
-    car_loan: "Vehicle Loan",
+    loan_against_car: "Loan Against Car",
     credit_card: "Credit Card",
     insurance: "Insurance",
     balance_transfer_topup: "Balance Transfer & Top-Up",
