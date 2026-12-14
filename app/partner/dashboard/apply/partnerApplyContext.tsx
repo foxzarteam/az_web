@@ -415,19 +415,13 @@ function usePartnerApplyState() {
       const photoErr = fileIssue(photoDoc, { min: 1, max: 1, imagesOnly: true, label: "photo" });
       if (photoErr) next.photoDoc = photoErr;
       if (useBusinessDetails) {
-        if (itrs.length !== 3) next.itrs = "Upload all 3 ITR files in this card.";
-        else {
-          const itrErr = fileIssue(itrs, { min: 3, max: 3, label: "ITR files" });
-          if (itrErr) next.itrs = itrErr;
-        }
+        const itrErr = fileIssue(itrs, { min: 1, max: 3, label: "ITR" });
+        if (itrErr) next.itrs = itrErr;
         const gstErr = fileIssue(gstCert, { min: 1, max: 1, label: "GST/MSME certificate" });
         if (gstErr) next.gstCert = gstErr;
       } else {
-        if (salarySlips.length !== 3) next.salarySlips = "Upload all 3 salary slips in this card.";
-        else {
-          const slipErr = fileIssue(salarySlips, { min: 3, max: 3, label: "salary slips" });
-          if (slipErr) next.salarySlips = slipErr;
-        }
+        const slipErr = fileIssue(salarySlips, { min: 1, max: 3, label: "salary slip" });
+        if (slipErr) next.salarySlips = slipErr;
       }
       const bankErr = fileIssue(bankStatement, { min: 1, max: 12, label: "bank statement for 1 year" });
       if (bankErr) next.bankStatement = bankErr;
@@ -553,7 +547,8 @@ function usePartnerApplyState() {
         setSubmitError(toPublicClientError(data.error ?? data.message, "Could not submit application."));
         return;
       }
-      router.push(pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads");
+      // Navigate immediately after DB accept — do not wait on client-side teardown.
+      router.replace(pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads");
     } catch {
       setSubmitError("Network error. Try again.");
     } finally {

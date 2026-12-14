@@ -150,7 +150,7 @@ export function PartnerDocsStep() {
             <DocUploadCard
                   title="ITR"
               hint="PDF, JPEG or PNG, up to 10 MB."
-                  note="Upload latest 3 year ITR here. You can pick multiple files here."
+                  note="At least 1 ITR required. You can add up to 3 (rest optional)."
               required
                   files={itrs}
                   multiple
@@ -184,7 +184,7 @@ export function PartnerDocsStep() {
             <DocUploadCard
                   title="Salary slips"
               hint="PDF, JPEG or PNG, up to 10 MB."
-                  note="Upload latest 3 month salary slip here. You can pick multiple files here."
+                  note="At least 1 salary slip required. You can add up to 3 (rest optional)."
                   required
                   files={salarySlips}
                   multiple
