@@ -29,9 +29,9 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
   },
   "/products/personal-loan": {
     sitelink: "Personal Loan",
-    title: "Personal Loan Online | Check Eligibility | Apni Zaroorat",
+    title: "Personal Loan from ₹5 Lakh to ₹50 Lakh | Apni Zaroorat",
     description:
-      "Check personal loan eligibility online for medical, travel, wedding or urgent needs. The partner lender sets the amount and tenure after you apply.",
+      "Apply online for a personal loan from ₹5 lakh to ₹50 lakh. Check eligibility; the partner lender sets the final amount and tenure.",
   },
   "/products/home-loan": {
     sitelink: "Home Loan",
@@ -85,7 +85,7 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
     sitelink: "EMI Calculator",
     title: "Loan EMI Calculator – Calculate Monthly EMI Online | Apni Zaroorat",
     description:
-      "Calculate monthly EMI, total interest and repayment schedule for personal, home, car and business loans with our free EMI calculator.",
+      "Free EMI calculator for illustration only. Personal loan applications on Apni Zaroorat are ₹5 lakh–₹50 lakh; lenders set the final offer.",
   },
   "/tax-saving-calculator": {
     sitelink: "Tax Calculator",

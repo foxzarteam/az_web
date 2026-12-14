@@ -131,7 +131,7 @@ export default function TermsAndConditionsPage() {
                   Final approval, rejection, sanctioned amount, Rate of Interest (ROI), Loan-to-Value (LTV), processing charges, and repayment tenure are determined solely by the respective Bank or NBFC under its internal credit, legal, technical, and underwriting policies. Apni Zaroorat shall not be liable for any rejection, partial sanction, or disbursement delay.
                 </Clause>
                 <Clause id="6.2">
-                  The lending partner sets the repayment tenure after eligibility. Apni Zaroorat does not facilitate short-term payday loans with a repayment tenure of less than 60 days.
+                  The lending partner sets the repayment tenure after eligibility. Apni Zaroorat does not facilitate short-term payday loans with a repayment tenure of less than 60 days. On this Platform, personal loan applications are accepted from ₹5,00,000 to ₹50,00,000; home, business and balance-transfer applications from ₹5,00,000 to ₹10,00,00,000; and vehicle loan / loan-against-car applications from ₹1,00,000 to ₹1,00,00,000, unless a product page shows a narrower range. Final sanction may differ.
                 </Clause>
                 <Clause id="6.3">
                   Indicative APR: Annual Percentage Rates (APR) for loans generally range from 8.35% p.a. to 36% p.a., depending on the product category, borrower profile, and lender policy. Credit Card interest rates and fees are governed by the issuing bank&apos;s Most Important Terms and Conditions (MITC).

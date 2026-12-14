@@ -110,9 +110,15 @@ export const EMI_FAQ_ITEMS: FaqItem[] = [
 export const PERSONAL_LOAN_FAQ_ITEMS: FaqItem[] = [
   {
     id: "personal-loan-amount-range",
+    question: "What personal loan amount can I apply for on Apni Zaroorat?",
+    answer:
+      "Personal loan applications on Apni Zaroorat are accepted from ₹5,00,000 to ₹50,00,000. The partner lender decides the final sanctioned amount and tenure after checking eligibility. Market figures such as ₹25,000 or ₹50,000 are not this platform’s personal loan minimum.",
+  },
+  {
+    id: "who-decides-personal-loan-offer",
     question: "Who decides the personal loan offer?",
     answer:
-      "The partner lender decides the offer after checking your income, existing EMI, and credit profile. Apni Zaroorat helps you apply online.",
+      "The partner lender decides the offer after checking your income, existing EMI, and credit profile. Apni Zaroorat helps you apply online within the amount range shown on the form.",
   },
   {
     id: "what-is-personal-loan",
