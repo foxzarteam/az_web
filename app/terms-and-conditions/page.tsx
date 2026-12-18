@@ -34,7 +34,7 @@ function Clause({ id, children }: { id: string; children: ReactNode }) {
 
 export default function TermsAndConditionsPage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path="/terms-and-conditions">
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <div className="theme-gradient-bg px-4 pb-6 pt-24 sm:px-6 sm:pb-8 sm:pt-28 md:pt-32">
         <div className="container mx-auto md:max-w-screen-md lg:max-w-screen-xl">

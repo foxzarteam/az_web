@@ -49,7 +49,7 @@ const structuredData = pageSeoGlue({
 
 export default function ProductsPage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path="/products">
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <AffiliateLanding />
     </SeoSnippetSource>

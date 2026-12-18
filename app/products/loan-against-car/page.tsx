@@ -52,7 +52,7 @@ const structuredData = pageSeoGlue({
 
 export default function LoanAgainstCarPage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path={PATH}>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <VehicleLanding
         heading="Loan Against Car Online — Get up to 150% of Car Value"

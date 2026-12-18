@@ -48,7 +48,7 @@ const structuredData = pageSeoGlue({
 
 export default function InsurancePage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path="/products/insurance">
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <InsuranceSelectionProvider>
         <ServicePage

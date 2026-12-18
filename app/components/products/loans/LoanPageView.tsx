@@ -182,7 +182,7 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
   });
 
   return (
-    <SeoSnippetSource title={page.title} description={page.description} path={page.path}>
+    <SeoSnippetSource title={page.title} description={page.description}>
       <JsonLd data={structuredData} />
       <LoanSelectionProvider initialSlug={page.slug}>
         {pageKey === "balance-transfer-topup" ? (
