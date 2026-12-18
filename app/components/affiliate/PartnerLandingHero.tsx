@@ -24,13 +24,14 @@ function codeFromPath(pathname: string): string {
   return normalizeAffiliateCode(match[1]) ?? "";
 }
 
-/** Partner share hub + product apply pages (not the plain /products/ hub). */
+/** Partner share hub + product/public apply pages (not the plain /products/ hub). */
 function resolvePartnerHeroCode(pathname: string): string {
   const fromPath = codeFromPath(pathname);
   if (fromPath) return fromPath;
 
   const path = (pathname.split("?")[0] || "/").replace(/\/+$/, "") || "/";
   if (path === "/products") return "";
+  if (path.startsWith("/apply/")) return readAffiliateCode();
   if (!path.startsWith("/products/")) return "";
 
   return readAffiliateCode();

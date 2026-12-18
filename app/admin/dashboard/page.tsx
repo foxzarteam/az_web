@@ -3,6 +3,7 @@ import { fetchDashboardStats } from "@/app/lib/admin/fetchDashboardStats";
 import Link from "next/link";
 import DashboardStatCard from "./DashboardStatCard";
 import AffiliateShareKit from "@/app/components/affiliate/AffiliateShareKit";
+import { affiliateShareUrl } from "@/app/lib/affiliate/refCookie";
 import { ADMIN_BTN_PRIMARY, ADMIN_CARD, ADMIN_UI } from "@/app/components/shared/crm/ui";
 
 function LeadsIcon() {
@@ -68,11 +69,25 @@ export default async function AdminDashboardPage() {
 
           {session.code ? (
             <div className={`${ADMIN_CARD} overflow-hidden`}>
-              <div className="border-b border-slate-100 bg-slate-50/80 px-6 py-2.5">
-                <h2 className="text-sm font-semibold text-slate-900">Your UTM link & unique share kit</h2>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Anyone who applies via this link — you will earn money.
-                </p>
+              <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/80 px-6 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="min-w-0">
+                  <h2 className="text-sm font-semibold text-slate-900">Your UTM link & unique share kit</h2>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Anyone who applies via this link — you will earn money.
+                  </p>
+                </div>
+                <a
+                  href={affiliateShareUrl(session.code)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-semibold text-amber-950 shadow-sm transition hover:bg-amber-300 sm:w-auto"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  View Website
+                </a>
               </div>
               <div className="px-6 py-3">
                 <AffiliateShareKit code={session.code} />

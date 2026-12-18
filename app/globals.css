@@ -872,7 +872,8 @@ body:has(.partner-landing-hero) .partner-hub-top {
   padding-top: 1rem !important;
 }
 body:has(.partner-landing-hero) #main-content > section:first-child,
-body:has(.partner-landing-hero) #main-content > div:first-child > section:first-child {
+body:has(.partner-landing-hero) #main-content > div:first-child > section:first-child,
+body:has(.partner-landing-hero) #main-content > main:first-child {
   padding-top: 1.25rem !important;
 }
 @media (min-width: 768px) {
@@ -880,7 +881,8 @@ body:has(.partner-landing-hero) #main-content > div:first-child > section:first-
     padding-top: 1.5rem !important;
   }
   body:has(.partner-landing-hero) #main-content > section:first-child,
-  body:has(.partner-landing-hero) #main-content > div:first-child > section:first-child {
+  body:has(.partner-landing-hero) #main-content > div:first-child > section:first-child,
+  body:has(.partner-landing-hero) #main-content > main:first-child {
     padding-top: 1.75rem !important;
   }
 }

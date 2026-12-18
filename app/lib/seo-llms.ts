@@ -136,6 +136,7 @@ export function renderLlmsFullTxt(): string {
     "- /customer/* — login & dashboard (noindex)",
     "- /partner/*, /admin/* — private panels",
     "- /r/* — affiliate redirect (noindex)",
+    "- /apply/* — partner-referred multistep apply (noindex)",
     "- /refund-policy, /disclaimer — muted / noindex",
     "",
     "## Crawl",

@@ -24,14 +24,21 @@ import {
   loadStashedLeadForEdit,
 } from "./leadApplyEdit";
 import { CAR_MODEL_MIN_YEAR, CAR_OWNERSHIP_OPTIONS, CAR_YEAR_START, EMAIL_PATTERN, INSURANCE_APPLY_TYPES, NAME_PATTERN, PAN_PATTERN, PLACE_PATTERN, applyProduct, applyProductSlug, applySteps, dobError, fileIssue, rupeeAmount, salaryError, type BusinessPlace, type BusinessRegistration, type BusinessType, type EmploymentType, type FieldKey, type HouseType, type InsuranceApplyType, type LoanPurpose, type TransferMode } from "./partnerApplyModel";
+import { readAffiliateCode } from "@/app/lib/affiliate/refCookie";
+import { customerLogin } from "@/app/lib/customer/authApi";
+import { stashApplyThanks } from "@/app/lib/customer/applyThanks";
+import { leadIdFromResponse } from "@/app/lib/leads/leadApi";
 
-function usePartnerApplyState() {
+export type PartnerApplyMode = "panel" | "public";
+
+function usePartnerApplyState(mode: PartnerApplyMode = "panel") {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const params = useParams<{ slug?: string }>();
   const pageSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase().replace(/_/g, "-");
-  const editLeadId = String(searchParams.get("edit") ?? "").trim();
+  const isPublic = mode === "public";
+  const editLeadId = isPublic ? "" : String(searchParams.get("edit") ?? "").trim();
   const [editReady, setEditReady] = useState(!editLeadId);
   const [isEdit, setIsEdit] = useState(false);
   const product = applyProduct(pageSlug);
@@ -663,6 +670,55 @@ function usePartnerApplyState() {
     };
     const leadsHref = pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads";
     try {
+      if (isPublic) {
+        const referralCode = readAffiliateCode().trim();
+        if (!referralCode) {
+          setSubmitError("Open this form from a partner share link.");
+          setSubmitting(false);
+          return;
+        }
+        const form = buildPanelApplyFormData(applyState);
+        form.set("referralCode", referralCode);
+        form.set("apply_channel", "partner_web");
+        const res = await fetch("/api/leads/panel-apply", { method: "POST", body: form });
+        const data = (await res.json().catch(() => ({}))) as {
+          success?: boolean;
+          data?: unknown;
+          error?: string;
+          message?: string;
+          field?: string;
+          code?: string;
+        };
+        if (!res.ok || data.success === false) {
+          setSubmitError(toPublicClientError(data.error ?? data.message, "Could not submit application."));
+          setSubmitting(false);
+          return;
+        }
+        const savedId = leadIdFromResponse(data.data);
+        if (!savedId) {
+          setSubmitError("Could not submit application.");
+          setSubmitting(false);
+          return;
+        }
+        const productTitle =
+          catalogCard?.title?.trim() ||
+          pageSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) ||
+          "application";
+        stashApplyThanks({
+          name: fullName.trim(),
+          product: productTitle,
+          leadId: savedId,
+        });
+        const login = await customerLogin(phone.trim());
+        if (!login.ok) {
+          setSubmitError(login.message || "Application saved. Open Check Status to continue.");
+          setSubmitting(false);
+          return;
+        }
+        router.replace("/customer/dashboard");
+        return;
+      }
+
       if (isEdit && editLeadId) {
         const docsForm = buildEditDocUploadForm(applyState);
         if (docsForm) {
@@ -922,8 +978,14 @@ type PartnerApplyState = ReturnType<typeof usePartnerApplyState>;
 
 const PartnerApplyContext = createContext<PartnerApplyState | null>(null);
 
-export function PartnerApplyProvider({ children }: { children: ReactNode }) {
-  const value = usePartnerApplyState();
+export function PartnerApplyProvider({
+  children,
+  mode = "panel",
+}: {
+  children: ReactNode;
+  mode?: PartnerApplyMode;
+}) {
+  const value = usePartnerApplyState(mode);
   return <PartnerApplyContext.Provider value={value}>{children}</PartnerApplyContext.Provider>;
 }
 

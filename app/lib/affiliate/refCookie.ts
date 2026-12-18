@@ -59,37 +59,46 @@ export function affiliateShareUrl(code: string): string {
   return `${origin}/r/${encodeURIComponent(c)}/`;
 }
 
-/** Public product apply page with partner/admin referral for this tab session. */
+function productSlugFromHref(productHrefOrSlug: string): string {
+  const raw = String(productHrefOrSlug ?? "").trim();
+  const noHash = raw.split("#")[0] || "";
+  const pathPart = (noHash.split("?")[0] || "").replace(/\/+$/, "");
+  const chunk = pathPart.includes("/") ? pathPart.split("/").filter(Boolean).pop() || "" : pathPart;
+  return chunk.trim().toLowerCase().replace(/_/g, "-");
+}
+
+/** Partner/admin share → public multistep apply (`/apply/:slug`) with referral. */
 export function affiliateProductShareUrl(code: string, productSlug: string): string {
   const c = normalizeAffiliateCode(code);
-  const slug = String(productSlug ?? "")
-    .trim()
-    .toLowerCase()
-    .replace(/_/g, "-")
-    .replace(/^\/+|\/+$/g, "");
+  const slug = productSlugFromHref(productSlug);
   if (!c || !slug) return "";
   const origin = PUBLIC_SITE_URL.replace(/\/+$/, "") || "http://localhost:3000";
-  return `${origin}/products/${encodeURIComponent(slug)}/?ref=${encodeURIComponent(c)}#apply`;
+  return `${origin}/apply/${encodeURIComponent(slug)}/?ref=${encodeURIComponent(c)}`;
 }
 
 /**
- * Product apply URL for hub "Apply Now". Keeps partner `ref` in the query and jumps to the form.
+ * Hub "Apply Now" href.
+ * Partner session / `/r/CODE` → portal-style multistep `/apply/:slug`.
+ * Plain `/products` hub → regular product page form.
  */
 export function publicProductApplyHref(productHref: string, referralCode?: string): string {
-  const raw = String(productHref ?? "").trim() || "/products/";
-  const noHash = raw.split("#")[0] || "/products/";
-  const pathPart = noHash.split("?")[0] || "/products/";
-  const path = pathPart.endsWith("/") ? pathPart : `${pathPart}/`;
+  const slug = productSlugFromHref(productHref);
+  if (!slug) return "/products/";
   const code = normalizeAffiliateCode(referralCode ?? "") ?? "";
-  if (code) return `${path}?ref=${encodeURIComponent(code)}#apply`;
-  return `${path}#apply`;
+  if (code) return `/apply/${encodeURIComponent(slug)}/?ref=${encodeURIComponent(code)}`;
+  return `/products/${encodeURIComponent(slug)}/#apply`;
 }
 
-/** Full navigation to the public apply form (avoids `/r/:code` rewrite soft-nav sticking). */
+/** Full navigation — partner traffic uses multistep apply; otherwise product page. */
 export function goToPublicProductApply(productHref: string): void {
   if (typeof window === "undefined") return;
   const code = captureAffiliateCodeFromLocation();
-  window.location.assign(publicProductApplyHref(productHref, code));
+  const onPartnerLanding = /^\/r\/[A-Za-z0-9]{6,12}\/?$/i.test(window.location.pathname || "");
+  const href =
+    onPartnerLanding || code
+      ? publicProductApplyHref(productHref, code || captureAffiliateCodeFromLocation())
+      : publicProductApplyHref(productHref);
+  window.location.assign(href);
 }
 
 export function affiliateQrSrc(shareUrl: string, size = 180): string {

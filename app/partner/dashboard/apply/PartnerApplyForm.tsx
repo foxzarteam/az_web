@@ -103,8 +103,8 @@ function PartnerApplyView() {
         >
           {step > 0 ? (
             <button type="button" className={`${ADMIN_BTN_SECONDARY} w-full sm:w-auto`} onClick={() => goTo(step - 1)} disabled={submitting}>
-              Back
-            </button>
+            Back
+          </button>
           ) : null}
           {isLast ? (
             <SubmitApplicationButton
@@ -118,7 +118,7 @@ function PartnerApplyView() {
           ) : (
             <button type="button" className={`${ADMIN_BTN_PRIMARY} w-full sm:w-auto`} onClick={goNext} disabled={submitting}>
               Next Step <span aria-hidden>→</span>
-            </button>
+          </button>
           )}
         </div>
         )}
@@ -127,18 +127,18 @@ function PartnerApplyView() {
   );
 }
 
-function PartnerApplyFormInner() {
+function PartnerApplyFormInner({ mode }: { mode?: "panel" | "public" }) {
   return (
-    <PartnerApplyProvider>
+    <PartnerApplyProvider mode={mode}>
       <PartnerApplyView />
     </PartnerApplyProvider>
   );
 }
 
-export default function PartnerApplyForm() {
+export default function PartnerApplyForm({ mode = "panel" }: { mode?: "panel" | "public" }) {
   return (
     <Suspense fallback={<div className="px-3 py-6 text-sm text-slate-500 sm:px-6">Loading form…</div>}>
-      <PartnerApplyFormInner />
+      <PartnerApplyFormInner mode={mode} />
     </Suspense>
   );
 }
