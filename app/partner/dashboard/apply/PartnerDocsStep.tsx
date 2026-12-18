@@ -8,7 +8,7 @@ import { BT_OTHER_BANK } from "@/app/lib/leads/balanceTransferOptions";
 import { BUSINESS_REGISTRATION, BUSINESS_TYPES, CAR_OWNERSHIP_OPTIONS, EMPLOYMENT_TYPES, LOAN_PURPOSES, TRANSFER_LABEL } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
 
-function ExistingDocs({
+export function ExistingDocs({
   leadId,
   field,
   docs,
@@ -337,7 +337,7 @@ export function PartnerDocsStep() {
           </div>
         ) : isLast ? (
           <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
-            <div className="min-w-0 space-y-4">
+            <div className="order-2 min-w-0 space-y-4 lg:order-1">
               {hasIntro ? (
               <ReviewBlock
                   title={isLoanAgainstCar ? "Loan Against Car" : isVehicleLoan ? "New Vehicle Loan" : "Start"}
@@ -516,7 +516,7 @@ export function PartnerDocsStep() {
               </button>
             </div>
 
-            <div className="min-w-0 space-y-4 lg:sticky lg:top-4">
+            <div className="order-1 min-w-0 space-y-4 lg:sticky lg:top-4 lg:order-2">
               <div className="rounded-2xl bg-gradient-to-br from-[#4236FB] to-[#6D4CFF] p-5 text-white shadow-lg sm:p-6">
                 <p className="text-xl font-bold">{isEdit ? "Ready to save" : "Ready to submit"}</p>
                 <p className="mt-2 text-sm leading-6 text-indigo-100">

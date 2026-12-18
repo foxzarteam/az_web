@@ -861,3 +861,89 @@ html:not([data-aos-ready]) [data-aos] {
     padding-bottom: 0.25rem !important;
   }
 }
+
+/* When partner hero sits under the fixed header, drop duplicate top pad on hub / apply pages. */
+body:has(.partner-landing-hero) .partner-hub-top {
+  padding-top: 1rem !important;
+}
+body:has(.partner-landing-hero) #main-content > section:first-child,
+body:has(.partner-landing-hero) #main-content > div:first-child > section:first-child {
+  padding-top: 1.25rem !important;
+}
+@media (min-width: 768px) {
+  body:has(.partner-landing-hero) .partner-hub-top {
+    padding-top: 1.5rem !important;
+  }
+  body:has(.partner-landing-hero) #main-content > section:first-child,
+  body:has(.partner-landing-hero) #main-content > div:first-child > section:first-child {
+    padding-top: 1.75rem !important;
+  }
+}
+
+/* Partner /r/:code landing hero */
+@keyframes partner-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes partner-hero-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.partner-hero-eyebrow {
+  animation: partner-hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.partner-hero-name {
+  animation: partner-hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.partner-hero-name-shine {
+  display: inline-block;
+  background: linear-gradient(
+    105deg,
+    #ffffff 0%,
+    #ffffff 38%,
+    #ffe7d2 50%,
+    #ffffff 62%,
+    #ffffff 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: partner-hero-shine 4.5s linear infinite;
+}
+
+.partner-hero-role {
+  animation: partner-hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-hero-eyebrow,
+  .partner-hero-name,
+  .partner-hero-role,
+  .partner-hero-name-shine {
+    animation: none !important;
+  }
+
+  .partner-hero-name-shine {
+    color: #fff;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+}

@@ -1,5 +1,7 @@
 import { PUBLIC_SITE_URL } from "@/app/config/constants";
-import { normalizeAffiliateCode } from "@/app/lib/affiliate/code";
+import { ADMIN_SHARE_CODE, normalizeAffiliateCode } from "@/app/lib/affiliate/code";
+
+export { ADMIN_SHARE_CODE } from "@/app/lib/affiliate/code";
 
 /** Tab session only. Closing the tab clears it. Not a cookie. */
 const PARTNER_SESSION_KEY = "az_partner_ref";
@@ -55,6 +57,19 @@ export function affiliateShareUrl(code: string): string {
   if (!c) return "";
   const origin = PUBLIC_SITE_URL.replace(/\/+$/, "") || "http://localhost:3000";
   return `${origin}/r/${encodeURIComponent(c)}/`;
+}
+
+/** Public product apply page with partner/admin referral for this tab session. */
+export function affiliateProductShareUrl(code: string, productSlug: string): string {
+  const c = normalizeAffiliateCode(code);
+  const slug = String(productSlug ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/_/g, "-")
+    .replace(/^\/+|\/+$/g, "");
+  if (!c || !slug) return "";
+  const origin = PUBLIC_SITE_URL.replace(/\/+$/, "") || "http://localhost:3000";
+  return `${origin}/products/${encodeURIComponent(slug)}/?ref=${encodeURIComponent(c)}`;
 }
 
 export function affiliateQrSrc(shareUrl: string, size = 180): string {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLoanSelection } from "@/app/components/products/loans/loanSelection";
+import { captureAffiliateCodeFromLocation } from "@/app/lib/affiliate/refCookie";
 
 function pagePath(path: string) {
   const clean = path.split("?")[0].split("#")[0];
@@ -126,6 +127,9 @@ export default function LoanCategories({
                   {showApply ? (
                     <Link
                       href={item.href}
+                      onClick={() => {
+                        captureAffiliateCodeFromLocation();
+                      }}
                       className="btn-gradient btn-shine mt-4 inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-white shadow-[0_8px_18px_rgba(66,54,251,0.28)] sm:min-h-10 sm:text-sm"
                     >
                       Apply Now

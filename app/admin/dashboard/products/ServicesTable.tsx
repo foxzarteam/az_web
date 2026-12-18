@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AdminServiceRow } from "@/app/lib/admin/fetchServices";
 import AdminModal from "@/app/components/shared/crm/AppModal";
 import SuccessPopup from "@/app/components/shared/SuccessPopup";
+import ProductShareButton from "@/app/components/affiliate/ProductShareButton";
 import { toPublicClientError } from "@/app/lib/publicClientError";
 import {
   ADMIN_BTN_DANGER,
@@ -230,10 +231,13 @@ export default function ServicesTable({
   initialServices,
   canEdit = false,
   canDelete = false,
+  shareCode = "",
 }: {
   initialServices: AdminServiceRow[];
   canEdit?: boolean;
   canDelete?: boolean;
+  /** Partner referral code, or admin share code (AZADMIN). */
+  shareCode?: string;
 }) {
   const router = useRouter();
   const [services, setServices] = useState(initialServices);
@@ -537,13 +541,24 @@ export default function ServicesTable({
                 <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-slate-500">{description}</p>
                 <div className="mt-auto pt-4">
                   {active ? (
-                    <Link
-                      href={applyHref}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600"
-                    >
-                      Start Application
-                      <span aria-hidden>→</span>
-                    </Link>
+                    <>
+                      <Link
+                        href={applyHref}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600"
+                      >
+                        Start Application
+                        <span aria-hidden>→</span>
+                      </Link>
+                      {shareCode.trim() ? (
+                        <ProductShareButton
+                          code={shareCode.trim()}
+                          productSlug={
+                            applySlug === "car-loan" ? "vehicle-loan" : applySlug
+                          }
+                          productTitle={title === "—" ? "Loan" : title}
+                        />
+                      ) : null}
+                    </>
                   ) : (
                     <span className="flex w-full items-center justify-center rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-500">
                       Inactive

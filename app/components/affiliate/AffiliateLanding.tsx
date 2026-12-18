@@ -48,7 +48,7 @@ export default function AffiliateLanding() {
   return (
     <ProductsApplyProvider>
     <div className="bg-white dark:bg-semidark">
-      <div className="bg-white pt-16 dark:bg-darkmode md:pt-20">
+      <div className="partner-hub-top bg-white pt-16 dark:bg-darkmode md:pt-20">
         <LoanCategories
           className="!pb-8 !pt-8 sm:!pt-10 lg:!pb-10"
           showInsurance

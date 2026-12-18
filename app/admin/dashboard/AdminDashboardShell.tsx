@@ -19,6 +19,10 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
     title: "Lenders",
     subtitle: "Lender cards, policy and required documents",
   },
+  "/admin/dashboard/my-website": {
+    title: "My Website",
+    subtitle: "Preview and share your referral website",
+  },
   "/admin/dashboard/earnings": {
     title: "Earning",
     subtitle: "Your commission wallet",
@@ -170,7 +174,7 @@ export default function AdminDashboardShell({
               </p>
             </div>
 
-            {basePath === "/partner" && partnerCode.trim() ? (
+            {partnerCode.trim() ? (
               <span className="inline-flex max-w-[11rem] items-center truncate rounded-full bg-amber-100 px-3 py-1.5 text-xs font-semibold tracking-wide text-amber-900 sm:max-w-none">
                 Your Code : {partnerCode.trim().toUpperCase()}
               </span>
