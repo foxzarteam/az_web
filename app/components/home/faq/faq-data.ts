@@ -15,7 +15,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "what-is-personal-loan",
     question: "What is a Personal Loan?",
     answer:
-      "A Personal Loan is money you can borrow to manage personal expenses such as medical emergencies, weddings, education, home renovation, travel, or any other financial need — without providing property or security as collateral. You apply online, and the partner lender decides the offer after eligibility.",
+      "A Personal Loan is money you can borrow for medical emergencies, weddings, education, home renovation, travel, or other personal needs — usually without collateral. On Apni Zaroorat you can apply from ₹1 lakh to ₹50 lakh; the partner lender decides the final offer after eligibility.",
   },
   {
     id: "what-is-insurance",
@@ -103,7 +103,7 @@ export const EMI_FAQ_ITEMS: FaqItem[] = [
     id: "emi-indicative-only",
     question: "Is this EMI calculator the final loan amount I’ll pay?",
     answer:
-      "No. This tool shows an indicative EMI only. Actual rate, tenure, fees, and monthly amount depend on the lender, your credit profile, and final sanction terms. Always check the offer documents before accepting a loan.",
+      "No. This tool shows an indicative EMI only. Personal loan applications on Apni Zaroorat are ₹1 lakh–₹50 lakh; other loan products may go up to ₹1 crore. Actual rate, tenure, fees, and EMI depend on the lender and final sanction — always check the offer documents.",
   },
 ];
 

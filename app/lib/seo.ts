@@ -165,6 +165,8 @@ export function indexedPageMetadata(
     path,
     absoluteTitle: true,
     ...extras,
+    // Prefer page-specific OG alt; never fall back to homepage description.
+    imageAlt: extras?.imageAlt ?? copy.description,
   });
 }
 
@@ -331,35 +333,37 @@ const CATALOG_OFFERS = [
     name: "Personal Loan",
     path: "/products/personal-loan",
     description:
-      "Personal loan for medical, travel, wedding, and other personal needs. The partner lender decides the offer after eligibility.",
+      "Apply personal loan online from ₹1 lakh to ₹50 lakh. Partner lender sets the final offer after eligibility.",
   },
   {
     name: "Home Loan",
     path: "/products/home-loan",
-    description: "Home loans from partner banks and NBFCs with a guided online application.",
+    description:
+      "Home loan and balance transfer from ₹1 lakh to ₹1 crore via partner banks and NBFCs.",
   },
   {
     name: "Balance Transfer & Top-Up",
     path: "/products/balance-transfer-topup",
     description:
-      "Home loan or LAP balance transfer with optional top-up from partner banks and NBFCs.",
+      "Home loan or LAP balance transfer with optional top-up from ₹1 lakh to ₹1 crore.",
   },
   {
     name: "Vehicle Loan",
     path: "/products/vehicle-loan",
     description:
-      "Vehicle loans for a new car, used car, taxi, tractor, commercial vehicle, or construction equipment.",
+      "Vehicle loans from ₹1 lakh for new/used car, taxi, tractor, commercial vehicle, or equipment.",
   },
   {
     name: "Loan Against Car",
     path: "/products/loan-against-car",
     description:
-      "Loan against your existing car — keep driving and get funds from partner lenders.",
+      "Loan against your existing car from ₹1 lakh — keep driving and get funds from partner lenders.",
   },
   {
     name: "Business Loan",
     path: "/products/business-loan",
-    description: "Business loans from partner banks and NBFCs with a digital application.",
+    description:
+      "MSME and startup business loans from ₹1 lakh to ₹1 crore with a digital application.",
   },
   {
     name: "Insurance",
@@ -456,18 +460,41 @@ export function financialServiceJsonLd(input: {
   };
 }
 
-export function personalLoanProductJsonLd(path = "/products/personal-loan") {
+/** LoanOrCredit schema with platform apply amount band (not a guaranteed sanction). */
+export function loanOrCreditJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  minAmount: number;
+  maxAmount: number;
+}) {
   return {
     "@type": "LoanOrCredit",
-    "@id": `${absoluteSeoUrl(path)}#loan`,
-    name: "Personal Loan",
-    description:
-      "Personal loan for medical, travel, wedding, and other personal needs. You apply online, and the partner lender decides the offer after eligibility.",
-    url: absoluteSeoUrl(path),
+    "@id": `${absoluteSeoUrl(input.path)}#loan`,
+    name: input.name,
+    description: input.description,
+    url: absoluteSeoUrl(input.path),
     provider: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     areaServed: { "@type": "Country", name: "India" },
     currency: "INR",
+    amount: {
+      "@type": "MonetaryAmount",
+      currency: "INR",
+      minValue: input.minAmount,
+      maxValue: input.maxAmount,
+    },
   };
+}
+
+export function personalLoanProductJsonLd(path = "/products/personal-loan") {
+  return loanOrCreditJsonLd({
+    name: "Personal Loan",
+    description:
+      "Apply online for a personal loan from ₹1 lakh to ₹50 lakh. The partner lender decides the offer after eligibility.",
+    path,
+    minAmount: 1_00_000,
+    maxAmount: 50_00_000,
+  });
 }
 
 export function localBusinessJsonLd() {

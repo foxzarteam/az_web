@@ -5,9 +5,11 @@ import {
   faqPageJsonLd,
   financialServiceJsonLd,
   indexedPageMetadata,
+  loanOrCreditJsonLd,
   pageSeoCopy,
   pageSeoGlue,
 } from "@/app/lib/seo";
+import { VEHICLE_LOAN_AMOUNT_MAX, VEHICLE_LOAN_AMOUNT_MIN } from "@/app/lib/leads/loanAmountLimits";
 import VehicleLanding from "@/app/products/vehicle/VehicleLanding";
 import { LOAN_AGAINST_CAR_FAQ } from "@/app/products/vehicle/copy";
 
@@ -36,6 +38,13 @@ const structuredData = pageSeoGlue({
       description: PAGE_DESC,
       path: PATH,
       serviceType: "Loan Against Car",
+    }),
+    loanOrCreditJsonLd({
+      name: "Loan Against Car",
+      description: PAGE_DESC,
+      path: PATH,
+      minAmount: VEHICLE_LOAN_AMOUNT_MIN,
+      maxAmount: VEHICLE_LOAN_AMOUNT_MAX,
     }),
     faqPageJsonLd(LOAN_AGAINST_CAR_FAQ, PATH),
   ],

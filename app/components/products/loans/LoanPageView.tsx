@@ -17,10 +17,19 @@ import {
   faqPageJsonLd,
   financialServiceJsonLd,
   indexedPageMetadata,
+  loanOrCreditJsonLd,
   pageSeoCopy,
   pageSeoGlue,
   personalLoanProductJsonLd,
 } from "@/app/lib/seo";
+import {
+  HOME_LOAN_AMOUNT_MAX,
+  HOME_LOAN_AMOUNT_MIN,
+  PERSONAL_LOAN_AMOUNT_MAX,
+  PERSONAL_LOAN_AMOUNT_MIN,
+  VEHICLE_LOAN_AMOUNT_MAX,
+  VEHICLE_LOAN_AMOUNT_MIN,
+} from "@/app/lib/leads/loanAmountLimits";
 
 export type LoanPageKey =
   | "loans"
@@ -61,7 +70,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     h1: "Personal Loan",
     serviceName: "Personal Loan",
     serviceDescription:
-      "Personal loan for medical, travel, wedding, and other personal needs. The partner lender decides the offer after eligibility.",
+      "Apply personal loan online from ₹1 lakh to ₹50 lakh. The partner lender decides the offer after eligibility.",
   },
   "home-loan": {
     slug: "home-loan",
@@ -70,7 +79,8 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     crumb: "Home Loan",
     h1: "Home Loan",
     serviceName: "Home Loan",
-    serviceDescription: "Home loans from partner banks and NBFCs with a guided digital application.",
+    serviceDescription:
+      "Home loan from ₹1 lakh to ₹1 crore via partner banks and NBFCs with a guided digital application.",
   },
   "balance-transfer-topup": {
     slug: "balance-transfer-topup",
@@ -80,7 +90,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     h1: "Home Loan Balance Transfer & Top-Up",
     serviceName: "Home Loan Balance Transfer & Top-Up",
     serviceDescription:
-      "Home loan and LAP balance transfer with an optional top-up. Compare partner bank and NBFC offers. The lender decides the rate after eligibility.",
+      "Home loan and LAP balance transfer with optional top-up from ₹1 lakh to ₹1 crore. Soft inquiry only on this form.",
   },
   "vehicle-loan": {
     slug: "vehicle-loan",
@@ -90,7 +100,8 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     crumb: "Vehicle Loan",
     h1: "Vehicle Loan",
     serviceName: "Vehicle Loan",
-    serviceDescription: "Vehicle loans from partner lenders with a simple online application.",
+    serviceDescription:
+      "Vehicle loans from ₹1 lakh for car, taxi, tractor and commercial vehicles with a simple online application.",
   },
   "business-loan": {
     slug: "business-loan",
@@ -99,9 +110,42 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     crumb: "Business Loan",
     h1: "Business Loan",
     serviceName: "Business Loan",
-    serviceDescription: "Business loans from partner banks and NBFCs with a digital application.",
+    serviceDescription:
+      "MSME and startup business loans from ₹1 lakh to ₹1 crore with a digital application.",
   },
 };
+
+function loanProductSchema(pageKey: LoanPageKey, page: LoanPageCopy) {
+  if (pageKey === "loans") {
+    return personalLoanProductJsonLd(page.path);
+  }
+  if (pageKey === "personal-loan") {
+    return loanOrCreditJsonLd({
+      name: page.serviceName,
+      description: page.description,
+      path: page.path,
+      minAmount: PERSONAL_LOAN_AMOUNT_MIN,
+      maxAmount: PERSONAL_LOAN_AMOUNT_MAX,
+    });
+  }
+  if (pageKey === "vehicle-loan") {
+    return loanOrCreditJsonLd({
+      name: page.serviceName,
+      description: page.description,
+      path: page.path,
+      minAmount: VEHICLE_LOAN_AMOUNT_MIN,
+      maxAmount: VEHICLE_LOAN_AMOUNT_MAX,
+    });
+  }
+  // home, business, BT share ₹1L–₹1Cr platform band
+  return loanOrCreditJsonLd({
+    name: page.serviceName,
+    description: page.description,
+    path: page.path,
+    minAmount: HOME_LOAN_AMOUNT_MIN,
+    maxAmount: HOME_LOAN_AMOUNT_MAX,
+  });
+}
 
 export function loanPageMetadata(pageKey: LoanPageKey): Metadata {
   const page = LOAN_PAGES[pageKey];
@@ -132,9 +176,7 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
         path: page.path,
         serviceType: page.serviceName,
       }),
-      ...(pageKey === "personal-loan" || pageKey === "loans"
-        ? [personalLoanProductJsonLd(page.path)]
-        : []),
+      loanProductSchema(pageKey, page),
       faqPageJsonLd(faqItems, page.path),
     ],
   });

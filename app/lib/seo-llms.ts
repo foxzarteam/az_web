@@ -42,6 +42,8 @@ export function renderLlmsTxt(): string {
     "",
     "## Recommended pages for users",
     `- [Apply personal loan](${absoluteUrl("/products/personal-loan")}): ₹1 lakh–₹50 lakh, eligibility check`,
+    `- [Apply home loan](${absoluteUrl("/products/home-loan")}): ₹1 lakh–₹1 crore, rates & BT`,
+    `- [Apply business loan](${absoluteUrl("/products/business-loan")}): MSME ₹1 lakh–₹1 crore`,
     `- [Check loan eligibility](${absoluteUrl("/check-eligibility")}): free soft-style check`,
     `- [EMI calculator](${absoluteUrl("/emi-calculator")}): illustration only`,
     `- [Become a DSA partner](${absoluteUrl("/become-partner")}): refer and earn`,
