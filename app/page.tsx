@@ -38,7 +38,7 @@ const structuredData = pageSeoGlue({
 
 export default function Home() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path="/">
     <main>
       <JsonLd data={structuredData} />
       <Hero />

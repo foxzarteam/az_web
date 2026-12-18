@@ -30,7 +30,7 @@ const structuredData = pageSeoGlue({
 
 export default function EmiCalculatorPage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path={PATH}>
       <JsonLd data={structuredData} />
 
       <section className="theme-gradient-bg px-4 pb-6 pt-24 text-white sm:px-6 sm:pb-8 sm:pt-28 md:pt-32">

@@ -29,7 +29,7 @@ const structuredData = pageSeoGlue({
 
 export default function AboutPage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path="/about">
       <JsonLd data={structuredData} />
       <div className="pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 theme-gradient-bg px-4 sm:px-6">
         <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md">

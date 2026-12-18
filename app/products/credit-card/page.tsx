@@ -48,7 +48,7 @@ const structuredData = pageSeoGlue({
 
 export default function CreditCardPage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path="/products/credit-card">
       <JsonLd data={structuredData} />
       <ServicePage
         title="Credit Card"

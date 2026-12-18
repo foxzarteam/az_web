@@ -96,7 +96,7 @@ const structuredData = pageSeoGlue({
 
 export default function TaxSavingCalculatorPage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path={PATH}>
       <JsonLd data={structuredData} />
       <TaxSavingCalculatorView title="Free Tax Saving Calculator" />
     </SeoSnippetSource>

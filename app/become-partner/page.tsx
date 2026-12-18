@@ -28,7 +28,7 @@ const structuredData = pageSeoGlue({
 
 export default function BecomePartnerPage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} path="/become-partner">
       <JsonLd data={structuredData} />
       <div className="partner-hero-shine pt-24 sm:pt-28 md:pt-32 pb-8 sm:pb-12 theme-gradient-bg px-4 sm:px-6">
         <div className="relative z-[1] container mx-auto lg:max-w-screen-xl md:max-w-screen-md">

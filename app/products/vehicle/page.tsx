@@ -19,7 +19,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function VehicleAdsPage() {
   return (
-    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
+    <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC} showRelated={false}>
       <VehicleLanding />
     </SeoSnippetSource>
   );
