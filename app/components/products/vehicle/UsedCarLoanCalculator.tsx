@@ -139,9 +139,14 @@ export default function UsedCarLoanCalculator() {
           <button
             type="button"
             onClick={handleCheck}
-            className="btn-gradient btn-shine relative mt-6 inline-flex h-12 w-full items-center justify-center overflow-hidden rounded-xl px-4 text-sm font-bold text-white shadow-[0_6px_18px_rgba(66,54,251,0.24)]"
+            className="btn-gradient btn-shine relative mt-6 inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-4 text-sm font-bold text-white shadow-[0_6px_18px_rgba(66,54,251,0.24)]"
           >
             Check Eligibility
+            <span className="az-cta-arrow inline-flex" aria-hidden>
+              <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
           </button>
         </div>
       </div>

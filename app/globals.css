@@ -560,6 +560,27 @@ html:not([data-aos-ready]) [data-aos] {
   }
 }
 
+/* Check Eligibility CTA — arrow nudges right so the button feels clickable */
+@keyframes az-cta-arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+.az-cta-arrow {
+  animation: az-cta-arrow-nudge 0.85s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-cta-arrow {
+    animation: none;
+  }
+}
+
 .animate-in-fade {
   animation: loan-helper-fade-in 0.35s ease-out forwards;
 }

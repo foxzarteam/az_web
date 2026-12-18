@@ -327,7 +327,11 @@ export default function EligibilityCalculator() {
                 className="btn-gradient btn-shine relative mt-6 inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(66,54,251,0.28)] sm:mt-7 sm:text-base"
               >
                 Check Eligibility to Apply
-                <span aria-hidden>→</span>
+                <span className="az-cta-arrow inline-flex" aria-hidden>
+                  <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none">
+                    <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
               </button>
 
               <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-gray sm:text-[13px]">
