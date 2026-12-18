@@ -39,8 +39,9 @@ export function usePincodeLookup(pincode: string): {
           };
           if (ac.signal.aborted) return;
           if (!data.ok) {
+            // No match: leave city/state for manual entry — do not show an error hint.
             setFill(null);
-            setHint(data.error === "Pincode not found" ? "Pincode not found" : "Could not look up pincode");
+            setHint("");
             return;
           }
           const next = {
@@ -53,7 +54,7 @@ export function usePincodeLookup(pincode: string): {
         } catch (err) {
           if (err instanceof DOMException && err.name === "AbortError") return;
           setFill(null);
-          setHint("Could not look up pincode");
+          setHint("");
         } finally {
           if (!ac.signal.aborted) setLooking(false);
         }
