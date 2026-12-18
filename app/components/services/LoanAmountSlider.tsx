@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PERSONAL_LOAN_EMI_LIMITS } from "@/app/config/constants";
+import { PERSONAL_LOAN_AMOUNT_MAX } from "@/app/lib/leads/loanAmountLimits";
 
 type LoanAmountSliderProps = {
   id?: string;
@@ -26,7 +26,7 @@ export default function LoanAmountSlider({
   value,
   onChange,
   min,
-  max = PERSONAL_LOAN_EMI_LIMITS.MAX_AMOUNT,
+  max = PERSONAL_LOAN_AMOUNT_MAX,
   required = false,
   placeholder,
   error,

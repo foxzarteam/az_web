@@ -373,7 +373,7 @@ export default function Calculator() {
                 </svg>
               </button>
               <p className="mt-3 text-center text-[11px] leading-relaxed text-gray italic">
-                *Example only — calculator sliders are not a loan offer. Personal loan applications on Apni Zaroorat are ₹5 lakh–₹50 lakh; the partner lender decides the final amount, rate, and tenure.
+                *Example only — calculator sliders are not a loan offer. Personal loan applications on Apni Zaroorat are ₹1 lakh–₹50 lakh; the partner lender decides the final amount, rate, and tenure.
               </p>
             </div>
           </div>

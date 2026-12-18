@@ -13,7 +13,7 @@ export { PAGE_SEO, pageSeoCopy } from "@/app/lib/seo-page-copy";
  * Bump this date (YYYY-MM-DD) whenever public titles/meta/content ship.
  * Sitemap lastmod uses it so crawlers re-prioritize after deploy.
  */
-export const SEO_CONTENT_VERSION = "2026-12-12";
+export const SEO_CONTENT_VERSION = "2026-12-18";
 
 /** Official social profiles — wired to Organization sameAs + footer + AEO/GEO docs. */
 export const SOCIAL_PROFILES = [
@@ -98,6 +98,7 @@ export function buildPageMetadata({
       canonical,
       languages: {
         "en-IN": url,
+        "hi-IN": url,
         "x-default": url,
       },
     },
@@ -241,17 +242,17 @@ export function organizationJsonLd() {
       name: "India",
     },
     knowsAbout: [
-      "Personal loans",
-      "Home loans",
-      "Vehicle loans",
-      "Business loans",
-      "Insurance",
-      "EMI calculation",
-      "Loan eligibility",
-      "Financial products India",
-      "Life insurance",
-      "Health insurance",
-      "Motor insurance",
+      "Apply loan online India",
+      "Personal loan eligibility",
+      "Home loan apply online",
+      "Vehicle loan EMI",
+      "Business loan MSME",
+      "Loan against car",
+      "FD credit card apply",
+      "Buy insurance online",
+      "Check loan eligibility",
+      "Loan EMI calculator",
+      "Balance transfer top-up",
       "A to Z finance",
       "A to Z finance solutions",
     ],
@@ -280,10 +281,30 @@ export function websiteJsonLd() {
     ],
     description: SITE_DEFAULT_DESCRIPTION,
     publisher: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-    inLanguage: "en-IN",
+    inLanguage: ["en-IN", "hi-IN"],
     copyrightHolder: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     about: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     significantLink: SITELINK_PAGES.map((page) => absoluteSeoUrl(page.path)),
+    potentialAction: [
+      {
+        "@type": "EntryPoint",
+        urlTemplate: absoluteSeoUrl("/check-eligibility"),
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+        name: "Check loan eligibility",
+      },
+      {
+        "@type": "EntryPoint",
+        urlTemplate: absoluteSeoUrl("/emi-calculator"),
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+        name: "Loan EMI calculator",
+      },
+    ],
   };
 }
 
@@ -318,10 +339,22 @@ const CATALOG_OFFERS = [
     description: "Home loans from partner banks and NBFCs with a guided online application.",
   },
   {
+    name: "Balance Transfer & Top-Up",
+    path: "/products/balance-transfer-topup",
+    description:
+      "Home loan or LAP balance transfer with optional top-up from partner banks and NBFCs.",
+  },
+  {
     name: "Vehicle Loan",
     path: "/products/vehicle-loan",
     description:
       "Vehicle loans for a new car, used car, taxi, tractor, commercial vehicle, or construction equipment.",
+  },
+  {
+    name: "Loan Against Car",
+    path: "/products/loan-against-car",
+    description:
+      "Loan against your existing car — keep driving and get funds from partner lenders.",
   },
   {
     name: "Business Loan",
@@ -332,12 +365,6 @@ const CATALOG_OFFERS = [
     name: "Insurance",
     path: "/products/insurance",
     description: "Life, health and motor insurance plans — compare and apply online.",
-  },
-  {
-    name: "Loan Against Car",
-    path: "/products/loan-against-car",
-    description:
-      "Loan against your existing car — keep driving and get up to 150% of vehicle value.",
   },
   {
     name: "Credit Card",
@@ -594,4 +621,4 @@ export function graphJsonLd(...nodes: Array<Record<string, unknown> | null | und
   };
 }
 
-export { renderLlmsTxt } from "./seo-llms.ts";
+export { renderLlmsFullTxt, renderLlmsTxt } from "./seo-llms.ts";

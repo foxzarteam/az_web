@@ -634,7 +634,7 @@ export default function ServicesTable({
                   inputMode="numeric"
                   className={inputClass}
                   value={createForm.limitStart}
-                  placeholder="500000"
+                  placeholder="100000"
                   onChange={(e) => setCreateForm({ ...createForm, limitStart: e.target.value.replace(/\D/g, "") })}
                 />
               </label>
@@ -697,7 +697,7 @@ export default function ServicesTable({
                   inputMode="numeric"
                   className={inputClass}
                   value={editForm.limitStart}
-                  placeholder="500000"
+                  placeholder="100000"
                   onChange={(e) => setEditForm({ ...editForm, limitStart: e.target.value.replace(/\D/g, "") })}
                 />
               </label>

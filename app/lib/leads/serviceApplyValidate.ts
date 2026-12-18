@@ -7,21 +7,12 @@ import {
   validateUsedCarExtras,
   type LeadFieldErrors,
 } from "./leadForm.ts";
+import { loanAmountRangeError } from "./loanAmountLimits.ts";
 import { validatePersonalLoanApplyForm } from "./personalLoanApply.ts";
 
 export type AmountBounds = { min: number; max: number };
 
-export function loanAmountRangeError(
-  amount: number,
-  bounds: AmountBounds | undefined,
-  opts?: { missingRange?: boolean },
-): string {
-  if (opts?.missingRange) return "Amount range is not available for this loan.";
-  if (!bounds || !(amount > 0)) return "";
-  if (amount < bounds.min) return `Enter at least ₹${bounds.min.toLocaleString("en-IN")}`;
-  if (amount > bounds.max) return `Enter up to ₹${bounds.max.toLocaleString("en-IN")}`;
-  return "";
-}
+export { loanAmountRangeError };
 
 export function reportTermsIfUnchecked(accepted: boolean, id = "service-terms"): boolean {
   if (accepted) return true;

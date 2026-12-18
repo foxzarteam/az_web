@@ -28,7 +28,8 @@ ALTER TABLE public.products
   );
 
 UPDATE public.products
-SET limit_start = 500000, limit_end = 5000000, updated_at = now()
+-- Superseded by loan_product_limits.sql (₹1L–₹50L personal). Keep null-only seed off current floors.
+SET limit_start = 100000, limit_end = 5000000, updated_at = now()
 WHERE slug = 'personal-loan' AND limit_start IS NULL AND limit_end IS NULL;
 
 COMMENT ON COLUMN public.product.service_id IS 'Comma-separated products.sort_order, e.g. 2,5';

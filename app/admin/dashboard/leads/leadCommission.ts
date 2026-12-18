@@ -1,5 +1,7 @@
 /** Partner commission chosen by an admin when a lead is approved. */
 
+import { leadLoanAmount } from "@/app/lib/leads/loanAmountLimits";
+
 export const COMMISSION_LIMITS = {
   percentMin: 0.1,
   percentMax: 10,
@@ -40,15 +42,6 @@ function parseAmount(raw: unknown): number {
   return Number(String(raw ?? "").replace(/,/g, "").trim());
 }
 
-function loanBase(requiredAmount: unknown, loanAmt?: unknown): number {
-  const exact = Number(requiredAmount);
-  if (Number.isFinite(exact) && exact > 0) return exact;
-  const match = String(loanAmt ?? "").trim().match(/^(\d+)_(\d+)$/);
-  if (!match) return 0;
-  const mid = (Number(match[1]) + Number(match[2])) / 2;
-  return Number.isFinite(mid) && mid > 0 ? mid : 0;
-}
-
 /** Rupees credited for one lead. Older rows without a saved choice keep 2% / ₹1,000. */
 export function partnerCommissionRupees(lead: {
   category?: unknown;
@@ -58,7 +51,7 @@ export function partnerCommissionRupees(lead: {
   commission_value?: unknown;
 }): number {
   const fixedProduct = isFixedCommissionCategory(lead.category);
-  const base = fixedProduct ? 0 : loanBase(lead.required_amount, lead.loan_amt);
+  const base = fixedProduct ? 0 : leadLoanAmount(lead);
   const type = String(lead.commission_type ?? "").trim().toLowerCase();
   const value = Number(lead.commission_value);
   const { percentMin, percentMax, fixedMin, fixedMax } = COMMISSION_LIMITS;

@@ -1,12 +1,14 @@
 {
   "name": "Apni Zaroorat",
   "short_name": "Apni Zaroorat",
-  "description": "Compare and apply online for personal, home, business & car loans, FD credit cards, and insurance across India.",
+  "description": "Compare and apply online for personal, home, vehicle and business loans, FD credit cards and insurance from partner banks and NBFCs in India.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAF8FF",
   "theme_color": "#4236FB",
   "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["finance", "business"],
   "icons": [
     {
       "src": "/favicon.webp",

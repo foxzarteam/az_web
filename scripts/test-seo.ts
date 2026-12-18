@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PAGE_SEO } from "../app/lib/seo-page-copy.ts";
 import { INDEXABLE_ROUTES, SITELINK_PAGES } from "../app/lib/seo-site-tree.ts";
-import { renderLlmsTxt } from "../app/lib/seo-llms.ts";
+import { renderLlmsFullTxt, renderLlmsTxt } from "../app/lib/seo-llms.ts";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const copyKeys = Object.keys(PAGE_SEO).sort();
@@ -42,9 +42,18 @@ const llmsDisk = readFileSync(llmsPath, "utf8");
 const llmsExpected = renderLlmsTxt();
 assert.equal(llmsDisk, llmsExpected, "public/llms.txt must match renderLlmsTxt()");
 
+const llmsFullPath = path.join(root, "public", "llms-full.txt");
+const llmsFullDisk = readFileSync(llmsFullPath, "utf8");
+const llmsFullExpected = renderLlmsFullTxt();
+assert.equal(llmsFullDisk, llmsFullExpected, "public/llms-full.txt must match renderLlmsFullTxt()");
+
 for (const route of INDEXABLE_ROUTES) {
   const slug = route.path === "/" ? "https://apnizaroorat.com/" : route.path;
   assert.ok(llmsDisk.includes(slug), `llms.txt missing ${slug}`);
+  assert.ok(llmsFullDisk.includes(slug), `llms-full.txt missing ${slug}`);
 }
+
+assert.ok(llmsDisk.includes("/llms-full.txt"), "llms.txt should link llms-full.txt");
+assert.ok(llmsFullDisk.includes("₹1,00,000"), "llms-full.txt should include ₹1L floor");
 
 console.log("test-seo: ok");

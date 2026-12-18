@@ -2,7 +2,7 @@
 
 - **Name:** Apni Zaroorat
 - **Type:** service (personal loans & insurance lead / marketplace)
-- **Audience:** Indian consumers seeking personal loans (₹5 lakh–₹50 lakh), home and business loans (₹5 lakh–₹10 crore), vehicle loans and loan against car (₹1 lakh–₹1 crore), plus credit cards and insurance; partners/distributors
+- **Audience:** Indian consumers seeking personal loans (₹1 lakh–₹50 lakh), home and business loans (₹1 lakh–₹1 crore), vehicle loans and loan against car (₹1 lakh–₹1 crore), plus credit cards and insurance; partners/distributors
 - **Industry:** Fintech / financial services / lending & insurance distribution
 - **Location:** India (Jaipur / pan-India digital)
 - **Description:** A to Z finance solutions — apply online for personal loans and insurance with eligibility check, EMI calculator, and partner program.

@@ -5,7 +5,7 @@ import {
   validateLoanFinishStep,
   type LeadFieldErrors,
 } from "./leadForm.ts";
-import { loanAmountBoundsForCategory } from "./loanAmountLimits.ts";
+import { loanAmountBoundsForCategory, loanAmountRangeError } from "./loanAmountLimits.ts";
 
 export type PersonalLoanFormValues = {
   pan: string;
@@ -37,13 +37,12 @@ export function validatePersonalLoanApplyForm(
   if (pinErr) errors.pincode = pinErr;
 
   const fallback = loanAmountBoundsForCategory(vehicle ? "vehicle_loan" : "personal_loan");
-  const minAmount = bounds?.min ?? fallback.min;
-  const maxAmount = bounds?.max ?? fallback.max;
-  if (values.loanAmount < minAmount) {
-    errors.loanAmt = `Enter at least ₹${minAmount.toLocaleString("en-IN")}`;
-  } else if (values.loanAmount > maxAmount) {
-    errors.loanAmt = `Enter up to ₹${maxAmount.toLocaleString("en-IN")}`;
-  }
+  const range = {
+    min: bounds?.min ?? fallback.min,
+    max: bounds?.max ?? fallback.max,
+  };
+  const amountErr = loanAmountRangeError(values.loanAmount, range);
+  if (amountErr) errors.loanAmt = amountErr;
 
   Object.assign(errors, validateLoanFinishStep({ ...values, vehicle, skipCibil }));
 

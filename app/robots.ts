@@ -23,21 +23,49 @@ export default function robots(): MetadataRoute.Robots {
     "/disclaimer/",
   ];
 
+  // Keep marketing + AEO files open for Google and answer-engine crawlers.
+  const allow = ["/", "/llms.txt", "/llms-full.txt", "/sitemap.xml"];
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/llms.txt", "/sitemap.xml"],
+        allow,
         disallow,
       },
       {
         userAgent: "Googlebot",
-        allow: ["/", "/llms.txt", "/sitemap.xml"],
+        allow,
         disallow,
       },
       {
         userAgent: "Googlebot-Image",
-        allow: ["/", "/llms.txt", "/sitemap.xml"],
+        allow,
+        disallow,
+      },
+      {
+        userAgent: "GPTBot",
+        allow,
+        disallow,
+      },
+      {
+        userAgent: "ChatGPT-User",
+        allow,
+        disallow,
+      },
+      {
+        userAgent: "Google-Extended",
+        allow,
+        disallow,
+      },
+      {
+        userAgent: "PerplexityBot",
+        allow,
+        disallow,
+      },
+      {
+        userAgent: "ClaudeBot",
+        allow,
         disallow,
       },
     ],

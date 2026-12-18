@@ -1,10 +1,5 @@
 import type { AdminLeadRow } from "@/app/lib/admin/fetchLeads";
-import { DEFAULT_LOAN_AMOUNT } from "./leadDisplay";
-import {
-  type CommissionChoice,
-  commissionFromStoredLead,
-  commissionValueError,
-} from "./leadCommission";
+import { amountFromLoanAmtRange } from "@/app/lib/leads/loanAmountLimits";
 import {
   employmentTypeForForm,
   isVehicleLoanCategory,
@@ -14,6 +9,12 @@ import {
   validateLeadPincode,
   validateLoanFinishStep,
 } from "@/app/lib/leads/leadForm";
+import { DEFAULT_LOAN_AMOUNT } from "./leadDisplay";
+import {
+  type CommissionChoice,
+  commissionFromStoredLead,
+  commissionValueError,
+} from "./leadCommission";
 
 export type EditForm = {
   fullName: string;
@@ -44,7 +45,7 @@ export function clampLoanAmount(value: unknown): number {
 }
 
 export function leadToEditForm(lead: AdminLeadRow): EditForm {
-  const fromRange = amountFromRange(lead.loan_amt);
+  const fromRange = amountFromLoanAmtRange(lead.loan_amt);
   const statusRaw = String(lead.status ?? "pending").trim().toLowerCase() || "pending";
   const category = String(lead.category ?? "personal_loan");
   const loanCategory = category.trim().toLowerCase().replace(/-/g, "_").endsWith("_loan");
@@ -83,12 +84,6 @@ export function leadToEditForm(lead: AdminLeadRow): EditForm {
   };
 }
 
-function amountFromRange(loanAmt: unknown): number {
-  const m = String(loanAmt ?? "").trim().match(/^(\d+)_(\d+)$/);
-  if (!m) return 0;
-  const mid = (Number(m[1]) + Number(m[2])) / 2;
-  return Number.isFinite(mid) && mid > 0 ? Math.round(mid) : 0;
-}
 
 export function emptyCreateForm(): EditForm {
   return {

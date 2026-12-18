@@ -10,7 +10,7 @@ import {
   loanAmountLabel,
 } from "@/app/lib/leads/leadForm";
 
-export const DEFAULT_LOAN_AMOUNT = 5_00_000;
+export const DEFAULT_LOAN_AMOUNT = 1_00_000;
 
 export const CATEGORIES = [
   { value: "personal_loan", label: "Personal Loan" },
