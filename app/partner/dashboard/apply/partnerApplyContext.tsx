@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
-import { useParams, usePathname, useRouter } from "next/navigation";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { validateMobileNumber } from "@/app/lib/validation";
 import { MIN_NET_MONTHLY_INCOME, MSG_SALARY_CASH_PANEL, validateLeadPincode } from "@/app/lib/leads/leadForm";
 import { loanNotEligibleMessage } from "@/app/lib/leads/loan-rules";
@@ -15,13 +15,25 @@ import { cibilChoices, cibilRejectMessage } from "./applyUi";
 import { balanceTransferEligibilityErrors, balanceTransferLoanErrors } from "@/app/lib/leads/balanceTransferOptions";
 import { toPublicClientError } from "@/app/lib/publicClientError";
 import { buildPanelApplyFormData } from "./applySubmit";
+import {
+  buildEditDocUploadForm,
+  buildPanelEditPayload,
+  clearStashedLeadForEdit,
+  isMaskedPan,
+  leadToApplyPrefill,
+  loadStashedLeadForEdit,
+} from "./leadApplyEdit";
 import { CAR_MODEL_MIN_YEAR, CAR_OWNERSHIP_OPTIONS, CAR_YEAR_START, EMAIL_PATTERN, INSURANCE_APPLY_TYPES, NAME_PATTERN, PAN_PATTERN, PLACE_PATTERN, applyProduct, applyProductSlug, applySteps, dobError, fileIssue, rupeeAmount, salaryError, type BusinessPlace, type BusinessRegistration, type BusinessType, type EmploymentType, type FieldKey, type HouseType, type InsuranceApplyType, type LoanPurpose, type TransferMode } from "./partnerApplyModel";
 
 function usePartnerApplyState() {
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const params = useParams<{ slug?: string }>();
   const pageSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase().replace(/_/g, "-");
+  const editLeadId = String(searchParams.get("edit") ?? "").trim();
+  const [editReady, setEditReady] = useState(!editLeadId);
+  const [isEdit, setIsEdit] = useState(false);
   const product = applyProduct(pageSlug);
   const isCreditCard = product === "credit-card";
   const isInsurance = product === "insurance";
@@ -109,6 +121,9 @@ function usePartnerApplyState() {
   const [vehicleRc, setVehicleRc] = useState<File[]>([]);
   const [bankStatement, setBankStatement] = useState<File[]>([]);
   const [otherDoc, setOtherDoc] = useState<File[]>([]);
+  const [existingDocuments, setExistingDocuments] = useState<
+    { field: string; index: number; label: string; name: string; size?: number; contentType?: string }[]
+  >([]);
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const homePin = usePincodeLookup(pincode);
   const workPin = usePincodeLookup(workPincode);
@@ -127,6 +142,83 @@ function usePartnerApplyState() {
   const docsStep = loanStep + 4;
   const current = steps[step] ?? steps[0];
   const isLast = step === steps.length - 1;
+  const existingDocFields = useMemo(
+    () => new Set(existingDocuments.map((doc) => doc.field)),
+    [existingDocuments],
+  );
+  const hasExistingDoc = (field: string) => isEdit && existingDocFields.has(field);
+
+  useEffect(() => {
+    if (!editLeadId) {
+      setIsEdit(false);
+      setEditReady(true);
+      return;
+    }
+    const lead = loadStashedLeadForEdit(editLeadId);
+    if (!lead) {
+      setIsEdit(false);
+      setSubmitError("Lead data missing. Open Edit again from the Leads page.");
+      setEditReady(true);
+      return;
+    }
+    const seed = leadToApplyPrefill(lead);
+    setLoanAmount(seed.loanAmount);
+    setNetSalary(seed.netSalary);
+    setTransferMode(seed.transferMode);
+    setExistingLoan(seed.existingLoan);
+    setMonthlyLoan(seed.monthlyLoan);
+    setBusinessRegistration(seed.businessRegistration || "gst");
+    setYearlyTurnover(seed.yearlyTurnover);
+    setBusinessVintage(seed.businessVintage);
+    setLoanPurpose(seed.loanPurpose);
+    setBtLoanType(seed.btLoanType);
+    setBtBank(seed.btBank);
+    setBtOtherBank(seed.btOtherBank);
+    setBtBalance(seed.btBalance);
+    setBtRate(seed.btRate);
+    setBtTopup(seed.btTopup);
+    setBtEmiDuration(seed.btEmiDuration);
+    setBtEmiTrack(seed.btEmiTrack);
+    setBtEmployment(seed.btEmployment);
+    setBtIncome(seed.btIncome);
+    setBtPropertyPincode(seed.btPropertyPincode);
+    setEmploymentType(seed.employmentType);
+    setVehicleType(seed.vehicleType);
+    setCarModel(seed.carModel);
+    setCarOwnership(seed.carOwnership);
+    setCarYear(seed.carYear);
+    setExistingCarLoan(seed.existingCarLoan);
+    setPendingCarLoan(seed.pendingCarLoan);
+    setInsuranceType(seed.insuranceType);
+    setCreditCardKind(seed.creditCardKind);
+    setFdAmount(seed.fdAmount);
+    setCibilBand(seed.cibilBand);
+    setBusinessType(seed.businessType);
+    setBusinessPlace(seed.businessPlace);
+    setFullName(seed.fullName);
+    setDob(seed.dob);
+    setPhone(seed.phone);
+    setEmail(seed.email);
+    setPan(seed.pan);
+    setHomeAddress(seed.homeAddress);
+    setCity(seed.city);
+    setPincode(seed.pincode);
+    setState(seed.state);
+    setHouseType(seed.houseType);
+    setCompanyName(seed.companyName);
+    setCompanyAddress(seed.companyAddress);
+    setWorkCity(seed.workCity);
+    setWorkPincode(seed.workPincode);
+    setWorkState(seed.workState);
+    setExistingDocuments(seed.documents);
+    setIsEdit(true);
+    setSubmitError("");
+    setEditReady(true);
+  }, [editLeadId]);
+
+  useEffect(() => {
+    if (isEdit) setMaxReached(Math.max(0, steps.length - 1));
+  }, [isEdit, steps.length]);
 
   const [seenHomeFill, setSeenHomeFill] = useState(homePin.fill);
   if (homePin.fill !== seenHomeFill) {
@@ -190,12 +282,20 @@ function usePartnerApplyState() {
         else if (pinErr) next.pincode = pinErr;
       }
       if (index === 1) {
-        const panErr = fileIssue(panDoc, { min: 1, max: 1, label: "PAN card" });
+        const panErr = fileIssue(panDoc, { min: hasExistingDoc("panDoc") ? 0 : 1, max: 1, label: "PAN card" });
         if (panErr) next.panDoc = panErr;
-        const aadhaarErr = fileIssue(aadhaarDoc, { min: 1, max: 2, label: "Aadhaar images (front and back)" });
+        const aadhaarErr = fileIssue(aadhaarDoc, {
+          min: hasExistingDoc("aadhaarDoc") ? 0 : 1,
+          max: 2,
+          label: "Aadhaar images (front and back)",
+        });
         if (aadhaarErr) next.aadhaarDoc = aadhaarErr;
         if (insuranceType !== "health") {
-          const rcErr = fileIssue(vehicleRc, { min: 1, max: 1, label: "vehicle RC" });
+          const rcErr = fileIssue(vehicleRc, {
+            min: hasExistingDoc("vehicleRc") ? 0 : 1,
+            max: 1,
+            label: "vehicle RC",
+          });
           if (rcErr) next.vehicleRc = rcErr;
         }
         if (previousInsurance.length) {
@@ -373,7 +473,9 @@ function usePartnerApplyState() {
       if (!email.trim()) next.email = "Enter an email address.";
       else if (!EMAIL_PATTERN.test(email.trim().toLowerCase())) next.email = "Enter a valid email address.";
       if (!pan) next.pan = "Enter PAN card number.";
-      else if (!PAN_PATTERN.test(pan)) next.pan = "Enter a valid PAN (e.g. ABCDE1234F).";
+      else if (!(isEdit && isMaskedPan(pan)) && !PAN_PATTERN.test(pan)) {
+        next.pan = "Enter a valid PAN (e.g. ABCDE1234F).";
+      }
     }
     if (index === addressStep) {
       const address = homeAddress.trim();
@@ -408,22 +510,43 @@ function usePartnerApplyState() {
       else if (!(INDIA_STATES as readonly string[]).includes(workState)) next.workState = "Select a valid state.";
     }
     if (index === docsStep) {
-      const panErr = fileIssue(panDoc, { min: 1, max: 1, label: "PAN card" });
+      const panErr = fileIssue(panDoc, { min: hasExistingDoc("panDoc") ? 0 : 1, max: 1, label: "PAN card" });
       if (panErr) next.panDoc = panErr;
-      const aadhaarErr = fileIssue(aadhaarDoc, { min: 1, max: 2, label: "Aadhaar images (front and back)" });
+      const aadhaarErr = fileIssue(aadhaarDoc, {
+        min: hasExistingDoc("aadhaarDoc") ? 0 : 1,
+        max: 2,
+        label: "Aadhaar images (front and back)",
+      });
       if (aadhaarErr) next.aadhaarDoc = aadhaarErr;
-      const photoErr = fileIssue(photoDoc, { min: 1, max: 1, imagesOnly: true, label: "photo" });
+      const photoErr = fileIssue(photoDoc, {
+        min: hasExistingDoc("photoDoc") ? 0 : 1,
+        max: 1,
+        imagesOnly: true,
+        label: "photo",
+      });
       if (photoErr) next.photoDoc = photoErr;
       if (useBusinessDetails) {
-        const itrErr = fileIssue(itrs, { min: 1, max: 3, label: "ITR" });
+        const itrErr = fileIssue(itrs, { min: hasExistingDoc("itrs") ? 0 : 1, max: 3, label: "ITR" });
         if (itrErr) next.itrs = itrErr;
-        const gstErr = fileIssue(gstCert, { min: 1, max: 1, label: "GST/MSME certificate" });
+        const gstErr = fileIssue(gstCert, {
+          min: hasExistingDoc("gstCert") ? 0 : 1,
+          max: 1,
+          label: "GST/MSME certificate",
+        });
         if (gstErr) next.gstCert = gstErr;
       } else {
-        const slipErr = fileIssue(salarySlips, { min: 1, max: 3, label: "salary slip" });
+        const slipErr = fileIssue(salarySlips, {
+          min: hasExistingDoc("salarySlips") ? 0 : 1,
+          max: 3,
+          label: "salary slip",
+        });
         if (slipErr) next.salarySlips = slipErr;
       }
-      const bankErr = fileIssue(bankStatement, { min: 1, max: 12, label: "bank statement for 1 year" });
+      const bankErr = fileIssue(bankStatement, {
+        min: hasExistingDoc("bankStatement") ? 0 : 1,
+        max: 12,
+        label: "bank statement for 1 year",
+      });
       if (bankErr) next.bankStatement = bankErr;
       if (otherDoc.length) {
         const otherErr = fileIssue(otherDoc, { min: 0, max: 5, label: "other document" });
@@ -434,7 +557,11 @@ function usePartnerApplyState() {
         if (paperErr) next.propertyPaper = paperErr;
       }
       if (isVehicleLoan) {
-        const rcErr = fileIssue(vehicleRc, { min: 1, max: 1, label: "vehicle RC" });
+        const rcErr = fileIssue(vehicleRc, {
+          min: hasExistingDoc("vehicleRc") ? 0 : 1,
+          max: 1,
+          label: "vehicle RC",
+        });
         if (rcErr) next.vehicleRc = rcErr;
       }
     }
@@ -461,80 +588,122 @@ function usePartnerApplyState() {
     if (submitting) return;
     setSubmitting(true);
     setSubmitError("");
+    const applyState = {
+      product,
+      isBalanceTransfer,
+      isLoanAgainstCar,
+      isVehicleLoan,
+      isBusinessLoan,
+      isHomeLoan,
+      isCreditCard,
+      isInsurance,
+      loanAmount,
+      netSalary,
+      transferMode,
+      existingLoan,
+      monthlyLoan,
+      businessRegistration,
+      yearlyTurnover,
+      businessVintage,
+      loanPurpose,
+      btLoanType,
+      btBank,
+      btOtherBank,
+      btBalance,
+      btRate,
+      btTopup,
+      btEmiDuration,
+      btEmiTrack,
+      btEmployment,
+      btIncome,
+      btPropertyPincode,
+      employmentType,
+      vehicleType,
+      carModel,
+      carOwnership,
+      carYear,
+      existingCarLoan,
+      pendingCarLoan,
+      insuranceType,
+      creditCardKind,
+      fdAmount,
+      cibilBand,
+      businessType,
+      businessPlace,
+      fullName,
+      dob,
+      phone,
+      email,
+      pan,
+      homeAddress,
+      city,
+      pincode,
+      state,
+      houseType,
+      companyName,
+      companyAddress,
+      workCity,
+      workPincode,
+      workState,
+      panDoc,
+      aadhaarDoc,
+      aadhaarPass,
+      photoDoc,
+      salarySlips,
+      salaryPass,
+      itrs,
+      itrPass,
+      gstCert,
+      gstPass,
+      propertyPaper,
+      vehicleRc,
+      bankStatement,
+      otherDoc,
+      previousInsurance,
+    };
+    const leadsHref = pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads";
     try {
-      const form = buildPanelApplyFormData({
-        product,
-        isBalanceTransfer,
-        isLoanAgainstCar,
-        isVehicleLoan,
-        isBusinessLoan,
-        isHomeLoan,
-        isCreditCard,
-        isInsurance,
-        loanAmount,
-        netSalary,
-        transferMode,
-        existingLoan,
-        monthlyLoan,
-        businessRegistration,
-        yearlyTurnover,
-        businessVintage,
-        loanPurpose,
-        btLoanType,
-        btBank,
-        btOtherBank,
-        btBalance,
-        btRate,
-        btTopup,
-        btEmiDuration,
-        btEmiTrack,
-        btEmployment,
-        btIncome,
-        btPropertyPincode,
-        employmentType,
-        vehicleType,
-        carModel,
-        carOwnership,
-        carYear,
-        existingCarLoan,
-        pendingCarLoan,
-        insuranceType,
-        creditCardKind,
-        fdAmount,
-        cibilBand,
-        businessType,
-        businessPlace,
-        fullName,
-        dob,
-        phone,
-        email,
-        pan,
-        homeAddress,
-        city,
-        pincode,
-        state,
-        houseType,
-        companyName,
-        companyAddress,
-        workCity,
-        workPincode,
-        workState,
-        panDoc,
-        aadhaarDoc,
-        aadhaarPass,
-        photoDoc,
-        salarySlips,
-        salaryPass,
-        itrs,
-        itrPass,
-        gstCert,
-        gstPass,
-        propertyPaper,
-        vehicleRc,
-        bankStatement,
-        otherDoc,
-        previousInsurance,
-      });
+      if (isEdit && editLeadId) {
+        const docsForm = buildEditDocUploadForm(applyState);
+        if (docsForm) {
+          const docsRes = await fetch(`/api/admin/leads/${encodeURIComponent(editLeadId)}/documents`, {
+            method: "POST",
+            body: docsForm,
+          });
+          const docsData = (await docsRes.json().catch(() => ({}))) as {
+            success?: boolean;
+            documents?: typeof existingDocuments;
+            error?: string;
+            message?: string;
+          };
+          if (!docsRes.ok || docsData.success === false) {
+            setSubmitError(toPublicClientError(docsData.error ?? docsData.message, "Could not update documents."));
+            setSubmitting(false);
+            return;
+          }
+          if (Array.isArray(docsData.documents)) setExistingDocuments(docsData.documents);
+        }
+        const res = await fetch(`/api/admin/leads/${encodeURIComponent(editLeadId)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(buildPanelEditPayload(applyState)),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          success?: boolean;
+          error?: string;
+          message?: string;
+        };
+        if (!res.ok || data.success === false) {
+          setSubmitError(toPublicClientError(data.error ?? data.message, "Could not save lead."));
+          setSubmitting(false);
+          return;
+        }
+        clearStashedLeadForEdit(editLeadId);
+        router.replace(leadsHref);
+        return;
+      }
+
+      const form = buildPanelApplyFormData(applyState);
       const res = await fetch("/api/admin/leads/apply", { method: "POST", body: form });
       const data = (await res.json().catch(() => ({}))) as {
         success?: boolean;
@@ -549,7 +718,7 @@ function usePartnerApplyState() {
         return;
       }
       // Keep spinner until navigation; do not clear submitting on success.
-      router.replace(pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads");
+      router.replace(leadsHref);
     } catch {
       setSubmitError("Network error. Try again.");
       setSubmitting(false);
@@ -573,6 +742,11 @@ function usePartnerApplyState() {
     params,
     pageSlug,
     product,
+    isEdit,
+    editLeadId,
+    editReady,
+    existingDocuments,
+    hasExistingDoc,
     isCreditCard,
     isInsurance,
     isBusinessLoan,

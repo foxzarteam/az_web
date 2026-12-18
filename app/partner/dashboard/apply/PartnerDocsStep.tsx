@@ -1,11 +1,43 @@
 "use client";
 
 import { ADMIN_BTN_SECONDARY } from "@/app/components/shared/crm/ui";
+import { leadDocumentDownloadUrl } from "@/app/admin/dashboard/leads/leadDisplay";
 import DocUploadCard, { APPLY_DOC_ACCEPT, APPLY_PHOTO_ACCEPT } from "./DocUploadCard";
 import { DocChip, ReviewBlock, SubmitApplicationButton, cibilScoreLabel } from "./applyUi";
 import { BT_OTHER_BANK } from "@/app/lib/leads/balanceTransferOptions";
 import { BUSINESS_REGISTRATION, BUSINESS_TYPES, CAR_OWNERSHIP_OPTIONS, EMPLOYMENT_TYPES, LOAN_PURPOSES, TRANSFER_LABEL } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
+
+function ExistingDocs({
+  leadId,
+  field,
+  docs,
+}: {
+  leadId: string;
+  field: string;
+  docs: { field: string; index: number; label: string; name: string }[];
+}) {
+  const current = docs.filter((doc) => doc.field === field);
+  if (!current.length || !leadId) return null;
+  return (
+    <ul className="mb-2 space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm">
+      {current.map((doc) => (
+        <li key={`${doc.field}-${doc.index}-${doc.name}`} className="flex flex-wrap items-center justify-between gap-2">
+          <span className="min-w-0">
+            <span className="font-medium text-slate-800">{doc.label}</span>
+            <span className="mt-0.5 block truncate text-xs text-slate-500">{doc.name}</span>
+          </span>
+          <a
+            href={leadDocumentDownloadUrl(leadId, doc)}
+            className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg bg-[#4236FB] px-2.5 text-xs font-semibold text-white"
+          >
+            Download
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function PartnerDocsStep() {
   const {
@@ -15,6 +47,10 @@ export function PartnerDocsStep() {
     isVehicleLoan,
     vehicleOptions,
     step,
+    isEdit,
+    editLeadId,
+    existingDocuments,
+    hasExistingDoc,
     loanAmount,
     netSalary,
     transferMode,
@@ -101,57 +137,76 @@ export function PartnerDocsStep() {
     goNext,
     submitting,
   } = usePartnerApply();
+
+  const keepHint = (field: string) =>
+    hasExistingDoc(field) ? "Upload only to replace. Existing file is kept if you skip." : undefined;
+
   return (
     <>
     {step === docsStep ? (
           <div className="grid min-w-0 gap-4 sm:grid-cols-2 [&>*]:min-w-0">
-            <DocUploadCard
-              title="PAN card"
-              hint="PDF, JPEG or PNG, up to 10 MB. One image."
-              required
-              files={panDoc}
-              accept={APPLY_DOC_ACCEPT}
-              error={errors.panDoc}
-              onChange={(files) => {
-                setPanDoc(files.slice(0, 1));
-                clearError("panDoc");
-              }}
-            />
-            <DocUploadCard
-              title="Aadhaar card (front & back)"
-              hint="PDF, JPEG or PNG, up to 10 MB. Front and back (max 2)."
-              required
-              files={aadhaarDoc}
-              multiple
-              maxFiles={2}
-              accept={APPLY_DOC_ACCEPT}
-              error={errors.aadhaarDoc}
-              password={aadhaarPass}
-              onPasswordChange={setAadhaarPass}
-              onChange={(files) => {
-                setAadhaarDoc(files.slice(0, 2));
-                clearError("aadhaarDoc");
-              }}
-            />
-            <DocUploadCard
-              title="Photo"
-              hint="JPEG or PNG, up to 10 MB. Face clearly visible."
-              required
-              files={photoDoc}
-              accept={APPLY_PHOTO_ACCEPT}
-              error={errors.photoDoc}
-              onChange={(files) => {
-                setPhotoDoc(files.slice(0, 1));
-                clearError("photoDoc");
-              }}
-            />
+            <div className="min-w-0 space-y-2">
+              <ExistingDocs leadId={editLeadId} field="panDoc" docs={existingDocuments} />
+              <DocUploadCard
+                title="PAN card"
+                hint={keepHint("panDoc") ?? "PDF, JPEG or PNG, up to 10 MB. One image."}
+                required={!hasExistingDoc("panDoc")}
+                optional={hasExistingDoc("panDoc")}
+                files={panDoc}
+                accept={APPLY_DOC_ACCEPT}
+                error={errors.panDoc}
+                onChange={(files) => {
+                  setPanDoc(files.slice(0, 1));
+                  clearError("panDoc");
+                }}
+              />
+            </div>
+            <div className="min-w-0 space-y-2">
+              <ExistingDocs leadId={editLeadId} field="aadhaarDoc" docs={existingDocuments} />
+              <DocUploadCard
+                title="Aadhaar card (front & back)"
+                hint={keepHint("aadhaarDoc") ?? "PDF, JPEG or PNG, up to 10 MB. Front and back (max 2)."}
+                required={!hasExistingDoc("aadhaarDoc")}
+                optional={hasExistingDoc("aadhaarDoc")}
+                files={aadhaarDoc}
+                multiple
+                maxFiles={2}
+                accept={APPLY_DOC_ACCEPT}
+                error={errors.aadhaarDoc}
+                password={aadhaarPass}
+                onPasswordChange={setAadhaarPass}
+                onChange={(files) => {
+                  setAadhaarDoc(files.slice(0, 2));
+                  clearError("aadhaarDoc");
+                }}
+              />
+            </div>
+            <div className="min-w-0 space-y-2">
+              <ExistingDocs leadId={editLeadId} field="photoDoc" docs={existingDocuments} />
+              <DocUploadCard
+                title="Photo"
+                hint={keepHint("photoDoc") ?? "JPEG or PNG, up to 10 MB. Face clearly visible."}
+                required={!hasExistingDoc("photoDoc")}
+                optional={hasExistingDoc("photoDoc")}
+                files={photoDoc}
+                accept={APPLY_PHOTO_ACCEPT}
+                error={errors.photoDoc}
+                onChange={(files) => {
+                  setPhotoDoc(files.slice(0, 1));
+                  clearError("photoDoc");
+                }}
+              />
+            </div>
             {useBusinessDetails ? (
               <>
-            <DocUploadCard
+            <div className="min-w-0 space-y-2">
+              <ExistingDocs leadId={editLeadId} field="itrs" docs={existingDocuments} />
+              <DocUploadCard
                   title="ITR"
-              hint="PDF, JPEG or PNG, up to 10 MB."
+              hint={keepHint("itrs") ?? "PDF, JPEG or PNG, up to 10 MB."}
                   note="3 year ITR (add at least one)"
-              required
+              required={!hasExistingDoc("itrs")}
+              optional={hasExistingDoc("itrs")}
                   files={itrs}
                   multiple
                   maxFiles={3}
@@ -164,10 +219,14 @@ export function PartnerDocsStep() {
                     clearError("itrs");
               }}
             />
-            <DocUploadCard
+            </div>
+            <div className="min-w-0 space-y-2">
+              <ExistingDocs leadId={editLeadId} field="gstCert" docs={existingDocuments} />
+              <DocUploadCard
                   title="GST/MSME certificate"
-              hint="PDF, JPEG or PNG, up to 10 MB."
-                  required
+              hint={keepHint("gstCert") ?? "PDF, JPEG or PNG, up to 10 MB."}
+                  required={!hasExistingDoc("gstCert")}
+                  optional={hasExistingDoc("gstCert")}
                   files={gstCert}
               accept={APPLY_DOC_ACCEPT}
                   error={errors.gstCert}
@@ -178,14 +237,18 @@ export function PartnerDocsStep() {
                     clearError("gstCert");
               }}
             />
+            </div>
               </>
             ) : (
               <>
-            <DocUploadCard
+            <div className="min-w-0 space-y-2">
+              <ExistingDocs leadId={editLeadId} field="salarySlips" docs={existingDocuments} />
+              <DocUploadCard
                   title="Salary slips"
-              hint="PDF, JPEG or PNG, up to 10 MB."
+              hint={keepHint("salarySlips") ?? "PDF, JPEG or PNG, up to 10 MB."}
                   note="3 month salary slip (add at least one)"
-                  required
+                  required={!hasExistingDoc("salarySlips")}
+                  optional={hasExistingDoc("salarySlips")}
                   files={salarySlips}
                   multiple
                   maxFiles={3}
@@ -198,12 +261,16 @@ export function PartnerDocsStep() {
                     clearError("salarySlips");
               }}
             />
+            </div>
               </>
             )}
-            <DocUploadCard
+            <div className="min-w-0 space-y-2">
+              <ExistingDocs leadId={editLeadId} field="bankStatement" docs={existingDocuments} />
+              <DocUploadCard
               title="Bank statement (1 year)"
-              hint="PDF, JPEG or PNG, up to 10 MB. Last 12 months."
-              required
+              hint={keepHint("bankStatement") ?? "PDF, JPEG or PNG, up to 10 MB. Last 12 months."}
+              required={!hasExistingDoc("bankStatement")}
+              optional={hasExistingDoc("bankStatement")}
               files={bankStatement}
               multiple
               maxFiles={12}
@@ -214,10 +281,13 @@ export function PartnerDocsStep() {
                 clearError("bankStatement");
               }}
             />
+            </div>
             {isHomeLoan ? (
-              <DocUploadCard
+              <div className="min-w-0 space-y-2">
+                <ExistingDocs leadId={editLeadId} field="propertyPaper" docs={existingDocuments} />
+                <DocUploadCard
                 title="Property paper"
-                hint="PDF, JPEG or PNG, up to 10 MB."
+                hint={keepHint("propertyPaper") ?? "PDF, JPEG or PNG, up to 10 MB."}
                 optional
                 files={propertyPaper}
                 accept={APPLY_DOC_ACCEPT}
@@ -227,12 +297,16 @@ export function PartnerDocsStep() {
                   clearError("propertyPaper");
                 }}
               />
+              </div>
             ) : null}
             {isVehicleLoan ? (
-              <DocUploadCard
+              <div className="min-w-0 space-y-2">
+                <ExistingDocs leadId={editLeadId} field="vehicleRc" docs={existingDocuments} />
+                <DocUploadCard
                 title="Vehicle RC"
-                hint="PDF, JPEG or PNG, up to 10 MB."
-                required
+                hint={keepHint("vehicleRc") ?? "PDF, JPEG or PNG, up to 10 MB."}
+                required={!hasExistingDoc("vehicleRc")}
+                optional={hasExistingDoc("vehicleRc")}
                 files={vehicleRc}
                 accept={APPLY_DOC_ACCEPT}
                 error={errors.vehicleRc}
@@ -241,8 +315,11 @@ export function PartnerDocsStep() {
                   clearError("vehicleRc");
                 }}
               />
+              </div>
             ) : null}
-            <DocUploadCard
+            <div className="min-w-0 space-y-2">
+              <ExistingDocs leadId={editLeadId} field="otherDoc" docs={existingDocuments} />
+              <DocUploadCard
               title="Other document"
               hint="PDF, JPEG or PNG, up to 10 MB. Optional extra document."
               optional
@@ -256,6 +333,7 @@ export function PartnerDocsStep() {
                 clearError("otherDoc");
               }}
             />
+            </div>
           </div>
         ) : isLast ? (
           <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
@@ -392,23 +470,42 @@ export function PartnerDocsStep() {
               />
               <ReviewBlock title="Documents" onChange={() => goTo(docsStep)}>
                 <div className="flex flex-wrap gap-2">
-                  <DocChip label="PAN card" file={panDoc[0]} />
+                  <DocChip label="PAN card" file={panDoc[0]} kept={hasExistingDoc("panDoc") && !panDoc[0]} />
                   <DocChip label="Aadhaar card (front)" file={aadhaarDoc[0]} />
                   <DocChip label="Aadhaar card (back)" file={aadhaarDoc[1]} />
-                  <DocChip label="Photo" file={photoDoc[0]} />
+                  <DocChip label="Aadhaar card" kept={hasExistingDoc("aadhaarDoc") && !aadhaarDoc[0]} />
+                  <DocChip label="Photo" file={photoDoc[0]} kept={hasExistingDoc("photoDoc") && !photoDoc[0]} />
                   {useBusinessDetails ? (
                     <>
-                      <DocChip label="ITR" files={itrs} />
-                      <DocChip label="GST/MSME certificate" file={gstCert[0]} />
+                      <DocChip label="ITR" files={itrs} kept={hasExistingDoc("itrs") && !itrs.length} />
+                      <DocChip
+                        label="GST/MSME certificate"
+                        file={gstCert[0]}
+                        kept={hasExistingDoc("gstCert") && !gstCert[0]}
+                      />
                     </>
                   ) : (
-                    <DocChip label="Salary slips" files={salarySlips} />
+                    <DocChip
+                      label="Salary slips"
+                      files={salarySlips}
+                      kept={hasExistingDoc("salarySlips") && !salarySlips.length}
+                    />
                   )}
                   {isHomeLoan ? <DocChip label="Property paper" file={propertyPaper[0]} /> : null}
-                  {isVehicleLoan ? <DocChip label="Vehicle RC" file={vehicleRc[0]} /> : null}
+                  {isVehicleLoan ? (
+                    <DocChip
+                      label="Vehicle RC"
+                      file={vehicleRc[0]}
+                      kept={hasExistingDoc("vehicleRc") && !vehicleRc[0]}
+                    />
+                  ) : null}
                   {bankStatement.map((file, i) => (
                     <DocChip key={`bank-${file.name}-${i}`} label={i === 0 ? "Bank statement" : `Bank statement ${i + 1}`} file={file} />
                   ))}
+                  <DocChip
+                    label="Bank statement"
+                    kept={hasExistingDoc("bankStatement") && !bankStatement.length}
+                  />
                   {otherDoc.map((file, i) => (
                     <DocChip key={`other-${file.name}-${i}`} label={i === 0 ? "Other document" : `Other document ${i + 1}`} file={file} />
                   ))}
@@ -421,20 +518,26 @@ export function PartnerDocsStep() {
 
             <div className="min-w-0 space-y-4 lg:sticky lg:top-4">
               <div className="rounded-2xl bg-gradient-to-br from-[#4236FB] to-[#6D4CFF] p-5 text-white shadow-lg sm:p-6">
-                <p className="text-xl font-bold">Ready to submit</p>
+                <p className="text-xl font-bold">{isEdit ? "Ready to save" : "Ready to submit"}</p>
                 <p className="mt-2 text-sm leading-6 text-indigo-100">
-                  It gets a Lead ID and goes to our team, who choose the lender. You follow every step in Leads.
+                  {isEdit
+                    ? "Your changes update this lead. New uploads replace that document type only."
+                    : "It gets a Lead ID and goes to our team, who choose the lender. You follow every step in Leads."}
                 </p>
                 <SubmitApplicationButton
                   submitting={submitting}
                   onClick={goNext}
+                  label={isEdit ? "Save changes" : "Submit application"}
+                  pendingLabel={isEdit ? "Saving…" : "Submit application"}
                   className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50 disabled:cursor-wait disabled:opacity-80"
                 />
               </div>
               <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                <p className="font-semibold text-slate-900">After you submit</p>
+                <p className="font-semibold text-slate-900">{isEdit ? "After you save" : "After you submit"}</p>
                 <p className="mt-2 text-sm leading-6 text-slate-500">
-                  You see the next update date and any documents our team asks for. You can still add documents from Leads.
+                  {isEdit
+                    ? "You return to Leads with the updated details. Status stays as set by the admin team."
+                    : "You see the next update date and any documents our team asks for. You can still add documents from Leads."}
                 </p>
               </div>
             </div>

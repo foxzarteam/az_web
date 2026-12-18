@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { ADMIN_BTN_PRIMARY, ADMIN_BTN_SECONDARY, ADMIN_CARD } from "@/app/components/shared/crm/ui";
 import { SubmitApplicationButton } from "./applyUi";
 import { PartnerApplyProvider, usePartnerApply } from "./partnerApplyContext";
@@ -13,6 +14,8 @@ function PartnerApplyView() {
   const {
     isCreditCard,
     isInsurance,
+    isEdit,
+    editReady,
     step,
     maxReached,
     hasIntro,
@@ -28,8 +31,14 @@ function PartnerApplyView() {
     submitting,
     submitError,
   } = usePartnerApply();
+  if (!editReady) {
+    return <div className="px-3 py-6 text-sm text-slate-500 sm:px-6">Loading lead…</div>;
+  }
   return (
     <div className="min-w-0 max-w-full px-3 py-4 sm:px-6 sm:py-5 lg:px-8">
+      {isEdit ? (
+        <h1 className="mb-1 text-xl font-semibold text-slate-900 sm:text-2xl">Edit lead</h1>
+      ) : null}
       <p className="mb-2 text-sm text-slate-500">
         Step {step + 1} of {steps.length}:{" "}
         <span className="font-semibold text-slate-900">{current}</span>
@@ -101,6 +110,8 @@ function PartnerApplyView() {
             <SubmitApplicationButton
               submitting={submitting}
               onClick={goNext}
+              label={isEdit ? "Save changes" : "Submit application"}
+              pendingLabel={isEdit ? "Saving…" : "Submit application"}
               className={`${ADMIN_BTN_PRIMARY} inline-flex w-full items-center justify-center gap-2 sm:w-auto`}
               spinnerClassName="border-white/30 border-t-white"
             />
@@ -116,10 +127,18 @@ function PartnerApplyView() {
   );
 }
 
-export default function PartnerApplyForm() {
+function PartnerApplyFormInner() {
   return (
     <PartnerApplyProvider>
       <PartnerApplyView />
     </PartnerApplyProvider>
+  );
+}
+
+export default function PartnerApplyForm() {
+  return (
+    <Suspense fallback={<div className="px-3 py-6 text-sm text-slate-500 sm:px-6">Loading form…</div>}>
+      <PartnerApplyFormInner />
+    </Suspense>
   );
 }

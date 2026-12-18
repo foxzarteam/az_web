@@ -30,21 +30,25 @@ export function SubmitApplicationButton({
   onClick,
   className,
   spinnerClassName = "border-[#4236FB]/30 border-t-[#4236FB]",
+  label = "Submit application",
+  pendingLabel = "Submit application",
 }: {
   submitting: boolean;
   onClick: () => void;
   className?: string;
   spinnerClassName?: string;
+  label?: string;
+  pendingLabel?: string;
 }) {
   return (
     <button type="button" onClick={onClick} disabled={submitting} className={className} aria-busy={submitting}>
       {submitting ? (
         <>
           <SubmitSpinner className={spinnerClassName} />
-          <span>Submit application</span>
+          <span>{pendingLabel}</span>
         </>
       ) : (
-        "Submit application"
+        label
       )}
     </button>
   );
@@ -252,16 +256,27 @@ export function ReviewBlock({
   );
 }
 
-export function DocChip({ label, file, files }: { label: string; file?: File; files?: File[] }) {
+export function DocChip({
+  label,
+  file,
+  files,
+  kept,
+}: {
+  label: string;
+  file?: File;
+  files?: File[];
+  /** Show chip for a document already stored on the lead (edit mode). */
+  kept?: boolean;
+}) {
   const list = files?.length ? files : file ? [file] : [];
-  if (!list.length) return null;
+  if (!list.length && !kept) return null;
   return (
     <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="shrink-0" aria-hidden>
         <path d="M20 6 9 17l-5-5" />
       </svg>
       <span className="truncate">
-        {label}: {list.map((item) => item.name).join(", ")}
+        {kept && !list.length ? `${label}: on file` : `${label}: ${list.map((item) => item.name).join(", ")}`}
       </span>
     </span>
   );

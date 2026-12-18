@@ -37,28 +37,19 @@ import {
   STATUSES,
   statusCapsuleClass,
   statusLabel,
-  type LeadDocumentMeta,
 } from "./leadDisplay";
 import {
   type EditForm,
   type FieldErrors,
   emptyCreateForm,
-  leadToEditForm,
   validateLeadForm,
   buildLeadPayload,
   leadIneligibleMessage,
 } from "./leadEditForm";
-import LeadEditDocuments, {
-  buildEditDocumentsForm,
-  emptyEditDocFiles,
-  emptyEditDocPasswords,
-  hasPendingDocUploads,
-  validateEditDocFiles,
-  type EditDocField,
-  type EditDocFiles,
-  type EditDocPasswords,
-} from "./LeadEditDocuments";
-import { isVehicleLoanCategory } from "@/app/lib/leads/leadForm";
+import {
+  leadCategoryToApplySlug,
+  stashLeadForEdit,
+} from "@/app/partner/dashboard/apply/leadApplyEdit";
 
 export default function LeadsTable({
   initialLeads,
@@ -80,7 +71,6 @@ export default function LeadsTable({
   const serviceCards = useServiceCards();
   const [leads, setLeads] = useState(initialLeads);
   const [viewLead, setViewLead] = useState<AdminLeadRow | null>(null);
-  const [editLead, setEditLead] = useState<AdminLeadRow | null>(null);
   const [deleteLead, setDeleteLead] = useState<AdminLeadRow | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [createStep, setCreateStep] = useState<"pick" | "form">("pick");
@@ -98,9 +88,6 @@ export default function LeadsTable({
   const [exportStatus, setExportStatus] = useState<string>("all");
   const [statusSavingId, setStatusSavingId] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
-  const [editDocs, setEditDocs] = useState<LeadDocumentMeta[]>([]);
-  const [editDocFiles, setEditDocFiles] = useState<EditDocFiles>(emptyEditDocFiles);
-  const [editDocPasswords, setEditDocPasswords] = useState<EditDocPasswords>(emptyEditDocPasswords);
 
   useEffect(() => {
     setLeads(initialLeads);
@@ -108,14 +95,10 @@ export default function LeadsTable({
 
   const closeModals = useCallback(() => {
     setViewLead(null);
-    setEditLead(null);
     setDeleteLead(null);
     setCreateOpen(false);
     setCreateStep("pick");
     setEditForm(null);
-    setEditDocs([]);
-    setEditDocFiles(emptyEditDocFiles());
-    setEditDocPasswords(emptyEditDocPasswords());
     setError(null);
     setFieldErrors({});
     setViewPanFull(null);
@@ -145,11 +128,11 @@ export default function LeadsTable({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModals();
     };
-    if (viewLead || editLead || deleteLead || createOpen) {
+    if (viewLead || deleteLead || createOpen) {
       document.addEventListener("keydown", onKey);
       return () => document.removeEventListener("keydown", onKey);
     }
-  }, [viewLead, editLead, deleteLead, createOpen, closeModals]);
+  }, [viewLead, deleteLead, createOpen, closeModals]);
 
   function openCreate() {
     router.push(readOnly ? "/partner/dashboard/products" : "/admin/dashboard/products");
@@ -174,24 +157,20 @@ export default function LeadsTable({
     setFieldErrors({});
   }
 
-  function openEdit(lead: AdminLeadRow) {
-    setEditLead(lead);
-    setEditForm(leadToEditForm(lead));
-    setEditDocs(leadDocuments(lead));
-    setEditDocFiles(emptyEditDocFiles());
-    setEditDocPasswords(emptyEditDocPasswords());
-    setError(null);
-    setFieldErrors({});
-    setViewPanFull(null);
-  }
-
-  function setEditDocFieldFiles(field: EditDocField, next: File[]) {
-    setEditDocFiles((prev) => ({ ...prev, [field]: next }));
-  }
-
-  function setEditDocFieldPassword(field: EditDocField, value: string) {
-    setEditDocPasswords((prev) => ({ ...prev, [field]: value }));
-  }
+  const openEdit = useCallback(
+    (lead: AdminLeadRow) => {
+      const id = String(lead.id ?? "").trim();
+      if (!id) {
+        setError("This lead cannot be edited.");
+        return;
+      }
+      stashLeadForEdit(lead);
+      const slug = leadCategoryToApplySlug(String(lead.category ?? ""), serviceCards);
+      const base = readOnly ? "/partner" : "/admin";
+      router.push(`${base}/dashboard/apply/${encodeURIComponent(slug)}?edit=${encodeURIComponent(id)}`);
+    },
+    [readOnly, router, serviceCards],
+  );
 
   const changeStatus = useCallback(async (row: AdminLeadRow, status: string) => {
     const id = String(row.id ?? "");
@@ -327,138 +306,6 @@ export default function LeadsTable({
     }
   }
 
-  async function handleSaveEdit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!editLead?.id || !editForm) return;
-
-    const validationErrors = validateLeadForm(editForm, {
-      allowMaskedPan: true,
-      ...amountBounds(editForm.category),
-    });
-    if (Object.values(validationErrors).some(Boolean)) {
-      setFieldErrors(validationErrors);
-      return;
-    }
-    if (isVehicleLoanCategory(editForm.category)) {
-      const blocked = leadIneligibleMessage(editForm);
-      if (blocked) {
-        setIneligibleMessage(blocked);
-        return;
-      }
-    }
-    const docError = validateEditDocFiles(editDocFiles);
-    if (docError) {
-      setError(docError);
-      return;
-    }
-
-    setSaving(true);
-    setError(null);
-    setFieldErrors({});
-
-    const leadId = String(editLead.id);
-    let nextDocuments = editDocs;
-
-    try {
-      const docsForm = buildEditDocumentsForm(editDocFiles, editDocPasswords);
-      if (docsForm && hasPendingDocUploads(editDocFiles)) {
-        const docsRes = await fetch(`/api/admin/leads/${encodeURIComponent(leadId)}/documents`, {
-          method: "POST",
-          body: docsForm,
-        });
-        const docsData = (await docsRes.json()) as {
-          success?: boolean;
-          documents?: LeadDocumentMeta[];
-          error?: string;
-          message?: string;
-        };
-        if (!docsRes.ok || docsData.success === false) {
-          setError(toPublicClientError(docsData.error ?? docsData.message, "Could not update documents."));
-          return;
-        }
-        if (Array.isArray(docsData.documents)) {
-          nextDocuments = docsData.documents;
-          setEditDocs(docsData.documents);
-        }
-      }
-
-      const payload = buildLeadPayload(editForm, { omitMaskedPan: true, canApprove });
-      const res = await fetch(`/api/admin/leads/${encodeURIComponent(leadId)}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = (await res.json()) as {
-        success?: boolean;
-        data?: AdminLeadRow;
-        error?: string;
-        message?: string;
-        code?: string;
-        field?: string;
-        leadStatusSaved?: boolean;
-      };
-      if (!res.ok) {
-        const message = toPublicClientError(data.error ?? data.message, "Could not update lead.");
-        if (data.code === "LOAN_NOT_ELIGIBLE") {
-          setIneligibleMessage(message);
-          return;
-        }
-        if (
-          data.field === "mobileNumber" ||
-          data.field === "pan" ||
-          data.field === "pincode" ||
-          data.field === "fullName" ||
-          data.field === "netMonthlyIncome" ||
-          data.field === "employmentType" ||
-          data.field === "requiredAmount" ||
-          data.field === "cibilBand" ||
-          data.field === "vehicleCategory" ||
-          data.field === "hasExistingEmi" ||
-          data.field === "totalMonthlyEmi"
-        ) {
-          setFieldErrors({ [data.field]: message });
-          return;
-        }
-        setError(message);
-        if (data.leadStatusSaved && data.data) {
-          setLeads((prev) =>
-            prev.map((l) =>
-              l.id === data.data!.id
-                ? { ...l, ...data.data!, documents: nextDocuments }
-                : l,
-            ),
-          );
-        }
-        return;
-      }
-      if (data.data) {
-        setLeads((prev) =>
-          prev.map((l) =>
-            l.id === data.data!.id
-              ? {
-                  ...l,
-                  ...data.data!,
-                  otp_verified: data.data!.otp_verified ?? l.otp_verified,
-                  documents: nextDocuments,
-                }
-              : l,
-          ),
-        );
-      } else if (nextDocuments !== editDocs) {
-        setLeads((prev) =>
-          prev.map((l) => (String(l.id) === leadId ? { ...l, documents: nextDocuments } : l)),
-        );
-      }
-      closeModals();
-      setSuccessMsg("Lead updated successfully.");
-      router.refresh();
-    } catch {
-      setError("Network error. Try again.");
-    } finally {
-      setSaving(false);
-    }
-  }
-
   async function handleConfirmDelete() {
     if (!deleteLead?.id) return;
     setDeleting(true);
@@ -557,7 +404,7 @@ export default function LeadsTable({
           setError(null);
         },
       }),
-    [readOnly, canEdit, showWhatsapp, canDelete, canApprove, statusSavingId, router, changeStatus],
+    [readOnly, canEdit, showWhatsapp, canDelete, canApprove, statusSavingId, router, changeStatus, openEdit],
   );
 
   return (
@@ -838,54 +685,6 @@ export default function LeadsTable({
               </button>
             </div>
             <LeadCreditDisclaimer />
-          </form>
-        </AdminModal>
-      )}
-
-      {editLead && editForm && (
-        <AdminModal title="Edit lead" fit onClose={closeModals}>
-          <form onSubmit={handleSaveEdit} className="space-y-6 p-6 sm:p-8" noValidate>
-            {error && <p className={ADMIN_ERROR}>{error}</p>}
-            <LeadFormFields
-              form={editForm}
-              setForm={setEditForm}
-              inputClass={inputClass}
-              fieldErrors={fieldErrors}
-              clearFieldError={clearFieldError}
-              panMode="edit"
-              canApprove={canApprove}
-              statusReadOnly={readOnly}
-              revealingPan={revealingPan}
-              onRevealPan={
-                !readOnly
-                  ? () => {
-                      if (!editLead.id) return;
-                      void (async () => {
-                        const full = await revealPan(String(editLead.id));
-                        if (full && editForm) setEditForm({ ...editForm, pan: full });
-                      })();
-                    }
-                  : undefined
-              }
-            />
-            {editLead.id ? (
-              <LeadEditDocuments
-                leadId={String(editLead.id)}
-                existing={editDocs}
-                files={editDocFiles}
-                passwords={editDocPasswords}
-                onFilesChange={setEditDocFieldFiles}
-                onPasswordChange={setEditDocFieldPassword}
-              />
-            ) : null}
-            <div className="flex justify-end gap-3 border-t border-slate-200 pt-5 dark:border-dark_border">
-              <button type="button" onClick={closeModals} className={ADMIN_BTN_SECONDARY}>
-                Cancel
-              </button>
-              <button type="submit" disabled={saving} className={ADMIN_BTN_PRIMARY}>
-                {saving ? "Saving…" : "Save changes"}
-              </button>
-            </div>
           </form>
         </AdminModal>
       )}

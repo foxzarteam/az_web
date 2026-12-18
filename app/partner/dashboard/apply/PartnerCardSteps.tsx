@@ -63,6 +63,8 @@ export function PartnerCardSteps() {
     goTo,
     goNext,
     submitting,
+    isEdit,
+    hasExistingDoc,
   } = usePartnerApply();
   return (
     <>
@@ -190,8 +192,13 @@ export function PartnerCardSteps() {
           <div className="grid min-w-0 gap-4 sm:grid-cols-2 [&>*]:min-w-0">
             <DocUploadCard
               title="PAN card"
-              hint="PDF, JPEG or PNG, up to 10 MB. One image."
-              required
+              hint={
+                hasExistingDoc("panDoc")
+                  ? "Upload only to replace. Existing file is kept if you skip."
+                  : "PDF, JPEG or PNG, up to 10 MB. One image."
+              }
+              required={!hasExistingDoc("panDoc")}
+              optional={hasExistingDoc("panDoc")}
               files={panDoc}
               accept={APPLY_DOC_ACCEPT}
               error={errors.panDoc}
@@ -202,8 +209,13 @@ export function PartnerCardSteps() {
             />
             <DocUploadCard
               title="Aadhaar card (front & back)"
-              hint="PDF, JPEG or PNG, up to 10 MB. Front and back (max 2)."
-              required
+              hint={
+                hasExistingDoc("aadhaarDoc")
+                  ? "Upload only to replace. Existing file is kept if you skip."
+                  : "PDF, JPEG or PNG, up to 10 MB. Front and back (max 2)."
+              }
+              required={!hasExistingDoc("aadhaarDoc")}
+              optional={hasExistingDoc("aadhaarDoc")}
               files={aadhaarDoc}
               multiple
               maxFiles={2}
@@ -217,8 +229,13 @@ export function PartnerCardSteps() {
             {insuranceNeedsRc ? (
               <DocUploadCard
                 title="Vehicle RC"
-                hint="PDF, JPEG or PNG, up to 10 MB."
-                required
+                hint={
+                  hasExistingDoc("vehicleRc")
+                    ? "Upload only to replace. Existing file is kept if you skip."
+                    : "PDF, JPEG or PNG, up to 10 MB."
+                }
+                required={!hasExistingDoc("vehicleRc")}
+                optional={hasExistingDoc("vehicleRc")}
                 files={vehicleRc}
                 accept={APPLY_DOC_ACCEPT}
                 error={errors.vehicleRc}
@@ -292,6 +309,8 @@ export function PartnerCardSteps() {
                 <SubmitApplicationButton
                   submitting={submitting}
                   onClick={goNext}
+                  label={isEdit ? "Save changes" : "Submit application"}
+                  pendingLabel={isEdit ? "Saving…" : "Submit application"}
                   className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50 disabled:cursor-wait disabled:opacity-80"
                 />
               </div>
