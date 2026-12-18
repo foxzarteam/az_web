@@ -58,6 +58,7 @@ export default function LeadFormFields({
   revealingPan,
   canApprove = false,
   partnerConsent = false,
+  statusReadOnly = false,
 }: {
   form: EditForm;
   setForm: (next: EditForm) => void;
@@ -71,6 +72,8 @@ export default function LeadFormFields({
   canApprove?: boolean;
   /** Partner add-lead must confirm the customer's details before save. */
   partnerConsent?: boolean;
+  /** Partners cannot change status from the edit form (table status is also locked). */
+  statusReadOnly?: boolean;
 }) {
   const panLocked = panMode === "edit" && isMaskedPanValue(form.pan);
   const loanForm = form.category.trim().toLowerCase().endsWith("_loan");
@@ -82,7 +85,7 @@ export default function LeadFormFields({
       ? [...LOAN_APPLY_EMPLOYMENT_OPTIONS, { value: "salaried", label: "Salaried" }]
       : LOAN_APPLY_EMPLOYMENT_OPTIONS;
   const commissionLocked = !canApprove && form.status === "approved";
-  const statusLocked = commissionLocked;
+  const statusLocked = statusReadOnly || commissionLocked;
   const statusOptions = STATUSES.filter(
     (s) => s.value !== "approved" || canApprove || form.status === "approved",
   );
@@ -418,7 +421,9 @@ export default function LeadFormFields({
           </select>
           {statusLocked ? (
             <span className="mt-1 block text-xs text-slate-500">
-              Only an admin can change an approved lead or its commission.
+              {statusReadOnly
+                ? "Status is set by the admin team."
+                : "Only an admin can change an approved lead or its commission."}
             </span>
           ) : null}
         </label>

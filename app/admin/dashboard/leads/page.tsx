@@ -46,6 +46,8 @@ export default async function AdminLeadsPage() {
       <LeadsTable
         initialLeads={leads}
         readOnly={agent}
+        canEdit
+        showWhatsapp={!agent}
         canApprove={isAdminRole(session.role)}
         canDelete={isAdminRole(session.role)}
       />

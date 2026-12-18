@@ -20,7 +20,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   if (leadPatchRequiresAdmin(body) && role !== "admin") {
     return NextResponse.json({ error: "Admin role required" }, { status: 403 });
   }
-  if (role !== "admin" && role !== "staff") {
+  if (role !== "admin" && role !== "staff" && role !== "agent") {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
