@@ -108,23 +108,23 @@ export default function PartnerLandingHero() {
         aria-hidden
       />
 
-      <div className="relative mx-auto flex min-h-[11.5rem] max-w-screen-xl flex-col items-center justify-center px-4 py-10 text-center sm:min-h-[13rem] sm:px-6 sm:py-12 lg:px-8">
+      <div className="relative mx-auto flex max-w-screen-xl flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-7 lg:px-8">
         {loading ? (
-          <div className="h-10 w-48 animate-pulse rounded-lg bg-white/25 sm:h-12 sm:w-64" aria-hidden />
+          <div className="h-9 w-44 animate-pulse rounded-lg bg-white/25 sm:h-11 sm:w-56" aria-hidden />
         ) : (
           <>
             <p
-              className={`${bodyFont.className} partner-hero-eyebrow mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80 sm:text-xs`}
+              className={`${bodyFont.className} partner-hero-eyebrow mb-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80 sm:mb-2 sm:text-xs`}
             >
               Your advisor
             </p>
             <h1
               className={`${displayFont.className} partner-hero-name max-w-4xl text-balance text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl`}
             >
-              <span className="partner-hero-name-shine">{name}</span>
+              <span className="partner-hero-name-shine partner-hero-heartbeat">{name}</span>
             </h1>
             <p
-              className={`${bodyFont.className} partner-hero-role mt-3 max-w-xl text-sm font-semibold tracking-wide text-white/90 sm:text-base`}
+              className={`${bodyFont.className} partner-hero-role mt-1.5 max-w-xl text-sm font-semibold tracking-wide text-white/90 sm:mt-2 sm:text-base`}
             >
               Loan &amp; insurance Expert advisor
             </p>

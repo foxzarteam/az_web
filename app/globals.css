@@ -903,6 +903,27 @@ body:has(.partner-landing-hero) #main-content > div:first-child > section:first-
   }
 }
 
+/* Slow double-pulse heartbeat on advisor name */
+@keyframes partner-hero-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.055);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.04);
+  }
+  48%,
+  100% {
+    transform: scale(1);
+  }
+}
+
 .partner-hero-eyebrow {
   animation: partner-hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -925,7 +946,11 @@ body:has(.partner-landing-hero) #main-content > div:first-child > section:first-
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: partner-hero-shine 4.5s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+  animation:
+    partner-hero-shine 4.5s linear infinite,
+    partner-hero-heartbeat 2.6s ease-in-out infinite;
 }
 
 .partner-hero-role {

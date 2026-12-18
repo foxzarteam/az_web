@@ -59,7 +59,7 @@ export default function ProductShareButton({
       disabled={busy}
       className={
         className ||
-        "mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-[#4236FB]/40 hover:bg-slate-50 disabled:opacity-60"
+        "mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-semibold text-amber-950 shadow-sm transition hover:bg-amber-300 disabled:opacity-60"
       }
     >
       <svg

@@ -163,10 +163,12 @@ export default function AdminSidebar({
       path === "/partner/dashboard" ||
       path === "/partner/dashboard/leads" ||
       path === "/partner/dashboard/all-products" ||
+      path === "/partner/dashboard/my-website" ||
       path === "/partner/dashboard/products" ||
       path === "/partner/dashboard/earnings" ||
       path.startsWith("/partner/dashboard/leads/") ||
       path.startsWith("/partner/dashboard/all-products/") ||
+      path.startsWith("/partner/dashboard/my-website/") ||
       path.startsWith("/partner/dashboard/products/") ||
       path.startsWith("/partner/dashboard/apply/") ||
       path.startsWith("/partner/dashboard/earnings/");

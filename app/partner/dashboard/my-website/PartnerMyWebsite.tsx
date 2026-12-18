@@ -10,6 +10,11 @@ Easily apply with Apni Zaroorat using this link 👇`;
 
 export default function PartnerMyWebsite({ code }: { code: string }) {
   const siteUrl = useMemo(() => affiliateShareUrl(code), [code]);
+  /** Same-origin path so the panel iframe is never blocked by host mismatch. */
+  const iframeSrc = useMemo(() => {
+    const c = String(code ?? "").trim().toUpperCase();
+    return c ? `/r/${encodeURIComponent(c)}/` : "";
+  }, [code]);
   const [sharing, setSharing] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -42,7 +47,7 @@ export default function PartnerMyWebsite({ code }: { code: string }) {
     }
   }
 
-  if (!siteUrl) {
+  if (!siteUrl || !iframeSrc) {
     return (
       <div className={`${ADMIN_CARD} p-6`}>
         <p className="text-sm text-slate-600">Your share link is not ready yet. Open Dashboard once your code is generated.</p>
@@ -73,7 +78,7 @@ export default function PartnerMyWebsite({ code }: { code: string }) {
             type="button"
             onClick={() => void shareSite()}
             disabled={sharing}
-            className={`${ADMIN_BTN_PRIMARY} inline-flex items-center gap-2`}
+            className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-semibold text-amber-950 shadow-sm transition hover:bg-amber-300 disabled:opacity-60"
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <circle cx="18" cy="5" r="3" />
@@ -86,11 +91,11 @@ export default function PartnerMyWebsite({ code }: { code: string }) {
         </div>
       </div>
 
-      <div className={`${ADMIN_CARD} flex min-h-0 flex-1 flex-col overflow-hidden p-0`}>
+      <div className={`${ADMIN_CARD} overflow-hidden p-0`}>
         <iframe
           title="My website preview"
-          src={siteUrl}
-          className="h-[min(78vh,860px)] w-full flex-1 border-0 bg-white"
+          src={iframeSrc}
+          className="block h-[min(78vh,860px)] w-full border-0 bg-white"
           referrerPolicy="no-referrer-when-downgrade"
         />
       </div>
