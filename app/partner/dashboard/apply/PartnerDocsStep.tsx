@@ -2,7 +2,7 @@
 
 import { ADMIN_BTN_SECONDARY } from "@/app/components/shared/crm/ui";
 import DocUploadCard, { APPLY_DOC_ACCEPT, APPLY_PHOTO_ACCEPT } from "./DocUploadCard";
-import { DocChip, ReviewBlock, cibilScoreLabel } from "./applyUi";
+import { DocChip, ReviewBlock, SubmitApplicationButton, cibilScoreLabel } from "./applyUi";
 import { BT_OTHER_BANK } from "@/app/lib/leads/balanceTransferOptions";
 import { BUSINESS_REGISTRATION, BUSINESS_TYPES, CAR_OWNERSHIP_OPTIONS, EMPLOYMENT_TYPES, LOAN_PURPOSES, TRANSFER_LABEL } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
@@ -425,14 +425,11 @@ export function PartnerDocsStep() {
                 <p className="mt-2 text-sm leading-6 text-indigo-100">
                   It gets a Lead ID and goes to our team, who choose the lender. You follow every step in Leads.
                 </p>
-                <button
-                  type="button"
+                <SubmitApplicationButton
+                  submitting={submitting}
                   onClick={goNext}
-                  disabled={submitting}
-                  className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50 disabled:opacity-60"
-                >
-                  {submitting ? "Submitting…" : "Submit application"}
-                </button>
+                  className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50 disabled:cursor-wait disabled:opacity-80"
+                />
               </div>
               <div className="rounded-2xl border border-slate-200 bg-white p-5">
                 <p className="font-semibold text-slate-900">After you submit</p>

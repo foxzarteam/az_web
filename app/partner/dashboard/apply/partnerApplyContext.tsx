@@ -545,13 +545,13 @@ function usePartnerApplyState() {
       };
       if (!res.ok || data.success === false) {
         setSubmitError(toPublicClientError(data.error ?? data.message, "Could not submit application."));
+        setSubmitting(false);
         return;
       }
-      // Navigate immediately after DB accept — do not wait on client-side teardown.
+      // Keep spinner until navigation; do not clear submitting on success.
       router.replace(pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads");
     } catch {
       setSubmitError("Network error. Try again.");
-    } finally {
       setSubmitting(false);
     }
   }

@@ -72,7 +72,7 @@ export default function CibilBandSelect({ id, value, onChange, className, option
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className={`relative ${open ? "z-[1200]" : "z-0"}`}>
       <button
         id={id}
         type="button"
@@ -89,6 +89,7 @@ export default function CibilBandSelect({ id, value, onChange, className, option
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
+      {/* Keep validation input off the menu hit area so options stay clickable. */}
       <input
         tabIndex={-1}
         aria-hidden
@@ -98,13 +99,14 @@ export default function CibilBandSelect({ id, value, onChange, className, option
         ref={(node) => {
           node?.setCustomValidity(value ? "" : "Select your CIBIL score");
         }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-10 opacity-0"
+        className="pointer-events-none absolute h-px w-px opacity-0"
+        style={{ left: 0, top: 0 }}
       />
       {open ? (
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-30 mt-1 w-full overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-darklight"
+          className="absolute left-0 top-full z-[1200] mt-1.5 w-full overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-darklight"
         >
           {options.map((option) => {
             const active = option.value === value;
@@ -114,7 +116,7 @@ export default function CibilBandSelect({ id, value, onChange, className, option
                   type="button"
                   role="option"
                   aria-selected={active}
-                  className={`flex w-full px-3.5 py-2 text-left text-base text-midnight_text hover:bg-gray-50 dark:text-white dark:hover:bg-white/5 ${
+                  className={`flex w-full px-3.5 py-2.5 text-left text-base text-midnight_text hover:bg-gray-50 dark:text-white dark:hover:bg-white/5 ${
                     active ? "bg-primary/5" : ""
                   }`}
                   onClick={() => {

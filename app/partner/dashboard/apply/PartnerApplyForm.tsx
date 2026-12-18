@@ -1,6 +1,7 @@
 "use client";
 
 import { ADMIN_BTN_PRIMARY, ADMIN_BTN_SECONDARY, ADMIN_CARD } from "@/app/components/shared/crm/ui";
+import { SubmitApplicationButton } from "./applyUi";
 import { PartnerApplyProvider, usePartnerApply } from "./partnerApplyContext";
 import { PartnerCardSteps } from "./PartnerCardSteps";
 import { PartnerDocsStep } from "./PartnerDocsStep";
@@ -83,21 +84,31 @@ function PartnerApplyView() {
           </p>
         ) : null}
 
-        {isLast && !isCreditCard ? null : step === 0 ? (
-        <div className="relative z-[1100] mt-6 flex justify-stretch border-t border-slate-100 pt-4 sm:mt-8 sm:justify-end sm:pt-5">
-          <button type="button" className={`${ADMIN_BTN_PRIMARY} w-full sm:w-auto`} onClick={goNext} disabled={submitting}>
-            Check Eligibility
-          </button>
-        </div>
-        ) : (
-        <div className="relative z-[1100] mt-6 flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pt-5">
-          <button type="button" className={`${ADMIN_BTN_SECONDARY} w-full sm:w-auto`} onClick={() => goTo(step - 1)} disabled={submitting}>
-            Back
-          </button>
-          <button type="button" className={`${ADMIN_BTN_PRIMARY} w-full sm:w-auto`} onClick={goNext} disabled={submitting}>
-            {isLast ? (submitting ? "Submitting…" : "Submit application") : "Next"}
-            {!isLast ? <span aria-hidden>→</span> : null}
-          </button>
+        {isLast && !isCreditCard ? null : (
+        <div
+          className={`relative z-10 mt-6 flex border-t border-slate-100 pt-4 sm:mt-8 sm:pt-5 ${
+            step === 0
+              ? "justify-stretch sm:justify-end"
+              : "flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+          }`}
+        >
+          {step > 0 ? (
+            <button type="button" className={`${ADMIN_BTN_SECONDARY} w-full sm:w-auto`} onClick={() => goTo(step - 1)} disabled={submitting}>
+              Back
+            </button>
+          ) : null}
+          {isLast ? (
+            <SubmitApplicationButton
+              submitting={submitting}
+              onClick={goNext}
+              className={`${ADMIN_BTN_PRIMARY} inline-flex w-full items-center justify-center gap-2 sm:w-auto`}
+              spinnerClassName="border-white/30 border-t-white"
+            />
+          ) : (
+            <button type="button" className={`${ADMIN_BTN_PRIMARY} w-full sm:w-auto`} onClick={goNext} disabled={submitting}>
+              Next Step <span aria-hidden>→</span>
+            </button>
+          )}
         </div>
         )}
       </div>

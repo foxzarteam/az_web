@@ -15,6 +15,41 @@ export function FieldError({ message }: { message?: string }) {
   return <p className="mt-1.5 break-words text-xs text-red-600">{message}</p>;
 }
 
+export function SubmitSpinner({ className = "border-white/30 border-t-white" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-block h-4 w-4 shrink-0 animate-spin rounded-full border-2 ${className}`}
+      aria-hidden
+    />
+  );
+}
+
+/** Primary submit CTA with spinning loader while DB + files upload. */
+export function SubmitApplicationButton({
+  submitting,
+  onClick,
+  className,
+  spinnerClassName = "border-[#4236FB]/30 border-t-[#4236FB]",
+}: {
+  submitting: boolean;
+  onClick: () => void;
+  className?: string;
+  spinnerClassName?: string;
+}) {
+  return (
+    <button type="button" onClick={onClick} disabled={submitting} className={className} aria-busy={submitting}>
+      {submitting ? (
+        <>
+          <SubmitSpinner className={spinnerClassName} />
+          <span>Submit application</span>
+        </>
+      ) : (
+        "Submit application"
+      )}
+    </button>
+  );
+}
+
 export function FieldHint({ children }: { children?: ReactNode }) {
   if (!children) return null;
   return <p className="mt-1.5 text-xs text-slate-500">{children}</p>;

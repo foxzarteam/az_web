@@ -5,7 +5,15 @@ import { CREDIT_CARD_KIND_OPTIONS, MIN_NET_MONTHLY_INCOME } from "@/app/lib/lead
 import DocUploadCard, { APPLY_DOC_ACCEPT } from "./DocUploadCard";
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
 import { ApplyAmountField, ApplyDobField, ApplyEmailField, ApplyMobileField, ApplyNameField, ApplyPincodeField } from "./applyFields";
-import { CibilScoreField, DocChip, FieldError, ReviewBlock, SelectField, inputClass } from "./applyUi";
+import {
+  CibilScoreField,
+  DocChip,
+  FieldError,
+  ReviewBlock,
+  SelectField,
+  SubmitApplicationButton,
+  inputClass,
+} from "./applyUi";
 import { INSURANCE_APPLY_TYPES, TRANSFER_OPTIONS, salaryError } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
 
@@ -281,14 +289,11 @@ export function PartnerCardSteps() {
                 <p className="mt-2 text-sm leading-6 text-indigo-100">
                   It gets a Lead ID and goes to our team, who choose the insurer. You follow every step in Leads.
                 </p>
-                <button
-                  type="button"
+                <SubmitApplicationButton
+                  submitting={submitting}
                   onClick={goNext}
-                  disabled={submitting}
-                  className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50 disabled:opacity-60"
-                >
-                  {submitting ? "Submitting…" : "Submit application"}
-                </button>
+                  className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50 disabled:cursor-wait disabled:opacity-80"
+                />
               </div>
             </div>
           </div>
