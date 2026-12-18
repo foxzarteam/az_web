@@ -263,6 +263,16 @@ export default function BalanceTransferApply({ aboveForm }: { aboveForm?: ReactN
   const [formError, setFormError] = useState("");
   const [existingAppMessage, setExistingAppMessage] = useState("");
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const hash = (window.location.hash || "").toLowerCase();
+    if (hash !== "#apply" && hash !== "#apply-form") return;
+    const timer = window.setTimeout(() => {
+      document.getElementById("apply")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   function setField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setValues((current) => ({ ...current, [key]: value }));
     setErrors((current) => {

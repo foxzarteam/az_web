@@ -84,7 +84,7 @@ export default function PartnerLandingHero() {
 
   return (
     <section
-      className="partner-landing-hero relative isolate overflow-hidden pt-16 md:pt-20"
+      className="partner-landing-hero relative isolate overflow-hidden pt-16 pb-4 md:pt-20"
       aria-label="Partner advisor"
     >
       <div
@@ -108,7 +108,7 @@ export default function PartnerLandingHero() {
         aria-hidden
       />
 
-      <div className="relative mx-auto flex max-w-screen-xl flex-col items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-7 lg:px-8">
+      <div className="relative mx-auto flex max-w-screen-xl flex-col items-center justify-center px-4 py-5 text-center sm:px-6 sm:py-5 lg:px-8">
         {loading ? (
           <div className="h-9 w-44 animate-pulse rounded-lg bg-white/25 sm:h-11 sm:w-56" aria-hidden />
         ) : (

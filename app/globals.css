@@ -862,6 +862,11 @@ html:not([data-aos-ready]) [data-aos] {
   }
 }
 
+/* Partner landing hero — keep bottom tight (global section py-* otherwise wins). */
+.partner-landing-hero {
+  padding-bottom: 1rem !important;
+}
+
 /* When partner hero sits under the fixed header, drop duplicate top pad on hub / apply pages. */
 body:has(.partner-landing-hero) .partner-hub-top {
   padding-top: 1rem !important;

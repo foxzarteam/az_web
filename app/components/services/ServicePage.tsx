@@ -237,6 +237,19 @@ export default function ServicePage({
     setCibilBand("");
     setCibilError("");
   }, [creditCardKindLocked]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const hash = (window.location.hash || "").toLowerCase();
+    if (hash !== "#apply" && hash !== "#apply-form") return;
+    const timer = window.setTimeout(() => {
+      const el =
+        document.getElementById("apply-form") || document.getElementById("apply");
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
+
   const insuranceTypeOptions = useInsuranceTypeOptions();
   const catalogVehicleCategoryOptions = useVehicleCategoryOptions();
   const vehicleCategoryOptions = lockVehicleCategory

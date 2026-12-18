@@ -69,7 +69,27 @@ export function affiliateProductShareUrl(code: string, productSlug: string): str
     .replace(/^\/+|\/+$/g, "");
   if (!c || !slug) return "";
   const origin = PUBLIC_SITE_URL.replace(/\/+$/, "") || "http://localhost:3000";
-  return `${origin}/products/${encodeURIComponent(slug)}/?ref=${encodeURIComponent(c)}`;
+  return `${origin}/products/${encodeURIComponent(slug)}/?ref=${encodeURIComponent(c)}#apply`;
+}
+
+/**
+ * Product apply URL for hub "Apply Now". Keeps partner `ref` in the query and jumps to the form.
+ */
+export function publicProductApplyHref(productHref: string, referralCode?: string): string {
+  const raw = String(productHref ?? "").trim() || "/products/";
+  const noHash = raw.split("#")[0] || "/products/";
+  const pathPart = noHash.split("?")[0] || "/products/";
+  const path = pathPart.endsWith("/") ? pathPart : `${pathPart}/`;
+  const code = normalizeAffiliateCode(referralCode ?? "") ?? "";
+  if (code) return `${path}?ref=${encodeURIComponent(code)}#apply`;
+  return `${path}#apply`;
+}
+
+/** Full navigation to the public apply form (avoids `/r/:code` rewrite soft-nav sticking). */
+export function goToPublicProductApply(productHref: string): void {
+  if (typeof window === "undefined") return;
+  const code = captureAffiliateCodeFromLocation();
+  window.location.assign(publicProductApplyHref(productHref, code));
 }
 
 export function affiliateQrSrc(shareUrl: string, size = 180): string {

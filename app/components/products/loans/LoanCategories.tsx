@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLoanSelection } from "@/app/components/products/loans/loanSelection";
-import { captureAffiliateCodeFromLocation } from "@/app/lib/affiliate/refCookie";
+import { goToPublicProductApply, publicProductApplyHref } from "@/app/lib/affiliate/refCookie";
 
 function pagePath(path: string) {
   const clean = path.split("?")[0].split("#")[0];
@@ -125,10 +125,11 @@ export default function LoanCategories({
                   />
                   <p className="mt-3 text-xs font-semibold leading-snug text-midnight_text sm:text-sm">{item.label}</p>
                   {showApply ? (
-                    <Link
-                      href={item.href}
-                      onClick={() => {
-                        captureAffiliateCodeFromLocation();
+                    <a
+                      href={publicProductApplyHref(item.href)}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        goToPublicProductApply(item.href);
                       }}
                       className="btn-gradient btn-shine mt-4 inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-white shadow-[0_8px_18px_rgba(66,54,251,0.28)] sm:min-h-10 sm:text-sm"
                     >
@@ -136,7 +137,7 @@ export default function LoanCategories({
                       <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" aria-hidden>
                         <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                    </Link>
+                    </a>
                   ) : null}
                 </span>
               </div>

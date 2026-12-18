@@ -1,12 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ADMIN_BTN_PRIMARY, ADMIN_BTN_SECONDARY, ADMIN_CARD } from "@/app/components/shared/crm/ui";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ADMIN_BTN_SECONDARY, ADMIN_CARD } from "@/app/components/shared/crm/ui";
 import { affiliateShareUrl } from "@/app/lib/affiliate/refCookie";
 
 const SHARE_TEXT = `Hi! 👋
 Do you need a Loan or Insurance?
 Easily apply with Apni Zaroorat using this link 👇`;
+
+/** Render site at desktop width, then scale down so navbar links stay visible. */
+const PREVIEW_WIDTH = 1280;
+const PREVIEW_HEIGHT = 900;
 
 export default function PartnerMyWebsite({ code }: { code: string }) {
   const siteUrl = useMemo(() => affiliateShareUrl(code), [code]);
@@ -17,6 +21,24 @@ export default function PartnerMyWebsite({ code }: { code: string }) {
   }, [code]);
   const [sharing, setSharing] = useState(false);
   const [copied, setCopied] = useState(false);
+  const frameWrapRef = useRef<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = frameWrapRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const w = el.clientWidth;
+      if (w <= 0) return;
+      setScale(Math.min(1, w / PREVIEW_WIDTH));
+    };
+
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [iframeSrc]);
 
   async function shareSite() {
     if (!siteUrl || sharing) return;
@@ -55,13 +77,15 @@ export default function PartnerMyWebsite({ code }: { code: string }) {
     );
   }
 
+  const frameBoxHeight = Math.round(PREVIEW_HEIGHT * scale);
+
   return (
     <div className="flex min-h-[70vh] flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate text-sm text-slate-500">{siteUrl}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="min-w-0 flex-1 break-all text-left text-sm font-medium text-slate-700 sm:truncate sm:break-normal">
+          {siteUrl}
+        </p>
+        <div className="flex shrink-0 flex-wrap items-center justify-start gap-2 sm:justify-end">
           <a
             href={siteUrl}
             target="_blank"
@@ -92,12 +116,24 @@ export default function PartnerMyWebsite({ code }: { code: string }) {
       </div>
 
       <div className={`${ADMIN_CARD} overflow-hidden p-0`}>
-        <iframe
-          title="My website preview"
-          src={iframeSrc}
-          className="block h-[min(78vh,860px)] w-full border-0 bg-white"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        <div
+          ref={frameWrapRef}
+          className="relative w-full overflow-hidden bg-slate-100"
+          style={{ height: frameBoxHeight }}
+        >
+          <iframe
+            title="My website preview"
+            src={iframeSrc}
+            className="absolute left-0 top-0 border-0 bg-white"
+            style={{
+              width: PREVIEW_WIDTH,
+              height: PREVIEW_HEIGHT,
+              transform: `scale(${scale})`,
+              transformOrigin: "top left",
+            }}
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </div>
     </div>
   );

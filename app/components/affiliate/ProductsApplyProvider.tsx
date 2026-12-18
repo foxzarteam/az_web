@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -8,7 +7,7 @@ import {
   useMemo,
   type ReactNode,
 } from "react";
-import { captureAffiliateCodeFromLocation } from "@/app/lib/affiliate/refCookie";
+import { goToPublicProductApply } from "@/app/lib/affiliate/refCookie";
 
 type ProductsApplyContextValue = {
   openPersonalLoan: () => void;
@@ -27,17 +26,13 @@ export function useProductsApply(): ProductsApplyContextValue {
 
 /** Products hub apply buttons go to the product page. Partner code stays in the tab session. */
 export default function ProductsApplyProvider({ children }: { children: ReactNode }) {
-  const router = useRouter();
-
   const openPersonalLoan = useCallback(() => {
-    captureAffiliateCodeFromLocation();
-    router.push("/products/loans/");
-  }, [router]);
+    goToPublicProductApply("/products/personal-loan/");
+  }, []);
 
   const openInsurance = useCallback(() => {
-    captureAffiliateCodeFromLocation();
-    router.push("/products/insurance/");
-  }, [router]);
+    goToPublicProductApply("/products/insurance/");
+  }, []);
 
   const value = useMemo(
     () => ({ openPersonalLoan, openInsurance }),
