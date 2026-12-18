@@ -136,6 +136,7 @@ export function PartnerDocsStep() {
     existingLoanRows,
     goNext,
     submitting,
+    isPublic,
   } = usePartnerApply();
 
   const keepHint = (field: string) =>
@@ -522,7 +523,9 @@ export function PartnerDocsStep() {
                 <p className="mt-2 text-sm leading-6 text-indigo-100">
                   {isEdit
                     ? "Your changes update this lead. New uploads replace that document type only."
-                    : "It gets a Lead ID and goes to our team, who choose the lender. You follow every step in Leads."}
+                    : isPublic
+                      ? "Your application gets a Lead ID and goes to our team, who choose the lender. Track status from your customer dashboard."
+                      : "It gets a Lead ID and goes to our team, who choose the lender. You follow every step in Leads."}
                 </p>
                 <SubmitApplicationButton
                   submitting={submitting}
@@ -537,7 +540,9 @@ export function PartnerDocsStep() {
                 <p className="mt-2 text-sm leading-6 text-slate-500">
                   {isEdit
                     ? "You return to Leads with the updated details. Status stays as set by the admin team."
-                    : "You see the next update date and any documents our team asks for. You can still add documents from Leads."}
+                    : isPublic
+                      ? "You will see the next update date and any documents our team asks for in your customer dashboard."
+                      : "You see the next update date and any documents our team asks for. You can still add documents from Leads."}
                 </p>
               </div>
             </div>

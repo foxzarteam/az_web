@@ -1,9 +1,146 @@
 "use client";
 
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
-import { ADMIN_INPUT, ADMIN_LABEL } from "@/app/components/shared/crm/ui";
+import {
+  ADMIN_BTN_PRIMARY,
+  ADMIN_BTN_SECONDARY,
+  ADMIN_INPUT,
+  ADMIN_LABEL,
+} from "@/app/components/shared/crm/ui";
 import CibilBandSelect, { STANDARD_CIBIL_OPTIONS, VEHICLE_CIBIL_OPTIONS } from "@/app/components/leads/CibilBandSelect";
 import { MSG_CIBIL_BELOW, MSG_CIBIL_BELOW_680 } from "@/app/lib/leads/leadForm";
+
+/** Centered product name — gradient text + bottom outline (public apply pages). */
+export function ApplyProductHeading({
+  title,
+  as: Tag = "h1",
+  className = "",
+}: {
+  title: string;
+  as?: "h1" | "h2" | "p";
+  className?: string;
+}) {
+  const name = title.trim();
+  if (!name) return null;
+  return (
+    <Tag
+      className={`mx-auto mb-5 max-w-xl border-b-2 border-[#4236FB]/35 pb-3 text-center text-2xl font-extrabold tracking-tight sm:mb-6 sm:pb-3.5 sm:text-3xl md:text-4xl ${className}`}
+    >
+      <span className="theme-gradient-text">{name}</span>
+    </Tag>
+  );
+}
+
+/** Shared multistep progress bar (panel + public apply). */
+export function ApplyStepProgress({
+  steps,
+  step,
+  maxReached,
+  onGoTo,
+}: {
+  steps: readonly string[];
+  step: number;
+  maxReached: number;
+  onGoTo: (index: number) => void;
+}) {
+  return (
+    <>
+      <p className="mb-2 text-sm text-slate-500">
+        Step {step + 1} of {steps.length}:{" "}
+        <span className="font-semibold text-slate-900">{steps[step]}</span>
+      </p>
+      <div className="mb-5 flex min-w-0 gap-1.5 sm:mb-6 sm:gap-2">
+        {steps.map((label, index) => {
+          const active = index === step;
+          const done = index < step;
+          const allowed = index <= maxReached;
+          return (
+            <button
+              key={`${label}-${index}`}
+              type="button"
+              disabled={!allowed}
+              onClick={() => onGoTo(index)}
+              className="min-w-0 flex-1 bg-transparent p-0 text-left disabled:cursor-default"
+            >
+              <span
+                className={`block h-1.5 rounded-full sm:mb-2 ${
+                  active || done ? "bg-[#4236FB]" : "bg-slate-200"
+                }`}
+              />
+              <span
+                className={`hidden truncate text-[13px] sm:block ${
+                  active ? "font-semibold text-slate-900" : "text-slate-400"
+                }`}
+              >
+                {label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/** Back / Next / Submit row shared by apply shell. */
+export function ApplyStepFooter({
+  step,
+  isLast,
+  submitting,
+  isEdit,
+  hideFooter,
+  onBack,
+  onNext,
+}: {
+  step: number;
+  isLast: boolean;
+  submitting: boolean;
+  isEdit?: boolean;
+  hideFooter?: boolean;
+  onBack: () => void;
+  onNext: () => void;
+}) {
+  if (hideFooter) return null;
+  return (
+    <div
+      className={`relative z-10 mt-6 flex border-t border-slate-100 pt-4 sm:mt-8 sm:pt-5 ${
+        step === 0
+          ? "justify-stretch sm:justify-end"
+          : "flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+      }`}
+    >
+      {step > 0 ? (
+        <button
+          type="button"
+          className={`${ADMIN_BTN_SECONDARY} w-full sm:w-auto`}
+          onClick={onBack}
+          disabled={submitting}
+        >
+          Back
+        </button>
+      ) : null}
+      {isLast ? (
+        <SubmitApplicationButton
+          submitting={submitting}
+          onClick={onNext}
+          label={isEdit ? "Save changes" : "Submit application"}
+          pendingLabel={isEdit ? "Saving…" : "Submit application"}
+          className={`${ADMIN_BTN_PRIMARY} inline-flex w-full items-center justify-center gap-2 sm:w-auto`}
+          spinnerClassName="border-white/30 border-t-white"
+        />
+      ) : (
+        <button
+          type="button"
+          className={`${ADMIN_BTN_PRIMARY} w-full sm:w-auto`}
+          onClick={onNext}
+          disabled={submitting}
+        >
+          Next Step <span aria-hidden>→</span>
+        </button>
+      )}
+    </div>
+  );
+}
 
 export function inputClass(hasError: boolean): string {
   const field = `${ADMIN_INPUT} min-h-12`;

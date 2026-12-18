@@ -23,7 +23,7 @@ import {
   leadToApplyPrefill,
   loadStashedLeadForEdit,
 } from "./leadApplyEdit";
-import { CAR_MODEL_MIN_YEAR, CAR_OWNERSHIP_OPTIONS, CAR_YEAR_START, EMAIL_PATTERN, INSURANCE_APPLY_TYPES, NAME_PATTERN, PAN_PATTERN, PLACE_PATTERN, applyProduct, applyProductSlug, applySteps, dobError, fileIssue, rupeeAmount, salaryError, type BusinessPlace, type BusinessRegistration, type BusinessType, type EmploymentType, type FieldKey, type HouseType, type InsuranceApplyType, type LoanPurpose, type TransferMode } from "./partnerApplyModel";
+import { CAR_MODEL_MIN_YEAR, CAR_OWNERSHIP_OPTIONS, CAR_YEAR_START, EMAIL_PATTERN, INSURANCE_APPLY_TYPES, NAME_PATTERN, PAN_PATTERN, PLACE_PATTERN, applyProduct, applyProductSlug, applyProductTitle, applySteps, dobError, fileIssue, rupeeAmount, salaryError, type BusinessPlace, type BusinessRegistration, type BusinessType, type EmploymentType, type FieldKey, type HouseType, type InsuranceApplyType, type LoanPurpose, type TransferMode } from "./partnerApplyModel";
 import { readAffiliateCode } from "@/app/lib/affiliate/refCookie";
 import { customerLogin } from "@/app/lib/customer/authApi";
 import { stashApplyThanks } from "@/app/lib/customer/applyThanks";
@@ -700,10 +700,6 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel") {
           setSubmitting(false);
           return;
         }
-        const productTitle =
-          catalogCard?.title?.trim() ||
-          pageSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) ||
-          "application";
         stashApplyThanks({
           name: fullName.trim(),
           product: productTitle,
@@ -792,12 +788,16 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel") {
     setMaxReached((n) => Math.max(n, next));
   }
 
+  const productTitle = applyProductTitle(pageSlug, catalogCard?.title);
+
   return {
     router,
     pathname,
     params,
     pageSlug,
     product,
+    productTitle,
+    isPublic,
     isEdit,
     editLeadId,
     editReady,

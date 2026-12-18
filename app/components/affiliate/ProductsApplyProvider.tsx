@@ -24,7 +24,7 @@ export function useProductsApply(): ProductsApplyContextValue {
   return ctx;
 }
 
-/** Products hub apply buttons go to the product page. Partner code stays in the tab session. */
+/** Hub CTAs: `/r/CODE` → multistep `/apply`; plain `/products` → product page `#apply`. */
 export default function ProductsApplyProvider({ children }: { children: ReactNode }) {
   const openPersonalLoan = useCallback(() => {
     goToPublicProductApply("/products/personal-loan/");

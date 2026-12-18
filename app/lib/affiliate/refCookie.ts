@@ -78,8 +78,8 @@ export function affiliateProductShareUrl(code: string, productSlug: string): str
 
 /**
  * Hub "Apply Now" href.
- * Partner session / `/r/CODE` → portal-style multistep `/apply/:slug`.
- * Plain `/products` hub → regular product page form.
+ * Only `/r/CODE` → portal multistep `/apply/:slug`.
+ * Plain `/products` → old product page URLs (e.g. `/products/personal-loan/#apply`).
  */
 export function publicProductApplyHref(productHref: string, referralCode?: string): string {
   const slug = productSlugFromHref(productHref);
@@ -89,16 +89,18 @@ export function publicProductApplyHref(productHref: string, referralCode?: strin
   return `/products/${encodeURIComponent(slug)}/#apply`;
 }
 
-/** Full navigation — partner traffic uses multistep apply; otherwise product page. */
+/** Full navigation — multistep only from partner `/r/CODE`; `/products` stays on old URLs. */
 export function goToPublicProductApply(productHref: string): void {
   if (typeof window === "undefined") return;
-  const code = captureAffiliateCodeFromLocation();
   const onPartnerLanding = /^\/r\/[A-Za-z0-9]{6,12}\/?$/i.test(window.location.pathname || "");
-  const href =
-    onPartnerLanding || code
-      ? publicProductApplyHref(productHref, code || captureAffiliateCodeFromLocation())
-      : publicProductApplyHref(productHref);
-  window.location.assign(href);
+  if (onPartnerLanding) {
+    const code = captureAffiliateCodeFromLocation();
+    window.location.assign(publicProductApplyHref(productHref, code));
+    return;
+  }
+  // Plain products hub — same destination as before (product page + #apply).
+  const slug = productSlugFromHref(productHref);
+  window.location.assign(slug ? `/products/${encodeURIComponent(slug)}/#apply` : "/products/");
 }
 
 export function affiliateQrSrc(shareUrl: string, size = 180): string {

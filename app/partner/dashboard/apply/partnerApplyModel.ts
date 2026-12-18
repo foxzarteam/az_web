@@ -165,6 +165,19 @@ export function applyProductSlug(product: ApplyProduct): string {
   return "";
 }
 
+/** Display title for apply pages (catalog title wins; slug fallback). */
+export function applyProductTitle(
+  pageSlug: string,
+  catalogTitle?: string | null,
+): string {
+  const fromCatalog = String(catalogTitle ?? "").trim();
+  if (fromCatalog) return fromCatalog;
+  const slug = pageSlug.trim().toLowerCase().replace(/_/g, "-");
+  if (slug.includes("balance-transfer")) return "Balance Transfer & Top-Up";
+  if (!slug) return "Application";
+  return slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function applySteps(product: ApplyProduct, useBusinessDetails: boolean, vehicleStepTitle: string): readonly string[] {
   if (product === "credit-card") return ["Card", "Basic detail"];
   if (product === "insurance") return ["Insurance", "Documents", "Review"];

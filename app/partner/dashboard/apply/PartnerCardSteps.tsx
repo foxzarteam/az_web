@@ -65,6 +65,7 @@ export function PartnerCardSteps() {
     goNext,
     submitting,
     isEdit,
+    isPublic,
     hasExistingDoc,
     editLeadId,
     existingDocuments,
@@ -322,7 +323,9 @@ export function PartnerCardSteps() {
               <div className="rounded-2xl bg-gradient-to-br from-[#4236FB] to-[#6D4CFF] p-5 text-white shadow-lg sm:p-6">
                 <p className="text-xl font-bold">Ready to submit</p>
                 <p className="mt-2 text-sm leading-6 text-indigo-100">
-                  It gets a Lead ID and goes to our team, who choose the insurer. You follow every step in Leads.
+                  {isPublic
+                    ? "Your application gets a Lead ID and goes to our team, who choose the insurer. Track status from your customer dashboard."
+                    : "It gets a Lead ID and goes to our team, who choose the insurer. You follow every step in Leads."}
                 </p>
                 <SubmitApplicationButton
                   submitting={submitting}

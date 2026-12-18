@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLoanSelection } from "@/app/components/products/loans/loanSelection";
+import { normalizeAffiliateCode } from "@/app/lib/affiliate/code";
 import { goToPublicProductApply, publicProductApplyHref } from "@/app/lib/affiliate/refCookie";
 
 function pagePath(path: string) {
@@ -47,6 +48,9 @@ export default function LoanCategories({
   const pathSlug = cards.find((item) => pagePath(item.href) === pagePath(pathname || ""))?.slug ?? null;
   const selectedSlug = pathSlug ?? selection?.slug ?? null;
   const gridClass = "lg:grid-cols-4";
+  /** Path-derived so SSR href matches client (middle-click / no-JS keep attribution). */
+  const partnerRef =
+    normalizeAffiliateCode(pathname?.match(/^\/r\/([A-Za-z0-9]{6,12})\/?$/i)?.[1] ?? "") ?? "";
 
   const heading = hideHeading ? null : (
     <div className={embedded ? "mb-4 text-center sm:mb-5" : "mb-8 text-center sm:mb-10"}>
@@ -126,7 +130,7 @@ export default function LoanCategories({
                   <p className="mt-3 text-xs font-semibold leading-snug text-midnight_text sm:text-sm">{item.label}</p>
                   {showApply ? (
                     <a
-                      href={publicProductApplyHref(item.href)}
+                      href={publicProductApplyHref(item.href, partnerRef || undefined)}
                       onClick={(event) => {
                         event.preventDefault();
                         goToPublicProductApply(item.href);

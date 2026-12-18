@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import PartnerApplyForm from "@/app/partner/dashboard/apply/PartnerApplyForm";
+import { normalizeAffiliateCode } from "@/app/lib/affiliate/code";
 import { buildPageMetadata } from "@/app/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -49,9 +50,9 @@ export default async function PublicPartnerApplyPage({
     .replace(/_/g, "-");
   if (!ALLOWED_SLUGS.has(clean)) notFound();
 
-  const ref = String(query.ref ?? "").trim();
+  const ref = normalizeAffiliateCode(String(query.ref ?? ""));
   if (!ref) {
-    // Partner form needs a referral code; send plain visitors to the public product page.
+    // Partner form needs a valid referral code; send plain visitors to the public product page.
     redirect(`/products/${encodeURIComponent(clean)}/`);
   }
 
