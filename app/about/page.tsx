@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import FaqSection from "@/app/components/home/faq";
+import { ABOUT_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
-import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
+import { faqPageJsonLd, indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
 import CityLoansSlider from "./components/city-loans-slider";
 import AboutIntro from "./components/about-intro";
@@ -25,6 +27,7 @@ const structuredData = pageSeoGlue({
   pageType: "AboutPage",
   image: "/images/hero/about.webp",
   includeServiceCatalog: true,
+  extra: [faqPageJsonLd(ABOUT_FAQ_ITEMS, "/about")],
 });
 
 export default function AboutPage() {
@@ -48,6 +51,7 @@ export default function AboutPage() {
       <MissionVision />
       <Features />
       <CityLoansSlider />
+      <FaqSection items={ABOUT_FAQ_ITEMS} />
       <CtaBanner />
     </SeoSnippetSource>
   );

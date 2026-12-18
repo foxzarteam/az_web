@@ -8,7 +8,15 @@ import { LoanSelectionProvider } from "@/app/components/products/loans/loanSelec
 import BalanceTransferApply from "@/app/components/products/balance-transfer/BalanceTransferApply";
 import BalanceTransferTrust from "@/app/components/products/balance-transfer/BalanceTransferTrust";
 import FaqSection from "@/app/components/home/faq";
-import { BALANCE_TRANSFER_FAQ_ITEMS, PERSONAL_LOAN_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
+import {
+  BALANCE_TRANSFER_FAQ_ITEMS,
+  BUSINESS_LOAN_FAQ_ITEMS,
+  HOME_LOAN_FAQ_ITEMS,
+  LOANS_HUB_FAQ_ITEMS,
+  PERSONAL_LOAN_FAQ_ITEMS,
+  VEHICLE_LOAN_FAQ_ITEMS,
+  type FaqItem,
+} from "@/app/components/home/faq/faq-data";
 import CtaBanner from "@/app/about/components/cta-banner";
 import BankPartners from "@/app/components/home/bank-partners";
 import JsonLd from "@/app/components/seo/JsonLd";
@@ -155,9 +163,28 @@ export function loanPageMetadata(pageKey: LoanPageKey): Metadata {
   });
 }
 
+function faqItemsForLoanPage(pageKey: LoanPageKey): FaqItem[] {
+  switch (pageKey) {
+    case "loans":
+      return LOANS_HUB_FAQ_ITEMS;
+    case "personal-loan":
+      return PERSONAL_LOAN_FAQ_ITEMS;
+    case "home-loan":
+      return HOME_LOAN_FAQ_ITEMS;
+    case "vehicle-loan":
+      return VEHICLE_LOAN_FAQ_ITEMS;
+    case "business-loan":
+      return BUSINESS_LOAN_FAQ_ITEMS;
+    case "balance-transfer-topup":
+      return BALANCE_TRANSFER_FAQ_ITEMS;
+    default:
+      return PERSONAL_LOAN_FAQ_ITEMS;
+  }
+}
+
 export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
   const page = LOAN_PAGES[pageKey];
-  const faqItems = pageKey === "balance-transfer-topup" ? BALANCE_TRANSFER_FAQ_ITEMS : PERSONAL_LOAN_FAQ_ITEMS;
+  const faqItems = faqItemsForLoanPage(pageKey);
   const structuredData = pageSeoGlue({
     name: page.title,
     description: page.description,

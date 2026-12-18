@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import FaqSection from "@/app/components/home/faq";
+import { CONTACT_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import ContactInfo from "./components/contact-info";
 import ContactForm from "./components/form";
 import Location from "./components/office-location";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import {
+  faqPageJsonLd,
   indexedPageMetadata,
   pageSeoCopy,
   pageSeoGlue,
@@ -24,6 +27,7 @@ const structuredData = pageSeoGlue({
   pageType: "ContactPage",
   image: "/images/contact-page/contact.webp",
   includeLocalBusiness: true,
+  extra: [faqPageJsonLd(CONTACT_FAQ_ITEMS, "/contact")],
 });
 
 export default function ContactPage() {
@@ -46,6 +50,7 @@ export default function ContactPage() {
       <ContactForm />
       <ContactInfo />
       <Location />
+      <FaqSection items={CONTACT_FAQ_ITEMS} />
     </SeoSnippetSource>
   );
 }
