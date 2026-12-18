@@ -7,135 +7,135 @@ export type PageSeoCopy = {
   sitelink: string;
 };
 
-/** Indexable pages — high-intent SERP copy (apply / eligibility / online India).
+/** Indexable pages — titles/descriptions as shipped for Google SERP + sitelinks.
  *  Constraints (scripts/test-seo.ts): title 20–70 chars, description 70–155 chars, unique.
  */
 export const PAGE_SEO: Record<string, PageSeoCopy> = {
   "/": {
     sitelink: "Home",
-    title: "Apply Loan Online India | Credit Card & Insurance",
+    title: "Apni Zaroorat | Loans, Credit Cards & Insurance Online",
     description:
-      "Apply loan online in India—personal, home, vehicle, business. Check eligibility, EMI estimate, FD credit cards and insurance with Apni Zaroorat.",
+      "Apni Zaroorat is an A to Z finance platform in India. Check eligibility and apply online for loans, credit cards and insurance from partner lenders.",
   },
   "/products": {
     sitelink: "Products",
-    title: "Apply Online – Loans, Credit Cards & Insurance",
+    title: "All Financial Products – Loans, Cards & Insurance | Apni Zaroorat",
     description:
-      "Apply online for personal loan, home loan, vehicle loan, business loan, FD credit card or insurance. Check eligibility and start your application today.",
+      "Browse personal, home, vehicle and business loans, plus credit cards and insurance. Choose a product and start your application with Apni Zaroorat.",
   },
   "/products/loans": {
     sitelink: "Loans",
-    title: "Apply Loan Online – Personal Home Vehicle Business",
+    title: "Apply for Personal, Home & Vehicle Loans Online | Apni Zaroorat",
     description:
-      "Apply loan online and check eligibility for personal, home, vehicle and business loans. Compare bank and NBFC options with Apni Zaroorat India.",
+      "Compare personal, home, vehicle and business loans from top banks and NBFCs. Check eligibility and apply online easily with Apni Zaroorat.",
   },
   "/products/personal-loan": {
     sitelink: "Personal Loan",
-    title: "Apply Personal Loan Online ₹1L–₹50L | Eligibility",
+    title: "Apply Personal Loan Up to ₹50 Lakh in India | Apni Zaroorat",
     description:
-      "Apply personal loan online from ₹1 lakh to ₹50 lakh. Free eligibility check—lenders decide interest rate, amount and tenure. Start on Apni Zaroorat.",
+      "Apply online for a personal loan from ₹1 lakh to ₹50 lakh. Check eligibility; the partner lender sets the final amount and tenure.",
   },
   "/products/home-loan": {
     sitelink: "Home Loan",
-    title: "Apply Home Loan Online – Eligibility & EMI India",
+    title: "Home Loan & Balance Transfer – Rates & Eligibility | Apni Zaroorat",
     description:
-      "Apply home loan online for purchase, construction or balance transfer. Check eligibility, compare partner rates and EMI options across India.",
+      "Apply for a new home loan, construction loan or home loan balance transfer. Compare interest rates and EMI options across partner banks.",
   },
   "/products/balance-transfer-topup": {
     sitelink: "Balance Transfer & Top-Up",
-    title: "Home Loan Balance Transfer & Top-Up Apply Online",
+    title: "Home Loan & LAP Balance Transfer with Top-Up Loan | Apni Zaroorat",
     description:
-      "Apply home loan or LAP balance transfer with top-up online. Soft eligibility check—no hard CIBIL hit to explore offers on Apni Zaroorat.",
+      "Check home loan or LAP balance transfer and Top-Up eligibility. Compare bank and NBFC offers. This inquiry does not trigger a hard CIBIL check.",
   },
   "/products/vehicle-loan": {
     sitelink: "Vehicle Loan",
-    title: "Apply Car Loan Online – Taxi & CV Loan India",
+    title: "All Types of Vehicle Loans – Car, Taxi & Commercial | Apni Zaroorat",
     description:
-      "Apply car loan online for new or used cars, taxi, tractor or commercial vehicle. Check vehicle loan eligibility and EMI with Apni Zaroorat.",
+      "Finance new or used cars, taxis, tractors and commercial vehicles with flexible tenures. Check eligibility and apply online on Apni Zaroorat.",
   },
   "/products/loan-against-car": {
     sitelink: "Loan Against Car",
-    title: "Apply Loan Against Car Online – Check Eligibility",
+    title: "Loan Against Car – Instant Funds on Existing Car | Apni Zaroorat",
     description:
-      "Apply loan against car online without selling your vehicle. Check eligibility, compare partner offers and get funds while you keep driving.",
+      "Unlock your car's value for personal or business needs without selling it. Compare loan against car offers and eligibility on Apni Zaroorat.",
   },
   "/products/business-loan": {
     sitelink: "Business Loan",
-    title: "Apply Business Loan Online for MSME | Eligibility",
+    title: "Business Loan Online for MSMEs & Startups | Apni Zaroorat",
     description:
-      "Apply business loan online for MSME working capital or expansion. Check eligibility and compare unsecured or secured partner offers in India.",
+      "Get unsecured and secured business loans for working capital, machinery or expansion. Compare MSME loan options on Apni Zaroorat.",
   },
   "/products/insurance": {
     sitelink: "Insurance",
-    title: "Buy Life Health Motor Insurance Online | Compare",
+    title: "Compare Life, Health & Motor Insurance Plans in India | Apni Zaroorat",
     description:
-      "Buy or compare life, health and motor insurance online in India. Check plans, coverage and apply with partner insurers via Apni Zaroorat.",
+      "Compare term life, health, car and commercial vehicle insurance policies. Check coverage benefits and secure your family or vehicle online.",
   },
   "/products/credit-card": {
     sitelink: "Credit Card",
-    title: "Apply FD & Lifetime Free Credit Card Online India",
+    title: "FD & Lifetime-Free Credit Cards Online | Apni Zaroorat",
     description:
-      "Apply FD credit card or lifetime-free credit card online. Check eligibility, CIBIL-friendly options and rewards from partner banks in India.",
+      "Apply for FD-backed or lifetime-free credit cards online. Check eligibility, shopping offers and rewards from partner banks on Apni Zaroorat.",
   },
   "/check-eligibility": {
     sitelink: "Check Eligibility",
-    title: "Check Loan Eligibility Online Free – No Obligation",
+    title: "Check Loan Eligibility Online Free | Apni Zaroorat",
     description:
-      "Check loan eligibility online free using income, age and EMI. See how much you may get—soft check style inquiry, no obligation—on Apni Zaroorat.",
+      "Check your loan eligibility in minutes based on monthly income, age and existing EMIs. Find matching loan offers on Apni Zaroorat.",
   },
   "/emi-calculator": {
     sitelink: "EMI Calculator",
-    title: "Loan EMI Calculator Online Free – Interest & Tenure",
+    title: "Loan EMI Calculator – Calculate Monthly EMI Online | Apni Zaroorat",
     description:
-      "Use free loan EMI calculator online to estimate monthly EMI by amount, interest and tenure. Illustration only; lenders set the final offer.",
+      "Free EMI calculator for illustration only. Personal loan applications on Apni Zaroorat are ₹1 lakh–₹50 lakh; lenders set the final offer.",
   },
   "/tax-saving-calculator": {
     sitelink: "Tax Calculator",
-    title: "Income Tax Calculator Online FY 2026-27 India",
+    title: "Income Tax Calculator FY 2026-27 (Old vs New) | Apni Zaroorat",
     description:
-      "Use income tax calculator online for FY 2026-27. Compare old vs new regime, estimate tax liability and plan savings with Apni Zaroorat.",
+      "Calculate income tax for FY 2026-27 and compare old vs. new tax regime slabs, deductions and tax savings online on Apni Zaroorat.",
   },
   "/lending-network": {
     sitelink: "Our Lending Network",
-    title: "Banks & NBFC Partners to Apply Loan Online India",
+    title: "Banks & NBFC Lending Partners Network | Apni Zaroorat",
     description:
-      "Partner banks and NBFCs to apply loan, credit card or insurance online across India. See Apni Zaroorat lending and insurance network.",
+      "See banks, NBFCs and finance partners connected with Apni Zaroorat for loans, credit cards and insurance applications across India.",
   },
   "/about": {
     sitelink: "About Us",
-    title: "About Apni Zaroorat – Apply Finance Products Online",
+    title: "About Us – Loans, Credit Cards & Insurance Marketplace | Apni Zaroorat",
     description:
-      "About Apni Zaroorat: Jaipur A to Z finance platform to apply loan online, credit cards and insurance with trusted partners across India.",
+      "Learn about Apni Zaroorat, our mission and how we simplify loans, credit cards and insurance comparison for individuals and MSMEs in India.",
   },
   "/contact": {
     sitelink: "Contact Us",
-    title: "Contact to Apply Loan Online – Support Apni Zaroorat",
+    title: "Contact Us – Customer Support & Queries | Apni Zaroorat",
     description:
-      "Contact Apni Zaroorat for help to apply loan online, credit card or insurance, or DSA partnership. Call or email customer support in India.",
+      "Contact Apni Zaroorat for loan assistance, credit card queries, insurance support or DSA partnership inquiries. We are here to help.",
   },
   "/become-partner": {
     sitelink: "Become a Partner",
-    title: "Become DSA Partner – Earn on Loan Referrals India",
+    title: "Become a DSA & Financial Partner – Earn With Us | Apni Zaroorat",
     description:
-      "Become a DSA partner in India. Refer customers to apply loan, credit card or insurance online, track leads and earn commission with Apni Zaroorat.",
+      "Join Apni Zaroorat as a DSA and financial partner. Refer loans, credit cards and insurance, track leads online and earn attractive payouts.",
   },
   "/terms-and-conditions": {
     sitelink: "Terms & Conditions",
-    title: "Terms for Apply Loan Online Services | Apni Zaroorat",
+    title: "Terms & Conditions | Apni Zaroorat",
     description:
-      "Terms for Apni Zaroorat users who apply loan online, check eligibility, use EMI tools or browse credit card and insurance offers in India.",
+      "Read the terms and conditions governing website access, financial product information, calculators and online services on Apni Zaroorat.",
   },
   "/privacy-policy": {
     sitelink: "Privacy Policy",
-    title: "Privacy Policy – Data When You Apply Loan Online",
+    title: "Privacy Policy & Data Protection | Apni Zaroorat",
     description:
-      "Privacy policy for data collected when you apply loan online, check eligibility or share KYC details for credit cards and insurance on Apni Zaroorat.",
+      "Read how Apni Zaroorat collects, uses, stores and protects your personal and financial information when you use our platform.",
   },
   "/partner-terms": {
     sitelink: "Partner Terms",
-    title: "DSA Partner Terms – Loan Referral Agreement India",
+    title: "Partner Terms | Apni Zaroorat",
     description:
-      "Partner terms for DSAs who refer customers to apply loan or credit card online through Apni Zaroorat, a loan facilitation platform in India.",
+      "Read the partner terms for DSAs and financial partners who refer loans and credit cards through Apni Zaroorat, a loan facilitation platform.",
   },
 };
 
