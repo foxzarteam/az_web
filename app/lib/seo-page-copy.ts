@@ -67,13 +67,13 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
   },
   "/products/insurance": {
     sitelink: "Insurance",
-    title: "Compare Life, Health & Motor Insurance | Apni Zaroorat",
+    title: "Life, Health & Motor Insurance Online | Apni Zaroorat",
     description:
       "Compare term life, health, car and commercial vehicle insurance plans online in India. Check coverage benefits and get a quick quote.",
   },
   "/products/credit-card": {
     sitelink: "Credit Card",
-    title: "Apply Credit Card Online in India | Apni Zaroorat",
+    title: "Apply for Credit Cards Online in India | Apni Zaroorat",
     description:
       "Apply online for FD-backed or lifetime-free credit cards in India. Compare rewards and offers from partner banks and check eligibility quickly.",
   },
@@ -91,7 +91,7 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
   },
   "/tax-saving-calculator": {
     sitelink: "Tax Calculator",
-    title: "Tax Calculator FY 2026-27: Compare Old vs New | Apni Zaroorat",
+    title: "Income Tax Calculator FY 2026-27: Old vs New | Apni Zaroorat",
     description:
       "Calculate your income tax online for FY 2026-27 in India. Compare old vs new regime slabs, deductions and tax savings quickly.",
   },
@@ -109,7 +109,7 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
   },
   "/contact": {
     sitelink: "Contact Us",
-    title: "Contact Us – Quick Loan & Insurance Help | Apni Zaroorat",
+    title: "Contact Us – Loan, Card & Insurance Support | Apni Zaroorat",
     description:
       "Questions on loans, credit cards or insurance? Reach our team in India for quick application support or DSA partnership inquiries.",
   },
@@ -133,7 +133,7 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
   },
   "/partner-terms": {
     sitelink: "Partner Terms",
-    title: "Partner Terms for DSAs & Partners | Apni Zaroorat",
+    title: "Partner Terms for DSAs & Financial Partners | Apni Zaroorat",
     description:
       "Read the terms for DSAs and financial partners in India who refer loans and credit cards online through Apni Zaroorat.",
   },
