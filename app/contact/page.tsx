@@ -4,7 +4,6 @@ import { CONTACT_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import ContactInfo from "./components/contact-info";
 import ContactForm from "./components/form";
-import Location from "./components/office-location";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
 import {
   faqPageJsonLd,
@@ -49,7 +48,6 @@ export default function ContactPage() {
       </div>
       <ContactForm />
       <ContactInfo />
-      <Location />
       <FaqSection items={CONTACT_FAQ_ITEMS} />
     </SeoSnippetSource>
   );
