@@ -3,7 +3,7 @@ import { fetchDashboardStats } from "@/app/lib/admin/fetchDashboardStats";
 import Link from "next/link";
 import DashboardStatCard from "./DashboardStatCard";
 import AffiliateShareKit from "@/app/components/affiliate/AffiliateShareKit";
-import { affiliateShareUrl } from "@/app/lib/affiliate/refCookie";
+import { affiliateShareUrl } from "@/app/lib/affiliate/links";
 import { ADMIN_BTN_PRIMARY, ADMIN_CARD, ADMIN_UI } from "@/app/components/shared/crm/ui";
 
 function LeadsIcon() {

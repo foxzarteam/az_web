@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ADMIN_BTN_SECONDARY, ADMIN_CARD } from "@/app/components/shared/crm/ui";
-import { affiliateShareUrl } from "@/app/lib/affiliate/refCookie";
+import { affiliateShareUrl } from "@/app/lib/affiliate/links";
 
 const SHARE_TEXT = `Hi! 👋
 Do you need a Loan or Insurance?

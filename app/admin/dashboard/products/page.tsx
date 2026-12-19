@@ -1,6 +1,6 @@
 import { fetchAdminServices } from "@/app/lib/admin/fetchServices";
 import { getAdminSession, isAdminRole, isAgentRole, isCrmAdminRole } from "@/app/lib/admin/session";
-import { ADMIN_SHARE_CODE } from "@/app/lib/affiliate/refCookie";
+import { ADMIN_SHARE_CODE } from "@/app/lib/affiliate/code";
 import { redirect } from "next/navigation";
 import ServicesTable from "./ServicesTable";
 

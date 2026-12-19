@@ -1,4 +1,39 @@
+"use client";
+
 import Link from "next/link";
+import type { ReactNode } from "react";
+
+function scrollToHashTarget(href: string) {
+  const id = href.replace(/^#/, "");
+  const target =
+    document.getElementById(id) ||
+    document.getElementById("apply-form") ||
+    document.getElementById("apply");
+  target?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function CtaAction({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: ReactNode;
+}) {
+  if (href.startsWith("#")) {
+    return (
+      <button type="button" onClick={() => scrollToHashTarget(href)} className={className}>
+        {children}
+      </button>
+    );
+  }
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 type CtaBannerProps = {
   title?: string;
@@ -46,18 +81,18 @@ export default function CtaBanner({
         </div>
 
         <div className="flex w-full flex-col gap-3 xs:w-auto xs:flex-row sm:gap-4 lg:shrink-0 lg:py-8">
-          <Link
+          <CtaAction
             href={primaryHref}
             className="btn-gradient btn-shine relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-6 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(66,54,251,0.3)] transition duration-300 sm:px-7 sm:py-3.5 sm:text-base"
           >
             {primaryLabel}
-          </Link>
-          <Link
+          </CtaAction>
+          <CtaAction
             href={secondaryHref}
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-primary/30 bg-white px-6 py-3 text-sm font-bold text-primary transition duration-300 hover:border-primary hover:bg-primary/5 dark:bg-darkmode dark:text-white sm:px-7 sm:py-3.5 sm:text-base"
           >
             {secondaryLabel}
-          </Link>
+          </CtaAction>
         </div>
       </div>
     </section>

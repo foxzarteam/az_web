@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getAdminSession, isAgentRole } from "@/app/lib/admin/session";
-import { ADMIN_SHARE_CODE } from "@/app/lib/affiliate/refCookie";
+import { ADMIN_SHARE_CODE } from "@/app/lib/affiliate/code";
 import { partnerHomePath } from "@/app/lib/partner/partnerHome";
 import AdminDashboardShell from "./AdminDashboardShell";
 

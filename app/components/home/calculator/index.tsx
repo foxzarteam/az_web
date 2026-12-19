@@ -4,7 +4,6 @@ import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { PERSONAL_LOAN_EMI_LIMITS, COLORS } from "@/app/config/constants";
 import { formatRupee } from "@/app/lib/format";
-import { captureAffiliateCodeFromLocation } from "@/app/lib/affiliate/refCookie";
 
 /** Monthly reducing-balance EMI — the standard method lenders use for term loans. */
 function calculateEMI(principal: number, annualRate: number, years: number) {
@@ -362,7 +361,6 @@ export default function Calculator() {
               <button
                 type="button"
                 onClick={() => {
-                  captureAffiliateCodeFromLocation();
                   router.push("/products/");
                 }}
                 className="btn-gradient btn-shine relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(66,54,251,0.3)] transition duration-300 sm:py-3.5 sm:text-base"

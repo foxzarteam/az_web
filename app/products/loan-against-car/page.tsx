@@ -11,6 +11,7 @@ import {
 } from "@/app/lib/seo";
 import { VEHICLE_LOAN_AMOUNT_MAX, VEHICLE_LOAN_AMOUNT_MIN } from "@/app/lib/leads/loanAmountLimits";
 import VehicleLanding from "@/app/products/vehicle/VehicleLanding";
+import PartnerReferredApply from "@/app/components/affiliate/PartnerReferredApply";
 import { LOAN_AGAINST_CAR_FAQ } from "@/app/products/vehicle/copy";
 
 const PATH = "/products/loan-against-car";
@@ -50,8 +51,13 @@ const structuredData = pageSeoGlue({
   ],
 });
 
-export default function LoanAgainstCarPage() {
+export default async function LoanAgainstCarPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ ref?: string | string[] }>;
+}) {
   return (
+    <PartnerReferredApply slug="loan-against-car" searchParams={searchParams}>
     <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <VehicleLanding
@@ -75,5 +81,6 @@ export default function LoanAgainstCarPage() {
         ctaDescription="Share a few details, check eligibility, and get offers up to 150% of your car’s value. You keep driving while partner lenders review your application."
       />
     </SeoSnippetSource>
+    </PartnerReferredApply>
   );
 }

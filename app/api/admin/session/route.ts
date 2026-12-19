@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { verifyAdminCredentials } from "@/app/lib/admin/verifyCredentials";
 import { verifyAgentCredentials } from "@/app/lib/admin/verifyAgentCredentials";
 import { setAdminSessionCookie } from "@/app/lib/admin/session";
-import { ADMIN_SHARE_CODE } from "@/app/lib/affiliate/refCookie";
+import { ADMIN_SHARE_CODE } from "@/app/lib/affiliate/code";
 import { allowRateLimitedAction, clientIpFromRequest } from "@/app/lib/security/rateLimit";
 
 /**

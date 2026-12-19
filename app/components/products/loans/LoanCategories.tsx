@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLoanSelection } from "@/app/components/products/loans/loanSelection";
-import { normalizeAffiliateCode } from "@/app/lib/affiliate/code";
-import { goToPublicProductApply, publicProductApplyHref } from "@/app/lib/affiliate/refCookie";
+import { goToPublicProductApply, partnerCodeFromPath, publicProductApplyHref } from "@/app/lib/affiliate/links";
 
 function pagePath(path: string) {
   const clean = path.split("?")[0].split("#")[0];
@@ -51,8 +50,7 @@ export default function LoanCategories({
   const selectedSlug = pathSlug ?? selection?.slug ?? null;
   const gridClass = "lg:grid-cols-4";
   /** Path-derived so SSR href matches client (middle-click / no-JS keep attribution). */
-  const partnerRef =
-    normalizeAffiliateCode(pathname?.match(/^\/r\/([A-Za-z0-9]{6,12})\/?$/i)?.[1] ?? "") ?? "";
+  const partnerRef = partnerCodeFromPath(pathname || "");
 
   const HeadingTag = headingAs;
   const heading = hideHeading ? null : (

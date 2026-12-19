@@ -9,6 +9,7 @@ import FaqSection from "@/app/components/home/faq";
 import { CREDIT_CARD_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
+import PartnerReferredApply from "@/app/components/affiliate/PartnerReferredApply";
 import {
   faqPageJsonLd,
   financialServiceJsonLd,
@@ -46,8 +47,13 @@ const structuredData = pageSeoGlue({
   ],
 });
 
-export default function CreditCardPage() {
+export default async function CreditCardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ ref?: string | string[] }>;
+}) {
   return (
+    <PartnerReferredApply slug="credit-card" searchParams={searchParams}>
     <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <ServicePage
@@ -71,5 +77,6 @@ export default function CreditCardPage() {
       <HowItWorks />
       <FaqSection items={CREDIT_CARD_FAQ_ITEMS} />
     </SeoSnippetSource>
+    </PartnerReferredApply>
   );
 }

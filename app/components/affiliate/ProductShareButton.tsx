@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { affiliateProductShareUrl } from "@/app/lib/affiliate/refCookie";
+import { affiliateProductShareUrl } from "@/app/lib/affiliate/links";
 
 type Props = {
   code: string;

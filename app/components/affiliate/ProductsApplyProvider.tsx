@@ -7,7 +7,7 @@ import {
   useMemo,
   type ReactNode,
 } from "react";
-import { goToPublicProductApply } from "@/app/lib/affiliate/refCookie";
+import { goToPublicProductApply } from "@/app/lib/affiliate/links";
 
 type ProductsApplyContextValue = {
   openPersonalLoan: () => void;
@@ -24,7 +24,7 @@ export function useProductsApply(): ProductsApplyContextValue {
   return ctx;
 }
 
-/** Hub CTAs: `/r/CODE` → multistep `/apply`; plain `/products` → product page `#apply`. */
+/** Hub CTAs: `/r/CODE` → multistep `/apply`; plain `/products` → product page. */
 export default function ProductsApplyProvider({ children }: { children: ReactNode }) {
   const openPersonalLoan = useCallback(() => {
     goToPublicProductApply("/products/personal-loan/");

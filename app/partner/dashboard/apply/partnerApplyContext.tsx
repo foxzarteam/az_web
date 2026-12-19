@@ -24,19 +24,28 @@ import {
   loadStashedLeadForEdit,
 } from "./leadApplyEdit";
 import { CAR_MODEL_MIN_YEAR, CAR_OWNERSHIP_OPTIONS, CAR_YEAR_START, EMAIL_PATTERN, INSURANCE_APPLY_TYPES, NAME_PATTERN, PAN_PATTERN, PLACE_PATTERN, applyProduct, applyProductSlug, applyProductTitle, applySteps, dobError, fileIssue, rupeeAmount, salaryError, type BusinessPlace, type BusinessRegistration, type BusinessType, type EmploymentType, type FieldKey, type HouseType, type InsuranceApplyType, type LoanPurpose, type TransferMode } from "./partnerApplyModel";
-import { readAffiliateCode } from "@/app/lib/affiliate/refCookie";
+import { cleanProductSlug, partnerCodeFromShareUrl } from "@/app/lib/affiliate/links";
 import { customerLogin } from "@/app/lib/customer/authApi";
 import { stashApplyThanks } from "@/app/lib/customer/applyThanks";
 import { leadIdFromResponse } from "@/app/lib/leads/leadApi";
 
 export type PartnerApplyMode = "panel" | "public";
 
-function usePartnerApplyState(mode: PartnerApplyMode = "panel") {
+function applySlugFromPath(pathname: string): string {
+  const path = (pathname.split("?")[0] || "").replace(/\/+$/, "");
+  const match = path.match(/\/(?:products|apply|dashboard\/apply)\/([a-z0-9-]+)$/i);
+  return match ? cleanProductSlug(match[1]) : "";
+}
+
+function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: string) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const params = useParams<{ slug?: string }>();
-  const pageSlug = decodeURIComponent(String(params?.slug ?? "")).trim().toLowerCase().replace(/_/g, "-");
+  const pageSlug =
+    cleanProductSlug(productSlug || "") ||
+    cleanProductSlug(decodeURIComponent(String(params?.slug ?? ""))) ||
+    applySlugFromPath(pathname || "");
   const isPublic = mode === "public";
   const editLeadId = isPublic ? "" : String(searchParams.get("edit") ?? "").trim();
   const [editReady, setEditReady] = useState(!editLeadId);
@@ -671,7 +680,7 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel") {
     const leadsHref = pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads";
     try {
       if (isPublic) {
-        const referralCode = readAffiliateCode().trim();
+        const referralCode = partnerCodeFromShareUrl(pathname, searchParams.get("ref"));
         if (!referralCode) {
           setSubmitError("Open this form from a partner share link.");
           setSubmitting(false);
@@ -981,11 +990,13 @@ const PartnerApplyContext = createContext<PartnerApplyState | null>(null);
 export function PartnerApplyProvider({
   children,
   mode = "panel",
+  productSlug,
 }: {
   children: ReactNode;
   mode?: PartnerApplyMode;
+  productSlug?: string;
 }) {
-  const value = usePartnerApplyState(mode);
+  const value = usePartnerApplyState(mode, productSlug);
   return <PartnerApplyContext.Provider value={value}>{children}</PartnerApplyContext.Provider>;
 }
 

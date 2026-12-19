@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ADMIN_BTN_PRIMARY } from "@/app/components/shared/crm/ui";
 import { PUBLIC_SITE_URL } from "@/app/config/constants";
-import { affiliateQrSrc, affiliateShareUrl } from "@/app/lib/affiliate/refCookie";
+import { affiliateQrSrc, affiliateShareUrl } from "@/app/lib/affiliate/links";
 
 const SHARE_TEXT = `Hi! 👋
 Do you need a Loan or Insurance?

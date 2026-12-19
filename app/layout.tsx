@@ -20,7 +20,6 @@ import Footer from "./components/layout/footer";
 import LoanHelperChatLazy from "./components/loan-helper/LoanHelperChatLazy";
 import WhatsAppFloat from "./components/whatsapp/WhatsAppFloat";
 import PartnerLandingHero from "./components/affiliate/PartnerLandingHero";
-import PartnerRefSession from "./components/affiliate/PartnerRefSession";
 import GoogleMarketingTags from "./components/seo/GoogleMarketingTags";
 
 const dmSans = DM_Sans({
@@ -135,9 +134,6 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <AosInit>
-            <Suspense fallback={null}>
-              <PartnerRefSession />
-            </Suspense>
             <ServiceCardsProvider
               cards={catalog.cards}
               insuranceTypes={catalog.insuranceTypes}
@@ -145,7 +141,9 @@ export default async function RootLayout({
               loanProducts={catalog.loanProducts}
             >
               <Header />
-              <PartnerLandingHero />
+              <Suspense fallback={null}>
+                <PartnerLandingHero />
+              </Suspense>
               <div
                 id="main-content"
                 className="relative min-w-0 w-full max-w-full pb-[env(safe-area-inset-bottom,0px)]"

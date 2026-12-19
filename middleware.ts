@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { AFFILIATE_COOKIE, normalizeAffiliateCode } from "@/app/lib/affiliate/code";
+import {
+  cleanProductSlug,
+  isPublicApplySlug,
+  publicProductSharePath,
+} from "@/app/lib/affiliate/links";
 
-/** Drop legacy `az_ref` cookie — attribution is tab session, not a cookie. */
+/** Drop legacy `az_ref` cookie — partner code comes from the URL only. */
 function clearAffiliateCookie(res: NextResponse) {
   res.cookies.set(AFFILIATE_COOKIE, "", {
     path: "/",
@@ -30,6 +35,18 @@ export function middleware(request: NextRequest) {
   }
 
   const path = request.nextUrl.pathname;
+
+  // Old partner apply URLs → product share URLs, query kept (`?ref=`).
+  const applyMatch = path.match(/^\/apply\/([a-z0-9-]+)\/?$/i);
+  if (applyMatch && (request.method === "GET" || request.method === "HEAD")) {
+    const slug = cleanProductSlug(applyMatch[1]);
+    if (isPublicApplySlug(slug)) {
+      const dest = new URL(request.url);
+      dest.pathname = publicProductSharePath(slug);
+      dest.search = request.nextUrl.search;
+      return NextResponse.redirect(dest, 308);
+    }
+  }
 
   // Public GET pages without a trailing slash → canonical slash URL.
   // skipTrailingSlashRedirect stays on so POST /api/whatsapp/webhook is not 308'd.
@@ -67,6 +84,17 @@ export function middleware(request: NextRequest) {
 
   const res = NextResponse.next();
   clearAffiliateCookie(res);
+
+  const productMatch = path.match(/^\/products\/([a-z0-9-]+)\/?$/i);
+  if (
+    productMatch &&
+    isPublicApplySlug(productMatch[1]) &&
+    request.nextUrl.searchParams.get("ref")
+  ) {
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    res.headers.set("Cache-Control", "private, no-store");
+    return res;
+  }
 
   const isPrivate =
     path.startsWith("/admin") ||

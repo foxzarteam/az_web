@@ -5,7 +5,7 @@ import {
   type LeadRecord,
 } from "@/app/lib/leads/types";
 import { parseLeadApiResponse } from "@/app/lib/leads/parseLeadApiResponse";
-import { readAffiliateCode } from "@/app/lib/affiliate/refCookie";
+import { readAffiliateCode } from "@/app/lib/affiliate/links";
 
 export type { CreateLeadRequest, CreateLeadResponse, LeadRecord } from "@/app/lib/leads/types";
 
@@ -33,9 +33,8 @@ export function leadIdFromResponse(data: unknown): string | null {
 }
 
 /**
- * Partner attribution from this browser tab's session.
- * A partner link (`/r/CODE` or `?ref=`) stores the code until the tab is closed.
- * Cookie / client-supplied referralCode are ignored.
+ * Partner attribution from the current URL only (`/r/CODE` or `/products/:slug/?ref=CODE`).
+ * Session / cookie / client-supplied referralCode are ignored.
  */
 function withReferralCode<T extends object>(data: T): T {
   const partnerCode = readAffiliateCode().trim();

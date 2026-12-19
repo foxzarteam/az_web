@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { hidePublicChrome } from "@/app/lib/layout/hidePublicChrome";
-import { captureAffiliateCodeFromLocation } from "@/app/lib/affiliate/refCookie";
 
 const AVATAR_SRC = "/images/loan-helper/avatar.webp";
 const TIMESTAMP = "10:30 AM";
@@ -225,7 +224,6 @@ export default function LoanHelperChat({
 
   const openApplyForm = () => {
     setIsOpen(false);
-    captureAffiliateCodeFromLocation();
     router.push("/products/loans/");
   };
 

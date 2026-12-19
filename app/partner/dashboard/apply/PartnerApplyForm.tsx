@@ -88,18 +88,30 @@ function PartnerApplyView() {
   );
 }
 
-function PartnerApplyFormInner({ mode }: { mode?: "panel" | "public" }) {
+function PartnerApplyFormInner({
+  mode,
+  productSlug,
+}: {
+  mode?: "panel" | "public";
+  productSlug?: string;
+}) {
   return (
-    <PartnerApplyProvider mode={mode}>
+    <PartnerApplyProvider mode={mode} productSlug={productSlug}>
       <PartnerApplyView />
     </PartnerApplyProvider>
   );
 }
 
-export default function PartnerApplyForm({ mode = "panel" }: { mode?: "panel" | "public" }) {
+export default function PartnerApplyForm({
+  mode = "panel",
+  productSlug,
+}: {
+  mode?: "panel" | "public";
+  productSlug?: string;
+}) {
   return (
     <Suspense fallback={<div className="px-3 py-6 text-sm text-slate-500 sm:px-6">Loading form…</div>}>
-      <PartnerApplyFormInner mode={mode} />
+      <PartnerApplyFormInner mode={mode} productSlug={productSlug} />
     </Suspense>
   );
 }

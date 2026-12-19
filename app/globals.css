@@ -867,13 +867,24 @@ html:not([data-aos-ready]) [data-aos] {
   padding-bottom: 1rem !important;
 }
 
+/* Apply page keeps header clearance. When the partner hero is visible, it already clears the header. */
+.public-apply-page {
+  padding-top: 4rem;
+}
+@media (min-width: 768px) {
+  .public-apply-page {
+    padding-top: 5rem;
+  }
+}
+
 /* When partner hero sits under the fixed header, drop duplicate top pad on hub / apply pages. */
 body:has(.partner-landing-hero) .partner-hub-top {
   padding-top: 1rem !important;
 }
 body:has(.partner-landing-hero) #main-content > section:first-child,
 body:has(.partner-landing-hero) #main-content > div:first-child > section:first-child,
-body:has(.partner-landing-hero) #main-content > main:first-child {
+body:has(.partner-landing-hero) #main-content > main:first-child,
+body:has(.partner-landing-hero) .public-apply-page {
   padding-top: 1.25rem !important;
 }
 @media (min-width: 768px) {
@@ -882,7 +893,8 @@ body:has(.partner-landing-hero) #main-content > main:first-child {
   }
   body:has(.partner-landing-hero) #main-content > section:first-child,
   body:has(.partner-landing-hero) #main-content > div:first-child > section:first-child,
-  body:has(.partner-landing-hero) #main-content > main:first-child {
+  body:has(.partner-landing-hero) #main-content > main:first-child,
+  body:has(.partner-landing-hero) .public-apply-page {
     padding-top: 1.75rem !important;
   }
 }
@@ -931,10 +943,6 @@ body:has(.partner-landing-hero) #main-content > main:first-child {
   }
 }
 
-.partner-hero-eyebrow {
-  animation: partner-hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 .partner-hero-name {
   animation: partner-hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
@@ -965,7 +973,6 @@ body:has(.partner-landing-hero) #main-content > main:first-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .partner-hero-eyebrow,
   .partner-hero-name,
   .partner-hero-role,
   .partner-hero-name-shine {
