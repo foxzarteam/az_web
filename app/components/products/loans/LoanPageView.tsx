@@ -21,8 +21,6 @@ import CtaBanner from "@/app/about/components/cta-banner";
 import BankPartners from "@/app/components/home/bank-partners";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
-import PageGuide from "@/app/components/seo/PageGuide";
-import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import {
   faqPageJsonLd,
   financialServiceJsonLd,
@@ -250,7 +248,6 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
       {pageKey === "balance-transfer-topup" ? <BalanceTransferTrust /> : null}
       <BankPartners />
       {pageKey === "balance-transfer-topup" ? null : <HowItWorks />}
-      {PAGE_GUIDES[page.path] ? <PageGuide {...PAGE_GUIDES[page.path]} /> : null}
       <FaqSection items={faqItems} />
       <CtaBanner
         title="Your Loan Is One Step Away"

@@ -9,8 +9,6 @@ import {
   personalLoanProductJsonLd,
 } from "@/app/lib/seo";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
-import PageGuide from "@/app/components/seo/PageGuide";
-import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import Hero from "./components/home/hero";
 import LoanCategories from "./components/products/loans/LoanCategories";
 import HomeDisclaimerBanner from "./components/home/HomeDisclaimerBanner";
@@ -57,7 +55,6 @@ export default function Home() {
       <div className="h-8 bg-[#F7F8FC] sm:h-12 dark:bg-semidark" aria-hidden />
       <Listing />
       <PartnersMarquee />
-      <PageGuide {...PAGE_GUIDES["/"]} />
       <FaqSection />
       <HomeDisclaimerBanner />
     </main>

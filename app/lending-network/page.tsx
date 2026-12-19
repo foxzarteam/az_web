@@ -3,8 +3,6 @@ import Link from "next/link";
 import CtaBanner from "@/app/about/components/cta-banner";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
-import PageGuide from "@/app/components/seo/PageGuide";
-import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
 const PATH = "/lending-network";
@@ -186,7 +184,6 @@ export default function LendingNetworkPage() {
           </div>
         </div>
       </section>
-      <PageGuide {...PAGE_GUIDES["/lending-network"]} />
       <CtaBanner
         title="Ready to check your best loan option?"
         description="Compare loan options across leading RBI-regulated Banks & NBFCs — zero upfront fee, clean digital process."

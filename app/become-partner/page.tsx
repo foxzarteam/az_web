@@ -7,8 +7,6 @@ import PartnerBenefits from "./components/partner-benefits";
 import ThreeSteps from "./components/three-steps";
 import IndiaMapClient from "./components/IndiaMapClient";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
-import PageGuide from "@/app/components/seo/PageGuide";
-import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import {
   faqPageJsonLd,
   indexedPageMetadata,
@@ -48,7 +46,6 @@ export default function BecomePartnerPage() {
       {/* Temporarily hidden — do not delete ThreeSteps */}
       {false ? <ThreeSteps /> : null}
       <PartnerBenefits />
-      <PageGuide {...PAGE_GUIDES["/become-partner"]} />
       <FaqSection items={DSA_FAQ_ITEMS} />
     </SeoSnippetSource>
   );

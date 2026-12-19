@@ -5,8 +5,6 @@ import FaqSection from "@/app/components/home/faq";
 import { ELIGIBILITY_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
-import PageGuide from "@/app/components/seo/PageGuide";
-import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import {
   faqPageJsonLd,
   indexedPageMetadata,
@@ -51,7 +49,6 @@ export default function CheckEligibilityPage() {
 
       <EligibilityCalculator />
 
-      <PageGuide {...PAGE_GUIDES["/check-eligibility"]} />
       <FaqSection items={ELIGIBILITY_FAQ_ITEMS} />
 
       <CtaBanner

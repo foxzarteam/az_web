@@ -9,8 +9,6 @@ import FaqSection from "@/app/components/home/faq";
 import { CREDIT_CARD_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
-import PageGuide from "@/app/components/seo/PageGuide";
-import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import {
   faqPageJsonLd,
   financialServiceJsonLd,
@@ -71,7 +69,6 @@ export default function CreditCardPage() {
       <CibilBoostSection />
       <CreditCardOffers />
       <HowItWorks />
-      <PageGuide {...PAGE_GUIDES["/products/credit-card"]} />
       <FaqSection items={CREDIT_CARD_FAQ_ITEMS} />
     </SeoSnippetSource>
   );

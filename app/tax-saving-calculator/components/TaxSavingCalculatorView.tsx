@@ -4,8 +4,6 @@ import { TAX_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import TaxCitySlider from "./TaxCitySlider";
 import TaxSavingCalculator from "./TaxSavingCalculator";
 import TaxSeoContent from "./TaxSeoContent";
-import PageGuide from "@/app/components/seo/PageGuide";
-import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 
 type Props = {
   eyebrow?: string;
@@ -43,8 +41,6 @@ export default function TaxSavingCalculatorView({
       <TaxSavingCalculator />
 
       <TaxSeoContent />
-
-      <PageGuide {...PAGE_GUIDES["/tax-saving-calculator"]} />
 
       <FaqSection items={TAX_FAQ_ITEMS} />
 
