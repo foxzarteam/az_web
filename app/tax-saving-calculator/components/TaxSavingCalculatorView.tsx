@@ -4,6 +4,8 @@ import { TAX_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import TaxCitySlider from "./TaxCitySlider";
 import TaxSavingCalculator from "./TaxSavingCalculator";
 import TaxSeoContent from "./TaxSeoContent";
+import PageGuide from "@/app/components/seo/PageGuide";
+import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 
 type Props = {
   eyebrow?: string;
@@ -31,9 +33,9 @@ export default function TaxSavingCalculatorView({
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               {eyebrow}
             </span>
-            <p className="text-3xl font-bold tracking-tight text-white xs:text-4xl sm:text-5xl md:text-[3.25rem] md:leading-[1.1]">
+            <h1 className="text-3xl font-bold tracking-tight text-white xs:text-4xl sm:text-5xl md:text-[3.25rem] md:leading-[1.1]">
               {title}
-            </p>
+            </h1>
           </div>
         </div>
       </section>
@@ -41,6 +43,8 @@ export default function TaxSavingCalculatorView({
       <TaxSavingCalculator />
 
       <TaxSeoContent />
+
+      <PageGuide {...PAGE_GUIDES["/tax-saving-calculator"]} />
 
       <FaqSection items={TAX_FAQ_ITEMS} />
 

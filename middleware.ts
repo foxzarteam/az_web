@@ -31,6 +31,20 @@ export function middleware(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
 
+  // Public GET pages without a trailing slash → canonical slash URL.
+  // skipTrailingSlashRedirect stays on so POST /api/whatsapp/webhook is not 308'd.
+  if (
+    (request.method === "GET" || request.method === "HEAD") &&
+    path !== "/" &&
+    !path.endsWith("/") &&
+    !path.includes(".")
+  ) {
+    const dest = new URL(request.url);
+    dest.pathname = `${path}/`;
+    dest.search = request.nextUrl.search;
+    return NextResponse.redirect(dest, 308);
+  }
+
   const pathRef = path.match(/^\/r\/([A-Za-z0-9]{6,12})\/?$/i);
   if (pathRef) {
     const code = normalizeAffiliateCode(pathRef[1]);

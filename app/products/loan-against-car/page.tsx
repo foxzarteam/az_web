@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
+import PageGuide from "@/app/components/seo/PageGuide";
+import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import {
   faqPageJsonLd,
   financialServiceJsonLd,
@@ -71,6 +73,7 @@ export default function LoanAgainstCarPage() {
           </>
         }
         faqItems={LOAN_AGAINST_CAR_FAQ}
+        guide={PAGE_GUIDES["/products/loan-against-car"]}
         ctaTitle="Ready to apply for a loan against your car?"
         ctaDescription="Share a few details, check eligibility, and get offers up to 150% of your car’s value. You keep driving while partner lenders review your application."
       />

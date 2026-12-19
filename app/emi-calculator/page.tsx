@@ -5,6 +5,8 @@ import FaqSection from "@/app/components/home/faq";
 import { EMI_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
+import PageGuide from "@/app/components/seo/PageGuide";
+import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import {
   faqPageJsonLd,
   indexedPageMetadata,
@@ -40,15 +42,16 @@ export default function EmiCalculatorPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Free · Instant EMI estimate
             </span>
-            <p className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
+            <h1 className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
               EMI Calculator
-            </p>
+            </h1>
           </div>
         </div>
       </section>
 
       <EmiCalculator />
 
+      <PageGuide {...PAGE_GUIDES["/emi-calculator"]} />
       <FaqSection items={EMI_FAQ_ITEMS} />
 
       <CtaBanner

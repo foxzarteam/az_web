@@ -54,6 +54,7 @@ export default function AffiliateLanding() {
           showInsurance
           showApply
           softBg
+          headingAs="h1"
         />
       </div>
 

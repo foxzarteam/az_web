@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import AffiliateLanding from "@/app/components/affiliate/AffiliateLanding";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
+import PageGuide from "@/app/components/seo/PageGuide";
+import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import { PRODUCTS_HUB_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import {
   faqPageJsonLd,
@@ -52,6 +54,7 @@ export default function ProductsPage() {
     <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <AffiliateLanding />
+      <PageGuide {...PAGE_GUIDES["/products"]} />
     </SeoSnippetSource>
   );
 }

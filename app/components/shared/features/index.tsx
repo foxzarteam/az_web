@@ -4,9 +4,9 @@ import Image from "next/image";
 import { COLORS } from "@/app/config/constants";
 
 const FEATURES = [
-  { id: 1, imgSrc: "/images/features/rating.svg", title: "Best Rates", description: "Compare interest rates from multiple banks and NBFCs. Get the best deal on loans and insurance." },
-  { id: 2, imgSrc: "/images/features/Give-Women's-Rights.svg", title: "Trusted Partners", description: "We work with leading banks and insurers. Safe, transparent process with no hidden charges." },
-  { id: 3, imgSrc: "/images/features/live-chat.svg", title: "24/7 Support", description: "Apply anytime, anywhere. Our team is here to help you with applications and queries round the clock." },
+  { id: 1, imgSrc: "/images/features/rating.svg", title: "Compare Options", description: "Review loan, card and insurance options from partner banks, NBFCs and insurers before you apply." },
+  { id: 2, imgSrc: "/images/features/Give-Women's-Rights.svg", title: "Trusted Partners", description: "We work with leading banks and insurers. The application form is free, with no hidden apply fee." },
+  { id: 3, imgSrc: "/images/features/live-chat.svg", title: "Application Support", description: "Apply online anytime. Our team helps with applications and queries during business hours." },
 ] as const;
 
 export default function Features() {

@@ -31,6 +31,7 @@ export default function LoanCategories({
   whiteIcons = false,
   hideHeading = false,
   embedded = false,
+  headingAs = "h2",
 }: {
   className?: string;
   showInsurance?: boolean;
@@ -39,6 +40,7 @@ export default function LoanCategories({
   /** Use the white-background GIFs inside the cards. */
   whiteIcons?: boolean;
   hideHeading?: boolean;
+  headingAs?: "h1" | "h2";
   /** Sit in the form column, same width as the apply form. */
   embedded?: boolean;
 }) {
@@ -52,9 +54,10 @@ export default function LoanCategories({
   const partnerRef =
     normalizeAffiliateCode(pathname?.match(/^\/r\/([A-Za-z0-9]{6,12})\/?$/i)?.[1] ?? "") ?? "";
 
+  const HeadingTag = headingAs;
   const heading = hideHeading ? null : (
     <div className={embedded ? "mb-4 text-center sm:mb-5" : "mb-8 text-center sm:mb-10"}>
-      <h2
+      <HeadingTag
         id="loan-categories-heading"
         className={
           embedded
@@ -71,7 +74,7 @@ export default function LoanCategories({
             Select the Right Loan for <span className="theme-gradient-text">You</span>
           </>
         )}
-      </h2>
+      </HeadingTag>
     </div>
   );
 

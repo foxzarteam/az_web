@@ -47,9 +47,9 @@ export default function PartnerTermsPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Channel Partner Terms
             </span>
-            <p className="mb-3 text-2xl font-bold text-white xs:text-3xl sm:mb-4 sm:text-4xl md:text-5xl">
+            <h1 className="mb-3 text-2xl font-bold text-white xs:text-3xl sm:mb-4 sm:text-4xl md:text-5xl">
               Partner Terms
-            </p>
+            </h1>
           </div>
         </div>
       </div>

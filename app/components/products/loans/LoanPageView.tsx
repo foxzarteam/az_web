@@ -21,6 +21,8 @@ import CtaBanner from "@/app/about/components/cta-banner";
 import BankPartners from "@/app/components/home/bank-partners";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
+import PageGuide from "@/app/components/seo/PageGuide";
+import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import {
   faqPageJsonLd,
   financialServiceJsonLd,
@@ -212,15 +214,28 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
     <SeoSnippetSource title={page.title} description={page.description}>
       <JsonLd data={structuredData} />
       <LoanSelectionProvider initialSlug={page.slug}>
+        {pageKey === "loans" ? (
+          <div className="bg-white px-4 pt-24 dark:bg-darkmode sm:px-6 sm:pt-28">
+            <div className="container mx-auto max-w-full lg:max-w-screen-xl">
+              <h1 className="text-2xl font-bold text-midnight_text dark:text-white sm:text-3xl md:text-4xl">
+                Compare loans online in India
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray dark:text-gray-300 sm:text-base">
+                {page.serviceDescription}
+              </p>
+            </div>
+          </div>
+        ) : null}
         {pageKey === "balance-transfer-topup" ? (
           <BalanceTransferApply />
         ) : (
           <ServicePage
             title="Loan"
-            subtitle="Apply for a personal loan online. The partner lender decides the offer after eligibility."
+            subtitle={page.serviceDescription}
             imageSrc="/images/service/personal.webp"
             badge="Instant personal loan assistance"
             hideHeader
+            keepFormHeadingAsH2={pageKey === "loans"}
             loanTabs
           />
         )}
@@ -235,6 +250,7 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
       {pageKey === "balance-transfer-topup" ? <BalanceTransferTrust /> : null}
       <BankPartners />
       {pageKey === "balance-transfer-topup" ? null : <HowItWorks />}
+      {PAGE_GUIDES[page.path] ? <PageGuide {...PAGE_GUIDES[page.path]} /> : null}
       <FaqSection items={faqItems} />
       <CtaBanner
         title="Your Loan Is One Step Away"

@@ -30,7 +30,10 @@ export default function Hero() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 lg:max-w-screen-xl md:max-w-screen-md relative z-10 h-full max-w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 xl:gap-14 lg:items-center min-h-0">
           <div className="hero-copy order-1 flex w-full min-w-0 flex-col items-start justify-center">
-            <div className="hero-headline font-bold text-midnight_text dark:text-white" aria-hidden="true" data-nosnippet="">
+            <h1
+              className="hero-headline font-bold text-midnight_text dark:text-white"
+              aria-label="Apply loans, credit cards and insurance online"
+            >
               <span className="mb-3 block text-base font-semibold tracking-wide text-primary sm:text-lg md:text-xl">
                 Apni Zaroorat
               </span>
@@ -44,7 +47,7 @@ export default function Hero() {
                   </span>
                 </span>
               </span>
-            </div>
+            </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-gray sm:mt-6 sm:text-lg">
               {PAGE_SEO["/"].description}
             </p>

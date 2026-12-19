@@ -3,6 +3,8 @@ import Link from "next/link";
 import CtaBanner from "@/app/about/components/cta-banner";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
+import PageGuide from "@/app/components/seo/PageGuide";
+import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import { indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
 const PATH = "/lending-network";
@@ -141,9 +143,9 @@ export default function LendingNetworkPage() {
       <div className="theme-gradient-bg px-4 pb-6 pt-24 sm:px-6 sm:pb-8 sm:pt-28 md:pt-32">
         <div className="container mx-auto md:max-w-screen-md lg:max-w-screen-xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
+            <h1 className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
               Our Lending Network
-            </p>
+            </h1>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
               Loan facilitation across RBI-regulated banks, NBFCs, and housing finance companies. The lender decides the offer.
             </p>
@@ -184,6 +186,7 @@ export default function LendingNetworkPage() {
           </div>
         </div>
       </section>
+      <PageGuide {...PAGE_GUIDES["/lending-network"]} />
       <CtaBanner
         title="Ready to check your best loan option?"
         description="Compare loan options across leading RBI-regulated Banks & NBFCs — zero upfront fee, clean digital process."

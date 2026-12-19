@@ -43,9 +43,9 @@ export default function PrivacyPolicyPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Your data stays protected
             </span>
-            <p className="mb-3 text-2xl font-bold text-white xs:text-3xl sm:mb-4 sm:text-4xl md:text-5xl">
+            <h1 className="mb-3 text-2xl font-bold text-white xs:text-3xl sm:mb-4 sm:text-4xl md:text-5xl">
               Privacy Policy
-            </p>
+            </h1>
           </div>
         </div>
       </div>

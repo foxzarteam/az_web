@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Delete Account | Apni Zaroorat",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Delete Account",
+  description:
+    "Request deletion of your Apni Zaroorat account and personal data by emailing grievance@apnizaroorat.com.",
+  path: "/delete-account",
+  noIndex: true,
+});
 
 export default function DeleteAccountPage() {
   return (

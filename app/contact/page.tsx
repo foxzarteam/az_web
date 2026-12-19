@@ -5,6 +5,8 @@ import JsonLd from "@/app/components/seo/JsonLd";
 import ContactInfo from "./components/contact-info";
 import ContactForm from "./components/form";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
+import PageGuide from "@/app/components/seo/PageGuide";
+import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import {
   faqPageJsonLd,
   indexedPageMetadata,
@@ -40,14 +42,15 @@ export default function ContactPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               We&apos;re here to help
             </span>
-            <p className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+            <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
               Contact Us
-            </p>
+            </h1>
           </div>
         </div>
       </div>
       <ContactForm />
       <ContactInfo />
+      <PageGuide {...PAGE_GUIDES["/contact"]} />
       <FaqSection items={CONTACT_FAQ_ITEMS} />
     </SeoSnippetSource>
   );

@@ -4,7 +4,7 @@ import Link from "next/link";
 const FEATURES = [
   {
     title: "Secure",
-    description: "Your data is 100% safe with us",
+    description: "Your details are used only for your request",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden>
         <path
@@ -24,7 +24,7 @@ const FEATURES = [
   },
   {
     title: "Fast",
-    description: "Quick application and approval",
+    description: "Quick online application",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden>
         <path

@@ -11,6 +11,8 @@ import { LoanSelectionProvider } from "@/app/components/products/loans/loanSelec
 import { setVehicleCategoryPick, subscribeVehicleCategoryPick } from "@/app/lib/leads/vehicleCategoryPick";
 import FaqSection from "@/app/components/home/faq";
 import CtaBanner from "@/app/about/components/cta-banner";
+import PageGuide from "@/app/components/seo/PageGuide";
+import type { PageGuideCopy } from "@/app/lib/seo-page-guides";
 import { VEHICLE_FAQ } from "./copy";
 import type { FaqItem } from "@/app/components/home/faq/faq-data";
 
@@ -190,6 +192,7 @@ type VehicleLandingProps = {
   needSection?: "categories" | "used-car-offer";
   formHeading?: ReactNode;
   faqItems?: FaqItem[];
+  guide?: PageGuideCopy;
 };
 
 export default function VehicleLanding({
@@ -205,6 +208,7 @@ export default function VehicleLanding({
   needSection = "categories",
   formHeading,
   faqItems = VEHICLE_FAQ,
+  guide,
 }: VehicleLandingProps) {
   const [offer, setOffer] = useState<Offer>("loan");
   const scrollAfterOffer = useRef(false);
@@ -309,6 +313,7 @@ export default function VehicleLanding({
       )}
 
       <HowItWorksSection headingPrefix="Get Your Loan or Insurance in" headingHighlight="4 Simple Steps" steps={STEPS} />
+      {guide ? <PageGuide {...guide} /> : null}
       <FaqSection items={faqItems} />
       <CtaBanner
         title={ctaTitle}

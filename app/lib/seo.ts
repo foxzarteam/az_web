@@ -13,7 +13,7 @@ export { PAGE_SEO, pageSeoCopy } from "@/app/lib/seo-page-copy";
  * Bump this date (YYYY-MM-DD) whenever public titles/meta/content ship.
  * Sitemap lastmod uses it so crawlers re-prioritize after deploy.
  */
-export const SEO_CONTENT_VERSION = "2026-12-18";
+export const SEO_CONTENT_VERSION = "2026-12-19";
 
 /** Official social profiles — wired to Organization sameAs + footer + AEO/GEO docs. */
 export const SOCIAL_PROFILES = [
@@ -98,7 +98,6 @@ export function buildPageMetadata({
       canonical,
       languages: {
         "en-IN": url,
-        "hi-IN": url,
         "x-default": url,
       },
     },
@@ -283,7 +282,7 @@ export function websiteJsonLd() {
     ],
     description: SITE_DEFAULT_DESCRIPTION,
     publisher: { "@id": `${PUBLIC_SITE_URL}/#organization` },
-    inLanguage: ["en-IN", "hi-IN"],
+    inLanguage: "en-IN",
     copyrightHolder: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     about: { "@id": `${PUBLIC_SITE_URL}/#organization` },
     significantLink: SITELINK_PAGES.map((page) => absoluteSeoUrl(page.path)),

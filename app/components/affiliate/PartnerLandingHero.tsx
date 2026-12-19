@@ -119,11 +119,11 @@ export default function PartnerLandingHero() {
             >
               Your advisor
             </p>
-            <h1
+            <p
               className={`${displayFont.className} partner-hero-name max-w-4xl text-balance text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl`}
             >
               <span className="partner-hero-name-shine partner-hero-heartbeat">{name}</span>
-            </h1>
+            </p>
             <p
               className={`${bodyFont.className} partner-hero-role mt-1.5 max-w-xl text-sm font-semibold tracking-wide text-white/90 sm:mt-2 sm:text-base`}
             >

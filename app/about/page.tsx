@@ -4,6 +4,8 @@ import FaqSection from "@/app/components/home/faq";
 import { ABOUT_FAQ_ITEMS } from "@/app/components/home/faq/faq-data";
 import JsonLd from "@/app/components/seo/JsonLd";
 import SeoSnippetSource from "@/app/components/seo/SeoSnippetSource";
+import PageGuide from "@/app/components/seo/PageGuide";
+import { PAGE_GUIDES } from "@/app/lib/seo-page-guides";
 import { faqPageJsonLd, indexedPageMetadata, pageSeoCopy, pageSeoGlue } from "@/app/lib/seo";
 
 import CityLoansSlider from "./components/city-loans-slider";
@@ -41,9 +43,9 @@ export default function AboutPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Your trusted financial partner
             </span>
-            <p className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+            <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
               About Us
-            </p>
+            </h1>
           </div>
         </div>
       </div>
@@ -51,6 +53,7 @@ export default function AboutPage() {
       <MissionVision />
       <Features />
       <CityLoansSlider />
+      <PageGuide {...PAGE_GUIDES["/about"]} />
       <FaqSection items={ABOUT_FAQ_ITEMS} />
       <CtaBanner />
     </SeoSnippetSource>

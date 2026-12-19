@@ -9,6 +9,9 @@ const BY_PATH: Record<string, string[]> = {
     "buy insurance online India",
     "quick eligibility check",
     "finance platform in India",
+    "loan apply online Jaipur",
+    "NBFC loan partner India",
+    "instant eligibility check loan",
   ],
   "/products": [
     "financial products in India",
@@ -16,6 +19,8 @@ const BY_PATH: Record<string, string[]> = {
     "loans credit cards insurance online",
     "personal home vehicle business loan",
     "Apni Zaroorat products",
+    "apply financial products online",
+    "loan credit card insurance hub",
   ],
   "/products/loans": [
     "compare loans online India",
@@ -24,6 +29,8 @@ const BY_PATH: Record<string, string[]> = {
     "quick loan eligibility check",
     "loan interest rate and EMI",
     "Apni Zaroorat loans",
+    "secured and unsecured loans India",
+    "personal home vehicle business loan apply",
   ],
   "/products/personal-loan": [
     "apply personal loan online",
@@ -32,6 +39,9 @@ const BY_PATH: Record<string, string[]> = {
     "personal loan eligibility check",
     "compare personal loans",
     "personal loan EMI",
+    "unsecured personal loan India",
+    "personal loan 1 lakh to 50 lakh",
+    "salary personal loan apply",
   ],
   "/products/home-loan": [
     "apply home loan online",
@@ -40,6 +50,8 @@ const BY_PATH: Record<string, string[]> = {
     "home loan eligibility check",
     "home loan interest rate India",
     "construction loan",
+    "housing loan apply online",
+    "home loan up to 1 crore",
   ],
   "/products/balance-transfer-topup": [
     "home loan balance transfer online",
@@ -47,6 +59,8 @@ const BY_PATH: Record<string, string[]> = {
     "home loan top up",
     "compare balance transfer offers",
     "balance transfer eligibility India",
+    "home loan refinance India",
+    "LAP top up loan",
   ],
   "/products/vehicle-loan": [
     "vehicle loan online",
@@ -56,6 +70,8 @@ const BY_PATH: Record<string, string[]> = {
     "commercial vehicle loan",
     "tractor loan",
     "compare vehicle loans",
+    "new car loan India",
+    "two wheeler commercial vehicle finance",
   ],
   "/products/loan-against-car": [
     "loan against car",
@@ -64,6 +80,8 @@ const BY_PATH: Record<string, string[]> = {
     "loan on existing car India",
     "car hypothecation loan",
     "compare loan against car",
+    "pledge car for loan",
+    "refinance existing car",
   ],
   "/products/business-loan": [
     "business loan in India",
@@ -72,6 +90,8 @@ const BY_PATH: Record<string, string[]> = {
     "working capital loan",
     "unsecured business loan",
     "compare business loans",
+    "startup business loan India",
+    "machinery loan MSME",
   ],
   "/products/insurance": [
     "compare insurance online",
@@ -80,6 +100,8 @@ const BY_PATH: Record<string, string[]> = {
     "car insurance renewal",
     "commercial vehicle insurance",
     "quick insurance quote",
+    "buy health insurance India",
+    "motor insurance apply online",
   ],
   "/products/credit-card": [
     "apply credit card online",
@@ -88,6 +110,8 @@ const BY_PATH: Record<string, string[]> = {
     "FD credit card",
     "compare credit cards",
     "credit card eligibility check",
+    "secured credit card against FD",
+    "first credit card apply India",
   ],
   "/check-eligibility": [
     "quick loan eligibility check",
@@ -95,6 +119,8 @@ const BY_PATH: Record<string, string[]> = {
     "how much loan can I get",
     "loan eligibility calculator India",
     "free eligibility check",
+    "personal loan eligibility without CIBIL impact",
+    "income based loan eligibility",
   ],
   "/emi-calculator": [
     "EMI calculator online",
@@ -102,6 +128,8 @@ const BY_PATH: Record<string, string[]> = {
     "personal loan EMI calculator",
     "home loan EMI calculator India",
     "car loan EMI calculator",
+    "loan EMI and interest calculator",
+    "monthly EMI planner",
   ],
   "/tax-saving-calculator": [
     "income tax calculator India",
@@ -109,6 +137,8 @@ const BY_PATH: Record<string, string[]> = {
     "FY 2026-27 tax calculator",
     "compare old vs new tax regime",
     "80C deduction calculator",
+    "new vs old tax regime calculator",
+    "income tax estimate India",
   ],
   "/lending-network": [
     "lending partners in India",
@@ -116,12 +146,16 @@ const BY_PATH: Record<string, string[]> = {
     "partner lenders",
     "trusted loan partners",
     "Apni Zaroorat lending network",
+    "RBI regulated loan partners",
+    "housing finance company partners",
   ],
   "/about": [
     "about Apni Zaroorat",
     "finance platform in India",
     "loan aggregation platform Jaipur",
     "compare loans cards insurance online",
+    "DSA loan facilitation Jaipur",
+    "A to Z finance solutions",
   ],
   "/contact": [
     "contact Apni Zaroorat",
@@ -129,6 +163,8 @@ const BY_PATH: Record<string, string[]> = {
     "credit card help",
     "insurance support online",
     "DSA partnership inquiry",
+    "Apni Zaroorat customer care",
+    "Jaipur loan helpdesk",
   ],
   "/become-partner": [
     "become DSA partner in India",
@@ -136,10 +172,26 @@ const BY_PATH: Record<string, string[]> = {
     "loan referral partner",
     "DSA partner program",
     "earn commission loan referral",
+    "loan agent partner India",
+    "insurance referral partner",
   ],
-  "/terms-and-conditions": ["Apni Zaroorat terms and conditions", "website terms of use"],
-  "/privacy-policy": ["Apni Zaroorat privacy policy", "data protection", "personal data privacy"],
-  "/partner-terms": ["Apni Zaroorat partner terms", "DSA partner terms", "partner agreement"],
+  "/terms-and-conditions": [
+    "Apni Zaroorat terms and conditions",
+    "website terms of use",
+    "loan platform terms India",
+  ],
+  "/privacy-policy": [
+    "Apni Zaroorat privacy policy",
+    "data protection",
+    "personal data privacy",
+    "loan application data privacy",
+  ],
+  "/partner-terms": [
+    "Apni Zaroorat partner terms",
+    "DSA partner terms",
+    "partner agreement",
+    "DSA payout terms",
+  ],
 };
 
 function unique(items: string[]): string[] {

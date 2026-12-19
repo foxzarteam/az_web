@@ -85,6 +85,8 @@ type ServicePageProps = {
   imageSrc: string;
   badge?: string;
   hideHeader?: boolean;
+  /** Keep the form title as h2 when the page already has a visible h1. */
+  keepFormHeadingAsH2?: boolean;
   serviceSlug?: string;
   /** /products/loans: tabs for each active loan product. Amount range follows the selected tab. */
   loanTabs?: boolean;
@@ -114,6 +116,7 @@ export default function ServicePage({
   imageSrc,
   badge,
   hideHeader,
+  keepFormHeadingAsH2 = false,
   serviceSlug: serviceSlugProp,
   loanTabs = false,
   initialInsType,
@@ -729,9 +732,9 @@ export default function ServicePage({
                     {badge}
                   </span>
                 )}
-                <p className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-midnight_text dark:text-white mb-3 sm:mb-4">
+                <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-midnight_text dark:text-white mb-3 sm:mb-4">
                   {title}
-                </p>
+                </h1>
                 <p className="text-sm sm:text-base md:text-lg text-gray dark:text-gray-300 mb-6 sm:mb-8 max-w-xl leading-relaxed">
                   {subtitle}
                 </p>
@@ -740,23 +743,43 @@ export default function ServicePage({
 
             <div id="apply-form" className="theme-gradient-bg scroll-mt-24 p-[1px] rounded-2xl sm:rounded-3xl shadow-xl w-full min-w-0 flex flex-col">
               <div className="bg-white dark:bg-darklight rounded-2xl sm:rounded-3xl py-4 sm:py-6 lg:py-7 px-4 sm:px-6 md:px-7 flex flex-1 flex-col min-h-0 min-w-0">
-                <h2 className={`mb-3 min-w-0 leading-snug ${loanTabs ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} font-semibold text-midnight_text dark:text-white`}>
-                  {formHeading ??
-                    (loanTabs ? (
-                      <>
-                        Check{" "}
-                        <span className="theme-gradient-text font-extrabold">{selectedLoanTitle}</span>
-                        {" "}Eligibility
-                      </>
-                    ) : (
-                      <>
-                        Apply for{" "}
-                        <span className="theme-gradient-text font-extrabold">
-                          {isCreditCard ? "Fixed Deposit Credit Card" : selectedLoanTitle}
-                        </span>
-                      </>
-                    ))}
-                </h2>
+                {hideHeader && !keepFormHeadingAsH2 ? (
+                  <h1 className={`mb-3 min-w-0 leading-snug ${loanTabs ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} font-semibold text-midnight_text dark:text-white`}>
+                    {formHeading ??
+                      (loanTabs ? (
+                        <>
+                          Check{" "}
+                          <span className="theme-gradient-text font-extrabold">{selectedLoanTitle}</span>
+                          {" "}Eligibility
+                        </>
+                      ) : (
+                        <>
+                          Apply for{" "}
+                          <span className="theme-gradient-text font-extrabold">
+                            {isCreditCard ? "Fixed Deposit Credit Card" : selectedLoanTitle}
+                          </span>
+                        </>
+                      ))}
+                  </h1>
+                ) : (
+                  <h2 className={`mb-3 min-w-0 leading-snug ${loanTabs ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} font-semibold text-midnight_text dark:text-white`}>
+                    {formHeading ??
+                      (loanTabs ? (
+                        <>
+                          Check{" "}
+                          <span className="theme-gradient-text font-extrabold">{selectedLoanTitle}</span>
+                          {" "}Eligibility
+                        </>
+                      ) : (
+                        <>
+                          Apply for{" "}
+                          <span className="theme-gradient-text font-extrabold">
+                            {isCreditCard ? "Fixed Deposit Credit Card" : selectedLoanTitle}
+                          </span>
+                        </>
+                      ))}
+                  </h2>
+                )}
 
                 {lockVehicleCategory && usedCarEligibility ? (
                   <div
