@@ -181,7 +181,7 @@ export default function PrivacyPolicyPage() {
                     </a>
                   </li>
                   <li>Working Hours: Monday to Friday, 10:00 AM to 6:00 PM IST (excluding public holidays)</li>
-                  <li>Registered Address: Subhash Chowk, Tripoliya Bazar, Jaipur, Rajasthan 302002</li>
+                  <li>Registered Address: Hawa Mahal Rd, Pink City, Jaipur Rajasthan</li>
                 </ul>
                 <p>
                   All privacy grievances and deletion requests shall be acknowledged within 24 hours of receipt and resolved within 15 days from the date of receipt in accordance with applicable Indian IT Rules.

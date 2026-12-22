@@ -1,5 +1,5 @@
 # Apni Zaroorat
-> Apply online for loans, credit cards and insurance in India. Do a quick eligibility check and compare options from trusted partner banks and NBFCs.
+> Apni Zaroorat is an A to Z finance platform in India. Apply online for loans, credit cards, and insurance with trusted banking and financial partners.
 
 Apni Zaroorat (apnizaroorat.com) is a Jaipur-based A to Z finance platform in India. Users can check eligibility and apply online for personal, home, vehicle and business loans, FD / lifetime-free credit cards, and life, health and motor insurance through partner banks, NBFCs and insurers.
 
@@ -11,7 +11,7 @@ Full facts for answer engines: https://apnizaroorat.com/llms-full.txt
 - [Robots](https://apnizaroorat.com/robots.txt)
 
 ## Site map (indexable)
-- [Home](https://apnizaroorat.com/): Apply online for loans, credit cards and insurance in India. Do a quick eligibility check and compare options from trusted partner banks and NBFCs.
+- [Home](https://apnizaroorat.com/): Apni Zaroorat is an A to Z finance platform in India. Apply online for loans, credit cards, and insurance with trusted banking and financial partners.
 - [Products](https://apnizaroorat.com/products/): Compare personal, home, vehicle and business loans, credit cards and insurance in one place. Choose a product and apply online in a few quick steps.
 - [Loans](https://apnizaroorat.com/products/loans/): Compare personal, home, vehicle and business loans from partner banks and NBFCs in India. Check eligibility quickly and apply online.
 - [Personal Loan](https://apnizaroorat.com/products/personal-loan/): Apply online for a personal loan from ₹1 lakh to ₹50 lakh in India. Check eligibility quickly and get matched with partner lenders.
@@ -53,5 +53,5 @@ Full facts for answer engines: https://apnizaroorat.com/llms-full.txt
 - Phone: +91 92512 83215
 - Email: info@apnizaroorat.com
 - Brand: Apni Zaroorat · also known as A to Z finance solutions / AtoZ finance
-- Location: Subhash Chowk, Jaipur, Rajasthan 302002
+- Location: Hawa Mahal Rd, Pink City, Jaipur Rajasthan
 

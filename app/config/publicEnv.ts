@@ -39,10 +39,10 @@ const LOCAL_NEXT_SITE_ORIGIN = "http://localhost:3000";
 const DEFAULT_CONTACT_EMAIL = "info@apnizaroorat.com";
 
 /** Office address shown on the contact page and linked from the map. */
-export const DEFAULT_CONTACT_ADDRESS = "Subhash Chowk, Jaipur, Rajasthan 302002";
+export const DEFAULT_CONTACT_ADDRESS = "Hawa Mahal Rd, Pink City, Jaipur Rajasthan";
 
 const DEFAULT_GOOGLE_MAPS_EMBED_URL =
-  "https://www.google.com/maps?q=Subhash+Chowk,+Jaipur,+Rajasthan+302002&hl=en&z=16&output=embed";
+  "https://www.google.com/maps?q=Hawa+Mahal+Rd,+Pink+City,+Jaipur+Rajasthan&hl=en&z=16&output=embed";
 
 const DEFAULT_INDIA_MAP_SVG_URL = "https://simplemaps.com/static/svg/country/in/admin1/in.svg";
 

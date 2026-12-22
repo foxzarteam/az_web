@@ -10,7 +10,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "what-is-apni-zaroorat",
     question: "What is Apni Zaroorat?",
     answer:
-      "Apni Zaroorat (apnizaroorat.com) is a Jaipur-based A to Z finance platform in India. You can apply online for loans, credit cards and insurance, and use free tools like eligibility check and EMI calculator.",
+      "Apni Zaroorat is an A to Z finance platform in India. Apply online for loans, credit cards, and insurance with trusted banking and financial partners.",
   },
   {
     id: "what-products",

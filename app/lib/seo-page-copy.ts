@@ -15,7 +15,7 @@ export const PAGE_SEO: Record<string, PageSeoCopy> = {
     sitelink: "Home",
     title: "Apply Loans, Credit Cards & Insurance Online | Apni Zaroorat",
     description:
-      "Apply online for loans, credit cards and insurance in India. Do a quick eligibility check and compare options from trusted partner banks and NBFCs.",
+      "Apni Zaroorat is an A to Z finance platform in India. Apply online for loans, credit cards, and insurance with trusted banking and financial partners.",
   },
   "/products": {
     sitelink: "Products",

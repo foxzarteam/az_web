@@ -190,7 +190,7 @@ export default function TermsAndConditionsPage() {
                   <li>Email: <a href="mailto:grievance@apnizaroorat.com" className="font-semibold text-primary hover:underline">grievance@apnizaroorat.com</a></li>
                   <li>Phone: <a href="tel:9251283215" className="font-semibold text-primary hover:underline">9251283215</a></li>
                   <li>Working Hours: Monday to Friday, 10:00 AM to 6:00 PM IST (excluding public holidays)</li>
-                  <li>Registered Address: Subhash Chowk, Tripoliya Bazar, Jaipur, Rajasthan 302002</li>
+                  <li>Registered Address: Hawa Mahal Rd, Pink City, Jaipur Rajasthan</li>
                 </ul>
                 <Clause id="11.2">
                   All grievances shall be acknowledged within 24 hours of receipt and resolved within 15 days from the date of receipt.
