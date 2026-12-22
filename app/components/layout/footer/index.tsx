@@ -8,9 +8,9 @@ import { hidePublicChrome } from "@/app/lib/layout/hidePublicChrome";
 import { seoSitelink } from "@/app/lib/seo-page-copy";
 
 const linkClass =
-  "flex min-h-[36px] min-w-0 items-center break-words py-1 text-xs leading-snug text-white/90 hover:text-white sm:text-sm";
+  "flex min-h-[36px] min-w-0 items-center py-1 text-sm leading-snug text-white/90 hover:text-white";
 
-const headingClass = "mb-3 break-words text-sm text-white sm:mb-4 sm:text-lg";
+const headingClass = "mb-3 text-base text-white sm:mb-4 sm:text-lg";
 
 const PRODUCT_LINKS = [
   { href: "/products/", label: "Loans" },
@@ -43,7 +43,7 @@ export default function Footer() {
   return (
     <footer id="contact" className="relative z-10 bg-midnight_text dark:bg-semidark overflow-hidden">
       <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md pt-8 sm:pt-10 pb-5 px-4 sm:px-6 lg:px-8 max-w-full">
-        <div className="mb-8 flex flex-row items-center justify-between gap-4 sm:mb-10">
+        <div className="mb-8 flex flex-col items-start gap-4 sm:mb-10 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href="/"
             className="inline-flex min-h-[44px] min-w-0 items-center gap-3"
@@ -59,7 +59,7 @@ export default function Footer() {
               unoptimized
             />
             <span className="truncate text-lg font-semibold tracking-tight text-white sm:text-xl md:text-2xl">
-              Apni Zaroorat
+              <span aria-hidden="true">★</span> Apni Zaroorat
             </span>
           </Link>
 
@@ -157,7 +157,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid w-full grid-cols-4 items-start gap-3 sm:gap-8 lg:gap-x-8">
+        <div className="grid w-full grid-cols-2 items-start gap-6 sm:gap-8 md:grid-cols-4 md:gap-x-6 lg:gap-x-8">
           <div className="min-w-0 text-left">
             <h4 className={headingClass}>Quick Links</h4>
             <ul className="space-y-0.5">

@@ -34,11 +34,8 @@ export default function Hero() {
               className="hero-headline font-bold text-midnight_text dark:text-white"
               aria-label="Apply loans, credit cards and insurance online"
             >
-              <span className="mb-3 flex items-center gap-1.5 text-base font-semibold tracking-wide text-primary sm:text-lg md:text-xl">
+              <span className="mb-3 block text-base font-semibold tracking-wide text-primary sm:text-lg md:text-xl">
                 Apni Zaroorat
-                <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" fill="#FFD21F" aria-hidden="true">
-                  <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5z" />
-                </svg>
               </span>
               <span className="block whitespace-nowrap">Everything You Need in</span>
               <span className="flex flex-nowrap items-baseline gap-x-[0.35em] whitespace-nowrap">
