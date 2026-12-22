@@ -917,13 +917,18 @@ body:has(.partner-landing-hero) .public-apply-page {
 }
 
 .public-apply-page .public-apply-form .apply-step-actions {
-  flex-direction: column-reverse;
-  justify-content: stretch;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .public-apply-page .public-apply-form .apply-step-actions > button,
 .public-apply-page .public-apply-form .apply-step-actions > * > button {
-  width: 100%;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
 }
 
 /* Partner /r/:code landing hero */
