@@ -27,6 +27,8 @@ export default function AllDocumentsUpload({
   existingDocuments,
   onFilesChange,
   onPasswordChange,
+  removedDocuments = [],
+  onRemoveExisting,
 }: {
   documents: string[];
   files: File[];
@@ -36,7 +38,12 @@ export default function AllDocumentsUpload({
   existingDocuments: ExistingDocument[];
   onFilesChange: (files: File[]) => void;
   onPasswordChange: (key: string, value: string) => void;
+  removedDocuments?: { field: string; index: number }[];
+  onRemoveExisting?: (field: string, index: number) => void;
 }) {
+  const visibleExisting = existingDocuments.filter(
+    (doc) => !removedDocuments.some((item) => item.field === doc.field && item.index === doc.index),
+  );
   const inputRef = useRef<HTMLInputElement>(null);
   const filesRef = useRef(files);
   filesRef.current = files;
@@ -86,23 +93,42 @@ export default function AllDocumentsUpload({
         </p>
       </div>
 
-      {existingDocuments.length && leadId ? (
-        <ul className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm">
-          {existingDocuments.map((doc) => (
-            <li
-              key={`${doc.field}-${doc.index}-${doc.name}`}
-              className="flex flex-wrap items-center justify-between gap-2"
-            >
-              <span className="min-w-0 truncate text-slate-800">{doc.name}</span>
-              <a
-                href={leadDocumentDownloadUrl(leadId, doc)}
-                className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg bg-[#4236FB] px-2.5 text-xs font-semibold text-white"
+      {visibleExisting.length && leadId ? (
+        <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3">
+          <p className="mb-2 text-sm font-semibold text-slate-800">Uploaded documents</p>
+          <ul className="uploaded-document-list grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {visibleExisting.map((doc) => (
+              <li
+                key={`${doc.field}-${doc.index}-${doc.name}`}
+                className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3 text-sm"
               >
-                Download
-              </a>
-            </li>
-          ))}
-        </ul>
+                <span className="min-w-0">
+                  {doc.field !== "otherDoc" && doc.label ? (
+                    <span className="block text-xs font-medium text-slate-500">{doc.label}</span>
+                  ) : null}
+                  <span className="block truncate text-slate-800">{doc.name}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-2">
+                  <a
+                    href={leadDocumentDownloadUrl(leadId, doc)}
+                    className="inline-flex h-8 items-center justify-center rounded-lg bg-[#4236FB] px-2.5 text-xs font-semibold text-white"
+                  >
+                    Download
+                  </a>
+                  {onRemoveExisting ? (
+                    <button
+                      type="button"
+                      className="font-semibold text-red-600 hover:text-red-700"
+                      onClick={() => onRemoveExisting(doc.field, doc.index)}
+                    >
+                      Remove
+                    </button>
+                  ) : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
 
       <div className={`min-w-0 rounded-2xl border bg-white p-4 sm:p-5 ${error || pickError ? "border-red-300" : "border-slate-200"}`}>
@@ -129,12 +155,12 @@ export default function AllDocumentsUpload({
           </div>
 
           {files.length > 0 ? (
-            <ul className="mt-4 space-y-3">
+            <ul className="uploaded-document-list mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {files.map((file, index) => {
                 const key = documentFileKey(file);
                 const shown = Boolean(visiblePasswords[key]);
                 return (
-                  <li key={`${key}-${index}`} className="rounded-xl border border-slate-200 bg-white p-3">
+                  <li key={`${key}-${index}`} className="min-w-0 rounded-xl border border-slate-200 bg-white p-3">
                     <div className="flex items-center justify-between gap-2 text-sm text-slate-700">
                       <span className="min-w-0 truncate">{file.name}</span>
                       <button
@@ -145,15 +171,15 @@ export default function AllDocumentsUpload({
                         Remove
                       </button>
                     </div>
-                    <label className="mt-3 block">
-                      <span className="mb-1.5 block text-sm text-slate-700">File password (optional)</span>
+                    <label className="mt-2 block">
+                      <span className="mb-1 block text-sm text-slate-700">File password (optional)</span>
                       <span className="relative block">
                         <input
                           type={shown ? "text" : "password"}
                           value={passwords[key] ?? ""}
                           autoComplete="off"
                           maxLength={120}
-                          className={`${ADMIN_INPUT} pr-10`}
+                          className={`${ADMIN_INPUT} h-9 py-1.5 pr-10`}
                           onChange={(event) => onPasswordChange(key, event.target.value)}
                         />
                         <button

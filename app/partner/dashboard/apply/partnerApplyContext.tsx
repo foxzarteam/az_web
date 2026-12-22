@@ -140,6 +140,16 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
   const [bankStatement, setBankStatement] = useState<File[]>([]);
   const [otherDoc, setOtherDoc] = useState<File[]>([]);
   const [documentPasswords, setDocumentPasswords] = useState<Record<string, string>>({});
+  const [removedDocuments, setRemovedDocuments] = useState<{ field: string; index: number }[]>([]);
+
+  function removeExistingDocument(field: string, index: number) {
+    setRemovedDocuments((current) =>
+      current.some((item) => item.field === field && item.index === index)
+        ? current
+        : [...current, { field, index }],
+    );
+    clearError("otherDoc");
+  }
 
   function setDocumentPassword(key: string, value: string) {
     setDocumentPasswords((current) => ({ ...current, [key]: value }));
@@ -307,8 +317,15 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
       if (index === 1) {
         const otherErr = fileIssue(otherDoc, { min: 0, max: 40, label: "document" });
         if (otherErr) next.otherDoc = otherErr;
-        const uploadedCount = otherDoc.length + (isEdit ? existingDocuments.length : 0);
+        const uploadedCount =
+          otherDoc.length +
+          (isEdit
+            ? existingDocuments.filter(
+                (doc) => !removedDocuments.some((item) => item.field === doc.field && item.index === doc.index),
+              ).length
+            : 0);
         if (uploadedCount < 3) {
+          if (!otherErr) next.otherDoc = "Please upload at least 3 documents.";
           setErrors(next);
           return false;
         }
@@ -518,8 +535,15 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     if (index === docsStep) {
       const otherErr = fileIssue(otherDoc, { min: 0, max: 40, label: "document" });
       if (otherErr) next.otherDoc = otherErr;
-      const uploadedCount = otherDoc.length + (isEdit ? existingDocuments.length : 0);
+      const uploadedCount =
+        otherDoc.length +
+        (isEdit
+          ? existingDocuments.filter(
+              (doc) => !removedDocuments.some((item) => item.field === doc.field && item.index === doc.index),
+            ).length
+          : 0);
       if (uploadedCount < 3) {
+        if (!otherErr) next.otherDoc = "Please upload at least 3 documents.";
         setErrors(next);
         return false;
       }
@@ -620,6 +644,7 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
       otherDoc,
       previousInsurance,
       documentPasswords,
+      removedDocuments,
     };
     const leadsHref = pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads";
     try {
@@ -687,6 +712,8 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
             return;
           }
           if (Array.isArray(docsData.documents)) setExistingDocuments(docsData.documents);
+          setRemovedDocuments([]);
+          setOtherDoc([]);
         }
         const res = await fetch(`/api/admin/leads/${encodeURIComponent(editLeadId)}`, {
           method: "PATCH",
@@ -916,6 +943,8 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     setOtherDoc,
     documentPasswords,
     setDocumentPassword,
+    removedDocuments,
+    removeExistingDocument,
     errors,
     setErrors,
     homePin,

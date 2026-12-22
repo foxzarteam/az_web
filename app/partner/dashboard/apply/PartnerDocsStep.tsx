@@ -126,6 +126,8 @@ export function PartnerDocsStep() {
     setOtherDoc,
     documentPasswords,
     setDocumentPassword,
+    removedDocuments,
+    removeExistingDocument,
     errors,
     hasIntro,
     useBusinessDetails,
@@ -159,16 +161,18 @@ export function PartnerDocsStep() {
               ...(isHomeLoan ? ["Property paper"] : []),
               ...(isVehicleLoan ? ["Vehicle RC"] : []),
             ]}
-            files={otherDoc}
+              files={otherDoc}
             passwords={documentPasswords}
-            error={errors.otherDoc}
+              error={errors.otherDoc}
             leadId={isEdit ? editLeadId : ""}
             existingDocuments={isEdit ? existingDocuments : []}
             onFilesChange={(files) => {
               setOtherDoc(files);
-              clearError("otherDoc");
-            }}
+                clearError("otherDoc");
+              }}
             onPasswordChange={setDocumentPassword}
+            removedDocuments={removedDocuments}
+            onRemoveExisting={removeExistingDocument}
           />
         ) : null}
         {isLast ? (
@@ -328,7 +332,9 @@ export function PartnerDocsStep() {
                     <DocChip key={`other-${file.name}-${i}`} label={file.name} file={file} />
                   ))}
                   {isEdit
-                    ? existingDocuments.map((doc) => (
+                    ? existingDocuments
+                        .filter((doc) => !removedDocuments.some((item) => item.field === doc.field && item.index === doc.index))
+                        .map((doc) => (
                         <DocChip key={`existing-${doc.field}-${doc.index}`} label={doc.name} kept />
                       ))
                     : null}
@@ -352,9 +358,7 @@ export function PartnerDocsStep() {
               </div>
             </div>
           </div>
-        ) : (
-          <p className="text-sm text-slate-500">Fields for this step will be added next.</p>
-        )}
+        ) : null}
     </>
   );
 }

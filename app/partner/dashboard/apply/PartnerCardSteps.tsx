@@ -61,6 +61,8 @@ export function PartnerCardSteps() {
     setOtherDoc,
     documentPasswords,
     setDocumentPassword,
+    removedDocuments,
+    removeExistingDocument,
     errors,
     homePin,
     insuranceNeedsRc,
@@ -214,6 +216,8 @@ export function PartnerCardSteps() {
               clearError("otherDoc");
             }}
             onPasswordChange={setDocumentPassword}
+            removedDocuments={removedDocuments}
+            onRemoveExisting={removeExistingDocument}
           />
         ) : isInsurance && step === 2 ? (
           <div className="min-w-0">
@@ -255,7 +259,9 @@ export function PartnerCardSteps() {
                     <DocChip key={`other-${file.name}-${i}`} label={file.name} file={file} />
                   ))}
                   {isEdit
-                    ? existingDocuments.map((doc) => (
+                    ? existingDocuments
+                        .filter((doc) => !removedDocuments.some((item) => item.field === doc.field && item.index === doc.index))
+                        .map((doc) => (
                         <DocChip key={`existing-${doc.field}-${doc.index}`} label={doc.name} kept />
                       ))
                     : null}

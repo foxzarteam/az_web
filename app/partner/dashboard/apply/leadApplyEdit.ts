@@ -407,5 +407,10 @@ export function buildEditDocUploadForm(state: ApplySubmitState): FormData | null
   if (state.itrPass.trim()) form.set("itrsPassword", state.itrPass.trim());
   if (state.gstPass.trim()) form.set("gstCertPassword", state.gstPass.trim());
   appendDocumentFilePasswords(form, state);
+  const removed = state.removedDocuments ?? [];
+  if (removed.length) {
+    form.set("removedDocuments", JSON.stringify(removed));
+    any = true;
+  }
   return any ? form : null;
 }

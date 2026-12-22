@@ -904,6 +904,16 @@ body:has(.partner-landing-hero) .public-apply-page {
   .public-apply-page .public-apply-form .grid {
     grid-template-columns: minmax(0, 1fr) !important;
   }
+
+  .public-apply-page .public-apply-form .uploaded-document-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .public-apply-page .public-apply-form .uploaded-document-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }
 
 @media (min-width: 1024px) {

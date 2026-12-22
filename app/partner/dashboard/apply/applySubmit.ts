@@ -73,6 +73,7 @@ export type ApplySubmitState = {
   otherDoc: File[];
   previousInsurance: File[];
   documentPasswords?: Record<string, string>;
+  removedDocuments?: { field: string; index: number }[];
 };
 
 function categoryFromState(state: ApplySubmitState): string {
