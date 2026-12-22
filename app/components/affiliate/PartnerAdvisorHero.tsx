@@ -23,7 +23,7 @@ export function PartnerAdvisorCapsule({
 }) {
   return (
     <p
-      className={`${bodyFont.className} partner-hero-role mt-3 inline-flex max-w-full items-center rounded-full border border-white/40 bg-white/15 px-4 py-1.5 text-sm font-semibold tracking-wide text-white shadow-[0_6px_18px_rgba(15,10,60,0.18)] backdrop-blur-sm sm:mt-3.5 sm:px-5 sm:py-2 sm:text-base`}
+      className={`${bodyFont.className} partner-hero-role mt-3 inline-flex max-w-full items-center rounded-full border border-white/40 bg-white/15 px-4 py-0.5 text-sm font-semibold leading-tight tracking-wide text-white shadow-[0_6px_18px_rgba(15,10,60,0.18)] backdrop-blur-sm sm:mt-3.5 sm:px-5 sm:py-1 sm:text-base`}
     >
       {label}
     </p>

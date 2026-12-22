@@ -8,6 +8,50 @@ import CtaBanner from "@/app/about/components/cta-banner";
 
 type SearchParams = Promise<{ ref?: string | string[] }>;
 
+/** Same product images shown beside the form on the public product pages. */
+const PRODUCT_FORM_IMAGES: Record<string, { src: string; alt: string; className: string }> = {
+  "personal-loan": {
+    src: "/images/service/personal.webp?v=2",
+    alt: "Personal Loan",
+    className: "block h-auto w-full max-w-[560px] object-contain",
+  },
+  "home-loan": {
+    src: "/images/service/personal.webp?v=2",
+    alt: "Home Loan",
+    className: "block h-auto w-full max-w-[560px] object-contain",
+  },
+  "vehicle-loan": {
+    src: "/images/service/personal.webp?v=2",
+    alt: "Vehicle Loan",
+    className: "block h-auto w-full max-w-[560px] object-contain",
+  },
+  "business-loan": {
+    src: "/images/service/personal.webp?v=2",
+    alt: "Business Loan",
+    className: "block h-auto w-full max-w-[560px] object-contain",
+  },
+  "balance-transfer-topup": {
+    src: "/images/service/bt.webp?v=4",
+    alt: "Home loan balance transfer and top-up",
+    className: "block h-auto w-full max-w-[560px] object-contain",
+  },
+  "loan-against-car": {
+    src: "/images/features/old.webp?v=2",
+    alt: "Loan Against Car",
+    className: "block h-auto w-full max-w-[300px] object-contain sm:max-w-[360px] lg:max-w-[420px]",
+  },
+  "credit-card": {
+    src: "/images/service/card.webp?v=2",
+    alt: "Credit Card",
+    className: "block h-auto w-full max-w-[560px] object-contain",
+  },
+  insurance: {
+    src: "/images/service/insurance.webp?v=2",
+    alt: "Insurance",
+    className: "block h-auto w-full max-w-[560px] object-contain",
+  },
+};
+
 /** Product page without `?ref=` stays public. Valid partner `?ref=` opens the share apply form. */
 export default async function PartnerReferredApply({
   slug,
@@ -27,10 +71,24 @@ export default async function PartnerReferredApply({
   const partner = await fetchPublicPartner(ref);
   if (partner === null) return children;
 
+  const productImage = PRODUCT_FORM_IMAGES[slug];
+
   return (
     <main className="public-apply-page bg-[#F5F7FB] pt-16 dark:bg-darkmode md:pt-20">
-      <div className="public-apply-form mx-auto w-full lg:w-[60%]">
-        <PartnerApplyForm mode="public" productSlug={slug} />
+      <div className="mx-auto grid w-full grid-cols-1 items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        {productImage ? (
+          <div className="order-2 flex min-w-0 items-center justify-center px-4 pb-8 lg:order-1 lg:px-6 lg:pb-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={productImage.src}
+              alt={productImage.alt}
+              className={productImage.className}
+            />
+          </div>
+        ) : null}
+        <div className="public-apply-form order-1 mx-auto w-full min-w-0 lg:order-2">
+          <PartnerApplyForm mode="public" productSlug={slug} />
+        </div>
       </div>
       <BankPartners />
       <CtaBanner
