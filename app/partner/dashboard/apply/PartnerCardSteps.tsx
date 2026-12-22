@@ -17,6 +17,8 @@ import {
 import { ExistingDocs } from "./PartnerDocsStep";
 import { INSURANCE_APPLY_TYPES, TRANSFER_OPTIONS, salaryError } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
+import ReviewPreview from "./ReviewPreview";
+import AllDocumentsUpload from "./AllDocumentsUpload";
 
 export function PartnerCardSteps() {
   const {
@@ -57,6 +59,8 @@ export function PartnerCardSteps() {
     setVehicleRc,
     otherDoc,
     setOtherDoc,
+    documentPasswords,
+    setDocumentPassword,
     errors,
     homePin,
     insuranceNeedsRc,
@@ -193,107 +197,43 @@ export function PartnerCardSteps() {
             />
           </div>
         ) : isInsurance && step === 1 ? (
-          <div className="grid min-w-0 gap-4 sm:grid-cols-2 [&>*]:min-w-0">
-            <div className="min-w-0 space-y-2">
-              <ExistingDocs leadId={editLeadId} field="panDoc" docs={existingDocuments} />
-              <DocUploadCard
-                title="PAN card"
-                hint={
-                  hasExistingDoc("panDoc")
-                    ? "Upload only to replace. Existing file is kept if you skip."
-                    : "PDF, JPEG or PNG, up to 10 MB. One image."
-                }
-                required={!hasExistingDoc("panDoc")}
-                optional={hasExistingDoc("panDoc")}
-                files={panDoc}
-                accept={APPLY_DOC_ACCEPT}
-                error={errors.panDoc}
-                onChange={(files) => {
-                  setPanDoc(files.slice(0, 1));
-                  clearError("panDoc");
-                }}
-              />
-            </div>
-            <div className="min-w-0 space-y-2">
-              <ExistingDocs leadId={editLeadId} field="aadhaarDoc" docs={existingDocuments} />
-              <DocUploadCard
-                title="Aadhaar card (front & back)"
-                hint={
-                  hasExistingDoc("aadhaarDoc")
-                    ? "Upload only to replace. Existing file is kept if you skip."
-                    : "PDF, JPEG or PNG, up to 10 MB. Front and back (max 2)."
-                }
-                required={!hasExistingDoc("aadhaarDoc")}
-                optional={hasExistingDoc("aadhaarDoc")}
-                files={aadhaarDoc}
-                multiple
-                maxFiles={2}
-                accept={APPLY_DOC_ACCEPT}
-                error={errors.aadhaarDoc}
-                onChange={(files) => {
-                  setAadhaarDoc(files.slice(0, 2));
-                  clearError("aadhaarDoc");
-                }}
-              />
-            </div>
-            {insuranceNeedsRc ? (
-              <div className="min-w-0 space-y-2">
-                <ExistingDocs leadId={editLeadId} field="vehicleRc" docs={existingDocuments} />
-                <DocUploadCard
-                  title="Vehicle RC"
-                  hint={
-                    hasExistingDoc("vehicleRc")
-                      ? "Upload only to replace. Existing file is kept if you skip."
-                      : "PDF, JPEG or PNG, up to 10 MB."
-                  }
-                  required={!hasExistingDoc("vehicleRc")}
-                  optional={hasExistingDoc("vehicleRc")}
-                  files={vehicleRc}
-                  accept={APPLY_DOC_ACCEPT}
-                  error={errors.vehicleRc}
-                  onChange={(files) => {
-                    setVehicleRc(files.slice(0, 1));
-                    clearError("vehicleRc");
-                  }}
-                />
-              </div>
-            ) : null}
-            <div className="min-w-0 space-y-2">
-              <ExistingDocs leadId={editLeadId} field="previousInsurance" docs={existingDocuments} />
-              <DocUploadCard
-                title="Previous insurance copy"
-                hint="PDF, JPEG or PNG, up to 10 MB. Optional."
-                optional
-                files={previousInsurance}
-                accept={APPLY_DOC_ACCEPT}
-                error={errors.previousInsurance}
-                onChange={(files) => {
-                  setPreviousInsurance(files.slice(0, 1));
-                  clearError("previousInsurance");
-                }}
-              />
-            </div>
-            <div className="min-w-0 space-y-2">
-              <ExistingDocs leadId={editLeadId} field="otherDoc" docs={existingDocuments} />
-              <DocUploadCard
-                title="Other document"
-                hint="PDF, JPEG or PNG, up to 10 MB. Optional extra document."
-                optional
-                files={otherDoc}
-                multiple
-                maxFiles={5}
-                accept={APPLY_DOC_ACCEPT}
-                error={errors.otherDoc}
-                onChange={(files) => {
-                  setOtherDoc(files.slice(0, 5));
-                  clearError("otherDoc");
-                }}
-              />
-            </div>
-          </div>
+          <AllDocumentsUpload
+            documents={[
+              "PAN card",
+              "Aadhaar card (front & back)",
+              ...(insuranceNeedsRc ? ["Vehicle RC"] : []),
+              "Previous insurance copy",
+            ]}
+            files={otherDoc}
+            passwords={documentPasswords}
+            error={errors.otherDoc}
+            leadId={isEdit ? editLeadId : ""}
+            existingDocuments={isEdit ? existingDocuments : []}
+            onFilesChange={(files) => {
+              setOtherDoc(files);
+              clearError("otherDoc");
+            }}
+            onPasswordChange={setDocumentPassword}
+          />
         ) : isInsurance && step === 2 ? (
-          <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
-            <div className="order-2 min-w-0 space-y-4 lg:order-1">
+          <div className="min-w-0">
+            <div className="min-w-0 space-y-4">
+              <div className="rounded-2xl bg-gradient-to-br from-[#4236FB] to-[#6D4CFF] p-5 text-white shadow-lg sm:p-6">
+                <p className="text-xl font-bold">Ready to submit</p>
+                <p className="mt-2 text-sm leading-6 text-indigo-100">
+                  {isPublic
+                    ? "Your application gets a Lead ID and goes to our team, who choose the insurer. Track status from your customer dashboard."
+                    : "It gets a Lead ID and goes to our team, who choose the insurer. You follow every step in Leads."}
+                </p>
+                <SubmitApplicationButton
+                  submitting={submitting}
+                  onClick={goNext}
+                  label={isEdit ? "Save changes" : "Submit application"}
+                  pendingLabel={isEdit ? "Saving…" : "Submit application"}
+                  className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50 disabled:cursor-wait disabled:opacity-80"
+                />
+                <div className="mt-3">
+                  <ReviewPreview>
               <ReviewBlock
                 title="Insurance"
                 onChange={() => goTo(0)}
@@ -311,29 +251,18 @@ export function PartnerCardSteps() {
               />
               <ReviewBlock title="Documents" onChange={() => goTo(1)}>
                 <div className="flex flex-wrap gap-2">
-                  <DocChip label="PAN card" file={panDoc[0]} />
-                  <DocChip label="Aadhaar card" files={aadhaarDoc} />
-                  {insuranceNeedsRc ? <DocChip label="Vehicle RC" file={vehicleRc[0]} /> : null}
-                  <DocChip label="Previous insurance copy" file={previousInsurance[0]} />
-                  <DocChip label="Other document" files={otherDoc} />
+                  {otherDoc.map((file, i) => (
+                    <DocChip key={`other-${file.name}-${i}`} label={file.name} file={file} />
+                  ))}
+                  {isEdit
+                    ? existingDocuments.map((doc) => (
+                        <DocChip key={`existing-${doc.field}-${doc.index}`} label={doc.name} kept />
+                      ))
+                    : null}
                 </div>
               </ReviewBlock>
-            </div>
-            <div className="order-1 min-w-0 space-y-4 lg:sticky lg:top-4 lg:order-2">
-              <div className="rounded-2xl bg-gradient-to-br from-[#4236FB] to-[#6D4CFF] p-5 text-white shadow-lg sm:p-6">
-                <p className="text-xl font-bold">Ready to submit</p>
-                <p className="mt-2 text-sm leading-6 text-indigo-100">
-                  {isPublic
-                    ? "Your application gets a Lead ID and goes to our team, who choose the insurer. Track status from your customer dashboard."
-                    : "It gets a Lead ID and goes to our team, who choose the insurer. You follow every step in Leads."}
-                </p>
-                <SubmitApplicationButton
-                  submitting={submitting}
-                  onClick={goNext}
-                  label={isEdit ? "Save changes" : "Submit application"}
-                  pendingLabel={isEdit ? "Saving…" : "Submit application"}
-                  className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#4236FB] shadow-sm transition hover:bg-indigo-50 disabled:cursor-wait disabled:opacity-80"
-                />
+                  </ReviewPreview>
+                </div>
               </div>
             </div>
           </div>

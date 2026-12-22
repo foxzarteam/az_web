@@ -139,6 +139,11 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
   const [vehicleRc, setVehicleRc] = useState<File[]>([]);
   const [bankStatement, setBankStatement] = useState<File[]>([]);
   const [otherDoc, setOtherDoc] = useState<File[]>([]);
+  const [documentPasswords, setDocumentPasswords] = useState<Record<string, string>>({});
+
+  function setDocumentPassword(key: string, value: string) {
+    setDocumentPasswords((current) => ({ ...current, [key]: value }));
+  }
   const [existingDocuments, setExistingDocuments] = useState<
     { field: string; index: number; label: string; name: string; size?: number; contentType?: string }[]
   >([]);
@@ -300,29 +305,12 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
         else if (pinErr) next.pincode = pinErr;
       }
       if (index === 1) {
-        const panErr = fileIssue(panDoc, { min: hasExistingDoc("panDoc") ? 0 : 1, max: 1, label: "PAN card" });
-        if (panErr) next.panDoc = panErr;
-        const aadhaarErr = fileIssue(aadhaarDoc, {
-          min: hasExistingDoc("aadhaarDoc") ? 0 : 1,
-          max: 2,
-          label: "Aadhaar images (front and back)",
-        });
-        if (aadhaarErr) next.aadhaarDoc = aadhaarErr;
-        if (insuranceType !== "health") {
-          const rcErr = fileIssue(vehicleRc, {
-            min: hasExistingDoc("vehicleRc") ? 0 : 1,
-            max: 1,
-            label: "vehicle RC",
-          });
-          if (rcErr) next.vehicleRc = rcErr;
-        }
-        if (previousInsurance.length) {
-          const prevErr = fileIssue(previousInsurance, { min: 0, max: 1, label: "previous insurance copy" });
-          if (prevErr) next.previousInsurance = prevErr;
-        }
-        if (otherDoc.length) {
-          const otherErr = fileIssue(otherDoc, { min: 0, max: 5, label: "other document" });
-          if (otherErr) next.otherDoc = otherErr;
+        const otherErr = fileIssue(otherDoc, { min: 0, max: 40, label: "document" });
+        if (otherErr) next.otherDoc = otherErr;
+        const uploadedCount = otherDoc.length + (isEdit ? existingDocuments.length : 0);
+        if (uploadedCount < 3) {
+          setErrors(next);
+          return false;
         }
       }
       setErrors(next);
@@ -528,59 +516,12 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
       else if (!(INDIA_STATES as readonly string[]).includes(workState)) next.workState = "Select a valid state.";
     }
     if (index === docsStep) {
-      const panErr = fileIssue(panDoc, { min: hasExistingDoc("panDoc") ? 0 : 1, max: 1, label: "PAN card" });
-      if (panErr) next.panDoc = panErr;
-      const aadhaarErr = fileIssue(aadhaarDoc, {
-        min: hasExistingDoc("aadhaarDoc") ? 0 : 1,
-        max: 2,
-        label: "Aadhaar images (front and back)",
-      });
-      if (aadhaarErr) next.aadhaarDoc = aadhaarErr;
-      const photoErr = fileIssue(photoDoc, {
-        min: hasExistingDoc("photoDoc") ? 0 : 1,
-        max: 1,
-        imagesOnly: true,
-        label: "photo",
-      });
-      if (photoErr) next.photoDoc = photoErr;
-      if (useBusinessDetails) {
-        const itrErr = fileIssue(itrs, { min: hasExistingDoc("itrs") ? 0 : 1, max: 3, label: "ITR" });
-        if (itrErr) next.itrs = itrErr;
-        const gstErr = fileIssue(gstCert, {
-          min: hasExistingDoc("gstCert") ? 0 : 1,
-          max: 1,
-          label: "GST/MSME certificate",
-        });
-        if (gstErr) next.gstCert = gstErr;
-      } else {
-        const slipErr = fileIssue(salarySlips, {
-          min: hasExistingDoc("salarySlips") ? 0 : 1,
-          max: 3,
-          label: "salary slip",
-        });
-        if (slipErr) next.salarySlips = slipErr;
-      }
-      const bankErr = fileIssue(bankStatement, {
-        min: hasExistingDoc("bankStatement") ? 0 : 1,
-        max: 12,
-        label: "bank statement for 1 year",
-      });
-      if (bankErr) next.bankStatement = bankErr;
-      if (otherDoc.length) {
-        const otherErr = fileIssue(otherDoc, { min: 0, max: 5, label: "other document" });
-        if (otherErr) next.otherDoc = otherErr;
-      }
-      if (isHomeLoan && propertyPaper.length) {
-        const paperErr = fileIssue(propertyPaper, { min: 0, max: 1, label: "property paper" });
-        if (paperErr) next.propertyPaper = paperErr;
-      }
-      if (isVehicleLoan) {
-        const rcErr = fileIssue(vehicleRc, {
-          min: hasExistingDoc("vehicleRc") ? 0 : 1,
-          max: 1,
-          label: "vehicle RC",
-        });
-        if (rcErr) next.vehicleRc = rcErr;
+      const otherErr = fileIssue(otherDoc, { min: 0, max: 40, label: "document" });
+      if (otherErr) next.otherDoc = otherErr;
+      const uploadedCount = otherDoc.length + (isEdit ? existingDocuments.length : 0);
+      if (uploadedCount < 3) {
+        setErrors(next);
+        return false;
       }
     }
     setErrors(next);
@@ -678,6 +619,7 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
       bankStatement,
       otherDoc,
       previousInsurance,
+      documentPasswords,
     };
     const leadsHref = pathname.startsWith("/admin/") ? "/admin/dashboard/leads" : "/partner/dashboard/leads";
     try {
@@ -972,6 +914,8 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     setBankStatement,
     otherDoc,
     setOtherDoc,
+    documentPasswords,
+    setDocumentPassword,
     errors,
     setErrors,
     homePin,

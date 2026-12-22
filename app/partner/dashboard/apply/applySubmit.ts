@@ -72,6 +72,7 @@ export type ApplySubmitState = {
   bankStatement: File[];
   otherDoc: File[];
   previousInsurance: File[];
+  documentPasswords?: Record<string, string>;
 };
 
 function categoryFromState(state: ApplySubmitState): string {
@@ -198,6 +199,24 @@ export function buildPanelApplyFormData(state: ApplySubmitState): FormData {
   if (state.salaryPass.trim()) form.set("salarySlipsPassword", state.salaryPass.trim());
   if (state.itrPass.trim()) form.set("itrsPassword", state.itrPass.trim());
   if (state.gstPass.trim()) form.set("gstCertPassword", state.gstPass.trim());
+  appendDocumentFilePasswords(form, state);
 
   return form;
+}
+
+export function documentFileKey(file: File): string {
+  return `${file.name}-${file.size}-${file.lastModified}`;
+}
+
+export function appendDocumentFilePasswords(form: FormData, state: ApplySubmitState) {
+  const passwords = state.documentPasswords ?? {};
+  const list = state.otherDoc
+    .filter((file) => file instanceof File && file.size > 0)
+    .map((file) => String(passwords[documentFileKey(file)] ?? "").trim().slice(0, 120));
+  if (list.some(Boolean)) {
+    form.set("otherDocFilePasswords", JSON.stringify(list));
+    form.set("combinedDocuments", "1");
+  } else if (state.otherDoc.length) {
+    form.set("combinedDocuments", "1");
+  }
 }

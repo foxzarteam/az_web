@@ -65,11 +65,7 @@ function PublicApplyTitle({
   } else if (isInsurance) {
     content = <>Apply for {productName}</>;
   } else {
-    content = (
-      <>
-        Check {productName} Eligibility
-      </>
-    );
+    content = <>Apply {productName}</>;
   }
   return (
     <h1 className="mb-3 min-w-0 text-xl font-semibold leading-snug text-midnight_text dark:text-white sm:text-2xl">

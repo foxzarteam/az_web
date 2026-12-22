@@ -4,7 +4,7 @@ import { employmentTypeForForm } from "@/app/lib/leads/leadForm";
 import { productHrefToSlug } from "@/app/lib/services/allowedProducts";
 import type { LeadDocumentMeta } from "@/app/admin/dashboard/leads/leadDisplay";
 import { leadDocuments } from "@/app/admin/dashboard/leads/leadDisplay";
-import type { ApplySubmitState } from "./applySubmit";
+import { appendDocumentFilePasswords, type ApplySubmitState } from "./applySubmit";
 import type {
   BusinessPlace,
   BusinessRegistration,
@@ -406,5 +406,6 @@ export function buildEditDocUploadForm(state: ApplySubmitState): FormData | null
   if (state.salaryPass.trim()) form.set("salarySlipsPassword", state.salaryPass.trim());
   if (state.itrPass.trim()) form.set("itrsPassword", state.itrPass.trim());
   if (state.gstPass.trim()) form.set("gstCertPassword", state.gstPass.trim());
+  appendDocumentFilePasswords(form, state);
   return any ? form : null;
 }
