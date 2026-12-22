@@ -3,13 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import PartnerAdvisorHero from "@/app/components/affiliate/PartnerAdvisorHero";
-import { partnerCodeFromShareUrl } from "@/app/lib/affiliate/links";
+import {
+  partnerCodeFromPath,
+  partnerCodeFromShareUrl,
+} from "@/app/lib/affiliate/links";
 
-/** Hero only on partner share URLs: `/products/:slug/?ref=CODE`. */
+/** Hero on partner URLs: agent page `/r/CODE` and `/products/:slug/?ref=CODE`. */
 export default function PartnerLandingHero() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const code = partnerCodeFromShareUrl(pathname, searchParams.get("ref"));
+  const code =
+    partnerCodeFromPath(pathname) ||
+    partnerCodeFromShareUrl(pathname, searchParams.get("ref"));
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(Boolean(code));
 

@@ -68,7 +68,7 @@ export function ApplyStepProgress({
                 }`}
               />
               <span
-                className={`hidden truncate text-[13px] sm:block ${
+                className={`apply-step-label hidden truncate text-[13px] sm:block ${
                   active ? "font-semibold text-slate-900" : "text-slate-400"
                 }`}
               >
@@ -103,7 +103,7 @@ export function ApplyStepFooter({
   if (hideFooter) return null;
   return (
     <div
-      className={`relative z-10 mt-6 flex border-t border-slate-100 pt-4 sm:mt-8 sm:pt-5 ${
+      className={`apply-step-actions relative z-10 mt-6 flex border-t border-slate-100 pt-4 sm:mt-8 sm:pt-5 ${
         step === 0
           ? "justify-stretch sm:justify-end"
           : "flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"

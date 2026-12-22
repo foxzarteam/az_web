@@ -899,6 +899,25 @@ body:has(.partner-landing-hero) .public-apply-page {
   }
 }
 
+/* Public partner apply forms: mobile-style layout on desktop. */
+.public-apply-page .public-apply-form .grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.public-apply-page .public-apply-form .apply-step-label {
+  display: none !important;
+}
+
+.public-apply-page .public-apply-form .apply-step-actions {
+  flex-direction: column-reverse;
+  justify-content: stretch;
+}
+
+.public-apply-page .public-apply-form .apply-step-actions > button,
+.public-apply-page .public-apply-form .apply-step-actions > * > button {
+  width: 100%;
+}
+
 /* Partner /r/:code landing hero */
 @keyframes partner-hero-rise {
   from {

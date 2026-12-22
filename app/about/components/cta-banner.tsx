@@ -42,6 +42,10 @@ type CtaBannerProps = {
   primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
+  /** Hide the second button. */
+  showSecondary?: boolean;
+  /** Apply Now scrolls smoothly to the top of the page. */
+  scrollToTop?: boolean;
 };
 
 export default function CtaBanner({
@@ -51,6 +55,8 @@ export default function CtaBanner({
   primaryLabel = "Apply for Personal Loan",
   secondaryHref = "/emi-calculator/",
   secondaryLabel = "Calculate EMI",
+  showSecondary = true,
+  scrollToTop = false,
 }: CtaBannerProps) {
   return (
     <section className="!m-0 !mb-0 w-full !rounded-none bg-[#FFF1E7] !px-0 !py-0 dark:bg-darklight">
@@ -81,18 +87,30 @@ export default function CtaBanner({
         </div>
 
         <div className="flex w-full flex-col gap-3 xs:w-auto xs:flex-row sm:gap-4 lg:shrink-0 lg:py-8">
-          <CtaAction
-            href={primaryHref}
-            className="btn-gradient btn-shine relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-6 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(66,54,251,0.3)] transition duration-300 sm:px-7 sm:py-3.5 sm:text-base"
-          >
-            {primaryLabel}
-          </CtaAction>
-          <CtaAction
-            href={secondaryHref}
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-primary/30 bg-white px-6 py-3 text-sm font-bold text-primary transition duration-300 hover:border-primary hover:bg-primary/5 dark:bg-darkmode dark:text-white sm:px-7 sm:py-3.5 sm:text-base"
-          >
-            {secondaryLabel}
-          </CtaAction>
+          {scrollToTop ? (
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="btn-gradient btn-shine relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-6 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(66,54,251,0.3)] transition duration-300 sm:px-7 sm:py-3.5 sm:text-base"
+            >
+              {primaryLabel}
+            </button>
+          ) : (
+            <CtaAction
+              href={primaryHref}
+              className="btn-gradient btn-shine relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-6 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(66,54,251,0.3)] transition duration-300 sm:px-7 sm:py-3.5 sm:text-base"
+            >
+              {primaryLabel}
+            </CtaAction>
+          )}
+          {showSecondary ? (
+            <CtaAction
+              href={secondaryHref}
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-primary/30 bg-white px-6 py-3 text-sm font-bold text-primary transition duration-300 hover:border-primary hover:bg-primary/5 dark:bg-darkmode dark:text-white sm:px-7 sm:py-3.5 sm:text-base"
+            >
+              {secondaryLabel}
+            </CtaAction>
+          ) : null}
         </div>
       </div>
     </section>
