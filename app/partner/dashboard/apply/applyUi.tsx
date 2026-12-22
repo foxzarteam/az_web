@@ -10,6 +10,10 @@ import {
 import CibilBandSelect, { STANDARD_CIBIL_OPTIONS, VEHICLE_CIBIL_OPTIONS } from "@/app/components/leads/CibilBandSelect";
 import { MSG_CIBIL_BELOW, MSG_CIBIL_BELOW_680 } from "@/app/lib/leads/leadForm";
 
+/** Two fields per row on tablet/desktop; if the last field is alone, it uses the full row. */
+export const APPLY_FIELDS_GRID =
+  "apply-fields-grid grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0 sm:[&>:last-child:nth-child(odd)]:col-span-2";
+
 /** Centered product name — gradient text + bottom outline (public apply pages). */
 export function ApplyProductHeading({
   title,

@@ -2,7 +2,7 @@
 
 import { MIN_NET_MONTHLY_INCOME, MSG_SALARY_CASH_PANEL } from "@/app/lib/leads/leadForm";
 import { ApplyAmountField, ApplyExistingLoanFields, ApplyPincodeField } from "./applyFields";
-import { CibilScoreField, SelectField } from "./applyUi";
+import { APPLY_FIELDS_GRID, CibilScoreField, SelectField } from "./applyUi";
 import { BT_EMI_DURATIONS, BT_EMI_TRACKS, BT_EMPLOYMENT, BT_INCOMES } from "@/app/lib/leads/balanceTransferOptions";
 import { BUSINESS_REGISTRATION, BUSINESS_VINTAGE, TRANSFER_OPTIONS, YEARLY_TURNOVER, salaryError } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
@@ -46,7 +46,7 @@ export function PartnerLoanStep() {
   return (
     <>
     {step === loanStep && isBalanceTransfer ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className="${APPLY_FIELDS_GRID}">
             <SelectField
               id="az-apply-bt-emi-duration"
               label="How Many EMIs Have You Paid So Far?"
@@ -107,7 +107,7 @@ export function PartnerLoanStep() {
             <ApplyExistingLoanFields />
           </div>
         ) : step === loanStep && useBusinessDetails ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className="${APPLY_FIELDS_GRID}">
             <ApplyAmountField
               id="az-apply-loan-amount"
               label="Required Loan Amount"
@@ -176,7 +176,7 @@ export function PartnerLoanStep() {
             <ApplyExistingLoanFields />
           </div>
         ) : step === loanStep ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className="${APPLY_FIELDS_GRID}">
             <ApplyAmountField
               id="az-apply-loan-amount"
               label="Required Loan Amount"

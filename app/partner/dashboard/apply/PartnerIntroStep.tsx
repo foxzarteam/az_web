@@ -2,7 +2,7 @@
 
 import { ADMIN_LABEL } from "@/app/components/shared/crm/ui";
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
-import { CibilScoreField, FieldError, SelectField, inputClass } from "./applyUi";
+import { APPLY_FIELDS_GRID, CibilScoreField, FieldError, SelectField, inputClass } from "./applyUi";
 import { BT_BALANCES, BT_BANKS, BT_LOAN_TYPES, BT_OTHER_BANK, BT_RATES, BT_TOPUPS } from "@/app/lib/leads/balanceTransferOptions";
 import { CAR_MODEL_MIN_YEAR, CAR_OWNERSHIP_OPTIONS, EMPLOYMENT_TYPES, LOAN_PURPOSES } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
@@ -56,7 +56,7 @@ export function PartnerIntroStep() {
   return (
     <>
     {hasIntro && step === 0 && isBalanceTransfer ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className="${APPLY_FIELDS_GRID}">
             <SelectField
               id="az-apply-bt-loan-type"
               label="Existing Loan Type"
@@ -142,7 +142,7 @@ export function PartnerIntroStep() {
             />
           </div>
         ) : hasIntro && step === 0 ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className="${APPLY_FIELDS_GRID}">
             {isVehicleLoan && !isLoanAgainstCar ? (
               <div>
                 <label htmlFor="az-apply-vehicle-type" className={ADMIN_LABEL}>
