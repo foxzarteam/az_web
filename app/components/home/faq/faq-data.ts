@@ -508,7 +508,7 @@ export const ABOUT_FAQ_ITEMS: FaqItem[] = [
     id: "about-what",
     question: "What is Apni Zaroorat?",
     answer:
-      "Apni Zaroorat is a finance platform in India that helps individuals and MSMEs compare and apply online for loans, credit cards and insurance through partner banks, NBFCs and insurers.",
+      "Apni Zaroorat is an A to Z finance platform in India. Apply online for loans, credit cards, and insurance with trusted banking and financial partners.",
   },
   {
     id: "about-where",
