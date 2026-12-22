@@ -8,9 +8,9 @@ import { hidePublicChrome } from "@/app/lib/layout/hidePublicChrome";
 import { seoSitelink } from "@/app/lib/seo-page-copy";
 
 const linkClass =
-  "flex min-h-[36px] min-w-0 items-center py-1 text-sm leading-snug text-white/90 hover:text-white";
+  "flex min-h-[36px] min-w-0 items-center break-words py-1 text-xs leading-snug text-white/90 hover:text-white sm:text-sm";
 
-const headingClass = "mb-3 text-base text-white sm:mb-4 sm:text-lg";
+const headingClass = "mb-3 break-words text-sm text-white sm:mb-4 sm:text-lg";
 
 const PRODUCT_LINKS = [
   { href: "/products/", label: "Loans" },
@@ -157,8 +157,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid w-full grid-cols-2 items-start gap-6 sm:gap-8 lg:grid-cols-4 lg:gap-x-8">
-          <div className="col-span-2 min-w-0 text-left lg:col-span-1">
+        <div className="grid w-full grid-cols-4 items-start gap-3 sm:gap-8 lg:gap-x-8">
+          <div className="min-w-0 text-left">
             <h4 className={headingClass}>Quick Links</h4>
             <ul className="space-y-0.5">
               <li>
