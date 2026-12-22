@@ -59,7 +59,7 @@ export default function Footer() {
               unoptimized
             />
             <span className="truncate text-lg font-semibold tracking-tight text-white sm:text-xl md:text-2xl">
-              <span aria-hidden="true">★</span> Apni Zaroorat
+              Apni Zaroorat
             </span>
           </Link>
 

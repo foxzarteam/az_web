@@ -35,7 +35,7 @@ export default function Hero() {
               aria-label="Apply loans, credit cards and insurance online"
             >
               <span className="mb-3 block text-base font-semibold tracking-wide text-primary sm:text-lg md:text-xl">
-                Apni Zaroorat
+                <span className="text-[#FFDE21]" aria-hidden="true">★</span> Apni Zaroorat
               </span>
               <span className="block whitespace-nowrap">Everything You Need in</span>
               <span className="flex flex-nowrap items-baseline gap-x-[0.35em] whitespace-nowrap">
