@@ -29,7 +29,7 @@ export default async function PartnerReferredApply({
 
   return (
     <main className="public-apply-page bg-[#F5F7FB] pt-16 dark:bg-darkmode md:pt-20">
-      <div className="public-apply-form mx-auto w-full max-w-[30rem]">
+      <div className="public-apply-form mx-auto w-full lg:w-[60%]">
         <PartnerApplyForm mode="public" productSlug={slug} />
       </div>
       <BankPartners />
