@@ -13,14 +13,10 @@ const linkClass =
 const headingClass = "mb-3 text-base text-white sm:mb-4 sm:text-lg";
 
 const PRODUCT_LINKS = [
-  { href: "/products/personal-loan/", label: seoSitelink("/products/personal-loan", "Personal Loan") },
-  { href: "/products/home-loan/", label: seoSitelink("/products/home-loan", "Home Loan") },
-  { href: "/products/balance-transfer-topup/", label: seoSitelink("/products/balance-transfer-topup", "Balance Transfer & Top-Up") },
-  { href: "/products/vehicle-loan/", label: seoSitelink("/products/vehicle-loan", "Vehicle Loan") },
-  { href: "/products/loan-against-car/", label: seoSitelink("/products/loan-against-car", "Loan Against Car") },
-  { href: "/products/business-loan/", label: seoSitelink("/products/business-loan", "Business Loan") },
+  { href: "/products/", label: "Loans" },
   { href: "/products/insurance/", label: seoSitelink("/products/insurance", "Insurance") },
   { href: "/products/credit-card/", label: seoSitelink("/products/credit-card", "Credit Card") },
+  { href: "/products/balance-transfer-topup/", label: seoSitelink("/products/balance-transfer-topup", "Balance Transfer & Top-Up") },
 ] as const;
 
 const TOOL_LINKS = [
@@ -161,7 +157,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid w-full grid-cols-2 items-start gap-6 sm:gap-8 lg:grid-cols-5 lg:gap-x-8">
+        <div className="grid w-full grid-cols-2 items-start gap-6 sm:gap-8 lg:grid-cols-4 lg:gap-x-8">
           <div className="col-span-2 min-w-0 text-left lg:col-span-1">
             <h4 className={headingClass}>Quick Links</h4>
             <ul className="space-y-0.5">
@@ -188,39 +184,21 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="col-span-2 grid grid-cols-2 gap-x-6 lg:contents">
-            <div className="min-w-0 text-left">
-              <h4 className={headingClass}>
-                <Link href="/products/" className="text-white hover:text-white">
-                  Products
-                </Link>
-              </h4>
-              <ul className="space-y-0.5">
-                {PRODUCT_LINKS.slice(0, 4).map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={linkClass}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="min-w-0 text-left">
-              <h4 className={headingClass}>
-                <Link href="/products/" className="text-white hover:text-white">
-                  Products
-                </Link>
-              </h4>
-              <ul className="space-y-0.5">
-                {PRODUCT_LINKS.slice(4).map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={linkClass}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="min-w-0 text-left">
+            <h4 className={headingClass}>
+              <Link href="/products/" className="text-white hover:text-white">
+                Products
+              </Link>
+            </h4>
+            <ul className="space-y-0.5">
+              {PRODUCT_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="min-w-0 text-left">

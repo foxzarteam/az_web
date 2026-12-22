@@ -74,10 +74,13 @@ export default async function PartnerReferredApply({
   const productImage = PRODUCT_FORM_IMAGES[slug];
 
   return (
-    <main className="public-apply-page bg-[#F5F7FB] pt-16 dark:bg-darkmode md:pt-20">
-      <div className="mx-auto grid w-full grid-cols-1 items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <main className="public-apply-page bg-white pt-16 md:pt-20">
+      <div className="container mx-auto grid w-full max-w-full grid-cols-1 items-center gap-6 px-4 sm:px-6 lg:max-w-screen-xl lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <div className="public-apply-form order-1 mx-auto w-full min-w-0 lg:col-span-7">
+          <PartnerApplyForm mode="public" productSlug={slug} />
+        </div>
         {productImage ? (
-          <div className="order-2 flex min-w-0 items-center justify-center px-4 pb-8 lg:order-1 lg:px-6 lg:pb-0">
+          <div className="order-2 flex min-w-0 items-center justify-center pb-8 lg:col-span-5 lg:pb-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={productImage.src}
@@ -86,9 +89,6 @@ export default async function PartnerReferredApply({
             />
           </div>
         ) : null}
-        <div className="public-apply-form order-1 mx-auto w-full min-w-0 lg:order-2">
-          <PartnerApplyForm mode="public" productSlug={slug} />
-        </div>
       </div>
       <BankPartners />
       <CtaBanner

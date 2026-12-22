@@ -899,9 +899,17 @@ body:has(.partner-landing-hero) .public-apply-page {
   }
 }
 
-/* Public partner apply forms: mobile-style layout on desktop. */
-.public-apply-page .public-apply-form .grid {
-  grid-template-columns: minmax(0, 1fr) !important;
+/* Public partner apply forms: one input per row on smaller screens, two per row on desktop. */
+@media (max-width: 1023px) {
+  .public-apply-page .public-apply-form .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .public-apply-page .public-apply-form .grid.sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }
 
 .public-apply-page .public-apply-form .apply-step-label {

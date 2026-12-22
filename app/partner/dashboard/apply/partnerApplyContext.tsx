@@ -63,6 +63,8 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
   const [maxReached, setMaxReached] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [termsAccepted, setTermsAcceptedState] = useState(false);
+  const [termsError, setTermsError] = useState("");
   const [loanAmount, setLoanAmount] = useState("");
   const serviceCards = useServiceCards();
   const catalogCard = serviceCards.find((card) => productHrefToSlug(card.href) === pageSlug)
@@ -786,8 +788,17 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     }
   }
 
+  function setTermsAccepted(checked: boolean) {
+    setTermsAcceptedState(checked);
+    if (checked) setTermsError("");
+  }
+
   function goNext() {
     if (!validateStep(step)) return;
+    if (isPublic && !termsAccepted) {
+      setTermsError("Please tick the checkbox to continue.");
+      return;
+    }
     if (isLast) {
       void submitApplication();
       return;
@@ -827,6 +838,9 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     submitting,
     submitError,
     setSubmitError,
+    termsAccepted,
+    setTermsAccepted,
+    termsError,
     loanAmount,
     setLoanAmount,
     serviceCards,
