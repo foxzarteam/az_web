@@ -13,13 +13,13 @@ export type PageSeoCopy = {
 export const PAGE_SEO: Record<string, PageSeoCopy> = {
   "/": {
     sitelink: "Home",
-    title: "Apply Loans, Credit Cards & Insurance Online | Apni Zaroorat",
+    title: "Loans, Credit Cards & Insurance in India | Apni Zaroorat",
     description:
       "Apni Zaroorat is an A to Z finance platform in India. Apply online for loans, credit cards, and insurance with trusted banking and financial partners.",
   },
   "/products": {
     sitelink: "Products",
-    title: "Loans, Credit Cards & Insurance in India | Apni Zaroorat",
+    title: "Apply Loans, Credit Cards & Insurance Online | Apni Zaroorat",
     description:
       "Compare personal, home, vehicle and business loans, credit cards and insurance in one place. Choose a product and apply online in a few quick steps.",
   },
