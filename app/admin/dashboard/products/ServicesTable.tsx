@@ -7,7 +7,6 @@ import type { AdminServiceRow } from "@/app/lib/admin/fetchServices";
 import AdminModal from "@/app/components/shared/crm/AppModal";
 import SuccessPopup from "@/app/components/shared/SuccessPopup";
 import ProductShareButton from "@/app/components/affiliate/ProductShareButton";
-import { submenuGifSrc } from "@/app/components/layout/header/navigation/ServiceSubmenuIcon";
 import { toPublicClientError } from "@/app/lib/publicClientError";
 import {
   ADMIN_BTN_DANGER,
@@ -106,31 +105,8 @@ function serviceToEditForm(row: AdminServiceRow): EditForm {
 const FLOAT_BTN =
   "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-white shadow-[0_8px_18px_rgba(15,23,42,0.14)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(15,23,42,0.22)]";
 
-const ICON_WRAP: Record<string, string> = {
-  home: "bg-violet-100 text-violet-600",
-  personal: "bg-sky-100 text-sky-600",
-  business: "bg-emerald-100 text-emerald-600",
-  card: "bg-amber-100 text-amber-600",
-  insurance: "bg-indigo-100 text-indigo-600",
-  vehicle: "bg-orange-100 text-orange-600",
-  default: "bg-[#EEF0FF] text-[#4236FB]",
-};
-
-function categoryKind(row: AdminServiceRow): keyof typeof ICON_WRAP {
-  const t = `${row.slug ?? ""} ${row.title ?? ""}`.toLowerCase();
-  if (t.includes("home")) return "home";
-  if (t.includes("personal")) return "personal";
-  if (t.includes("business")) return "business";
-  if (t.includes("credit") || t.includes("card")) return "card";
-  if (t.includes("insurance")) return "insurance";
-  if (t.includes("vehicle") || t.includes("car")) return "vehicle";
-  return "default";
-}
-
-function productCardImageSrc(row: AdminServiceRow, title: string): string {
-  const slug = String(row.slug ?? "").trim().toLowerCase();
-  const mapped = slug === "car-loan" ? "vehicle-loan" : slug;
-  return submenuGifSrc({ href: `/products/${mapped || "personal-loan"}/`, label: title, slug: mapped });
+function productCardImageSrc(row: AdminServiceRow): string {
+  return String(row.image_url ?? row.imageUrl ?? "").trim();
 }
 
 function slugFromTitle(title: string): string {
@@ -409,9 +385,8 @@ export default function ServicesTable({
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((row, index) => {
-            const kind = categoryKind(row);
             const title = cellText(row, "title");
-            const thumbSrc = productCardImageSrc(row, title);
+            const thumbSrc = productCardImageSrc(row);
             const description =
               shownProductValue(row, "description").trim() || "No description added yet.";
             const active = row.is_active !== false;
@@ -423,15 +398,17 @@ export default function ServicesTable({
                 className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <div className={`inline-flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center overflow-hidden rounded-full ${ICON_WRAP[kind]}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={thumbSrc}
-                      alt=""
-                      width={72}
-                      height={72}
-                      className="h-16 w-16 object-contain"
-                    />
+                  <div className="inline-flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
+                    {thumbSrc ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={thumbSrc}
+                        alt=""
+                        width={72}
+                        height={72}
+                        className="h-16 w-16 object-contain"
+                      />
+                    ) : null}
                   </div>
                   {canEdit ? (
                     <div className="flex items-center gap-2">
