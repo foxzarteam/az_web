@@ -56,12 +56,12 @@ export default function CustomerDashboardShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4f0] text-midnight_text">
+    <div className="min-h-screen text-midnight_text" style={{ backgroundColor: "#E8EDF8" }}>
       <div
         className="pointer-events-none fixed inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 45% at 0% 0%, rgba(66,54,251,0.08), transparent), radial-gradient(ellipse 50% 35% at 100% 0%, rgba(255,126,41,0.08), transparent)",
+            "radial-gradient(ellipse 70% 45% at 0% 0%, rgba(27,42,107,0.10), transparent), radial-gradient(ellipse 50% 40% at 100% 0%, rgba(165,180,252,0.28), transparent)",
         }}
         aria-hidden
       />
