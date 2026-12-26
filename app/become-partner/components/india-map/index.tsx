@@ -273,7 +273,7 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
       <section className="relative overflow-hidden bg-gray-100 px-4 py-12 sm:px-6 sm:py-16 md:py-20">
         <div className="container relative z-[1] mx-auto max-w-full md:max-w-screen-lg lg:max-w-screen-2xl">
           <div className="mb-0 grid items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-10">
-            <div className="w-full">
+            <div className="order-2 flex w-full items-center justify-center lg:order-1">
               <Image
                 src="/images/features/partner-dsa.webp"
                 alt="Partner working from a phone, with flexible schedule, zero investment, full support, and earnings up to one lakh per month"
@@ -281,13 +281,13 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
                 height={1536}
                 priority
                 quality={80}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
-                className="h-auto w-full rounded-2xl object-contain sm:rounded-3xl"
+                sizes="(max-width: 1023px) 320px, 38rem"
+                className="h-auto max-h-[22rem] w-auto max-w-full rounded-2xl object-contain sm:max-h-[28rem] sm:rounded-3xl lg:h-[38rem] lg:max-h-[38rem]"
               />
             </div>
             <form
               onSubmit={handleHeroJoinSubmit}
-              className="w-full min-w-0"
+              className="order-1 w-full min-w-0 lg:order-2"
               noValidate
               suppressHydrationWarning
             >

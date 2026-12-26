@@ -36,7 +36,7 @@ export default function BecomePartnerPage() {
             className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white text-center"
             data-aos="fade-up"
           >
-            Become a DSA Partner
+            Become a Partner
           </h1>
         </div>
       </div>
