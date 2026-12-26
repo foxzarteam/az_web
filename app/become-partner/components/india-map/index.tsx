@@ -275,14 +275,13 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
           <div className="mb-0 grid items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-10">
             <div className="order-2 flex w-full items-center justify-center lg:order-1">
               <Image
-                src="/images/features/partner-dsa.webp"
+                src="/images/features/partner-dsa-2.webp"
                 alt="Partner working from a phone, with flexible schedule, zero investment, full support, and earnings up to one lakh per month"
                 width={1024}
                 height={1536}
                 priority
-                quality={80}
-                sizes="(max-width: 1023px) 320px, 38rem"
-                className="h-auto max-h-[22rem] w-auto max-w-full rounded-2xl object-contain sm:max-h-[28rem] sm:rounded-3xl lg:h-[38rem] lg:max-h-[38rem]"
+                unoptimized
+                className="mx-auto h-auto max-h-[22rem] w-auto max-w-full rounded-2xl object-contain sm:max-h-[28rem] sm:rounded-3xl lg:h-[38rem] lg:max-h-[38rem]"
               />
             </div>
             <form
@@ -446,6 +445,7 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
                   id="partner-hero-terms"
                   checked={termsAccepted}
                   onChange={setTermsAccepted}
+                  showPartnerTerms
                 />
                 <button
                   type="submit"

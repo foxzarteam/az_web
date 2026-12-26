@@ -111,6 +111,7 @@ export type FieldKey =
   | "carYear"
   | "existingCarLoan"
   | "pendingCarLoan"
+  | "vehicleRcNumber"
   | "insuranceType"
   | "previousInsurance"
   | "creditCardKind"

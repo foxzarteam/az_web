@@ -23,7 +23,7 @@ const JOBS = [
   { file: "images/logo/logo.png", maxWidth: 560, quality: 90, format: "webp" },
   { file: "images/contact-page/contact.jpg", maxWidth: 1200, quality: 78, format: "webp" },
   { file: "images/features/features_iimage.jpg", maxWidth: 1000, quality: 78, format: "webp" },
-  { file: "images/features/partner-dsa.png", maxWidth: 1024, quality: 80, format: "webp" },
+  { file: "images/features/partner-dsa.png", maxWidth: 1280, quality: 80, format: "webp" },
   { file: "images/mobile/m1.png", maxWidth: 320, quality: 80, format: "webp" },
   { file: "images/mobile/m2.png", maxWidth: 320, quality: 80, format: "webp" },
   { file: "images/mobile/m3.png", maxWidth: 320, quality: 80, format: "webp" },

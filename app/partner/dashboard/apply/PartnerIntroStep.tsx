@@ -4,6 +4,7 @@ import { ADMIN_LABEL } from "@/app/components/shared/crm/ui";
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
 import { APPLY_FIELDS_GRID, CibilScoreField, FieldError, SelectField, inputClass } from "./applyUi";
 import { BT_BALANCES, BT_BANKS, BT_LOAN_TYPES, BT_OTHER_BANK, BT_RATES, BT_TOPUPS } from "@/app/lib/leads/balanceTransferOptions";
+import { sanitizeVehicleRc } from "@/app/lib/leads/leadForm";
 import { CAR_MODEL_MIN_YEAR, CAR_OWNERSHIP_OPTIONS, EMPLOYMENT_TYPES, LOAN_PURPOSES } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
 
@@ -13,6 +14,10 @@ export function PartnerIntroStep() {
     isBalanceTransfer,
     isLoanAgainstCar,
     isVehicleLoan,
+    needsUsedCarFields,
+    needsVehicleRcNumber,
+    needsLacCarExtras,
+    needsCibil,
     vehicleOptions,
     step,
     setStep,
@@ -45,6 +50,8 @@ export function PartnerIntroStep() {
     setExistingCarLoan,
     pendingCarLoan,
     setPendingCarLoan,
+    vehicleRcNumber,
+    setVehicleRcNumber,
     cibilBand,
     setCibilBand,
     errors,
@@ -158,13 +165,40 @@ export function PartnerIntroStep() {
                   onChange={(value) => {
                     setVehicleType(value);
                     clearError("vehicleType");
+                    clearError("carModel");
+                    clearError("carOwnership");
+                    clearError("carYear");
+                    clearError("existingCarLoan");
+                    clearError("pendingCarLoan");
+                    clearError("vehicleRcNumber");
                   }}
                 />
                 <FieldError message={errors.vehicleType} />
               </div>
             ) : null}
-            {isLoanAgainstCar ? (
+            {needsUsedCarFields ? (
               <>
+                {needsVehicleRcNumber ? (
+                  <div>
+                    <label htmlFor="az-apply-vehicle-rc-number" className={ADMIN_LABEL}>
+                      RC number
+                    </label>
+                    <input
+                      id="az-apply-vehicle-rc-number"
+                      type="text"
+                      autoComplete="off"
+                      className={`${inputClass(Boolean(errors.vehicleRcNumber))} uppercase`}
+                      value={vehicleRcNumber}
+                      maxLength={11}
+                      placeholder="MH12AB1234"
+                      onChange={(e) => {
+                        setVehicleRcNumber(sanitizeVehicleRc(e.target.value));
+                        clearError("vehicleRcNumber");
+                      }}
+                    />
+                    <FieldError message={errors.vehicleRcNumber} />
+                  </div>
+                ) : null}
                 <div>
                   <label htmlFor="az-apply-car-model" className={ADMIN_LABEL}>
                     Car detail / model
@@ -184,6 +218,8 @@ export function PartnerIntroStep() {
                   />
                   <FieldError message={errors.carModel} />
                 </div>
+                {needsLacCarExtras ? (
+                <>
                 <div>
                   <label htmlFor="az-apply-car-ownership" className={ADMIN_LABEL}>
                     Car ownership
@@ -234,6 +270,8 @@ export function PartnerIntroStep() {
                     <FieldError message={errors.carYear} />
                   )}
                 </div>
+                </>
+                ) : null}
                 <div>
                   <label htmlFor="az-apply-existing-car-loan" className={ADMIN_LABEL}>
                     Is there any loan running on your car?
@@ -256,6 +294,7 @@ export function PartnerIntroStep() {
                   </select>
                   <FieldError message={errors.existingCarLoan} />
                 </div>
+                {needsLacCarExtras ? (
                 <div>
                   <label htmlFor="az-apply-pending-car-loan" className={ADMIN_LABEL}>
                     If Yes, How Much Loan is Pending?
@@ -276,6 +315,7 @@ export function PartnerIntroStep() {
                   />
                   <FieldError message={errors.pendingCarLoan} />
                 </div>
+                ) : null}
               </>
             ) : null}
             {isHomeLoan ? (
@@ -309,6 +349,7 @@ export function PartnerIntroStep() {
                 setEmploymentType(value);
               }}
             />
+            {needsCibil ? (
             <CibilScoreField
               id="az-apply-intro-cibil"
               value={cibilBand}
@@ -319,6 +360,7 @@ export function PartnerIntroStep() {
                 clearError("cibilBand");
               }}
             />
+            ) : null}
           </div>
         ) : null}
     </>

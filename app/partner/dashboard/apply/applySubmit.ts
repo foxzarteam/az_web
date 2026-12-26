@@ -36,6 +36,7 @@ export type ApplySubmitState = {
   carYear: string;
   existingCarLoan: "" | "yes" | "no";
   pendingCarLoan: string;
+  vehicleRcNumber: string;
   insuranceType: string;
   creditCardKind: string;
   fdAmount: string;
@@ -168,6 +169,8 @@ export function buildPanelApplyFormData(state: ApplySubmitState): FormData {
     form.set("car_year", state.carYear);
     form.set("existing_car_loan", state.existingCarLoan === "yes" ? "true" : "false");
     if (state.existingCarLoan === "yes") form.set("pending_car_loan", state.pendingCarLoan.trim());
+    const rc = state.vehicleRcNumber.trim();
+    if (rc) form.set("vehicle_rc", rc);
   }
   if (state.isHomeLoan && state.loanPurpose) form.set("loan_purpose", state.loanPurpose);
 

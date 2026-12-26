@@ -3,7 +3,13 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { validateMobileNumber } from "@/app/lib/validation";
-import { MIN_NET_MONTHLY_INCOME, MSG_SALARY_CASH_PANEL, validateLeadPincode } from "@/app/lib/leads/leadForm";
+import {
+  isValidVehicleRc,
+  MIN_NET_MONTHLY_INCOME,
+  MSG_SALARY_CASH_PANEL,
+  sanitizeVehicleRc,
+  validateLeadPincode,
+} from "@/app/lib/leads/leadForm";
 import { loanNotEligibleMessage } from "@/app/lib/leads/loan-rules";
 import { effectiveLoanAmountBounds } from "@/app/lib/leads/loanAmountLimits";
 import { INDIA_STATES } from "@/app/lib/india/states";
@@ -14,6 +20,7 @@ import { productHrefToSlug } from "@/app/lib/services/allowedProducts";
 import { cibilChoices, cibilRejectMessage } from "./applyUi";
 import { balanceTransferEligibilityErrors, balanceTransferLoanErrors } from "@/app/lib/leads/balanceTransferOptions";
 import { toPublicClientError } from "@/app/lib/publicClientError";
+import { focusApplyField, mapApplyApiField } from "./applyFieldErrors";
 import { buildPanelApplyFormData } from "./applySubmit";
 import {
   buildEditDocUploadForm,
@@ -103,6 +110,7 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
   const [carYear, setCarYear] = useState("");
   const [existingCarLoan, setExistingCarLoan] = useState<"" | "yes" | "no">("");
   const [pendingCarLoan, setPendingCarLoan] = useState("");
+  const [vehicleRcNumber, setVehicleRcNumber] = useState("");
   const [insuranceType, setInsuranceType] = useState<InsuranceApplyType>("");
   const [previousInsurance, setPreviousInsurance] = useState<File[]>([]);
   const [creditCardKind, setCreditCardKind] = useState<"" | "fd" | "normal">("");
@@ -161,6 +169,11 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
   const homePin = usePincodeLookup(pincode);
   const workPin = usePincodeLookup(workPincode);
   const hasIntro = isHomeLoan || isVehicleLoan;
+  const needsUsedCarFields = isLoanAgainstCar;
+  const needsVehicleRcNumber = isLoanAgainstCar;
+  const needsLacCarExtras = isLoanAgainstCar;
+  const needsCibil = true;
+  const askExistingEmi = !(isVehicleLoan && !isLoanAgainstCar);
   const useBusinessDetails = isBusinessLoan || (hasIntro && employmentType === "self_employed");
   const vehicleStepTitle = isLoanAgainstCar ? "Loan Against Car" : "New Vehicle Loan";
   const carYears = Array.from({ length: new Date().getFullYear() - CAR_YEAR_START + 1 }, (_, index) =>
@@ -180,6 +193,13 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     [existingDocuments],
   );
   const hasExistingDoc = (field: string) => isEdit && existingDocFields.has(field);
+
+  useEffect(() => {
+    const key = (Object.keys(errors) as FieldKey[])[0];
+    if (!key) return;
+    const timer = window.setTimeout(() => focusApplyField(key), 80);
+    return () => window.clearTimeout(timer);
+  }, [step, errors]);
 
   useEffect(() => {
     if (!editLeadId) {
@@ -222,6 +242,7 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     setCarYear(seed.carYear);
     setExistingCarLoan(seed.existingCarLoan);
     setPendingCarLoan(seed.pendingCarLoan);
+    setVehicleRcNumber(sanitizeVehicleRc(seed.vehicleRcNumber));
     setInsuranceType(seed.insuranceType);
     setCreditCardKind(seed.creditCardKind);
     setFdAmount(seed.fdAmount);
@@ -384,32 +405,40 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     } else if (hasIntro && index === 0) {
       if (isHomeLoan && !loanPurpose) next.loanPurpose = "Select the purpose of the loan.";
       if (isVehicleLoan && !isLoanAgainstCar && !vehicleType) next.vehicleType = "Select vehicle type.";
-      if (isLoanAgainstCar) {
+      if (needsUsedCarFields) {
         const model = carModel.trim();
         if (model.length < 2) next.carModel = "Enter car detail / model.";
-        if (!CAR_OWNERSHIP_OPTIONS.some((option) => option.value === carOwnership)) {
-          next.carOwnership = "Select car ownership.";
-        }
-        const year = Number(carYear);
-        const thisYear = new Date().getFullYear();
-        if (!Number.isInteger(year) || year < CAR_YEAR_START || year > thisYear) {
-          next.carYear = "Select car manufacturing year.";
-        } else if (year < CAR_MODEL_MIN_YEAR) {
-          next.carYear = "We can't process this loan if the car model is older than 2015.";
-        }
         if (existingCarLoan !== "yes" && existingCarLoan !== "no") {
           next.existingCarLoan = "Select yes or no.";
-        } else if (existingCarLoan === "yes") {
-          const pending = rupeeAmount(pendingCarLoan);
-          if (pending == null || pending < 1) next.pendingCarLoan = "Enter how much loan is pending.";
+        }
+        if (needsLacCarExtras) {
+          if (!CAR_OWNERSHIP_OPTIONS.some((option) => option.value === carOwnership)) {
+            next.carOwnership = "Select car ownership.";
+          }
+          const year = Number(carYear);
+          const thisYear = new Date().getFullYear();
+          if (!Number.isInteger(year) || year < CAR_YEAR_START || year > thisYear) {
+            next.carYear = "Select car manufacturing year.";
+          } else if (year < CAR_MODEL_MIN_YEAR) {
+            next.carYear = "We can't process this loan if the car model is older than 2015.";
+          }
+          if (existingCarLoan === "yes") {
+            const pending = rupeeAmount(pendingCarLoan);
+            if (pending == null || pending < 1) next.pendingCarLoan = "Enter how much loan is pending.";
+          }
+        }
+        if (needsVehicleRcNumber && !isValidVehicleRc(vehicleRcNumber)) {
+          next.vehicleRcNumber = "Enter a valid vehicle RC number (e.g. MH12AB1234).";
         }
       }
       if (!employmentType) next.employmentType = "Select employment type.";
-      if (!cibilChoices(isVehicleLoan).some((option) => option.value === cibilBand)) {
-        next.cibilBand = "Select CIBIL score.";
-      } else {
-        const blocked = cibilRejectMessage(cibilBand, isVehicleLoan);
-        if (blocked) next.cibilBand = blocked;
+      if (needsCibil) {
+        if (!cibilChoices(isVehicleLoan).some((option) => option.value === cibilBand)) {
+          next.cibilBand = "Select CIBIL score.";
+        } else {
+          const blocked = cibilRejectMessage(cibilBand, isVehicleLoan);
+          if (blocked) next.cibilBand = blocked;
+        }
       }
     }
     if (index === loanStep && isBalanceTransfer) {
@@ -425,11 +454,13 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
       if (eligibilityErrors.employment) next.btEmployment = eligibilityErrors.employment;
       if (eligibilityErrors.income) next.btIncome = eligibilityErrors.income;
       if (eligibilityErrors.pincode) next.btPropertyPincode = eligibilityErrors.pincode;
-      if (existingLoan !== "yes" && existingLoan !== "no") {
-        next.existingLoan = "Select yes or no.";
-      } else if (existingLoan === "yes") {
-        const monthly = rupeeAmount(monthlyLoan);
-        if (monthly == null || monthly < 1) next.monthlyLoan = "Enter how much loan goes every month.";
+      if (askExistingEmi) {
+        if (existingLoan !== "yes" && existingLoan !== "no") {
+          next.existingLoan = "Select yes or no.";
+        } else if (existingLoan === "yes") {
+          const monthly = rupeeAmount(monthlyLoan);
+          if (monthly == null || monthly < 1) next.monthlyLoan = "Enter how much loan goes every month.";
+        }
       }
     } else if (index === loanStep) {
       if (!hasIntro && !cibilChoices(false).some((option) => option.value === cibilBand)) {
@@ -466,11 +497,13 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
       if (!transferMode) next.transferMode = "Select salary transfer mode.";
         else if (transferMode === "cash" || transferMode === "cheque") next.transferMode = MSG_SALARY_CASH_PANEL;
       }
-      if (existingLoan !== "yes" && existingLoan !== "no") {
-        next.existingLoan = "Select yes or no.";
-      } else if (existingLoan === "yes") {
-        const monthly = rupeeAmount(monthlyLoan);
-        if (monthly == null || monthly < 1) next.monthlyLoan = "Enter how much loan goes every month.";
+      if (askExistingEmi) {
+        if (existingLoan !== "yes" && existingLoan !== "no") {
+          next.existingLoan = "Select yes or no.";
+        } else if (existingLoan === "yes") {
+          const monthly = rupeeAmount(monthlyLoan);
+          if (monthly == null || monthly < 1) next.monthlyLoan = "Enter how much loan goes every month.";
+        }
       }
       if (!useBusinessDetails && !isVehicleLoan && !next.loanAmount && !next.netSalary && !next.existingLoan && !next.monthlyLoan) {
         const blocked = loanNotEligibleMessage({
@@ -552,6 +585,84 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     return Object.keys(next).length === 0;
   }
 
+  function stepIndexForField(key: FieldKey): number {
+    if (isCreditCard) {
+      return key === "email" || key === "pincode" || key === "dob" || key === "netSalary" || key === "transferMode"
+        ? 1
+        : 0;
+    }
+    if (isInsurance) return key === "otherDoc" ? 1 : 0;
+    const intro: FieldKey[] = [
+      "loanPurpose",
+      "vehicleType",
+      "carModel",
+      "carOwnership",
+      "carYear",
+      "existingCarLoan",
+      "pendingCarLoan",
+      "vehicleRcNumber",
+      "employmentType",
+      "cibilBand",
+    ];
+    if (hasIntro && intro.includes(key)) return 0;
+    if (key === "cibilBand") return loanStep;
+    const loan: FieldKey[] = [
+      "loanAmount",
+      "netSalary",
+      "transferMode",
+      "businessRegistration",
+      "yearlyTurnover",
+      "businessVintage",
+      "existingLoan",
+      "monthlyLoan",
+      "btEmiDuration",
+      "btEmiTrack",
+      "btEmployment",
+      "btIncome",
+      "btPropertyPincode",
+    ];
+    if (loan.includes(key)) return loanStep;
+    const customer: FieldKey[] = ["fullName", "dob", "phone", "email", "pan"];
+    if (customer.includes(key)) return customerStep;
+    const address: FieldKey[] = ["homeAddress", "city", "pincode", "state", "houseType"];
+    if (address.includes(key)) return addressStep;
+    const work: FieldKey[] = [
+      "companyName",
+      "businessType",
+      "companyAddress",
+      "businessPlace",
+      "workCity",
+      "workPincode",
+      "workState",
+    ];
+    if (work.includes(key)) return workStep;
+    return docsStep;
+  }
+
+  function jumpToFieldError(key: FieldKey, message: string) {
+    setSubmitError("");
+    setErrors({ [key]: message });
+    setStep(stepIndexForField(key));
+  }
+
+  function firstInvalidContentStep(): number | null {
+    const lastIndex = isCreditCard || isInsurance ? 1 : docsStep;
+    for (let i = 0; i <= lastIndex; i += 1) {
+      if (!validateStep(i)) return i;
+    }
+    return null;
+  }
+
+  function applyServerValidationError(field?: string, message?: string, fallback = "Could not submit application.") {
+    const msg = toPublicClientError(message, fallback);
+    const key = mapApplyApiField(field, message);
+    if (key) {
+      jumpToFieldError(key, msg);
+      return;
+    }
+    setSubmitError(msg);
+  }
+
   function goTo(index: number) {
     if (index < 0 || index > maxReached) return;
     setErrors({});
@@ -607,6 +718,7 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
       carYear,
       existingCarLoan,
       pendingCarLoan,
+      vehicleRcNumber,
       insuranceType,
       creditCardKind,
       fdAmount,
@@ -668,7 +780,7 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
           code?: string;
         };
         if (!res.ok || data.success === false) {
-          setSubmitError(toPublicClientError(data.error ?? data.message, "Could not submit application."));
+          applyServerValidationError(data.field, data.error ?? data.message);
           setSubmitting(false);
           return;
         }
@@ -724,9 +836,10 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
           success?: boolean;
           error?: string;
           message?: string;
+          field?: string;
         };
         if (!res.ok || data.success === false) {
-          setSubmitError(toPublicClientError(data.error ?? data.message, "Could not save lead."));
+          applyServerValidationError(data.field, data.error ?? data.message, "Could not save lead.");
           setSubmitting(false);
           return;
         }
@@ -745,7 +858,7 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
         code?: string;
       };
       if (!res.ok || data.success === false) {
-        setSubmitError(toPublicClientError(data.error ?? data.message, "Could not submit application."));
+        applyServerValidationError(data.field, data.error ?? data.message);
         setSubmitting(false);
         return;
       }
@@ -763,15 +876,20 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
   }
 
   function goNext() {
-    if (!validateStep(step)) return;
-    if (isPublic && !termsAccepted) {
-      setTermsError("Please tick the checkbox to continue.");
-      return;
-    }
     if (isLast) {
+      if (isPublic && !termsAccepted) {
+        setTermsError("Please tick the checkbox to continue.");
+        return;
+      }
+      const invalid = firstInvalidContentStep();
+      if (invalid != null) {
+        setStep(invalid);
+        return;
+      }
       void submitApplication();
       return;
     }
+    if (!validateStep(step)) return;
     const next = step + 1;
     setStep(next);
     setMaxReached((n) => Math.max(n, next));
@@ -799,6 +917,11 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     isBalanceTransfer,
     isLoanAgainstCar,
     isVehicleLoan,
+    needsUsedCarFields,
+    needsVehicleRcNumber,
+    needsLacCarExtras,
+    needsCibil,
+    askExistingEmi,
     vehicleOptions,
     step,
     setStep,
@@ -869,6 +992,8 @@ function usePartnerApplyState(mode: PartnerApplyMode = "panel", productSlug?: st
     setExistingCarLoan,
     pendingCarLoan,
     setPendingCarLoan,
+    vehicleRcNumber,
+    setVehicleRcNumber,
     insuranceType,
     setInsuranceType,
     previousInsurance,

@@ -10,7 +10,7 @@ import { usePartnerApply } from "./partnerApplyContext";
 export function PartnerLoanStep() {
   const {
     isBalanceTransfer,
-    isVehicleLoan,
+    askExistingEmi,
     step,
     loanAmount,
     setLoanAmount,
@@ -104,7 +104,7 @@ export function PartnerLoanStep() {
               autoComplete="postal-code"
               onValue={(value) => { setBtPropertyPincode(value); clearError("btPropertyPincode"); }}
             />
-            <ApplyExistingLoanFields />
+            {askExistingEmi ? <ApplyExistingLoanFields /> : null}
           </div>
         ) : step === loanStep && useBusinessDetails ? (
           <div className={APPLY_FIELDS_GRID}>
@@ -173,7 +173,7 @@ export function PartnerLoanStep() {
                 }}
               />
             )}
-            <ApplyExistingLoanFields />
+            {askExistingEmi ? <ApplyExistingLoanFields /> : null}
           </div>
         ) : step === loanStep ? (
           <div className={APPLY_FIELDS_GRID}>
@@ -223,7 +223,7 @@ export function PartnerLoanStep() {
                 }}
               />
             )}
-            <ApplyExistingLoanFields />
+            {askExistingEmi ? <ApplyExistingLoanFields /> : null}
           </div>
         ) : null}
     </>

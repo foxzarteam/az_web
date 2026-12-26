@@ -14,6 +14,11 @@ export function PartnerDocsStep() {
     isBalanceTransfer,
     isLoanAgainstCar,
     isVehicleLoan,
+    needsUsedCarFields,
+    needsVehicleRcNumber,
+    needsLacCarExtras,
+    needsCibil,
+    askExistingEmi,
     vehicleOptions,
     step,
     isEdit,
@@ -45,6 +50,7 @@ export function PartnerDocsStep() {
     carYear,
     existingCarLoan,
     pendingCarLoan,
+    vehicleRcNumber,
     cibilBand,
     businessType,
     businessPlace,
@@ -123,7 +129,7 @@ export function PartnerDocsStep() {
               "PAN card",
               "Aadhaar card (front & back)",
               "Photo",
-              ...(useBusinessDetails ? ["ITR", "GST/MSME certificate"] : ["Salary slips"]),
+              ...(useBusinessDetails ? ["ITR (3 month)", "GST/MSME certificate"] : ["Salary slips (3 month)"]),
               "Bank statement (1 year)",
               ...(isHomeLoan ? ["Property paper"] : []),
               ...(isVehicleLoan ? ["Vehicle RC"] : []),
@@ -182,34 +188,47 @@ export function PartnerDocsStep() {
                     ...(isVehicleLoan && !isLoanAgainstCar
                       ? [{ label: "Vehicle type", value: vehicleOptions.find((option) => option.value === vehicleType)?.label ?? "â€”" }]
                       : []),
-                    ...(isLoanAgainstCar
+                    ...(needsUsedCarFields
                       ? [
-                          { label: "Car detail / model", value: carModel.trim() || "â€”" },
-                          {
-                            label: "Car ownership",
-                            value: CAR_OWNERSHIP_OPTIONS.find((option) => option.value === carOwnership)?.label ?? "â€”",
-                          },
-                          { label: "Car manufacturing year", value: carYear || "â€”" },
+                          ...(needsVehicleRcNumber
+                            ? [{ label: "RC number", value: vehicleRcNumber.trim() || "—" }]
+                            : []),
+                          { label: "Car detail / model", value: carModel.trim() || "—" },
+                          ...(needsLacCarExtras
+                            ? [
+                                {
+                                  label: "Car ownership",
+                                  value: CAR_OWNERSHIP_OPTIONS.find((option) => option.value === carOwnership)?.label ?? "—",
+                                },
+                                { label: "Car manufacturing year", value: carYear || "—" },
+                              ]
+                            : []),
                           {
                             label: "Is there any loan running on your car?",
-                            value: existingCarLoan === "yes" ? "Yes" : existingCarLoan === "no" ? "No" : "â€”",
+                            value: existingCarLoan === "yes" ? "Yes" : existingCarLoan === "no" ? "No" : "—",
                           },
-                          {
-                            label: "How much loan is pending?",
-                            value:
-                              existingCarLoan === "no"
-                                ? "â‚¹0"
-                                : pendingCarLoan
-                                  ? `â‚¹${Number(pendingCarLoan).toLocaleString("en-IN")}`
-                                  : "â€”",
-                          },
+                          ...(needsLacCarExtras
+                            ? [
+                                {
+                                  label: "How much loan is pending?",
+                                  value:
+                                    existingCarLoan === "no"
+                                      ? "₹0"
+                                      : pendingCarLoan
+                                        ? `₹${Number(pendingCarLoan).toLocaleString("en-IN")}`
+                                        : "—",
+                                },
+                              ]
+                            : []),
                         ]
                       : []),
                     ...(isBalanceTransfer
                       ? []
                       : [
-                          { label: "Employment type", value: EMPLOYMENT_TYPES.find((option) => option.value === employmentType)?.label ?? "â€”" },
-                          { label: "CIBIL score", value: cibilScoreLabel(cibilBand, isVehicleLoan) },
+                          { label: "Employment type", value: EMPLOYMENT_TYPES.find((option) => option.value === employmentType)?.label ?? "—" },
+                          ...(needsCibil
+                            ? [{ label: "CIBIL score", value: cibilScoreLabel(cibilBand, isVehicleLoan) }]
+                            : []),
                         ]),
                   ]}
                 />
@@ -225,7 +244,7 @@ export function PartnerDocsStep() {
                         { label: "Employment type", value: btEmployment || "â€”" },
                         { label: "Monthly Net Income / Business Profit", value: btIncome || "â€”" },
                         { label: "Property Location Pincode", value: btPropertyPincode || "â€”" },
-                        ...existingLoanRows,
+                        ...(askExistingEmi ? existingLoanRows : []),
                       ]
                     : useBusinessDetails
                     ? [
@@ -237,14 +256,14 @@ export function PartnerDocsStep() {
                         { label: "Yearly turnover", value: yearlyTurnover || "â€”" },
                         { label: "Business Vintage ( Business Age )", value: businessVintage || "â€”" },
                         ...(hasIntro ? [] : [{ label: "CIBIL score", value: cibilScoreLabel(cibilBand, false) }]),
-                        ...existingLoanRows,
+                        ...(askExistingEmi ? existingLoanRows : []),
                       ]
                     : [
-                  { label: "Required Loan Amount", value: loanAmount ? `â‚¹${Number(loanAmount).toLocaleString("en-IN")}` : "â€”" },
-                  { label: "Net monthly salary", value: netSalary ? `â‚¹${Number(netSalary).toLocaleString("en-IN")}` : "â€”" },
-                  { label: "Salary Transfer Mode", value: transferMode ? TRANSFER_LABEL[transferMode] : "â€”" },
+                  { label: "Required Loan Amount", value: loanAmount ? `₹${Number(loanAmount).toLocaleString("en-IN")}` : "—" },
+                  { label: "Net monthly salary", value: netSalary ? `₹${Number(netSalary).toLocaleString("en-IN")}` : "—" },
+                  { label: "Salary Transfer Mode", value: transferMode ? TRANSFER_LABEL[transferMode] : "—" },
                         ...(hasIntro ? [] : [{ label: "CIBIL score", value: cibilScoreLabel(cibilBand, false) }]),
-                        ...existingLoanRows,
+                        ...(askExistingEmi ? existingLoanRows : []),
                       ]
                 }
               />

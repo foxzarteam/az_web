@@ -171,6 +171,7 @@ export type LeadApplyPrefill = {
   carYear: string;
   existingCarLoan: "" | "yes" | "no";
   pendingCarLoan: string;
+  vehicleRcNumber: string;
   insuranceType: InsuranceApplyType;
   creditCardKind: "" | "fd" | "normal";
   fdAmount: string;
@@ -239,6 +240,7 @@ export function leadToApplyPrefill(lead: AdminLeadRow): LeadApplyPrefill {
     carYear: asText(lead.car_year),
     existingCarLoan: asYesNo(lead.existing_car_loan),
     pendingCarLoan: asText(lead.pending_car_loan),
+    vehicleRcNumber: asText(lead.vehicle_rc),
     insuranceType: asInsuranceType(lead.ins_type),
     creditCardKind: asCreditKind(lead.credit_card_kind),
     fdAmount:
@@ -361,6 +363,8 @@ export function buildPanelEditPayload(state: ApplySubmitState): Record<string, u
     payload.carYear = state.carYear || null;
     payload.existingCarLoan = state.existingCarLoan === "yes";
     if (state.existingCarLoan === "yes") payload.pendingCarLoan = state.pendingCarLoan.trim() || null;
+    const rc = state.vehicleRcNumber.trim();
+    if (rc) payload.vehicleRc = rc;
   }
   if (state.isHomeLoan && state.loanPurpose) payload.loanPurpose = state.loanPurpose;
 

@@ -74,7 +74,7 @@ export default function AllDocumentsUpload({
   }
 
   return (
-    <div className="min-w-0 space-y-4">
+    <div id="az-apply-all-documents" className="min-w-0 space-y-4" tabIndex={-1}>
       <div className="rounded-2xl border border-[#F5D76E] bg-[#FFF8D6] px-4 py-4 sm:px-5">
         <ul className="grid gap-2 sm:grid-cols-2">
           {documents.map((name) => (

@@ -11,6 +11,8 @@ type Props = {
   textClassName?: string;
   required?: boolean;
   showPrivacyPolicy?: boolean;
+  /** Become-a-partner form: also link DSA Partner Terms. */
+  showPartnerTerms?: boolean;
   /** Shorter single-line copy for tight layouts (e.g. modals). */
   compact?: boolean;
   /** Lead apply forms: contact consent plus T&C and Privacy Policy links. Partner add-lead confirms the customer's details. */
@@ -41,6 +43,7 @@ export default function TermsAgreementCheckbox({
   textClassName = "text-sm text-gray-700 dark:text-gray-300",
   required = true,
   showPrivacyPolicy = true,
+  showPartnerTerms = false,
   compact = false,
   variant = "default",
 }: Props) {
@@ -191,6 +194,21 @@ export default function TermsAgreementCheckbox({
               >
                 Terms &amp; Conditions
               </Link>
+              {showPartnerTerms ? (
+                <>
+                  {", "}
+                  <Link
+                    href="/partner-terms/"
+                    className="text-primary hover:underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={stopLinkToggle}
+                    onMouseDown={stopLinkToggle}
+                  >
+                    Partner Terms
+                  </Link>
+                </>
+              ) : null}
               {showPrivacyPolicy ? (
                 <>
                   {" "}

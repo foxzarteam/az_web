@@ -398,7 +398,7 @@ export default function ServicesTable({
                 className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <div className="inline-flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
+                  <div className="inline-flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white">
                     {thumbSrc ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
