@@ -35,13 +35,13 @@ export default function PartnerBenefits() {
   const benefits = [
     {
       kind: "earn" as const,
-      title: "Earn on every lead",
+      title: "Earn on every disbursed lead",
       description: "Share loan and insurance products. Commission is paid only on approved cases.",
     },
     {
       kind: "anywhere" as const,
       title: "Work From Anywhere",
-      description: "Run your business anytime using just your mobile.",
+      description: "Run your business anytime using just your mobile or desktop.",
     },
     {
       kind: "start" as const,

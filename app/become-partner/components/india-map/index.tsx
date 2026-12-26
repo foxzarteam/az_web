@@ -277,10 +277,11 @@ export default function IndiaMap({ children }: { children?: React.ReactNode }) {
               <Image
                 src="/images/features/partner-dsa.webp"
                 alt="Partner working from a phone, with flexible schedule, zero investment, full support, and earnings up to one lakh per month"
-                width={1384}
-                height={1136}
+                width={1024}
+                height={1536}
                 priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                quality={80}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
                 className="h-auto w-full rounded-2xl object-contain sm:rounded-3xl"
               />
             </div>
