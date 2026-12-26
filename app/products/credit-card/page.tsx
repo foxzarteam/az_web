@@ -22,7 +22,7 @@ const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/products/cre
 
 export const metadata: Metadata = indexedPageMetadata("/products/credit-card", {
   image: "/images/service/card.webp",
-  imageAlt: "Apply FD credit card and lifetime-free credit cards online in India — Apni Zaroorat",
+  imageAlt: PAGE_TITLE,
 });
 
 const structuredData = pageSeoGlue({
@@ -57,7 +57,7 @@ export default async function CreditCardPage({
     <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
       <ServicePage
-        title="Credit Card"
+        title="FD-Backed & Lifetime-Free Credit Cards"
         subtitle="Apply FD credit card or lifetime-free cards online. Improve CIBIL, get shopping offers, and earn interest on your FD."
         imageSrc="/images/service/card.webp"
         badge="Cards from partner banks"
@@ -75,7 +75,14 @@ export default async function CreditCardPage({
       <CibilBoostSection />
       <CreditCardOffers />
       <HowItWorks />
-      <FaqSection items={CREDIT_CARD_FAQ_ITEMS} />
+      <FaqSection
+        items={CREDIT_CARD_FAQ_ITEMS}
+        heading={
+          <>
+            Credit Card <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
     </SeoSnippetSource>
     </PartnerReferredApply>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { ADMIN_LABEL } from "@/app/components/shared/crm/ui";
-import { FieldError, inputClass } from "./applyUi";
+import { APPLY_FIELDS_GRID, FieldError, inputClass } from "./applyUi";
 import { ApplyCityPinState, ApplyDobField, ApplyEmailField, ApplyMobileField, ApplyNameField, ApplyOwnedOrRented, ApplyPanField, ApplyStreetField } from "./applyFields";
 import { BUSINESS_TYPES, type BusinessType } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
@@ -55,7 +55,7 @@ export function PartnerProfileStep() {
   return (
     <>
     {step === customerStep ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className={APPLY_FIELDS_GRID}>
             <ApplyNameField id="az-apply-full-name" value={fullName} error={errors.fullName} onValue={(value) => { setFullName(value); clearError("fullName"); }} />
             <ApplyDobField id="az-apply-dob" value={dob} error={errors.dob} onValue={(value) => { setDob(value); clearError("dob"); }} />
             <ApplyMobileField id="az-apply-phone" label="Phone number" value={phone} error={errors.phone} onValue={(value) => { setPhone(value); clearError("phone"); }} />
@@ -63,7 +63,7 @@ export function PartnerProfileStep() {
             <ApplyPanField id="az-apply-pan" value={pan} error={errors.pan} onValue={(value) => { setPan(value); clearError("pan"); }} />
           </div>
         ) : step === addressStep ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className={APPLY_FIELDS_GRID}>
             <ApplyStreetField
               id="az-apply-home-address"
               label="Current home address"
@@ -101,7 +101,7 @@ export function PartnerProfileStep() {
             />
           </div>
         ) : step === workStep && useBusinessDetails ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className={APPLY_FIELDS_GRID}>
             <ApplyStreetField
               id="az-apply-business-name"
               label="Business name"
@@ -169,7 +169,7 @@ export function PartnerProfileStep() {
             />
           </div>
         ) : step === workStep ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className={APPLY_FIELDS_GRID}>
             <ApplyStreetField
               id="az-apply-company-name"
               label="Company name"

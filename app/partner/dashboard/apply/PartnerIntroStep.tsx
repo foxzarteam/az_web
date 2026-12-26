@@ -56,7 +56,7 @@ export function PartnerIntroStep() {
   return (
     <>
     {hasIntro && step === 0 && isBalanceTransfer ? (
-          <div className="${APPLY_FIELDS_GRID}">
+          <div className={APPLY_FIELDS_GRID}>
             <SelectField
               id="az-apply-bt-loan-type"
               label="Existing Loan Type"
@@ -142,7 +142,7 @@ export function PartnerIntroStep() {
             />
           </div>
         ) : hasIntro && step === 0 ? (
-          <div className="${APPLY_FIELDS_GRID}">
+          <div className={APPLY_FIELDS_GRID}>
             {isVehicleLoan && !isLoanAgainstCar ? (
               <div>
                 <label htmlFor="az-apply-vehicle-type" className={ADMIN_LABEL}>

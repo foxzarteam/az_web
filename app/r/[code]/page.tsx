@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 /**
- * Fallback when middleware rewrite does not run.
+ * Fallback when proxy rewrite does not run.
  * Keeps URL as `/r/:code` and shows the same products hub.
  */
 export default async function AffiliateLandingPage({

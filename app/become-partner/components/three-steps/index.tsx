@@ -44,7 +44,7 @@ export default function ThreeSteps() {
                       ) : (
                         <Image
                           src={STEP_IMAGES[index]}
-                          alt=""
+                          alt={step.title}
                           fill
                           className="object-contain p-1.5 relative z-10"
                           sizes="(max-width: 480px) 128px, (max-width: 640px) 144px, 160px"

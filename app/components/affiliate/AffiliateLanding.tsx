@@ -114,6 +114,11 @@ export default function AffiliateLanding() {
       <FaqSection
         className="!pt-6 sm:!pt-8 md:!pt-10 lg:!pt-12"
         items={PRODUCTS_HUB_FAQ_ITEMS}
+        heading={
+          <>
+            Loans, Cards &amp; Insurance <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
       />
 
       <ProductsHubReadyCta />

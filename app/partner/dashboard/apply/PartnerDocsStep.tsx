@@ -1,45 +1,12 @@
 "use client";
 
 import { ADMIN_BTN_SECONDARY } from "@/app/components/shared/crm/ui";
-import { leadDocumentDownloadUrl } from "@/app/admin/dashboard/leads/leadDisplay";
-import DocUploadCard, { APPLY_DOC_ACCEPT, APPLY_PHOTO_ACCEPT } from "./DocUploadCard";
 import { DocChip, ReviewBlock, SubmitApplicationButton, cibilScoreLabel } from "./applyUi";
 import { BT_OTHER_BANK } from "@/app/lib/leads/balanceTransferOptions";
 import { BUSINESS_REGISTRATION, BUSINESS_TYPES, CAR_OWNERSHIP_OPTIONS, EMPLOYMENT_TYPES, LOAN_PURPOSES, TRANSFER_LABEL } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
 import ReviewPreview from "./ReviewPreview";
 import AllDocumentsUpload from "./AllDocumentsUpload";
-
-export function ExistingDocs({
-  leadId,
-  field,
-  docs,
-}: {
-  leadId: string;
-  field: string;
-  docs: { field: string; index: number; label: string; name: string }[];
-}) {
-  const current = field ? docs.filter((doc) => doc.field === field) : docs;
-  if (!current.length || !leadId) return null;
-  return (
-    <ul className="mb-2 space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm">
-      {current.map((doc) => (
-        <li key={`${doc.field}-${doc.index}-${doc.name}`} className="flex flex-wrap items-center justify-between gap-2">
-          <span className="min-w-0">
-            <span className="font-medium text-slate-800">{doc.label}</span>
-            <span className="mt-0.5 block truncate text-xs text-slate-500">{doc.name}</span>
-          </span>
-          <a
-            href={leadDocumentDownloadUrl(leadId, doc)}
-            className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg bg-[#4236FB] px-2.5 text-xs font-semibold text-white"
-          >
-            Download
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function PartnerDocsStep() {
   const {

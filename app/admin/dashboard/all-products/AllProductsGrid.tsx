@@ -86,7 +86,7 @@ export default function AllProductsGrid({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={imageSrc}
-                      alt=""
+                      alt={name}
                       className="h-11 w-11 shrink-0 rounded-xl border border-slate-100 bg-white object-contain p-1"
                     />
                   ) : (

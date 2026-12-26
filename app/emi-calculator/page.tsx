@@ -41,7 +41,7 @@ export default function EmiCalculatorPage() {
               Free · Instant EMI estimate
             </span>
             <h1 className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
-              EMI Calculator
+              Loan EMI Calculator
             </h1>
           </div>
         </div>
@@ -49,12 +49,19 @@ export default function EmiCalculatorPage() {
 
       <EmiCalculator />
 
-      <FaqSection items={EMI_FAQ_ITEMS} />
+      <FaqSection
+        items={EMI_FAQ_ITEMS}
+        heading={
+          <>
+            EMI Calculator <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
 
       <CtaBanner
         title="Your loan is one step away"
         description="Share a few details and we’ll help you move forward — a quick, simple, and secure process."
-        primaryHref="/products/loans/"
+        primaryHref="/products/personal-loan/"
         primaryLabel="Apply Now"
         secondaryHref="/check-eligibility/"
         secondaryLabel="Check Eligibility"

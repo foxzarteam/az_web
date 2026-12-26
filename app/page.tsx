@@ -55,7 +55,13 @@ export default function Home() {
       <div className="h-8 bg-[#F7F8FC] sm:h-12 dark:bg-semidark" aria-hidden />
       <Listing />
       <PartnersMarquee />
-      <FaqSection />
+      <FaqSection
+        heading={
+          <>
+            Loans, Credit Cards &amp; Insurance <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
       <HomeDisclaimerBanner />
     </main>
     </SeoSnippetSource>

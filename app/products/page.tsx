@@ -15,7 +15,7 @@ const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/products");
 
 export const metadata: Metadata = indexedPageMetadata("/products", {
   image: "/images/og-default.jpg",
-  imageAlt: "Apply for personal loan or insurance online with Apni Zaroorat",
+  imageAlt: PAGE_TITLE,
 });
 
 const structuredData = pageSeoGlue({

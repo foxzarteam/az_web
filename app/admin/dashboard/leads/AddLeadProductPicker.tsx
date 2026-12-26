@@ -36,7 +36,7 @@ export default function AddLeadProductPicker({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={product.image}
-                alt=""
+                alt={product.label}
                 width={160}
                 height={160}
                 className="h-20 w-20 object-contain sm:h-24 sm:w-24"

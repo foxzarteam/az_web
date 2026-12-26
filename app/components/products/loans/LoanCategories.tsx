@@ -65,11 +65,11 @@ export default function LoanCategories({
       >
         {showInsurance ? (
           <>
-            Pick any one as per <span className="theme-gradient-text">your need</span>.
+            Apply Loans, Credit Cards &amp; <span className="theme-gradient-text">Insurance</span> Online
           </>
         ) : (
           <>
-            Select the Right Loan for <span className="theme-gradient-text">You</span>
+            Compare Personal, Home &amp; <span className="theme-gradient-text">Vehicle Loans</span>
           </>
         )}
       </HeadingTag>
@@ -107,7 +107,7 @@ export default function LoanCategories({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={imageSrc}
-                    alt=""
+                    alt={item.label}
                     width={240}
                     height={240}
                     decoding="async"
@@ -122,7 +122,7 @@ export default function LoanCategories({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={imageSrc}
-                    alt=""
+                    alt={item.label}
                     width={240}
                     height={240}
                     decoding="async"

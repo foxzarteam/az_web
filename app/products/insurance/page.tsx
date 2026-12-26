@@ -22,7 +22,7 @@ const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/products/ins
 
 export const metadata: Metadata = indexedPageMetadata("/products/insurance", {
   image: "/images/service/insurance.webp",
-  imageAlt: "Insurance plans with Apni Zaroorat",
+  imageAlt: PAGE_TITLE,
 });
 
 const structuredData = pageSeoGlue({
@@ -58,7 +58,7 @@ export default async function InsurancePage({
       <JsonLd data={structuredData} />
       <InsuranceSelectionProvider>
         <ServicePage
-          title="Insurance"
+          title="Life, Health & Motor Insurance"
           subtitle="Get the right insurance cover with competitive premiums from partner insurers."
           imageSrc="/images/service/insurance.webp"
           badge="Protect what matters most"
@@ -75,7 +75,14 @@ export default async function InsurancePage({
         <InsuranceCategories />
       </InsuranceSelectionProvider>
       <HowItWorks />
-      <FaqSection items={INSURANCE_FAQ_ITEMS} />
+      <FaqSection
+        items={INSURANCE_FAQ_ITEMS}
+        heading={
+          <>
+            Life, Health &amp; Motor Insurance <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
     </SeoSnippetSource>
     </PartnerReferredApply>
   );

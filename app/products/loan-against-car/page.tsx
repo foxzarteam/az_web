@@ -19,7 +19,7 @@ const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy(PATH);
 
 export const metadata: Metadata = indexedPageMetadata(PATH, {
   image: "/images/features/old.webp",
-  imageAlt: "Loan against car online in India — up to 150% of car value | Apni Zaroorat",
+  imageAlt: PAGE_TITLE,
 });
 
 const structuredData = pageSeoGlue({

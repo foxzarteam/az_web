@@ -65,7 +65,7 @@ const LOAN_PAGES: Record<LoanPageKey, LoanPageCopy> = {
     path: "/products/loans",
     ...pageSeoCopy("/products/loans"),
     crumb: "Loans",
-    h1: "Loans",
+    h1: "Compare Personal, Home, Vehicle & Business Loans",
     serviceName: "Loan",
     serviceDescription:
       "Personal, home, vehicle, and business loans with a digital application. The partner lender decides the offer after eligibility.",
@@ -216,7 +216,7 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
           <div className="bg-white px-4 pt-24 dark:bg-darkmode sm:px-6 sm:pt-28">
             <div className="container mx-auto max-w-full lg:max-w-screen-xl">
               <h1 className="text-2xl font-bold text-midnight_text dark:text-white sm:text-3xl md:text-4xl">
-                Compare loans online in India
+                {page.h1}
               </h1>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray dark:text-gray-300 sm:text-base">
                 {page.serviceDescription}
@@ -228,7 +228,7 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
           <BalanceTransferApply />
         ) : (
           <ServicePage
-            title="Loan"
+            title={page.serviceName}
             subtitle={page.serviceDescription}
             imageSrc="/images/service/personal.webp"
             badge="Instant personal loan assistance"
@@ -248,7 +248,14 @@ export default function LoanPageView({ pageKey }: { pageKey: LoanPageKey }) {
       {pageKey === "balance-transfer-topup" ? <BalanceTransferTrust /> : null}
       <BankPartners />
       {pageKey === "balance-transfer-topup" ? null : <HowItWorks />}
-      <FaqSection items={faqItems} />
+      <FaqSection
+        items={faqItems}
+        heading={
+          <>
+            {page.crumb} <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
       <CtaBanner
         title="Your Loan Is One Step Away"
         description="Share a few details and we’ll help you move forward — a quick, simple, and secure process."

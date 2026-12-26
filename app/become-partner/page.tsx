@@ -36,7 +36,7 @@ export default function BecomePartnerPage() {
             className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white text-center"
             data-aos="fade-up"
           >
-            Become a Partner
+            Become a DSA Partner
           </h1>
         </div>
       </div>
@@ -46,7 +46,14 @@ export default function BecomePartnerPage() {
       {/* Temporarily hidden — do not delete ThreeSteps */}
       {false ? <ThreeSteps /> : null}
       <PartnerBenefits />
-      <FaqSection items={DSA_FAQ_ITEMS} />
+      <FaqSection
+        items={DSA_FAQ_ITEMS}
+        heading={
+          <>
+            DSA Partner <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
     </SeoSnippetSource>
   );
 }

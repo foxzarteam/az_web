@@ -44,7 +44,7 @@ export default function TermsAndConditionsPage() {
               Terms of Use
             </span>
             <h1 className="mb-3 text-2xl font-bold text-white xs:text-3xl sm:mb-4 sm:text-4xl md:text-5xl">
-              Terms and Conditions
+              Website Terms of Use
             </h1>
           </div>
         </div>

@@ -98,7 +98,7 @@ export default function TaxSavingCalculatorPage() {
   return (
     <SeoSnippetSource title={PAGE_TITLE} description={PAGE_DESC}>
       <JsonLd data={structuredData} />
-      <TaxSavingCalculatorView title="Free Tax Saving Calculator" />
+      <TaxSavingCalculatorView title="Income Tax Calculator FY 2026-27" />
     </SeoSnippetSource>
   );
 }

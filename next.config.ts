@@ -11,18 +11,18 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   /**
    * Next's built-in slash 308 would turn Meta's POST /api/whatsapp/webhook into a
-   * redirect with no body. Do not re-add slash 308s in middleware — that looped
+   * redirect with no body. Do not re-add slash 308s in proxy.ts — that looped
    * public pages (ERR_TOO_MANY_REDIRECTS on /banking-partners).
    */
   skipTrailingSlashRedirect: true,
   experimental: {
-    middlewareClientMaxBodySize: "300mb",
+    proxyClientMaxBodySize: "300mb",
   },
   poweredByHeader: false,
   compress: true,
   async redirects() {
     return [
-      // Host-level www → apex is handled in middleware.ts (308).
+      // Host-level www → apex is handled in proxy.ts (308).
       // Prefer one-hop permanent redirects to final trailing-slash URLs (helps Google sitelinks).
       {
         source: "/balance-transfertopup",
@@ -353,7 +353,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     /** Keep in sync with any `quality={…}` props — mismatch causes hydration srcSet diffs. */
-    qualities: [75, 85],
+    qualities: [75, 80, 85],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,

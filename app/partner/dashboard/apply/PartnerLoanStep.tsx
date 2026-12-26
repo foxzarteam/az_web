@@ -46,7 +46,7 @@ export function PartnerLoanStep() {
   return (
     <>
     {step === loanStep && isBalanceTransfer ? (
-          <div className="${APPLY_FIELDS_GRID}">
+          <div className={APPLY_FIELDS_GRID}>
             <SelectField
               id="az-apply-bt-emi-duration"
               label="How Many EMIs Have You Paid So Far?"
@@ -107,7 +107,7 @@ export function PartnerLoanStep() {
             <ApplyExistingLoanFields />
           </div>
         ) : step === loanStep && useBusinessDetails ? (
-          <div className="${APPLY_FIELDS_GRID}">
+          <div className={APPLY_FIELDS_GRID}>
             <ApplyAmountField
               id="az-apply-loan-amount"
               label="Required Loan Amount"
@@ -176,7 +176,7 @@ export function PartnerLoanStep() {
             <ApplyExistingLoanFields />
           </div>
         ) : step === loanStep ? (
-          <div className="${APPLY_FIELDS_GRID}">
+          <div className={APPLY_FIELDS_GRID}>
             <ApplyAmountField
               id="az-apply-loan-amount"
               label="Required Loan Amount"

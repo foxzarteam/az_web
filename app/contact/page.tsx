@@ -41,14 +41,21 @@ export default function ContactPage() {
               We&apos;re here to help
             </span>
             <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-              Contact Us
+              Contact Apni Zaroorat
             </h1>
           </div>
         </div>
       </div>
       <ContactForm />
       <ContactInfo />
-      <FaqSection items={CONTACT_FAQ_ITEMS} />
+      <FaqSection
+        items={CONTACT_FAQ_ITEMS}
+        heading={
+          <>
+            Contact &amp; Support <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
     </SeoSnippetSource>
   );
 }

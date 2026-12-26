@@ -83,7 +83,7 @@ function OfferPicker({
                     <OfferCheck selected={selected} />
                   </span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt="" width={80} height={80} className="h-16 w-16 object-contain" />
+                  <img src={item.image} alt={item.title} width={80} height={80} className="h-16 w-16 object-contain" />
                   <span className="mt-2 text-xs font-semibold leading-snug text-midnight_text dark:text-white">
                     {item.title}
                   </span>
@@ -93,7 +93,7 @@ function OfferPicker({
                   <span className="flex min-w-0 items-start gap-3">
                     <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl bg-[#F5F7FB] dark:bg-darkmode sm:h-20 sm:w-20">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.image} alt="" width={80} height={80} className="h-14 w-14 object-contain sm:h-16 sm:w-16" />
+                      <img src={item.image} alt={item.title} width={80} height={80} className="h-14 w-14 object-contain sm:h-16 sm:w-16" />
                     </span>
                     <span className="min-w-0 flex-1 pt-0.5">
                       <span className="flex items-center justify-between gap-2">
@@ -309,7 +309,20 @@ export default function VehicleLanding({
       )}
 
       <HowItWorksSection headingPrefix="Get Your Loan or Insurance in" headingHighlight="4 Simple Steps" steps={STEPS} />
-      <FaqSection items={faqItems} />
+      <FaqSection
+        items={faqItems}
+        heading={
+          usedCarPage ? (
+            <>
+              Loan Against Car <span className="theme-gradient-text">FAQs</span>
+            </>
+          ) : (
+            <>
+              Vehicle Loan &amp; Insurance <span className="theme-gradient-text">FAQs</span>
+            </>
+          )
+        }
+      />
       <CtaBanner
         title={ctaTitle}
         description={ctaDescription}

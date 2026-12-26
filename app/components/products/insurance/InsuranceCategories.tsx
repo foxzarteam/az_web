@@ -29,7 +29,7 @@ export default function InsuranceCategories() {
             id="insurance-categories-heading"
             className="text-xl font-bold text-midnight_text dark:text-white sm:text-2xl md:text-3xl"
           >
-            Best Protection Starts With <span className="theme-gradient-text">Smart Insurance</span>
+            Compare Life, Health &amp; <span className="theme-gradient-text">Motor Insurance</span>
           </h2>
         </div>
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6" data-aos="fade-up">
@@ -61,7 +61,7 @@ export default function InsuranceCategories() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.src}
-                      alt=""
+                      alt={item.label}
                       width={64}
                       height={64}
                       decoding="async"

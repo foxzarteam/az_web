@@ -41,7 +41,7 @@ export default function CheckEligibilityPage() {
               Free · No credit score impact
             </span>
             <h1 className="text-2xl font-bold text-white xs:text-3xl sm:text-4xl md:text-5xl">
-              Check Eligibility
+              Check Loan Eligibility Online
             </h1>
           </div>
         </div>
@@ -49,12 +49,19 @@ export default function CheckEligibilityPage() {
 
       <EligibilityCalculator />
 
-      <FaqSection items={ELIGIBILITY_FAQ_ITEMS} />
+      <FaqSection
+        items={ELIGIBILITY_FAQ_ITEMS}
+        heading={
+          <>
+            Loan Eligibility <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
 
       <CtaBanner
         title="Your Personal Loan Is One Step Away"
         description="Share a few details and we’ll help you move forward — a quick, simple, and secure process."
-        primaryHref="/products/loans/"
+        primaryHref="/products/personal-loan/"
         primaryLabel="Apply Now"
         secondaryHref="/emi-calculator/"
         secondaryLabel="Calculate EMI"

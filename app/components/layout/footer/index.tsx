@@ -10,7 +10,7 @@ import { seoSitelink } from "@/app/lib/seo-page-copy";
 const linkClass =
   "flex min-h-[36px] min-w-0 items-center py-1 text-sm leading-snug text-white/90 hover:text-white";
 
-const headingClass = "mb-3 text-base text-white sm:mb-4 sm:text-lg";
+const headingClass = "mb-3 text-base font-semibold text-white sm:mb-4 sm:text-lg";
 
 const PRODUCT_LINKS = [
   { href: "/products/", label: "Loans" },
@@ -159,7 +159,7 @@ export default function Footer() {
 
         <div className="grid w-full grid-cols-2 items-start gap-6 sm:gap-8 md:grid-cols-4 md:gap-x-6 lg:gap-x-8">
           <div className="min-w-0 text-left">
-            <h4 className={headingClass}>Quick Links</h4>
+            <h3 className={headingClass}>Quick Links</h3>
             <ul className="space-y-0.5">
               <li>
                 <Link href="/products/" className={linkClass}>
@@ -185,11 +185,11 @@ export default function Footer() {
           </div>
 
           <div className="min-w-0 text-left">
-            <h4 className={headingClass}>
+            <h3 className={headingClass}>
               <Link href="/products/" className="text-white hover:text-white">
                 Products
               </Link>
-            </h4>
+            </h3>
             <ul className="space-y-0.5">
               {PRODUCT_LINKS.map((item) => (
                 <li key={item.href}>
@@ -202,7 +202,7 @@ export default function Footer() {
           </div>
 
           <div className="min-w-0 text-left">
-            <h4 className={headingClass}>Tools</h4>
+            <h3 className={headingClass}>Tools</h3>
             <ul className="space-y-0.5">
               {TOOL_LINKS.map((item) => (
                 <li key={item.href}>
@@ -215,7 +215,7 @@ export default function Footer() {
           </div>
 
           <div className="min-w-0 text-left">
-            <h4 className={headingClass}>Legal</h4>
+            <h3 className={headingClass}>Legal</h3>
             <ul className="space-y-0.5">
               {LEGAL_LINKS.map((item) => (
                 <li key={item.href}>

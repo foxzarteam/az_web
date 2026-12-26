@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { FAQ_ITEMS, type FaqItem } from "./faq-data";
 
 function ChevronIcon({ open }: { open: boolean }) {
@@ -82,9 +82,10 @@ function FaqAccordionItem({
 type FaqSectionProps = {
   items?: FaqItem[];
   className?: string;
+  heading?: ReactNode;
 };
 
-export default function FaqSection({ items = FAQ_ITEMS, className = "" }: FaqSectionProps) {
+export default function FaqSection({ items = FAQ_ITEMS, className = "", heading }: FaqSectionProps) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
@@ -100,7 +101,11 @@ export default function FaqSection({ items = FAQ_ITEMS, className = "" }: FaqSec
             className="text-xl font-bold text-midnight_text dark:text-white sm:text-2xl md:text-3xl"
             data-aos="fade-up"
           >
-            Frequently Asked <span className="theme-gradient-text">Questions</span>
+            {heading ?? (
+              <>
+                Frequently Asked <span className="theme-gradient-text">Questions</span>
+              </>
+            )}
           </h2>
         </div>
 
@@ -113,7 +118,7 @@ export default function FaqSection({ items = FAQ_ITEMS, className = "" }: FaqSec
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/hero/faq-v4.webp"
-                alt="Frequently asked questions illustration"
+                alt="Apni Zaroorat frequently asked questions"
                 width={1122}
                 height={1402}
                 className="h-auto w-full object-contain"

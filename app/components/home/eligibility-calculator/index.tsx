@@ -291,7 +291,7 @@ export default function EligibilityCalculator() {
                 id="eligibility-heading"
                 className="text-xl font-bold text-[#1B2A4A] dark:text-white sm:text-2xl"
               >
-                Check Your Eligibility
+                Check Loan Eligibility
               </h2>
               <p className="mt-1.5 text-sm text-gray">
                 Check your eligibility in less than 1 minute

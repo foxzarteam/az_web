@@ -32,7 +32,7 @@ export default function Hero() {
           <div className="hero-copy order-1 flex w-full min-w-0 flex-col items-start justify-center">
             <h1
               className="hero-headline font-bold text-midnight_text dark:text-white"
-              aria-label="Apply loans, credit cards and insurance online"
+              aria-label="Apni Zaroorat — loans, credit cards and insurance in India"
             >
               <span className="mb-3 block text-base font-semibold tracking-wide text-primary sm:text-lg md:text-xl">
                 <span className="text-[#FFDE21]" aria-hidden="true">★</span> Apni Zaroorat

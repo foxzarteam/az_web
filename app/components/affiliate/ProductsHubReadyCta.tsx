@@ -17,7 +17,7 @@ export default function ProductsHubReadyCta() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero/about_foot.webp"
-              alt=""
+              alt="Apply for a personal loan or insurance with Apni Zaroorat"
               width={320}
               height={320}
               className="block h-full w-full object-contain object-center p-3"

@@ -55,7 +55,7 @@ export default function Features() {
           </div>
           <div className="flex-1 min-w-0 w-full">
             <div className="lg:pl-12 xl:pl-20 flex flex-col justify-center h-full">
-              <p className="mb-6 sm:mb-8 md:mb-8 lg:mb-10 text-base sm:text-lg md:text-2xl lg:text-3xl font-bold text-midnight_text dark:text-white" data-aos="fade-left">Why People Choose Apni Zaroorat</p>
+              <h2 className="mb-6 sm:mb-8 md:mb-8 lg:mb-10 text-base sm:text-lg md:text-2xl lg:text-3xl font-bold text-midnight_text dark:text-white" data-aos="fade-left">Why People Choose Apni Zaroorat</h2>
               <div className="flex flex-col gap-5 sm:gap-6 md:gap-7 lg:gap-8">
               {FEATURES.map((feature) => (
                 <div key={feature.id} className="flex items-start sm:items-center gap-4 sm:gap-5 md:gap-6" data-aos="fade-left" data-aos-delay="100">
@@ -65,7 +65,7 @@ export default function Features() {
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-base sm:text-lg md:text-2xl mb-1 sm:mb-2 font-bold text-midnight_text dark:text-white">{feature.title}</p>
+                    <h3 className="text-base sm:text-lg md:text-2xl mb-1 sm:mb-2 font-bold text-midnight_text dark:text-white">{feature.title}</h3>
                     <p className="text-gray text-sm sm:text-base leading-relaxed">{feature.description}</p>
                   </div>
                 </div>

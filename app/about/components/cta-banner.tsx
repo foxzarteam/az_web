@@ -51,7 +51,7 @@ type CtaBannerProps = {
 export default function CtaBanner({
   title = "Ready to Take the Next Step?",
   description = "Apply for a personal loan and get closer to your dreams.",
-  primaryHref = "/products/loans",
+  primaryHref = "/products/personal-loan/",
   primaryLabel = "Apply for Personal Loan",
   secondaryHref = "/emi-calculator/",
   secondaryLabel = "Calculate EMI",
@@ -69,7 +69,7 @@ export default function CtaBanner({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero/about_foot.webp"
-              alt=""
+              alt="Apply for a personal loan with Apni Zaroorat"
               width={320}
               height={320}
               className="block h-full w-full object-contain object-center p-3"

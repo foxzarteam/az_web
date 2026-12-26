@@ -79,7 +79,7 @@ function AudienceCard({ item }: { item: (typeof audiences)[number] }) {
   return (
     <li className={`flex items-center gap-3 rounded-xl px-3 py-2 ${item.chip}`}>
       <span className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-white/80">
-        <Image src={item.image} alt="" fill sizes="96px" className="object-contain" />
+        <Image src={item.image} alt={item.title} fill sizes="96px" className="object-contain" />
       </span>
       <div className="min-w-0">
         <h3 className="m-0 text-sm font-bold leading-tight text-black">{item.title}</h3>

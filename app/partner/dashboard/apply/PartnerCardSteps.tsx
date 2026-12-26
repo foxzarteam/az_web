@@ -2,10 +2,10 @@
 
 import { ADMIN_LABEL } from "@/app/components/shared/crm/ui";
 import { CREDIT_CARD_KIND_OPTIONS, MIN_NET_MONTHLY_INCOME } from "@/app/lib/leads/leadForm";
-import DocUploadCard, { APPLY_DOC_ACCEPT } from "./DocUploadCard";
 import VehicleCategorySelect from "@/app/components/leads/VehicleCategorySelect";
 import { ApplyAmountField, ApplyDobField, ApplyEmailField, ApplyMobileField, ApplyNameField, ApplyPincodeField } from "./applyFields";
 import {
+  APPLY_FIELDS_GRID,
   CibilScoreField,
   DocChip,
   FieldError,
@@ -14,7 +14,6 @@ import {
   SubmitApplicationButton,
   inputClass,
 } from "./applyUi";
-import { ExistingDocs } from "./PartnerDocsStep";
 import { INSURANCE_APPLY_TYPES, TRANSFER_OPTIONS, salaryError } from "./partnerApplyModel";
 import { usePartnerApply } from "./partnerApplyContext";
 import ReviewPreview from "./ReviewPreview";
@@ -31,8 +30,6 @@ export function PartnerCardSteps() {
     setTransferMode,
     insuranceType,
     setInsuranceType,
-    previousInsurance,
-    setPreviousInsurance,
     creditCardKind,
     setCreditCardKind,
     fdAmount,
@@ -51,12 +48,6 @@ export function PartnerCardSteps() {
     pincode,
     setPincode,
     state,
-    panDoc,
-    setPanDoc,
-    aadhaarDoc,
-    setAadhaarDoc,
-    vehicleRc,
-    setVehicleRc,
     otherDoc,
     setOtherDoc,
     documentPasswords,
@@ -72,14 +63,13 @@ export function PartnerCardSteps() {
     submitting,
     isEdit,
     isPublic,
-    hasExistingDoc,
     editLeadId,
     existingDocuments,
   } = usePartnerApply();
   return (
     <>
     {isCreditCard && step === 0 ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className={APPLY_FIELDS_GRID}>
             <ApplyNameField id="az-cc-full-name" value={fullName} error={errors.fullName} onValue={(value) => { setFullName(value); clearError("fullName"); }} />
             <ApplyMobileField id="az-cc-phone" value={phone} error={errors.phone} onValue={(value) => { setPhone(value); clearError("phone"); }} />
             <div>
@@ -145,7 +135,7 @@ export function PartnerCardSteps() {
             </div>
           </div>
         ) : isCreditCard && step === 1 ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className={APPLY_FIELDS_GRID}>
             <ApplyEmailField id="az-cc-email" value={email} error={errors.email} onValue={(value) => { setEmail(value); clearError("email"); }} />
             <ApplyPincodeField id="az-cc-pincode" value={pincode} error={errors.pincode} autoComplete="postal-code" onValue={(value) => { setPincode(value); clearError("pincode"); }} />
             <ApplyDobField id="az-cc-dob" value={dob} error={errors.dob} onValue={(value) => { setDob(value); clearError("dob"); }} />
@@ -171,7 +161,7 @@ export function PartnerCardSteps() {
             />
           </div>
         ) : isInsurance && step === 0 ? (
-          <div className="grid min-w-0 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
+          <div className={APPLY_FIELDS_GRID}>
             <SelectField
               id="az-ins-type"
               label="Insurance type"

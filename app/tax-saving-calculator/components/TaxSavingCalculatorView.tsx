@@ -42,14 +42,21 @@ export default function TaxSavingCalculatorView({
 
       <TaxSeoContent />
 
-      <FaqSection items={TAX_FAQ_ITEMS} />
+      <FaqSection
+        items={TAX_FAQ_ITEMS}
+        heading={
+          <>
+            Income Tax Calculator <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
 
       <TaxCitySlider />
 
       <CtaBanner
         title="Need a Personal Loan After Tax Planning?"
         description="Plan your taxes, then explore personal loan and insurance options with a simple digital application."
-        primaryHref="/products/loans/"
+        primaryHref="/products/personal-loan/"
         primaryLabel="Apply for Personal Loan"
         secondaryHref="/emi-calculator/"
         secondaryLabel="EMI Calculator"

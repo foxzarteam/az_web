@@ -57,7 +57,7 @@ export default function AggregatorDetailsModal({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={imageSrc}
-              alt=""
+              alt={partnerName(row)}
               className="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-white object-contain p-1.5"
             />
           ) : (

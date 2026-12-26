@@ -35,7 +35,7 @@ export default function ServiceSubmenuIcon({ item }: { item: SubmenuItem }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={submenuGifSrc(item)}
-      alt=""
+      alt={item.label}
       width={40}
       height={40}
       className={bigger ? "h-11 w-11 object-contain" : "h-9 w-9 object-contain"}

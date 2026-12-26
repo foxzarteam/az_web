@@ -17,7 +17,7 @@ const { title: PAGE_TITLE, description: PAGE_DESC } = pageSeoCopy("/about");
 
 export const metadata: Metadata = indexedPageMetadata("/about", {
   image: "/images/hero/about.webp",
-  imageAlt: "About Apni Zaroorat — simplifying your loan journey",
+  imageAlt: PAGE_TITLE,
 });
 
 const structuredData = pageSeoGlue({
@@ -42,7 +42,7 @@ export default function AboutPage() {
               Your trusted financial partner
             </span>
             <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-              About Us
+              About Apni Zaroorat
             </h1>
           </div>
         </div>
@@ -51,7 +51,14 @@ export default function AboutPage() {
       <MissionVision />
       <Features />
       <CityLoansSlider />
-      <FaqSection items={ABOUT_FAQ_ITEMS} />
+      <FaqSection
+        items={ABOUT_FAQ_ITEMS}
+        heading={
+          <>
+            About Apni Zaroorat <span className="theme-gradient-text">FAQs</span>
+          </>
+        }
+      />
       <CtaBanner />
     </SeoSnippetSource>
   );
