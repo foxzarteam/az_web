@@ -128,8 +128,6 @@ function categoryKind(row: AdminServiceRow): keyof typeof ICON_WRAP {
 }
 
 function productCardImageSrc(row: AdminServiceRow, title: string): string {
-  const custom = String(row.image_url ?? row.imageUrl ?? "").trim();
-  if (custom.startsWith("/") || /^https?:\/\//i.test(custom)) return custom;
   const slug = String(row.slug ?? "").trim().toLowerCase();
   const mapped = slug === "car-loan" ? "vehicle-loan" : slug;
   return submenuGifSrc({ href: `/products/${mapped || "personal-loan"}/`, label: title, slug: mapped });
@@ -425,14 +423,14 @@ export default function ServicesTable({
                 className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <div className={`inline-flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full ${ICON_WRAP[kind]}`}>
+                  <div className={`inline-flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center overflow-hidden rounded-full ${ICON_WRAP[kind]}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={thumbSrc}
                       alt=""
-                      width={64}
-                      height={64}
-                      className="h-14 w-14 object-contain"
+                      width={72}
+                      height={72}
+                      className="h-16 w-16 object-contain"
                     />
                   </div>
                   {canEdit ? (
