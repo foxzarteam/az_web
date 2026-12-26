@@ -1,41 +1,16 @@
 import "server-only";
 import { PUBLIC_API_BASE_URL } from "@/app/config/publicEnv";
-import { isPublicProductSlug } from "@/app/lib/services/allowedProducts";
 import { adminInternalHeadersFromSession } from "@/app/lib/admin/adminInternalKey";
+import { fetchAdminServices } from "@/app/lib/admin/fetchServices";
+import { serviceRowsToActiveOptions, type PartnerServiceOption } from "@/app/lib/admin/partnerServiceOptions";
 
 export type AdminPartnerRow = Record<string, unknown>;
+export type { PartnerServiceOption };
 
-export type PartnerServiceOption = {
-  sortOrder: number;
-  title: string;
-};
-
-/** Active services for partner multi-select (sort_order + title). */
+/** All active products from DB (admin products table), not the public-site slug list. */
 export async function fetchActiveServiceOptions(): Promise<PartnerServiceOption[]> {
-  const base = PUBLIC_API_BASE_URL.trim().replace(/\/+$/, "");
-  if (!base) return [];
-
-  try {
-    const res = await fetch(`${base}/api/services`, { cache: "no-store" });
-    if (!res.ok) return [];
-
-    const body = (await res.json()) as { success?: boolean; data?: Record<string, unknown>[] };
-    if (!body.success || !Array.isArray(body.data)) return [];
-
-    return body.data
-      .map((row) => {
-        const slug = String(row.slug ?? "").trim().toLowerCase();
-        const sortOrder = Number(row.sortOrder ?? row.sort_order);
-        const title = String(row.title ?? "").trim();
-        const isActive = row.isActive !== false && row.is_active !== false;
-        if (!isActive || !Number.isFinite(sortOrder) || !title || !isPublicProductSlug(slug)) return null;
-        return { sortOrder, title };
-      })
-      .filter((o): o is PartnerServiceOption => o != null)
-      .sort((a, b) => a.sortOrder - b.sortOrder);
-  } catch {
-    return [];
-  }
+  const rows = await fetchAdminServices();
+  return serviceRowsToActiveOptions(rows);
 }
 
 export type FetchAdminPartnersResult = {

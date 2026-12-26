@@ -7,6 +7,7 @@ import type { AdminServiceRow } from "@/app/lib/admin/fetchServices";
 import AdminModal from "@/app/components/shared/crm/AppModal";
 import SuccessPopup from "@/app/components/shared/SuccessPopup";
 import ProductShareButton from "@/app/components/affiliate/ProductShareButton";
+import { submenuGifSrc } from "@/app/components/layout/header/navigation/ServiceSubmenuIcon";
 import { toPublicClientError } from "@/app/lib/publicClientError";
 import {
   ADMIN_BTN_DANGER,
@@ -126,76 +127,12 @@ function categoryKind(row: AdminServiceRow): keyof typeof ICON_WRAP {
   return "default";
 }
 
-function CategoryGlyph({ kind }: { kind: keyof typeof ICON_WRAP }) {
-  const props = {
-    width: 26,
-    height: 26,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.8,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-  if (kind === "home") {
-    return (
-      <svg {...props}>
-        <path d="M3 10.5 12 3l9 7.5" />
-        <path d="M5 9.5V21h14V9.5" />
-        <path d="M9 21v-7h6v7" />
-      </svg>
-    );
-  }
-  if (kind === "personal") {
-    return (
-      <svg {...props}>
-        <rect x="3" y="7" width="18" height="12" rx="2" />
-        <path d="M3 11h18" />
-        <path d="M7 15h4" />
-      </svg>
-    );
-  }
-  if (kind === "business") {
-    return (
-      <svg {...props}>
-        <path d="M4 20V10l8-6 8 6v10" />
-        <path d="M9 20v-6h6v6" />
-      </svg>
-    );
-  }
-  if (kind === "card") {
-    return (
-      <svg {...props}>
-        <rect x="2" y="5" width="20" height="14" rx="2" />
-        <path d="M2 10h20" />
-        <path d="M6 15h4" />
-      </svg>
-    );
-  }
-  if (kind === "insurance") {
-    return (
-      <svg {...props}>
-        <path d="M12 3 5 6.5v5.2c0 4.2 2.8 7.9 7 8.8 4.2-.9 7-4.6 7-8.8V6.5L12 3Z" />
-        <path d="m9 12 2 2 4-4" />
-      </svg>
-    );
-  }
-  if (kind === "vehicle") {
-    return (
-      <svg {...props}>
-        <path d="M5 16V9.5L8 6h8l3 3.5V16" />
-        <path d="M5 16h14" />
-        <circle cx="7.5" cy="16" r="1.6" />
-        <circle cx="16.5" cy="16" r="1.6" />
-      </svg>
-    );
-  }
-  return (
-    <svg {...props}>
-      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-    </svg>
-  );
+function productCardImageSrc(row: AdminServiceRow, title: string): string {
+  const custom = String(row.image_url ?? row.imageUrl ?? "").trim();
+  if (custom.startsWith("/") || /^https?:\/\//i.test(custom)) return custom;
+  const slug = String(row.slug ?? "").trim().toLowerCase();
+  const mapped = slug === "car-loan" ? "vehicle-loan" : slug;
+  return submenuGifSrc({ href: `/products/${mapped || "personal-loan"}/`, label: title, slug: mapped });
 }
 
 function slugFromTitle(title: string): string {
@@ -476,6 +413,7 @@ export default function ServicesTable({
           {filtered.map((row, index) => {
             const kind = categoryKind(row);
             const title = cellText(row, "title");
+            const thumbSrc = productCardImageSrc(row, title);
             const description =
               shownProductValue(row, "description").trim() || "No description added yet.";
             const active = row.is_active !== false;
@@ -487,8 +425,15 @@ export default function ServicesTable({
                 className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <div className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full ${ICON_WRAP[kind]}`}>
-                    <CategoryGlyph kind={kind} />
+                  <div className={`inline-flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full ${ICON_WRAP[kind]}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={thumbSrc}
+                      alt=""
+                      width={64}
+                      height={64}
+                      className="h-14 w-14 object-contain"
+                    />
                   </div>
                   {canEdit ? (
                     <div className="flex items-center gap-2">

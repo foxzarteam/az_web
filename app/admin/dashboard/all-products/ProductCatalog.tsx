@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { AdminPartnerRow, PartnerServiceOption } from "@/app/lib/admin/fetchPartners";
+import { serviceRowsToActiveOptions } from "@/app/lib/admin/partnerServiceOptions";
 import AdminModal from "@/app/components/shared/crm/AppModal";
 import SuccessPopup from "@/app/components/shared/SuccessPopup";
 import {
@@ -39,6 +40,7 @@ export default function ProductCatalog({
 }) {
   const router = useRouter();
   const [partners, setPartners] = useState(initialPartners);
+  const [options, setOptions] = useState(serviceOptions);
   const [editRow, setEditRow] = useState<AdminPartnerRow | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [deleteRow, setDeleteRow] = useState<AdminPartnerRow | null>(null);
@@ -52,6 +54,21 @@ export default function ProductCatalog({
   useEffect(() => {
     setPartners(initialPartners);
   }, [initialPartners]);
+
+  useEffect(() => {
+    setOptions(serviceOptions);
+  }, [serviceOptions]);
+
+  const loadActiveProducts = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/services", { cache: "no-store" });
+      const body = (await res.json().catch(() => ({}))) as { data?: Record<string, unknown>[] };
+      if (!res.ok || !Array.isArray(body.data)) return;
+      setOptions(serviceRowsToActiveOptions(body.data));
+    } catch {
+      /* keep last options */
+    }
+  }, []);
 
   const closeModals = useCallback(() => {
     setEditRow(null);
@@ -176,7 +193,7 @@ export default function ProductCatalog({
       <AllProductsGrid
         partners={partners}
         headerRight={
-          <button type="button" onClick={() => { setCreateOpen(true); setForm(emptyCatalogForm()); setImageFile(null); setError(null); }} className={ADMIN_BTN_PRIMARY}>
+          <button type="button" onClick={() => { setCreateOpen(true); setForm(emptyCatalogForm()); setImageFile(null); setError(null); void loadActiveProducts(); }} className={ADMIN_BTN_PRIMARY}>
             Add lender
           </button>
         }
@@ -185,6 +202,7 @@ export default function ProductCatalog({
           setForm(rowToCatalogForm(row));
           setImageFile(null);
           setError(null);
+          void loadActiveProducts();
         }}
         onDelete={canDelete ? (row) => { setDeleteRow(row); setError(null); } : undefined}
       />
@@ -193,7 +211,7 @@ export default function ProductCatalog({
         <AdminModal title="Add lender" wide onClose={closeModals}>
           <form onSubmit={handleCreate} className="space-y-6 p-6 sm:p-8">
             {error ? <p className={ADMIN_ERROR}>{error}</p> : null}
-            <CatalogProductForm form={form} setForm={setForm} serviceOptions={serviceOptions} onPickImage={setImageFile} />
+            <CatalogProductForm form={form} setForm={setForm} serviceOptions={options} onPickImage={setImageFile} />
             <div className="flex justify-end gap-3 border-t border-slate-200 pt-5 dark:border-dark_border">
               <button type="button" onClick={closeModals} className={ADMIN_BTN_SECONDARY}>Cancel</button>
               <button type="submit" disabled={saving} className={ADMIN_BTN_PRIMARY}>{saving ? "Saving…" : "Create"}</button>
@@ -206,7 +224,7 @@ export default function ProductCatalog({
         <AdminModal title="Edit lender" wide onClose={closeModals}>
           <form onSubmit={handleSaveEdit} className="space-y-6 p-6 sm:p-8">
             {error ? <p className={ADMIN_ERROR}>{error}</p> : null}
-            <CatalogProductForm form={form} setForm={setForm} serviceOptions={serviceOptions} onPickImage={setImageFile} />
+            <CatalogProductForm form={form} setForm={setForm} serviceOptions={options} onPickImage={setImageFile} />
             <div className="flex justify-end gap-3 border-t border-slate-200 pt-5 dark:border-dark_border">
               <button type="button" onClick={closeModals} className={ADMIN_BTN_SECONDARY}>Cancel</button>
               <button type="submit" disabled={saving} className={ADMIN_BTN_PRIMARY}>{saving ? "Saving…" : "Save changes"}</button>

@@ -98,7 +98,7 @@ function ServiceMultiSelect({
       <DropdownPanel open={open}>
         <ul className="divide-y divide-gray-100 dark:divide-dark_border" role="listbox" aria-multiselectable>
           {options.map((opt) => (
-            <li key={opt.sortOrder} role="option" aria-selected={selected.includes(opt.sortOrder)}>
+            <li key={opt.slug ? `${opt.slug}-${opt.sortOrder}` : `${opt.title}-${opt.sortOrder}`} role="option" aria-selected={selected.includes(opt.sortOrder)}>
               <label className="flex cursor-pointer items-center gap-3 px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-white/5">
                 <input
                   type="checkbox"
