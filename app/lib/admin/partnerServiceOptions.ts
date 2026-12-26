@@ -14,15 +14,14 @@ function rowIsActive(row: Record<string, unknown>): boolean {
 
 /** Map category rows from the products table — only active ones. */
 export function serviceRowsToActiveOptions(rows: Record<string, unknown>[]): PartnerServiceOption[] {
-  return rows
-    .map((row) => {
-      if (!rowIsActive(row)) return null;
-      const sortOrder = Number(row.sortOrder ?? row.sort_order);
-      const title = String(row.title ?? "").trim();
-      const slug = String(row.slug ?? "").trim().toLowerCase();
-      if (!Number.isFinite(sortOrder) || !title) return null;
-      return { sortOrder, title, slug: slug || undefined };
-    })
-    .filter((o): o is PartnerServiceOption => o != null)
-    .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
+  const out: PartnerServiceOption[] = [];
+  for (const row of rows) {
+    if (!rowIsActive(row)) continue;
+    const sortOrder = Number(row.sortOrder ?? row.sort_order);
+    const title = String(row.title ?? "").trim();
+    if (!Number.isFinite(sortOrder) || !title) continue;
+    const slug = String(row.slug ?? "").trim().toLowerCase();
+    out.push(slug ? { sortOrder, title, slug } : { sortOrder, title });
+  }
+  return out.sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
 }
