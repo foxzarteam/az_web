@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { CustomerLead } from "@/app/lib/customer/leadsByMobile";
 import { balanceTransferDetailRows, balanceTransferDetailValue } from "@/app/lib/leads/balanceTransferDetails";
-import { IDFC_FD_APPLY_URL } from "@/app/lib/customer/applyThanks";
 import { cibilBandLabel, employmentTypeLabel, insuranceTypeLabel } from "@/app/lib/leads/leadForm";
 import CrmDataTable, {
   CrmActionButton,
@@ -61,9 +60,7 @@ const CUSTOMER_HIDDEN_BT_LABELS = new Set([
   "Indicative savings",
 ]);
 
-function openIdfcKyc(): void {
-  window.open(IDFC_FD_APPLY_URL, "_blank", "noopener,noreferrer");
-}
+const KYC_WHATSAPP_HREF = "https://wa.me/919351175469";
 
 function isKycPendingStatus(status: string): boolean {
   const s = status.toLowerCase();
@@ -298,14 +295,15 @@ export default function CustomerApplicationsTable({
                 <circle cx="12" cy="12" r="3" />
               </svg>
             </CrmActionButton>
-            {isCreditCardLead(row) ? (
-              <button
-                type="button"
-                onClick={openIdfcKyc}
-                className="inline-flex h-8 items-center justify-center whitespace-nowrap rounded-lg border border-primary/20 bg-primary/10 px-2.5 text-xs font-semibold text-primary transition hover:border-primary/40 hover:bg-primary/15"
+            {isKycPendingStatus(row.status) ? (
+              <a
+                href={KYC_WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 items-center justify-center whitespace-nowrap rounded-lg border border-[#25D366]/40 bg-[#25D366]/10 px-2.5 text-xs font-semibold text-[#128C7E] transition hover:border-[#25D366] hover:bg-[#25D366]/20"
               >
                 Complete KYC
-              </button>
+              </a>
             ) : null}
           </div>
         ),

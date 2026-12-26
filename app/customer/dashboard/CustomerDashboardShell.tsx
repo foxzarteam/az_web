@@ -6,15 +6,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { customerLogout } from "@/app/lib/customer/authApi";
 import { useBodyScrollLock } from "@/app/lib/useBodyScrollLock";
+import { ADMIN_UI } from "@/app/components/shared/crm/ui";
 import CustomerProfileMenu from "./CustomerProfileMenu";
 import ApplyThanksPopup from "./ApplyThanksPopup";
 
 const CUSTOMER_NAV = [
   { href: "/", label: "Home" },
-  { href: "/products/loans/", label: "Loan" },
-  { href: "/products/credit-card/", label: "Credit Card" },
-  { href: "/products/insurance/", label: "Insurance" },
-  { href: "/products/balance-transfer-topup/", label: "BT & Top-Up" },
+  { href: "/products/", label: "Products" },
+  { href: "/contact/", label: "Contact Us" },
 ] as const;
 
 type CustomerDashboardShellProps = {
@@ -67,12 +66,18 @@ export default function CustomerDashboardShell({
         aria-hidden
       />
 
-      <header className="relative sticky top-0 z-30 border-b border-black/5 bg-white/90 backdrop-blur">
+      <header
+        className="relative sticky top-0 z-30 border-b shadow-sm"
+        style={{
+          backgroundColor: ADMIN_UI.sidebar,
+          borderColor: ADMIN_UI.sidebarBorder,
+        }}
+      >
         <div className="relative mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:h-[4.25rem] sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-midnight_text lg:hidden"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white lg:hidden"
               aria-label="Open menu"
               aria-expanded={sidebarOpen}
               onClick={() => setSidebarOpen(true)}
@@ -84,13 +89,17 @@ export default function CustomerDashboardShell({
                 <span className="block h-0.5 w-5 bg-current" />
               </span>
             </button>
-            <Link href="/" className="inline-flex shrink-0" aria-label="Apni Zaroorat home">
+            <Link
+              href="/"
+              className="inline-flex shrink-0 rounded-lg bg-white px-2 py-1"
+              aria-label="Apni Zaroorat home"
+            >
               <Image
                 src="/images/logo/logo.webp"
                 alt="Apni Zaroorat"
                 width={200}
                 height={52}
-                className="h-10 w-auto object-contain sm:h-11"
+                className="h-8 w-auto object-contain sm:h-9"
                 priority
                 unoptimized
               />
@@ -101,12 +110,12 @@ export default function CustomerDashboardShell({
             className="pointer-events-none absolute inset-0 hidden items-center justify-center lg:flex"
             aria-label="Customer"
           >
-            <ul className="pointer-events-auto flex items-center gap-4 xl:gap-7">
+            <ul className="pointer-events-auto flex items-center gap-5 xl:gap-8">
               {CUSTOMER_NAV.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="whitespace-nowrap text-sm font-semibold text-midnight_text transition hover:text-primary"
+                    className="whitespace-nowrap text-sm font-semibold text-indigo-100 transition hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -121,7 +130,7 @@ export default function CustomerDashboardShell({
               type="button"
               onClick={() => void handleLogout()}
               disabled={loggingOut}
-              className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-midnight_text transition hover:bg-gray-50 disabled:opacity-60 sm:px-4 sm:text-sm"
+              className="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/15 disabled:opacity-60 sm:px-4 sm:text-sm"
             >
               {loggingOut ? "…" : "Logout"}
             </button>
@@ -138,16 +147,20 @@ export default function CustomerDashboardShell({
       ) : null}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[min(18rem,85vw)] flex-col bg-white shadow-lg transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(18rem,85vw)] flex-col shadow-lg transition-transform duration-300 lg:hidden ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
+        style={{ backgroundColor: ADMIN_UI.sidebar }}
         aria-hidden={!sidebarOpen}
       >
-        <div className="flex h-16 items-center justify-between border-b border-black/5 px-4">
-          <p className="text-sm font-bold text-midnight_text">Menu</p>
+        <div
+          className="flex h-16 items-center justify-between border-b px-4"
+          style={{ borderColor: ADMIN_UI.sidebarBorder }}
+        >
+          <p className="text-sm font-bold text-white">Menu</p>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-midnight_text"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-indigo-200 hover:text-white"
             aria-label="Close menu"
             onClick={() => setSidebarOpen(false)}
           >
@@ -162,7 +175,7 @@ export default function CustomerDashboardShell({
               key={item.href}
               href={item.href}
               onClick={() => setSidebarOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-midnight_text transition hover:bg-primary/5 hover:text-primary"
+              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-indigo-100 transition hover:bg-white/10 hover:text-white"
             >
               {item.label}
             </Link>
