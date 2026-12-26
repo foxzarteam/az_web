@@ -56,16 +56,7 @@ export default function CustomerDashboardShell({
   };
 
   return (
-    <div className="min-h-screen text-midnight_text" style={{ backgroundColor: "#E8EDF8" }}>
-      <div
-        className="pointer-events-none fixed inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 45% at 0% 0%, rgba(27,42,107,0.10), transparent), radial-gradient(ellipse 50% 40% at 100% 0%, rgba(165,180,252,0.28), transparent)",
-        }}
-        aria-hidden
-      />
-
+    <div className="min-h-screen text-midnight_text" style={{ backgroundColor: ADMIN_UI.surface }}>
       <header
         className="relative sticky top-0 z-30 border-b shadow-sm"
         style={{

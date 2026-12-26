@@ -15,7 +15,7 @@ export default async function CustomerDashboardPage() {
 
   return (
     <div className="space-y-5 sm:space-y-6">
-      <div className="rounded-2xl border border-[#1B2A6B]/10 bg-gradient-to-r from-[#1B2A6B]/[0.10] via-white to-[#A5B4FC]/30 px-5 py-5 shadow-sm sm:px-7 sm:py-6">
+      <div className="rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm sm:px-7 sm:py-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1B2A6B]">
           My application
         </p>
